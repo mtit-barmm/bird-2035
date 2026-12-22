@@ -34,12 +34,8 @@
   ],
   "rewrites": [
     {
-      "source": "/platform",
-      "destination": "/platform.html"
-    },
-    {
       "source": "/(.*)",
-      "destination": "/platform.html"
+      "destination": "/platform"
     }
   ],
   "redirects": [
