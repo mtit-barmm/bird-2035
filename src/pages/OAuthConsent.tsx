@@ -1,5 +1,5 @@
 // src/pages/OAuthConsent.tsx
-// https://bird-boi.mtit-barmm.com/oauth/consent
+// https://bird2026-2035.mtit-barmm.com/oauth/consent
 //
 // Consent screen for THIRD-PARTY apps that use this Supabase project as an
 // OAuth 2.1 / OIDC provider. It is NOT part of "Sign in with Google" (that is
