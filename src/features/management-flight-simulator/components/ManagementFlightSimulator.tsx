@@ -17,6 +17,7 @@ import { simulateBIRD } from "../model/simulate";
 import type {
   AllocationMap,
   BeieCluster,
+  BirdKpiMetadata,
   MfsInputs,
   MfsPresetId,
   MfsScenarioRepository,
@@ -243,6 +244,8 @@ export default function ManagementFlightSimulator({
     }
   };
 
+  const planValue = (kpi: BirdKpiMetadata, year: string) =>
+    kpi.planningValues?.[year]?.toLocaleString("en-US", { maximumFractionDigits: 1 }) ?? "—";
   const evidenceKpis = BIRD_KPI_REGISTRY.filter(
     (kpi) => kpi.baselineValue !== null || kpi.target2035Value !== null,
   );
@@ -299,9 +302,9 @@ export default function ManagementFlightSimulator({
                 Evidence and model-use warning
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-amber-900">
-                The uploaded master registry contains 58 indicators, but only three
-                numeric KPI baselines and one proposed 2035 target. No verified
-                annual 2026–2027 plan/actual series is supplied. The default ₱10B
+                The master registry contains 58 indicators; {evidenceKpis.length} have a
+                baseline, a proposed 2035 target and draft yearly planning values.
+                No verified 2026–2027 actuals are supplied. The default ₱10B
                 envelope, ₱12B opening pipeline and all model coefficients below
                 are editable illustrative assumptions, not approved BIRD allocations,
                 commitments or observed results.
@@ -819,35 +822,45 @@ export default function ManagementFlightSimulator({
           </label>
         </section>
 
-        <section className="grid gap-6 xl:grid-cols-2">
-          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+          <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="text-lg font-bold">BIRD KPI registry evidence carried into the simulator</h2>
             <p className="mt-1 text-sm text-slate-500">
-              The model does not fill gaps in the source registry. Only the following numeric KPI baseline/target entries are carried through.
+              Baselines, 2035 targets and draft planning values from the Master KPI Registry, for the simulated years. They are context for the discussion; the model does not use them as inputs.
             </p>
             <div className="mt-4 space-y-3">
-              {evidenceKpis.map((kpi) => (
-                <div key={kpi.kpiId} className="rounded-xl border border-slate-200 p-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-emerald-800">{kpi.kpiId}</span>
-                    <span className="rounded-full bg-amber-50 px-2 py-1 text-[10px] font-semibold text-amber-800">
-                      {kpi.target2035Value !== null ? "Proposed target · approval unresolved" : "Baseline · verification required"}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm font-semibold text-slate-800">{kpi.indicator}</p>
-                  <p className="mt-1 text-sm text-slate-700">
-                    Baseline: {kpi.baselineValue === null ? "Not supplied" : `${kpi.baselineValue} (registry unit: ${kpi.unit})`}
-                    {kpi.baselineReferencePeriod ? ` · ${kpi.baselineReferencePeriod}` : ""}
-                    {kpi.target2035Value !== null ? ` · Proposed 2035: ${kpi.target2035Value}${kpi.unit === "%" ? "%" : ` ${kpi.unit}`}` : ""}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                    {kpi.baselineStatus} {kpi.target2035Status}
-                    {kpi.kpiId === "BIRD-006"
-                      ? " Unit-quality flag: the source row stores unit=count although the indicator label and baseline are percentage-based; custodian reconciliation is required."
-                      : ""}
-                  </p>
-                </div>
-              ))}
+              <div
+                className="max-h-[560px] overflow-auto rounded-xl border border-slate-200"
+                tabIndex={0}
+                role="region"
+                aria-label="KPI registry evidence table"
+              >
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead className="sticky top-0 bg-slate-100 text-xs text-slate-700">
+                    <tr>
+                      <th scope="col" className="px-3 py-2">Indicator</th>
+                      <th scope="col" className="px-3 py-2">Baseline</th>
+                      <th scope="col" className="px-3 py-2 text-right">2026 plan</th>
+                      <th scope="col" className="px-3 py-2 text-right">2027 plan</th>
+                      <th scope="col" className="px-3 py-2 text-right">2035 target</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {evidenceKpis.map((kpi) => (
+                      <tr key={kpi.kpiId} className="border-t border-slate-200 align-top text-slate-700">
+                        <td className="px-3 py-2">
+                          <span className="block font-semibold text-slate-800">{kpi.indicator}</span>
+                          <span className="text-xs text-slate-500">{kpi.kpiId} · {kpi.bscObjective}</span>
+                        </td>
+                        <td className="px-3 py-2">{kpi.baselineText}</td>
+                        <td className="px-3 py-2 text-right tabular-nums">{planValue(kpi, "2026")}</td>
+                        <td className="px-3 py-2 text-right tabular-nums">{planValue(kpi, "2027")}</td>
+                        <td className="px-3 py-2 text-right tabular-nums">{kpi.target2035Text}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p className="text-xs font-bold text-slate-700">Additional investment reference observation</p>
                 <p className="mt-1 text-sm text-slate-700">
