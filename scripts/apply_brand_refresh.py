@@ -47,7 +47,7 @@ def ensure_head_meta(c, desc, kw, url):
         t = re.search(r'<title>(.*?)</title>', c, re.S).group(1)
         og = ('<meta property="og:title" content="%s"><meta property="og:description" content="%s">'
               '<meta property="og:type" content="website">'
-              '<meta property="og:image" content="https://bird-boi.mtit-barmm.com/assets/Infographc-Synchronized_Investment_Engine_Strategic.webp">'
+              '<meta property="og:image" content="https://bird2026-2035.mtit-barmm.com/assets/Infographc-Synchronized_Investment_Engine_Strategic.webp">'
               '<meta property="og:url" content="%s">'%(t, desc, url))
         c = re.sub(r'(<meta name="author"[^>]*>)', r'\1\n'+og, c, count=1)
     if 'rel="canonical"' not in c:
@@ -71,34 +71,34 @@ def ensure_assets(c):
 JOBS = {
  'action-plan.html': dict(desc='BARMM One Year Action Plan 2026 — Phase 1 Foundation Building: strategic interventions, budget programming and the ten flagship actions of BIRD 2026–2035.',
     kw='BIRD action plan 2026, BARMM one year action plan, Phase 1 foundation building, BIRD 2026-2035, BARMM development',
-    url='https://bird-boi.mtit-barmm.com/action-plan.html'),
+    url='https://bird2026-2035.mtit-barmm.com/action-plan.html'),
  'actors-value-network.html': dict(desc='BIRD 2026–2035 BEIE actors-value mapping: interactive network of 34 stakeholders across the Bangsamoro Economic and Investment Ecosystem.',
     kw='BEIE actors value network, Bangsamoro stakeholders, BIRD 2026-2035, BARMM investment ecosystem',
-    url='https://bird-boi.mtit-barmm.com/actors-value-network.html'),
+    url='https://bird2026-2035.mtit-barmm.com/actors-value-network.html'),
  'ieb.html': dict(desc='The Bangsamoro Economic and Investment Ecosystem (BEIE) Framework 2026–2035: four strategic pillars, five critical leverage points, moral governance.',
     kw='BEIE framework, Bangsamoro Economic and Investment Ecosystem, BIRD 2026-2035, four pillars, leverage points',
-    url='https://bird-boi.mtit-barmm.com/ieb.html'),
+    url='https://bird2026-2035.mtit-barmm.com/ieb.html'),
  'kpi.html': dict(desc='BIRD 2026–2035 KPIs and metrics: the Six Pareto headline indicators, Balanced Scorecard linkage and progress gauges to 2035.',
     kw='BIRD KPIs, Six Pareto KPIs, BARMM metrics, Balanced Scorecard, BIRD 2026-2035',
-    url='https://bird-boi.mtit-barmm.com/kpi.html'),
+    url='https://bird2026-2035.mtit-barmm.com/kpi.html'),
  'lanao-delsur-outlook.html': dict(desc='Lanao del Sur economic and investment outlook 2026–2035: provincial diagnostics, strategic opportunities and investment priorities under BIRD.',
     kw='Lanao del Sur outlook, BARMM provincial investment, BIRD 2026-2035, halal economy',
-    url='https://bird-boi.mtit-barmm.com/lanao-delsur-outlook.html'),
+    url='https://bird2026-2035.mtit-barmm.com/lanao-delsur-outlook.html'),
  'maguindanao-delnorte-outlook.html': dict(desc='Maguindanao del Norte economic and investment outlook 2026–2035: provincial diagnostics, strategic opportunities and investment priorities under BIRD.',
     kw='Maguindanao del Norte outlook, BARMM provincial investment, BIRD 2026-2035',
-    url='https://bird-boi.mtit-barmm.com/maguindanao-delnorte-outlook.html'),
+    url='https://bird2026-2035.mtit-barmm.com/maguindanao-delnorte-outlook.html'),
  'maguindanao-delsur-outlook.html': dict(desc='Maguindanao del Sur economic and investment outlook 2026–2035: provincial diagnostics, strategic opportunities and investment priorities under BIRD.',
     kw='Maguindanao del Sur outlook, BARMM provincial investment, BIRD 2026-2035',
-    url='https://bird-boi.mtit-barmm.com/maguindanao-delsur-outlook.html'),
+    url='https://bird2026-2035.mtit-barmm.com/maguindanao-delsur-outlook.html'),
  'options.html': dict(desc='BIRD 2026–2035 strategy formulation: strategic options, TOWS synthesis and the 7-criteria decision matrix for the Emerging Bangsamoro.',
     kw='BIRD strategy formulation, TOWS, 7-criteria matrix, BARMM investment strategy 2026-2035',
-    url='https://bird-boi.mtit-barmm.com/options.html'),
+    url='https://bird2026-2035.mtit-barmm.com/options.html'),
  'slides.html': dict(desc='BIRD 2026–2035 presentation slides: deck overview and downloads for the Bangsamoro Investment Roadmap Development platform.',
     kw='BIRD slides, Bangsamoro investment roadmap presentation, BARMM, BIRD 2026-2035',
-    url='https://bird-boi.mtit-barmm.com/slides.html'),
+    url='https://bird2026-2035.mtit-barmm.com/slides.html'),
  'student-guide.html': dict(desc="A student's guide to the BEIE framework and the Bangsamoro Investment Engine under BIRD 2026–2035.",
     kw='BEIE student guide, Bangsamoro Investment Engine, BIRD 2026-2035, BARMM learning',
-    url='https://bird-boi.mtit-barmm.com/student-guide.html'),
+    url='https://bird2026-2035.mtit-barmm.com/student-guide.html'),
 }
 
 def make_fn(job):
