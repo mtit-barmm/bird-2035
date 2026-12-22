@@ -24,8 +24,10 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "src" / "data" / "bird" / "corpus.json"
 
+PRELIMS = ROOT / "docs" / "archive" / "report" / "integrated.html"
 REPORT = [
-    ("integrated.html", "Preliminary pages"),
+    ("integrated.html", "Preliminary pages"),  # archived; read from PRELIMS, linked to the integrated report
+    ("executive-summary.html", "Executive Summary"),
     ("Chapter1.html", "Chapter 1"),
     ("Chapter2.html", "Chapter 2"),
     ("Chapter3.html", "Chapter 3"),
@@ -126,7 +128,8 @@ def walk_sections(container: Tag, doc: str, href: str, default_title: str, defau
 def report_passages() -> list[dict]:
     out = []
     for fname, doc in REPORT:
-        path = ROOT / "public" / "report" / fname
+        prelims = fname == "integrated.html"
+        path = PRELIMS if prelims else ROOT / "public" / "report" / fname
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "lxml")
         strip_noise(soup)
         sheets = soup.select("section.sheet")
@@ -134,6 +137,8 @@ def report_passages() -> list[dict]:
         for sec in containers:
             stitle = clean(sec.get("data-title") or "")
             sdoc = "Executive Summary" if sec.get("data-group") == "Executive Summary" else doc
+            if prelims and sdoc == "Executive Summary":
+                continue  # read from executive-summary.html
             if SKIP_TITLES.match(stitle or "x") and stitle:
                 continue
             for title, anchor, text in walk_sections(sec, sdoc, fname, stitle or sdoc, sec.get("id")):
@@ -142,7 +147,7 @@ def report_passages() -> list[dict]:
                 for i, chunk in enumerate(split_long(text)):
                     out.append({
                         "kind": "report", "doc": sdoc, "title": title,
-                        "href": f"/report/{fname}" + (f"#{anchor}" if anchor else ""),
+                        "href": f"/report/integrated-report.html#p0-{anchor}" if prelims else f"/report/{fname}" + (f"#{anchor}" if anchor else ""),
                         "text": chunk,
                     })
     return out
