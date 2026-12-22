@@ -5,12 +5,17 @@ const { BIRD_KPI_REGISTRY } = require("./kpiRegistry.js");
 
 assert.equal(BIRD_KPI_REGISTRY.length, 58, "Registry must contain 58 KPIs.");
 assert.equal(new Set(BIRD_KPI_REGISTRY.map((kpi) => kpi.kpiId)).size, 58, "KPI IDs must be unique.");
-assert.equal(BIRD_KPI_REGISTRY.filter((kpi) => kpi.baselineValue !== null).length, 3);
-assert.equal(BIRD_KPI_REGISTRY.filter((kpi) => kpi.target2035Value !== null).length, 1);
+assert.equal(BIRD_KPI_REGISTRY.filter((kpi) => kpi.baselineValue !== null).length, 44);
+assert.equal(BIRD_KPI_REGISTRY.filter((kpi) => kpi.target2035Value !== null).length, 44);
 
 const poverty = BIRD_KPI_REGISTRY.find((kpi) => kpi.kpiId === "BIRD-006");
 assert.equal(poverty.baselineValue, 12.8);
-assert.equal(poverty.unit, "count", "Source unit discrepancy must not be silently changed.");
+assert.equal(poverty.unit, "%");
+assert.equal(poverty.target2035Value, 8);
+for (const kpi of BIRD_KPI_REGISTRY.filter((item) => item.planningValues)) {
+  assert.equal(Object.keys(kpi.planningValues).length, 11, `${kpi.kpiId} must have a planning value for 2025–2035.`);
+  assert.ok(Math.abs(kpi.planningValues["2035"] - kpi.target2035Value) < 1e-6, `${kpi.kpiId} must reach its 2035 target.`);
+}
 
 const outputs = {};
 for (const preset of ["reference", "accelerated", "deliveryConstraint", "climateShock"]) {
