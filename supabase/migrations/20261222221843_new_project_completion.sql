@@ -1,9 +1,5 @@
--- BIRD 2026-2035 · Completes Supabase project vlhhkrzvygabrcyuhoxd
---
--- The schema was already loaded there. These are the pieces of the old project
--- (lydsisparsmvextskevw) it still lacked. Applied live on 2026-12-23, together with
--- supabase/migrations/RLS-Bypassing-Trigger-Functions.sql. Kept here as the record;
--- it is safe to run again.
+-- Applied to vlhhkrzvygabrcyuhoxd on 2026-12-22 (UTC). Adds the pieces of the old project
+-- (lydsisparsmvextskevw) that the new one still lacked. Safe to run again.
 
 -- 1. Rate-limit logs written by ai-strategy-assistant and survey-analytics.
 --    RLS on with no policies: only the service role can use them.
