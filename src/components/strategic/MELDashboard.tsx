@@ -519,6 +519,19 @@ const CircularProgress: React.FC<{ progress: number; color: string }> = ({ progr
 };
 
 // ─── Priority Badge ───────────────────────────────────────────────────────────
+/** Executive, BEIE and Investment Economics dashboards. The same element and data file serve the public pages. */
+const RegistryDashboards: React.FC = () => {
+  useEffect(() => {
+    const src = '/assets/bird-dashboards.js';
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    const script = document.createElement('script');
+    script.src = src;
+    script.charset = 'utf-8';
+    document.head.appendChild(script);
+  }, []);
+  return React.createElement('bird-dashboard');
+};
+
 const PriorityBadge: React.FC<{ priority: string }> = ({ priority }) => {
   const map: Record<string, string> = {
     critical: 'bg-[rgba(239,68,68,0.12)] text-[#ef4444] border-[rgba(239,68,68,0.3)]',
@@ -1217,9 +1230,14 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
             </div>
           ))}
           <div className="ml-auto text-[0.7rem] text-[#ecfdf5]/35">
-            Baselines: PSA / BOI-MTIT / MTIT (draft; verify). Targets: BIRD 2026–2035, Chapter 5. Validation: survey n={RESPONDENTS.totalResponses} (Aug 2026).
+            Baselines: PSA / BOI-MTIT / MTIT (provisional where marked). Targets: BIRD 2026–2035, Chapter 5. Validation: survey n={RESPONDENTS.totalResponses} (Aug 2026).
           </div>
         </motion.div>
+
+        {/* ── KPI DASHBOARDS: Master KPI Registry ─────────────────────────────── */}
+        <section aria-label="KPI dashboards">
+          <RegistryDashboards />
+        </section>
 
         {/* ── PANEL A: Pareto Vital Few KPIs ─────────────────────────────────── */}
         <motion.section

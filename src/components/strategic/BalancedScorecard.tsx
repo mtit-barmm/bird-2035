@@ -35,6 +35,7 @@ import ChatText from './ChatText';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { ROADMAP_MATH } from '@/data/bird/roadmapMath';
+import { BIRD_KPI_REGISTRY } from '@/features/management-flight-simulator/model/kpiRegistry';
 
 // Edge Function URLs
 const SYNC_URL = EDGE_FUNCTIONS.STRATEGIC_PLANNER_SYNC;
@@ -208,6 +209,24 @@ const BSC_SURVEY_FRAME = {
   silentProvinces: ['Basilan', 'Tawi-Tawi'],
 } as const;
 
+// Scorecard KPI name → Master KPI Registry ID, for the draft planning values shown under each KPI.
+const REGISTRY_ID: Record<string, string> = {
+  'Annual investment approvals': 'BIRD-002', 'BARMM GRDP': 'BIRD-001', 'Annual exports from BARMM': 'BIRD-003',
+  'Carbon credit + PES revenue': 'BIRD-005', 'Islamic banking assets in BARMM': 'BIRD-004', 'MSMEs with halal certification': 'BIRD-008',
+  'Poverty incidence (BARMM)': 'BIRD-006', 'Financial inclusion rate (adults)': 'BIRD-009', 'BOI-registered firm jobs created': 'BIRD-007',
+  'Inter-provincial growth disparity': 'BIRD-010', 'Infrastructure budget execution rate': 'BIRD-011', 'Inter-agency coordination score': 'BIRD-012',
+  'JMC No. 2026-01 implementation rate': 'BIRD-013', 'Climate-risk screening coverage': 'BIRD-014', 'Halal certification officers trained': 'BIRD-019',
+  'Islamic finance professionals in BARMM': 'BIRD-020', 'IPA staff with certification/training': 'BIRD-021', 'Digital services launched (BEGMP)': 'BIRD-022',
+  'BARMM functional literacy rate': 'BIRD-018', 'LGU staff trained on carbon/PES': 'BIRD-023', 'Training regulations developed': 'BIRD-024',
+};
+const planningPath = (name: string): string | null => {
+  const values = BIRD_KPI_REGISTRY.find((k) => k.kpiId === REGISTRY_ID[name])?.planningValues;
+  if (!values) return null;
+  return ['2026', '2028', '2030']
+    .map((y) => `${y}: ${values[y].toLocaleString('en-US', { maximumFractionDigits: 1 })}`)
+    .join(' · ');
+};
+
 const calculateProgress = (kpi: KPI): number => {
   if (kpi.targetValue === kpi.baselineValue) return 0;
   const progress = ((kpi.currentValue - kpi.baselineValue) / (kpi.targetValue - kpi.baselineValue)) * 100;
@@ -364,7 +383,12 @@ const KPIRow: React.FC<{
       <td className="px-4 py-3">
         <div className="flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[#a3bfb3]" />
-          <span className="text-sm font-medium text-[#ecfdf5]/90">{kpi.name}</span>
+          <span className="text-sm font-medium text-[#ecfdf5]/90">
+            {kpi.name}
+            {planningPath(kpi.name) && (
+              <span className="block text-xs font-normal text-[#a3bfb3]">Draft plan {planningPath(kpi.name)}</span>
+            )}
+          </span>
         </div>
       </td>
       <td className="px-4 py-3 text-sm text-[#a3bfb3]">{kpi.baselineValue}</td>
