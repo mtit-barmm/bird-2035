@@ -4,8 +4,8 @@ The model was compiled with TypeScript 5.8.3 in strict mode and exercised throug
 
 Smoke-test coverage:
 - all 58 KPI identifiers are present and unique;
-- the source registry's three numeric baselines and one numeric 2035 target are retained;
-- the BIRD-006 source unit discrepancy (`count`) remains unchanged;
+- 44 indicators carry a numeric baseline, a 2035 target and 2025–2035 draft planning values that end on the target; BIRD-045 to BIRD-058 have none;
+- BIRD-006 (poverty incidence among families) is held in %, from 12.8% (2025) to 8% (2035);
 - each scenario returns eight quarters from Q1 2026 through Q4 2027;
 - numeric outputs are finite and non-negative;
 - normalised BEIE allocations sum to 100%;
