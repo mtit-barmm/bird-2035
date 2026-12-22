@@ -4,7 +4,10 @@
  *   <bird-dashboard view="economics" single></bird-dashboard>   one view, no tabs
  *
  * Every figure comes from data/bird-kpi-registry.json, which scripts/kpi-registry/build.py generates from
- * the Master KPI Registry workbook. Do not write figures in this file. */
+ * the Master KPI Registry workbook and docs/data/bird-kpi-notes.json. Do not write figures in this file.
+ *
+ * KPIs without an approved baseline show a published PSA reading (k.actual) or a labelled proxy (k.proxy) where one
+ * exists. Otherwise they show how the KPI is measured, with a dashed box for each figure still awaited. */
 (function () {
   'use strict';
   if (!window.customElements || customElements.get('bird-dashboard')) return;
@@ -42,6 +45,8 @@
     economics: 'Sixteen indicators that follow investment from approval to output, trade and jobs.'
   };
 
+  var LPS = {}; // leverage point names, from the data file
+
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   // Same rules as fmt() in scripts/kpi-registry/build.py.
   function fmt(v, unit) {
@@ -57,7 +62,7 @@
   }
   function clean(name) { return name.replace(/ \(% ↓\)| ↓/g, function (m) { return m === ' ↓' ? '' : ' (%)'; }); }
   function tags(k) {
-    return '<span class="tags">' + '<i title="' + esc(k.objectiveName) + '">' + k.objective + '</i>' + k.lp.map(function (l) { return '<i>' + esc(l) + '</i>'; }).join('') +
+    return '<span class="tags">' + '<i data-tip="' + esc(k.objective + ' · ' + k.objectiveName) + '">' + k.objective + '</i>' + k.lp.map(function (l) { return '<i data-tip="' + esc(l + ' · ' + LPS[l]) + '">' + esc(l) + '</i>'; }).join('') +
       (k.provisional ? '<i class="prov">Provisional baseline</i>' : '') + '</span>';
   }
 
@@ -91,8 +96,46 @@
       '"/><circle class="dot" cx="' + x(year) + '" cy="' + y(k.years[year]) + '" r="4"/></svg>';
   }
 
+  function mark(tip, inner) { return '<g class="mark" tabindex="0" role="img" aria-label="' + esc(tip) + '" data-tip="' + esc(tip) + '">' + inner + '</g>'; }
+  function svg(w, h, label, inner) { return '<svg class="fig" viewBox="0 0 ' + w + ' ' + h + '" role="group" aria-label="' + esc(label) + '">' + inner + '</svg>'; }
+  function columns(k, values, lead) { // one column per published value, from zero; lead is the one the headline quotes
+    var W = 360, H = 170, b = 24, t = 24, ys = Object.keys(values), vs = ys.map(function (y) { return values[y]; });
+    var hi = Math.max.apply(0, vs), step = W / ys.length, bw = 56;
+    return svg(W, H, clean(k.name) + ', published values', '<line class="axis" x1="0" x2="' + W + '" y1="' + (H - b) + '" y2="' + (H - b) + '"/>' + ys.map(function (y, i) {
+      var h = vs[i] / hi * (H - b - t), x = step * (i + 0.5), top = H - b - h, l = x - bw / 2, last = y === lead;
+      return mark(fmt(vs[i], k.unit) + ', ' + y, '<rect class="hit" x="' + (x - step / 2) + '" y="0" width="' + step + '" height="' + H + '"/>' +
+        '<path class="col' + (last ? ' on' : '') + '" d="M' + l + ' ' + (H - b) + 'V' + (top + 4).toFixed(1) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + (H - b) + 'Z"/>' +
+        '<text class="' + (last ? 'now' : 'end') + '" x="' + x + '" y="' + (top - 7).toFixed(1) + '" text-anchor="middle">' + esc(fmt(vs[i], k.unit)) + '</text>' +
+        '<text class="tick" x="' + x + '" y="' + (H - 6) + '" text-anchor="middle">' + y + '</text>');
+    }).join(''));
+  }
+  // Observed ICOR and the planning range on one scale. big names the part the card is about.
+  function icorScale(a, sc, big) {
+    var W = 360, H = 134, l = 12, r = 12, y0 = 66, max = Math.ceil(Math.max.apply(0, Object.keys(a.values).map(function (y) { return a.values[y]; }).concat(sc.high))) + 1;
+    var x = function (v) { return l + v / max * (W - l - r); }, ticks = '';
+    for (var i = 0; i <= max; i++) ticks += '<text class="tick" x="' + x(i) + '" y="' + (H - 24) + '" text-anchor="middle">' + i + '</text>';
+    var range = sc.low.toFixed(1) + '–' + sc.high.toFixed(1), mid = x((sc.low + sc.high) / 2);
+    return svg(W, H, 'ICOR scale: planning range ' + range + ', observed ' + a.rolling + ' for ' + a.window,
+      '<line class="axis" x1="' + l + '" x2="' + (W - r) + '" y1="' + y0 + '" y2="' + y0 + '"/>' +
+      mark('Planning range ' + range + ' (' + sc.source + ')', '<rect class="band' + (big === 'range' ? ' on' : '') + '" x="' + x(sc.low) + '" y="' + (y0 - 26) + '" width="' + (x(sc.high) - x(sc.low)) + '" height="52" rx="4"/><text class="' + (big === 'range' ? 'now' : 'end') + '" x="' + mid + '" y="' + (y0 - 34) + '" text-anchor="middle">Planning ' + range + '</text>') +
+      Object.keys(a.values).map(function (y) {
+        return mark('ICOR ' + a.values[y] + ' in ' + y + ' alone', '<circle class="hit" cx="' + x(a.values[y]) + '" cy="' + y0 + '" r="13"/><circle class="ring" cx="' + x(a.values[y]) + '" cy="' + y0 + '" r="5"/><text class="tick" x="' + x(a.values[y]) + '" y="' + (y0 + 20) + '" text-anchor="middle">' + y + '</text>');
+      }).join('') +
+      mark('ICOR ' + a.rolling + ', two-year average, ' + a.window, '<circle class="hit" cx="' + x(a.rolling) + '" cy="' + y0 + '" r="13"/><circle class="dot" cx="' + x(a.rolling) + '" cy="' + y0 + '" r="7"/><text class="' + (big === 'range' ? 'end' : 'now') + '" x="' + x(a.rolling) + '" y="' + (y0 - 14) + '" text-anchor="start">Observed ' + a.rolling + '</text>') +
+      ticks + '<text class="tick" x="' + l + '" y="' + (H - 4) + '">Pesos invested per extra peso of yearly output</text>');
+  }
+  function hhiScale() { // the index of n equal shares is 1/n, so these marks are arithmetic, not data
+    var W = 360, H = 120, l = 12, r = 12, y0 = 56, x = function (v) { return l + v * (W - l - r); };
+    return svg(W, H, 'Export concentration scale from 0, spread across many, to 1, a single product or market',
+      '<text class="end" x="' + l + '" y="18">Spread across many</text><text class="end" x="' + (W - r) + '" y="18" text-anchor="end">Only one</text>' +
+      '<rect class="band" x="' + l + '" y="' + (y0 - 7) + '" width="' + (W - l - r) + '" height="14" rx="4"/>' +
+      [10, 4, 2, 1].map(function (n) {
+        return mark(n === 1 ? 'One product or market takes all exports: index 1' : n + ' products or markets with equal shares: index ' + 1 / n, '<rect class="hit" x="' + (x(1 / n) - 16) + '" y="' + (y0 - 22) + '" width="32" height="62"/><line class="notch" x1="' + x(1 / n) + '" x2="' + x(1 / n) + '" y1="' + (y0 - 11) + '" y2="' + (y0 + 11) + '"/><text class="tick" x="' + x(1 / n) + '" y="' + (y0 + 28) + '" text-anchor="' + (n === 1 ? 'end' : 'middle') + '">' + 1 / n + '</text>');
+      }).join('') + '<text class="tick" x="' + l + '" y="' + (H - 6) + '">0.25 is the same as four equal shares</text>');
+  }
+
   var CSS = [
-    ':host{display:block;container-type:inline-size;margin:0;color:#ecfdf5;font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:left;letter-spacing:normal;text-transform:none}',
+    ':host{display:block;position:relative;container-type:inline-size;margin:0;color:#ecfdf5;font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:left;letter-spacing:normal;text-transform:none}',
     ':host([hidden]){display:none}*{box-sizing:border-box}',
     '.root{background:#022c22;border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:20px}',
     'h2,h3,h4,p{margin:0}h2{font:700 22px/1.25 Cinzel,Georgia,serif;color:#E8C560;text-wrap:balance}h3{font:700 17px/1.3 Cinzel,Georgia,serif;color:#E8C560;margin:28px 0 12px}',
@@ -116,9 +159,17 @@
     '.line{fill:none;stroke:#C9A84C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}',
     '.dot{fill:#E8C560;stroke:#043a2d;stroke-width:2}.axis,.gate{stroke:rgba(236,253,245,.16);stroke-width:1}.cross{stroke:rgba(236,253,245,.55);stroke-width:1}',
     'text{font-family:inherit;fill:#a3bfb3;font-size:12px}text.end{fill:#d5eae0}text.now{fill:#ecfdf5;font-weight:700;font-size:13px}',
-    '.wait{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid rgba(236,253,245,.14)}.wait>div{padding:12px 0;border-bottom:1px solid rgba(236,253,245,.14);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}',
-    '.wait b{font-weight:600}.wait span.st{color:#a3bfb3;font-size:13px}',
-    '.diag{margin-top:14px;padding:16px;border-radius:10px;background:#0a2f3a;display:grid;gap:8px}',
+    '.fig{display:block;width:100%;height:auto;overflow:visible}.fig .hit{fill:transparent}.mark{outline:none}.mark text{pointer-events:none}.mark:focus-visible .hit{stroke:#E8C560;stroke-width:2}',
+    '.col{fill:rgba(201,168,76,.5)}.col.on{fill:#C9A84C}.mark:hover .col{fill:#E8C560}.band{fill:rgba(110,231,183,.2)}.band.on{fill:rgba(110,231,183,.42)}.mark:hover .band,.mark:focus-visible .band{fill:rgba(110,231,183,.55)}',
+    '.ring{fill:#043a2d;stroke:#C9A84C;stroke-width:2}.mark:hover .ring{fill:#C9A84C}.notch{stroke:#ecfdf5;stroke-width:2}',
+    'button.name{display:inline;min-height:0;padding:2px 0;background:none;border:0;border-radius:4px;font-weight:600;text-align:left;color:#ecfdf5}button.name:hover .q{background:#E8C560;color:#022c22}',
+    '.nb{white-space:nowrap}.q{display:inline-block;width:18px;height:18px;margin-left:7px;border-radius:50%;border:1px solid #E8C560;color:#E8C560;font:700 12px/16px Georgia,serif;text-align:center;vertical-align:1px}',
+    '.how{display:grid;gap:10px;flex:1;align-content:center;min-height:140px}.part{display:grid;gap:2px;padding:9px 12px;border-radius:8px;background:rgba(201,168,76,.24)}.part.none{background:none;box-shadow:inset 0 0 0 1px transparent;outline:1px dashed rgba(236,253,245,.4);outline-offset:-1px}',
+    '.part b{font-weight:600}.part.none b{font-weight:400;color:#d5eae0}.part span{font-size:13px;color:#b9d3c8}.how .op{display:flex;align-items:center;gap:10px;color:#d5eae0;font-size:13px}.how .op::before,.how .op::after{content:"";flex:1;height:1px;background:rgba(236,253,245,.3)}',
+    '.proxy{display:block;margin-top:8px;font-size:13px;font-weight:600;line-height:1.4;color:#022c22;background:#E8C560;border-radius:5px;padding:2px 8px;width:fit-content}.status{font-size:13px;color:#f3dc94}.card .muted a,.diag a{color:#c6f0dd}.big.none{font-size:18px;color:#d5eae0;line-height:1.55}',
+    '.diag{padding:18px;border-radius:10px;background:#043a2d;display:grid;grid-template-columns:minmax(0,1fr);gap:18px 32px}.diag>div{display:grid;gap:10px;align-content:start}@container (min-width:760px){.diag{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}}',
+    '.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sum .part{flex:1 1 0}.diag .fig{max-width:480px}',
+    '.tip{position:absolute;z-index:9;width:max-content;max-width:min(320px,calc(100% - 16px));padding:12px 14px;border-radius:8px;background:#011a12;border:1px solid #C9A84C;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:13.5px;color:#ecfdf5}.tip[hidden]{display:none}.tip p+p,.tip dl{margin:8px 0 0}.tip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}.tip dt{color:#a3bfb3}.tip dd{margin:0}',
     '.clusters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}@container (min-width:560px){.clusters{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (min-width:860px){.clusters{grid-template-columns:repeat(3,minmax(0,1fr))}}.clusters button{text-align:left;padding:14px;display:grid;gap:6px;align-content:start;background:#043a2d}.clusters button[aria-pressed=true]{border-color:#E8C560;box-shadow:inset 0 0 0 1px #E8C560}',
     '.clusters strong{display:flex;justify-content:space-between;gap:8px;font-size:15px}.meter{height:8px;border-radius:4px;background:rgba(201,168,76,.22);overflow:hidden}.meter i{display:block;height:100%;background:#C9A84C;border-radius:4px}',
     '.scroll{overflow-x:auto;border-radius:10px;background:#043a2d;max-height:640px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}',
@@ -129,7 +180,7 @@
     '.map text{font-size:13px;fill:#d5eae0;pointer-events:none;paint-order:stroke;stroke:#011a12;stroke-width:3px;stroke-linejoin:round}',
     '.sites{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:430px;overflow:auto}.sites button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;background:none;border-color:transparent;padding:6px 10px}.sites button:hover{background:#064e3b}.sites button[aria-pressed=true]{background:#064e3b;border-color:#E8C560}.sites small{display:block;color:#a3bfb3;font-size:12px}',
     'details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#E8C560;font-weight:600}.foot{margin-top:18px;color:#a3bfb3;font-size:13px;max-width:90ch}',
-    '@media print{.filters,.tabs{display:none}.scroll{max-height:none;overflow:visible}.root{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}'
+    '@media print{.filters,.tabs,.tip,.q{display:none}.scroll{max-height:none;overflow:visible}.root{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}'
   ].join('');
 
   function define() {
@@ -150,12 +201,26 @@
         var hash = /^#dashboard-(\w+)$/.exec(location.hash);
         if (hash && !this.hasAttribute('single')) v = hash[1];
         this.s = { view: INTRO[v] ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '' };
+        for (var l in d.leveragePoints) LPS[l] = d.leveragePoints[l];
         var root = this.attachShadow({ mode: 'open' }), self = this;
-        root.innerHTML = '<style>' + CSS + '</style><div class="root"></div>';
+        root.innerHTML = '<style>' + CSS + '</style><div class="root"></div><div class="tip" id="tip" role="tooltip" hidden></div>';
+        this.tip = root.getElementById('tip');
         this.box = root.querySelector('.root');
         root.addEventListener('click', function (e) { self.click(e); });
         root.addEventListener('input', function (e) { self.input(e); });
         root.addEventListener('keydown', function (e) { self.key(e); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') self.hideTip(); });
+        // Tooltips open on hover, keyboard focus and tap, and stay open while the pointer is on them.
+        root.addEventListener('pointerover', function (e) {
+          if (e.pointerType === 'touch') return;
+          var t = e.target.closest('[data-tip],[data-about]');
+          if (t) self.showTip(t); else if (!e.target.closest('.tip')) self.hideTip(200);
+          else clearTimeout(self.tipTimer);
+        });
+        this.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') self.hideTip(200); });
+        root.addEventListener('focusin', function (e) { var t = e.target.closest('[data-tip],[data-about]'); if (t) self.showTip(t); else self.hideTip(); });
+        root.addEventListener('focusout', function () { self.hideTip(200); });
+        document.addEventListener('pointerdown', function (e) { if (e.composedPath().indexOf(self) < 0) self.hideTip(); });
         ['pointermove', 'pointerdown'].forEach(function (n) { root.addEventListener(n, function (e) { self.hover(e); }); });
         this.draw();
       }
@@ -180,20 +245,78 @@
         this.body = this.box.querySelector('.body');
         this.fill();
       }
-      fill() { this.body.innerHTML = this[this.s.view](); }
+      about(k) { // tooltip content for one KPI
+        var row = function (a, b) { return b ? '<dt>' + a + '</dt><dd>' + esc(b) + '</dd>' : ''; };
+        return '<p>' + esc(k.plain || clean(k.name)) + '</p><dl>' + row('Formula', k.formula) +
+          row('Good direction', k.type !== 'Performance KPI' ? 'Read in context' : k.id === 'BIRD-047' ? 'Read in context' : k.falls ? 'Down' : 'Up') +
+          row('Objective', k.objective + ' · ' + k.objectiveName) + row('Leverage', k.lp.map(function (l) { return l + ' ' + LPS[l]; }).join('; ')) + row('Data lead', k.lead) + '</dl>';
+      }
+      showTip(t) {
+        clearTimeout(this.tipTimer);
+        if (this.tipFor === t && !this.tip.hidden) return;
+        this.hideTip();
+        this.tipFor = t;
+        if (t.dataset.about) { this.tip.innerHTML = this.about(this.k[t.dataset.about]); t.setAttribute('aria-describedby', 'tip'); }
+        else this.tip.textContent = t.dataset.tip;
+        var tip = this.tip; tip.hidden = false; tip.style.left = '0'; tip.style.top = '0';
+        var h = this.getBoundingClientRect(), r = t.getBoundingClientRect(), w = tip.offsetWidth, ht = tip.offsetHeight;
+        var x = t.dataset.about ? r.left : r.left + r.width / 2 - w / 2;
+        var above = r.top - ht - 8 > 0 && (!t.dataset.about || r.bottom + ht + 8 > window.innerHeight);
+        tip.style.left = Math.max(8, Math.min(h.width - w - 8, x - h.left)) + 'px';
+        tip.style.top = (above ? r.top - ht - 8 : r.bottom + 8) - h.top + 'px';
+      }
+      hideTip(wait) {
+        var self = this; clearTimeout(this.tipTimer);
+        if (wait) { this.tipTimer = setTimeout(function () { self.hideTip(); }, wait); return; }
+        if (this.tipFor) this.tipFor.removeAttribute('aria-describedby');
+        this.tip.hidden = true; this.tipFor = null;
+      }
+      fill() { this.hideTip(); this.body.innerHTML = this[this.s.view](); }
 
       card(k) {
         var y = this.s.year, u = k.unit;
-        return '<article class="card"><h4>' + esc(clean(k.name)) + '</h4><div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
+        return '<article class="card">' + this.name(k) + '<div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
           '<dl class="facts"><div><dt>Baseline</dt><dd>' + esc(k.baselineText) + '</dd></div><div><dt>2035 target</dt><dd>' + esc(k.targetText) + '</dd></div></dl>' + tags(k) +
           '<span class="muted">' + esc(k.cluster) + ' · ' + esc(this.site[k.primary].name) + '</span></article>';
       }
+      name(k) { var name = clean(k.name), cut = name.lastIndexOf(' ') + 1; return '<h4><button type="button" class="name" data-about="' + k.id + '">' + esc(name.slice(0, cut)) + '<span class="nb">' + esc(name.slice(cut)) + '<span class="q" aria-hidden="true">i</span></span></button></h4>'; }
+      part(p, extra) {
+        var k = p.kpi && this.k[p.kpi];
+        return '<div class="part' + (k || p.value ? '' : ' none') + '"' + (extra || '') + '><span>' + esc(p.label) + '</span><b>' + (k ? esc(k.baselineText) : p.value ? esc(p.value) : 'Awaiting data') + '</b></div>';
+      }
+      source(s) { return s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : esc(s.name); }
+      // A KPI with no approved baseline: its published reading, a labelled proxy, or how it is measured and what is awaited.
+      newCard(k) {
+        var v = k.visual || {}, a = k.actual, p = k.proxy, sc = this.d.scenarioIcor, big = '', fig = '', foot = '';
+        if (v.form === 'columns') {
+          var y = Object.keys(a.values).pop();
+          big = esc(fmt(a.values[y], k.unit)) + '<small>PSA actual, ' + y + '</small>'; fig = columns(k, a.values, y); foot = (a.farmShare ? a.farmShare + '% of this investment is orchards and breeding stock. ' : '') + 'Source: ' + this.source(a.source);
+        } else if (p) {
+          var at = p.lead || Object.keys(p.values).pop();
+          big = esc(fmt(p.values[at], k.unit)) + (p.lead ? '' : '<small>' + esc(at) + '</small>') + '<span class="proxy">' + esc(k.proxyLabel) + '</span>'; fig = columns(k, p.values, at);
+          foot = esc(k.proxyNote) + ' ' + (p.sources.length > 1 ? 'Sources: ' : 'Source: ') + p.sources.map(this.source).join('; ');
+        } else if (v.form === 'icor') {
+          big = a.rolling + '<small>two-year average, ' + a.window + '</small>'; fig = icorScale(a, sc); foot = 'Calculated from ' + this.source(a.source);
+        } else if (v.form === 'scenario') {
+          big = sc.low.toFixed(1) + '–' + sc.high.toFixed(1) + '<small>planning range</small>'; fig = icorScale(this.k['BIRD-048'].actual, sc, 'range'); foot = 'Source: ' + esc(sc.source);
+        } else {
+          big = null;
+          if (v.form === 'hhi') fig = hhiScale();
+          else if (v.parts) {
+            fig = '<div class="how">' + this.part(v.parts[0]) + '<span class="op">divided by</span>' + this.part(v.parts[1]) + '</div>';
+          }
+        }
+        return '<article class="card">' + this.name(k) + (big ? '<div class="big">' + big + '</div>' : '<div class="big none">No verified reading yet</div>') + fig +
+          '<span class="status">' + this.status(k) + '</span>' + tags(k) + '<span class="muted">' + (foot || esc(k.cluster) + ' · ' + esc(this.site[k.primary].name)) + '</span></article>';
+      }
+      status(k) {
+        return k.id === 'BIRD-048' ? 'Baseline to be established. It has no target.' : k.id === 'BIRD-049' ? 'A planning assumption, set through an approved scenario.' : 'Baseline and target to be established';
+      }
       cards(ks) {
-        var ready = ks.filter(function (k) { return k.years; }), wait = ks.filter(function (k) { return !k.years; });
-        return (ready.length ? '<div class="grid">' + ready.map(this.card, this).join('') + '</div>' : '') +
-          (wait.length ? '<div class="wait"' + (ready.length ? ' style="margin-top:14px"' : '') + '>' + wait.map(function (k) {
-            return '<div><div><b>' + esc(clean(k.name)) + '</b><br><span class="st">Baseline and target to be established</span></div>' + tags(k) + '</div>';
-          }).join('') + '</div>' : '');
+        var rank = function (k) { return k.years ? 0 : k.actual || k.proxy || k.visual && k.visual.form === 'scenario' ? 1 : 2; };
+        return '<div class="grid">' + [0, 1, 2].map(function (n) { // most complete first
+          return ks.filter(function (k) { return rank(k) === n; }).map(function (k) { return n ? this.newCard(k) : this.card(k); }, this).join('');
+        }, this).join('') + '</div>';
       }
       yearly(ks) {
         var ys = this.d.years;
@@ -204,9 +327,10 @@
           }).join('') + '</tbody></table></div></details>';
       }
       executive() {
-        var ks = this.list('executive'), icor = this.k['BIRD-048'];
-        return this.cards(ks) + '<h3>Executive diagnostic</h3><div class="diag"><h4>' + esc(icor.name) + '</h4><p>How much investment the region needs for each extra peso of output. A falling ratio means capital is working harder.</p>' +
-          '<p class="muted">' + (icor.baselineText ? 'Baseline: ' + esc(icor.baselineText) : 'Baseline to be established from gross fixed capital formation and GRDP.') + ' Read it with its context; it has no target.</p>' + tags(icor) + '</div>' + this.yearly(ks);
+        var ks = this.list('executive'), k = this.k['BIRD-048'], a = k.actual;
+        return this.cards(ks) + '<h3>Executive diagnostic</h3><div class="diag"><div>' + this.name(k) + '<div class="big">' + a.rolling + '<small>two-year average, ' + a.window + '</small></div><p>' + esc(k.plain) + '</p>' +
+          '<div class="sum">' + this.part({ label: 'Average investment a year', value: '₱' + a.investment + 'B' }) + '<span>÷</span>' + this.part({ label: 'Average output gain a year', value: '₱' + a.gain + 'B' }) + '</div>' + tags(k) + '</div>' +
+          '<div>' + icorScale(a, this.d.scenarioIcor) + '<p class="status">' + this.status(k) + '</p><p class="muted">Calculated from ' + this.source(a.source) + ', constant 2018 prices, with no time lag. One year alone can swing widely, so read the average first. In ' + a.window.slice(-4) + ', ' + a.farmShare + '% of fixed investment was orchards and breeding stock, which take years to add output.</p></div></div>' + this.yearly(ks);
       }
       economics() {
         return ECON_GROUPS.map(function (g) { return '<h3>' + g[0] + '</h3>' + this.cards(g[1].map(function (id) { return this.k[id]; }, this)); }, this).join('') + this.yearly(this.list('economics'));
@@ -282,6 +406,7 @@
         var f = selector && this.body.querySelector(selector); if (f) f.focus({ preventScroll: true });
       }
       click(e) {
+        var tip = e.target.closest('[data-tip],[data-about]'); if (tip) this.showTip(tip);
         var t = e.target.closest('[data-view],[data-cluster],[data-site],[data-clear]'), s = this.s; if (!t) return;
         if (t.dataset.view) return this.go(t.dataset.view);
         var tag = t.tagName.toLowerCase();
