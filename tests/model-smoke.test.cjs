@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
-const { DEFAULT_INPUTS, getPresetInputs, normalizeAllocations } = require("./defaults.js");
-const { simulateBIRD } = require("./simulate.js");
+const { DEFAULT_INPUTS, findMatchingPathway, getPresetInputs, MFS_PATHWAYS, normalizeAllocations } = require("./defaults.js");
+const { comparePathways, simulateBIRD } = require("./simulate.js");
 const { BIRD_KPI_REGISTRY } = require("./kpiRegistry.js");
 
 assert.equal(BIRD_KPI_REGISTRY.length, 58, "Registry must contain 58 KPIs.");
@@ -18,7 +18,8 @@ for (const kpi of BIRD_KPI_REGISTRY.filter((item) => item.planningValues)) {
 }
 
 const outputs = {};
-for (const preset of ["reference", "accelerated", "deliveryConstraint", "climateShock"]) {
+const PRESETS = ["reference", "accelerated", "deliveryConstraint", "climateShock", "heds", "gems", "ifes", "ieds"];
+for (const preset of PRESETS) {
   const result = simulateBIRD(getPresetInputs(preset));
   outputs[preset] = result;
 
@@ -53,6 +54,22 @@ assert.ok(
   "Climate shock should reduce realised capital against the reference setting."
 );
 
+// Pathways: same envelope and total effort as the reference case, so only emphasis differs.
+const policyEffort = (inputs) =>
+  Object.entries(inputs.levers).reduce((sum, [key, value]) => (key === "shockSeverity" ? sum : sum + value), 0);
+const reference = getPresetInputs("reference");
+assert.deepEqual(MFS_PATHWAYS.map((pathway) => pathway.code), ["HEDS", "GEMS", "IFES", "IEDS"]);
+for (const pathway of MFS_PATHWAYS) {
+  const inputs = getPresetInputs(pathway.id);
+  assert.equal(Object.values(inputs.allocations).reduce((a, b) => a + b, 0), 100, `${pathway.code}: allocations must total 100%.`);
+  assert.equal(policyEffort(inputs), policyEffort(reference), `${pathway.code}: total effort must match the reference case.`);
+  assert.equal(inputs.publicInvestmentEnvelopeB, reference.publicInvestmentEnvelopeB);
+  assert.equal(inputs.openingQualifiedPipelineB, reference.openingQualifiedPipelineB);
+  assert.equal(inputs.levers.shockSeverity, 0);
+  assert.equal(findMatchingPathway(inputs).id, pathway.id);
+}
+assert.equal(findMatchingPathway(reference), undefined);
+
 const noAllocation = normalizeAllocations({
   Foundations: 0, Transformers: 0, Enablers: 0,
   Connectors: 0, Financiers: 0, "Operating systems": 0,
@@ -68,4 +85,22 @@ const custom = {
 const zero = simulateBIRD(custom);
 assert.equal(zero.totals.cumulativeApprovalsB, 0);
 assert.equal(zero.totals.cumulativeRealisedB, 0);
+// The standalone page carries a compiled copy of the model; it must give identical results.
+if (process.env.MFS_PAGE) {
+  const page = require("node:fs").readFileSync(process.env.MFS_PAGE, "utf8");
+  const block = page.match(/\/\* mfs-model:start[\s\S]*?mfs-model:end \*\//);
+  assert.ok(block, "Standalone page must contain the model block.");
+  const pageModel = new Function(`${block[0]}\nreturn MFS;`)();
+  const same = (actual, expected, message) =>
+    assert.equal(JSON.stringify(actual), JSON.stringify(expected), message);
+  for (const preset of PRESETS) {
+    const inputs = getPresetInputs(preset);
+    same(pageModel.getPresetInputs(preset), inputs, `${preset}: page preset differs from the app.`);
+    for (const shockSeverity of [inputs.levers.shockSeverity, 45, 80]) {
+      const run = { ...inputs, levers: { ...inputs.levers, shockSeverity } };
+      same(pageModel.simulateBIRD(run), simulateBIRD(run), `${preset}: page result differs from the app.`);
+    }
+  }
+  same(pageModel.comparePathways(), comparePathways(), "Pathway comparison differs from the app.");
+}
 console.log("BIRD MFS model smoke tests passed.");
