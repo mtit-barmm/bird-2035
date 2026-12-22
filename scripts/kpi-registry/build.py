@@ -163,7 +163,18 @@ def provinces(notes: dict) -> dict:
         sectors = p["gdp"]["sectors"]
         total = {y: round(sum(s[y] for s in sectors.values()), 2) for y in next(iter(sectors.values()))}
         assert sum(n for _, n in p["population"]["rows"]) == p["population"]["total"], f"{name}: towns do not add up to the province"
-        out[name] = {**{k: v for k, v in p.items() if k != "note"}, "gdp": {**p["gdp"], "total": total}}
+        # Readings that come from the industry rows: average yearly growth, and output in the last year
+        ind, kpis = p["industries"], {}
+        rows, span = {r[0]: r[1:] for r in ind["rows"]}, int(ind["to"]) - int(ind["from"])
+        for i, k in p["kpis"].items():
+            k = dict(k)
+            if "growth" in k:
+                a, z = rows[k.pop("growth")]
+                k.update(value=f"{((z / a) ** (1 / span) - 1) * 100:.1f}%", note=f"average yearly growth, {ind['from']}–{ind['to']}", source=p["gdp"]["source"])
+            elif "output" in k:
+                k.update(value=f"₱{rows[k.pop('output')][1]}B", note=f"output of all manufacturing, {ind['to']}", source=p["gdp"]["source"])
+            kpis[i] = k
+        out[name] = {**{k: v for k, v in p.items() if k != "note"}, "gdp": {**p["gdp"], "total": total}, "kpis": kpis}
     return out
 
 
