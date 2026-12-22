@@ -4,8 +4,9 @@
     python3 scripts/kpi-registry/build.py          # write the generated files
     python3 scripts/kpi-registry/build.py --check  # exit 1 if any of them is stale
 
-Source (edit this, never the outputs):
+Sources (edit these, never the outputs):
     docs/data/BIRD-Master-KPI-Registry-Integrated.xlsx   (save it in Excel first, so formulas hold values)
+    docs/data/bird-kpi-notes.json                        (tooltip wording and published PSA readings)
 
 Outputs:
     public/data/bird-kpi-registry.json                                   web dashboards
@@ -16,12 +17,13 @@ After a change, also run scripts/report/compile.py and scripts/site-chrome/apply
 Requires: openpyxl.
 """
 from __future__ import annotations
-import html, json, sys
+import html, json, re, sys
 from pathlib import Path
 import openpyxl
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "docs" / "data" / "BIRD-Master-KPI-Registry-Integrated.xlsx"
+NOTES = ROOT / "docs" / "data" / "bird-kpi-notes.json"
 YEARS = range(2025, 2036)
 VIEWS = [
     ("executive", "Executive", "Executive Dashboard"),
@@ -113,12 +115,70 @@ def in_view(k: dict, view: str) -> bool:
     return label in k["views"] or (view == "executive" and DIAGNOSTIC in k["views"])
 
 
+def readings(psa: dict) -> dict:
+    """Published PSA figures for three KPIs that have no approved baseline yet. Ratios are computed here, never typed."""
+    share = {y: round(psa["gfcfCurrent"][y] / psa["grdpCurrent"][y] * 100, 1) for y in psa["grdpCurrent"]}
+    ys = sorted(psa["grdpReal"])[1:]
+    before = {y: str(int(y) - 1) for y in ys}
+    mfg = psa["manufacturingReal"]
+    gain = {y: psa["grdpReal"][y] - psa["grdpReal"][before[y]] for y in ys}
+    invest, extra = sum(psa["gfcfReal"][y] for y in ys) / len(ys), sum(gain.values()) / len(ys)
+    last = ys[-1]
+    farm = round(psa["orchardsAndBreedingStockCurrent"][last] / psa["gfcfCurrent"][last] * 100)
+    grde, grdp = {"name": "PSA, GRDE 2023 to 2025", "url": psa["grde"]}, {"name": "PSA, GRDP 2023 to 2025", "url": psa["grdp"]}
+    return {
+        "BIRD-047": {"values": share, "farmShare": farm, "source": grde},
+        "BIRD-048": {"values": {y: round(psa["gfcfReal"][y] / gain[y], 1) for y in ys}, "rolling": round(invest / extra, 1),
+                     "farmShare": farm, "window": f"{ys[0]}–{ys[-1]}", "investment": round(invest / 1e6, 1), "gain": round(extra / 1e6, 1), "source": grde},
+        "BIRD-050": {"values": {y: round((mfg[y] / mfg[before[y]] - 1) * 100, 1) for y in ys}, "source": grdp},
+    }
+
+
+def proxies(notes: dict, base: dict) -> dict:
+    """Related published figures for KPIs nobody measures yet. Always shown as proxies, never as the KPI."""
+    psa, bboi, fin = notes["psa"], notes["bboi"], notes["financing"]
+    parts = ("constructionCurrent", "equipmentCurrent", "intellectualPropertyCurrent")
+    for y, total in psa["gfcfCurrent"].items():  # the published parts must add up to the published total
+        assert abs(sum(psa[p][y] for p in (*parts, "orchardsAndBreedingStockCurrent")) - total) <= 2, y
+    now = bboi["period"]
+    news = [{"name": "Bangsamoro Government", "url": bboi["url"]}]
+    return {
+        "BIRD-045": {"values": {y: round(sum(psa[p][y] for p in parts) / 1e6, 1) for y in psa["gfcfCurrent"]},
+                     "sources": [{"name": "PSA, GRDE 2023 to 2025", "url": psa["grde"]}]},
+        "BIRD-051": {"values": {y: round(v / 1e6, 1) for y, v in psa["manufacturingReal"].items()},
+                     "sources": [{"name": "PSA, GRDP 2023 to 2025", "url": psa["grdp"]}]},
+        "BIRD-052": {"values": {"2025": base["BIRD-007"], now: bboi["projectedJobs"]}, "sources": news},
+        "BIRD-053": {"values": {"2025": round(base["BIRD-002"] * 1000 / base["BIRD-007"], 2),
+                                now: round(bboi["approvals"] * 1000 / bboi["projectedJobs"], 2)}, "sources": news},
+        "BIRD-055": {"values": {"BIRD plan": round(fin["privateSharePct"] / fin["publicSharePct"], 2),
+                                "Lower-middle-income average": fin["benchmark"]}, "lead": "BIRD plan",
+                     "sources": [{"name": fin["planSource"]}, {"name": "ODI, 2019", "url": fin["benchmarkUrl"]}]},
+    }
+
+
 def data_json(d: dict) -> str:
+    notes = json.loads(NOTES.read_text(encoding="utf-8"))
+    actual = readings(notes["psa"])
+    proxy = proxies(notes, {k["id"]: k["baseline"] for k in d["kpis"]})
+    # The PSA series must be the one the registry's GRDP baseline comes from.
+    assert round(notes["psa"]["grdpReal"]["2025"] / 1e6, 2) == d["kpis"][0]["baseline"], "PSA GRDP does not match BIRD-001"
+    kpis = []
+    for k, raw in zip(d["kpis"], d["raw"]):
+        k = {**k, **notes["kpis"].get(k["id"], {})}
+        _, found, formula = str(raw["Operational Definition / Formula"]).partition("Formula: ")
+        if found:  # keep the formula itself; the drafting conditions after it stay in the workbook
+            k["formula"] = re.split(r"[.;] |, with ", formula)[0].strip(". ")
+        if k["id"] in actual:
+            k["actual"] = actual[k["id"]]
+        if k["id"] in proxy:
+            k["proxy"] = proxy[k["id"]]
+        kpis.append(k)
     out = {
         "source": "BIRD Master KPI Registry (integrated)",
         "note": "Yearly figures are draft planning values, not actuals or approved targets.",
         "years": list(YEARS), "views": [{"id": i, "label": l, "title": t} for i, l, t in VIEWS],
-        "kpis": d["kpis"], "sites": d["sites"], "boundaries": d["boundaries"],
+        "leveragePoints": notes["leveragePoints"], "scenarioIcor": notes["scenarioIcor"],
+        "kpis": kpis, "sites": d["sites"], "boundaries": d["boundaries"],
     }
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
