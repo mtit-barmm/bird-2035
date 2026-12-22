@@ -1,0 +1,12 @@
+Referenced by pages but absent from public/ :
+assets/site-chrome.css, assets/site-chrome.js
+assets/MTIT-logo-circle.webp, MTIT-logo-192.png, MTIT-logo.png
+assets/BIRD-Report-Cover.webp
+assets/4-strategic-options.png, BEIE_Clusters.png, BEIE_Framework-3.png, Catalyst_Loops.png
+assets/BEIE_Cluster 1_ Foundations.webp, BEIE_Cluster2 _ Transformers.webp, BEIE_Cluster_3_Enablers.webp, BEIE_Cluster 4_ Connectors.webp, BEIE_Cluster 5_ Financiers.webp
+assets/ Chief_Minister_, Minister_Padate_, Director_General_, Bureau_Director_ portrait_framed.webp
+assets/Growth_Strategy_in_Dashboard_2026.webp, Iceberg_Model_2026.webp, trajectories_2026.webp, iD-virtuous_cycle.webp
+assets/Investment_Roadmapping_logic.png, Provincial_Endowments-Mainlands.png, Provincial_Endowments_Basilan_Tawi-Tawi.png, regional_economic_structure.png
+assets/slides/7- priority_investment_sectors.webp, 9- BIRD_alignment_with_SIPP.webp
+assets/slides/report/10-Quantified_SWOT, 11-Opportunity-Alignment, 12-Readdiness-vs-Opportunity, 13-Enablers_Primary_Risk, 20-TOWS-Matrix, 37-5-Requests (.webp)
+Some pages also link directly (full URL) to archetype diagrams (*_archetype.webp, ID_loops.webp) that are absent.
