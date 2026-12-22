@@ -9,7 +9,7 @@ This document contains all Causal Loop Diagrams (CLDs) and Systems Archetypes us
 
 ### 1. Investment-Development Virtuous Cycle (Reinforcing Loop R1)
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/ID_virtuous_cycle.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/ID_virtuous_cycle.webp"
 
 **Description:**
 This reinforcing loop shows how strategic investment creates a self-sustaining cycle of growth. When investments flow into BARMM's economy, they create jobs and increase household incomes. As people earn more, they spend more in the local market, which improves the overall business climate. This better environment attracts even more investment, completing the cycle that continuously amplifies development.
@@ -18,7 +18,7 @@ This reinforcing loop shows how strategic investment creates a self-sustaining c
 
 ### 2. Governance-Investor Confidence Loop (Reinforcing Loop R2)
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/ID_loops.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/ID_loops.webp"
 
 **Description:**
 This loop illustrates how transparent governance builds investor trust. When government operates with transparency and accountability, investors feel confident that their investments are safe. This confidence leads to more investment approvals and a stronger tax base. With increased revenue, the government can fund better infrastructure and services, which further improves governance capacity and attracts even more investment.
@@ -29,7 +29,7 @@ This loop illustrates how transparent governance builds investor trust. When gov
 
 ### 3. Tragedy of the Commons
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/TOC_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/TOC_archetype.webp"
 
 **Description:**
 The "Tragedy of the Commons" occurs when shared resources are over-exploited due to lack of proper governance. This archetype shows how uncoordinated exploitation of shared natural resources leads to systemic collapse across BARMM's Foundations cluster (agriculture, fisheries, forestry, energy, and environment).
@@ -48,7 +48,7 @@ Without governance intervention—such as the Bangsamoro Forestry Code, carbon m
 
 ### 4. Growth and Underinvestment
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/growth_underinvestment_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/growth_underinvestment_archetype.webp"
 
 **Description:**
 "Growth and Underinvestment" illustrates how rapid investment expansion can stall when institutional capacity fails to keep pace—a classic systems archetype showing the tension between growth and resource limits.
@@ -66,7 +66,7 @@ In essence, it narrates how underinvestment in institutional capacity transforms
 
 ### 5. Limits to Growth
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/limits_growth_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/limits_growth_archetype.webp"
 
 **Description:**
 The "Limits to Growth" archetype illustrates how rapid investment expansion eventually slows when structural ceilings—like weak infrastructure, limited skills, and environmental constraints—are reached.
@@ -84,7 +84,7 @@ This archetype shows that growth without parallel investment in enabling infrast
 
 ### 6. Success to the Successful
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/success_successful_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/success_successful_archetype.webp"
 
 **Description:**
 "Success to the Successful" illustrates how initial advantages reinforce uneven development between BARMM's mainland and island provinces. It captures a self-reinforcing cycle where success breeds more success, widening the gap between the mainland and island provinces and threatening BARMM's goal of inclusive, balanced development.
@@ -99,7 +99,7 @@ This archetype shows that growth without parallel investment in enabling infrast
 
 ### 7. Shifting the Burden (Financiers Context)
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/shifting_burden_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/shifting_burden_archetype.webp"
 
 **Description:**
 BARMM's economic ecosystem faces a problem symptom: limited access to culturally aligned, Shariah-compliant financing despite RA 11439 providing a legal framework. Instead of fully investing in Islamic finance institutions, the region often relies on conventional banking systems as a symptomatic solution. This temporarily meets capital needs but does not resolve the structural gap.
@@ -123,7 +123,7 @@ This reinforcing feedback loop demonstrates how moral governance reduces investm
 
 ### 9. Fixes that Fail
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/fixes_that_fail_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/fixes_that_fail_archetype.webp"
 
 **Description:**
 The "Fixes That Fail" archetype illustrates how BARMM's reliance on short-term remedies undermines long-term institutional reform—a systems archetype where temporary solutions worsen the underlying problem over time.
@@ -136,7 +136,7 @@ This archetype shows that ad-hoc tax incentives, fragmented subsidies, and short
 
 ### 10. Escalation
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/escalation_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/escalation_archetype.webp"
 
 **Description:**
 The "Escalation" archetype manifests in both socio-political and economic domains in BARMM. When one group (clan, province, or agency) perceives a threat or marginalization, it mobilizes to protect its interests—through political consolidation, competing for the same investments, rido (clan feuds), or fragmented agency planning. Other groups perceive this mobilization as a threat to their own interests, triggering counter-mobilization.
@@ -147,7 +147,7 @@ The cycle diverts resources from productive development to contestation, degrade
       
 ### 11. The Big Man Archetype
 
-**Image:** "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/big_man_archetype.webp"
+**Image:** "https://bird2026-2035.mtit-barmm.com/assets/big_man_archetype.webp"
 
 **Description:**
 The "Big Man Archetype" visualizes how concentrated political power around dominant clan leaders creates a self-reinforcing system of instability and underdevelopment in BARMM. It presents 3 reinforcing loops forming a vicious cycle: political dominance fuels conflict, conflict justifies dominance, and both deplete resources needed for progress.
@@ -165,7 +165,7 @@ At the center is the Big Man's domination, from which three reinforcing loops ra
 
 ### 12. Drifting Goals
 
-**Image**: "https://asilvainnovations.github.io/BIRD-2026-2035/public/assets/drifting_goals_archetype.webp"
+**Image**: "https://bird2026-2035.mtit-barmm.com/assets/drifting_goals_archetype.webp"
 
 **Description:**
 The “Drifting Goals” illustrates how BARMM’s development ambitions weaken over time when persistent performance gaps lead institutions to lower standards instead of addressing root causes. This archetype shows that ambitious targets—such as electrification, literacy, and Halal certification—gradually erode when agencies normalize “realistic” baselines rather than fixing systemic constraints. Each cycle of unmet goals triggers corrective actions, but when results still fall short, pressure builds to redefine targets downward. The outcome is a feedback loop of complacency, where lowered expectations replace genuine progress.

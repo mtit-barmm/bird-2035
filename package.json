@@ -1,6 +1,11 @@
 {
   "name": "bird-2035",
   "private": true,
+  "homepage": "https://bird2026-2035.mtit-barmm.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mtit-barmm/bird-2035.git"
+  },
   "version": "0.0.0",
   "type": "module",
   "scripts": {

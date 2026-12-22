@@ -1,5 +1,5 @@
 # bird-2035 | Netlify deployment configuration
-# Site domain: bird-boi.mtit-barmm.com
+# Site domain: bird2026-2035.mtit-barmm.com
 # Build from the repository root.
 # Package manager: npm ONLY. Do not commit yarn.lock / pnpm-lock.yaml — Netlify
 # auto-detects any yarn.lock and runs `yarn install` before this command, which
@@ -22,6 +22,18 @@
 # Home page: dist/index.html is the Investment Roadmap (scripts/postbuild-home.mjs).
 # The BIRD Strategic Planning Platform (React SPA) is dist/platform.html, served at
 # /platform; every other unknown path falls back to it so its routes keep working.
+[[redirects]]
+  from = "/strategy-map"
+  to = "/mel-dashboard"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/strategy-map.html"
+  to = "/mel-dashboard"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/platform"
   to = "/platform.html"
