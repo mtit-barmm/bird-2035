@@ -45,13 +45,19 @@ Deno.serve(async (req: Request) => {
 
   try {
     // Auth check
+    const authHeader = req.headers.get('Authorization') ?? '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!token) return json({ success: false, error: 'Unauthorized' }, 401);
+
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_ANON_KEY') ?? '',
-      { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } },
+      { global: { headers: { Authorization: authHeader } } },
     );
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    if (!session?.user) return json({ success: false, error: 'Unauthorized' }, 401);
+    // getSession() only reads local storage, which an Edge Function does not have,
+    // so the caller's token has to be passed to getUser() to be verified.
+    const { data: { user }, error: userErr } = await supabaseClient.auth.getUser(token);
+    if (userErr || !user) return json({ success: false, error: 'Unauthorized' }, 401);
 
     // Body size check
     const contentLen = Number(req.headers.get('content-length') ?? '0');
@@ -82,17 +88,34 @@ Deno.serve(async (req: Request) => {
     // Graceful fallback if CRM not configured
     if (!BUILDER_URL || !PROJECT_ID) {
       console.warn('[crm-dispatcher] CRM_BUILDER_URL or CRM_PROJECT_ID not configured — logging to Supabase only');
-      await supabase.from('crm_contacts').upsert({
+      // crm_contacts has no unique key on email, so look for this user's own
+      // entry first, then update it or add a new one.
+      const { data: existing, error: findErr } = await supabase
+        .from('crm_contacts')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('email', email)
+        .limit(1);
+
+      const row = {
+        user_id:    user.id,
+        name:       [firstName, lastName].filter(Boolean).join(' ') || email,
         email,
-        first_name: firstName,
-        last_name:  lastName,
         phone,
-        organization: org,
-        source: 'BIRD-2026-2035',
+        company:    org,
+        source:     'BIRD-2026-2035',
         updated_at: new Date().toISOString(),
-      }, { onConflict: 'email' }).then(({ error }) => {
-        if (error) console.error('[crm-dispatcher] Supabase fallback error:', error.message);
-      });
+      };
+      const { error: saveErr } = findErr
+        ? { error: findErr }
+        : existing?.length
+          ? await supabase.from('crm_contacts').update(row).eq('id', existing[0].id)
+          : await supabase.from('crm_contacts').insert(row);
+
+      if (saveErr) {
+        console.error('[crm-dispatcher] Supabase fallback error:', saveErr.message);
+        return json({ success: false, error: 'Could not save contact' }, 500);
+      }
       return json({ success: true, mode: 'supabase_only', note: 'CRM not configured' });
     }
 
