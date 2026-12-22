@@ -1,0 +1,327 @@
+/* BIRD KPI dashboards: Executive, BEIE and Investment Economics.
+ *
+ *   <bird-dashboard></bird-dashboard>                      all three views, with tabs
+ *   <bird-dashboard view="economics" single></bird-dashboard>   one view, no tabs
+ *
+ * Every figure comes from data/bird-kpi-registry.json, which scripts/kpi-registry/build.py generates from
+ * the Master KPI Registry workbook. Do not write figures in this file. */
+(function () {
+  'use strict';
+  if (!window.customElements || customElements.get('bird-dashboard')) return;
+
+  var SCRIPT = document.currentScript && document.currentScript.src;
+  var DATA_URL = new URL('../data/bird-kpi-registry.json', SCRIPT || new URL('/assets/x.js', location.href)).href;
+  var data; // one request, shared by every dashboard on the page
+  function load() {
+    data = data || fetch(DATA_URL).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+    data.catch(function () { data = null; });
+    return data;
+  }
+
+  var FIRST = 2025, LAST = 2035;
+  var CLUSTERS = [
+    ['Foundations', 'Agriculture, fisheries, forestry and natural resources'],
+    ['Transformers', 'Manufacturing, halal industries and agro-processing'],
+    ['Enablers', 'Infrastructure, energy, connectivity and human capital'],
+    ['Connectors', 'Trade, exports, tourism and market integration'],
+    ['Financiers', 'Investment financing, Islamic finance and capital mobilisation'],
+    ['Operating systems', 'Governance, peace, resilience and inclusion']
+  ];
+  var ECON_GROUPS = [
+    ['Capital mobilised', ['BIRD-002', 'BIRD-045', 'BIRD-046', 'BIRD-032', 'BIRD-055']],
+    ['Capital productivity', ['BIRD-047', 'BIRD-048', 'BIRD-049', 'BIRD-053']],
+    ['Output and trade', ['BIRD-001', 'BIRD-003', 'BIRD-050', 'BIRD-051', 'BIRD-054']],
+    ['Jobs', ['BIRD-007', 'BIRD-052']]
+  ];
+  var INTRO = {
+    executive: 'The eight indicators leaders review first, with the capital-efficiency diagnostic.',
+    beie: 'All 58 registry indicators by ecosystem cluster, with their mapped sites.',
+    economics: 'Sixteen indicators that follow investment from approval to output, trade and jobs.'
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Same rules as fmt() in scripts/kpi-registry/build.py.
+  function fmt(v, unit) {
+    if (v === 0 && unit[0] === '₱') return '₱0';
+    var s = unit === 'count' || Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US')
+      : String(+v.toFixed(Math.abs(v) < 10 && unit !== '%' ? 2 : 1));
+    if (unit.indexOf('₱B') === 0) return '₱' + s + 'B';
+    if (unit.indexOf('₱M') === 0) return '₱' + s + 'M';
+    return s + ({ '%': '%', 'percentage points': ' pp', 'score /10': '/10', 'days': ' days', 'million arrivals': 'M' }[unit] || '');
+  }
+  function share(k, year) { // planned share of the distance from baseline to 2035 target
+    return Math.max(0, Math.min(100, (k.years[year] - k.baseline) / (k.target - k.baseline) * 100));
+  }
+  function clean(name) { return name.replace(/ \(% ↓\)| ↓/g, function (m) { return m === ' ↓' ? '' : ' (%)'; }); }
+  function tags(k) {
+    return '<span class="tags">' + '<i title="' + esc(k.objectiveName) + '">' + k.objective + '</i>' + k.lp.map(function (l) { return '<i>' + esc(l) + '</i>'; }).join('') +
+      (k.provisional ? '<i class="prov">Provisional baseline</i>' : '') + '</span>';
+  }
+
+  function chart(k, year) {
+    var W = 360, H = 170, l = 8, r = 8, t = 26, b = 24;
+    var ys = Object.keys(k.years).map(Number), vs = ys.map(function (y) { return k.years[y]; });
+    var lo = Math.min.apply(0, vs), hi = Math.max.apply(0, vs), pad = (hi - lo || 1) * 0.12;
+    var x = function (y) { return l + (y - FIRST) / (LAST - FIRST) * (W - l - r); };
+    var y = function (v) { return H - b - (v - lo + pad) / (hi - lo + 2 * pad) * (H - t - b); };
+    var line = ys.map(function (yr, i) { return (i ? 'L' : 'M') + x(yr).toFixed(1) + ' ' + y(vs[i]).toFixed(1); }).join('');
+    var gates = [2028, 2031].map(function (g) { return '<line class="gate" x1="' + x(g) + '" x2="' + x(g) + '" y1="' + (t - 6) + '" y2="' + (H - b) + '"/>'; }).join('');
+    var ticks = [2025, 2028, 2031, 2035].map(function (g) { return '<text class="tick" x="' + x(g) + '" y="' + (H - 6) + '" text-anchor="' + (g === FIRST ? 'start' : g === LAST ? 'end' : 'middle') + '">' + g + '</text>'; }).join('');
+    // Label the line's ends; skip one that the selected-year label would cover.
+    var ends = [[FIRST, 'start'], [LAST, 'end']].filter(function (e) { return Math.abs(e[0] - year) > 2; }).map(function (e) {
+      return '<text class="end" x="' + x(e[0]) + '" y="' + (y(k.years[e[0]]) - 9).toFixed(1) + '" text-anchor="' + e[1] + '">' + esc(fmt(k.years[e[0]], k.unit)) + '</text>';
+    }).join('');
+    var a = year < 2027 ? 'start' : year > 2033 ? 'end' : 'middle';
+    return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" data-kpi="' + k.id + '" aria-label="' +
+      esc(clean(k.name) + ': draft planning path from ' + fmt(k.years[FIRST], k.unit) + ' in 2025 to ' + fmt(k.years[LAST], k.unit) + ' in 2035') + '">' +
+      gates + '<line class="axis" x1="' + l + '" x2="' + (W - r) + '" y1="' + (H - b) + '" y2="' + (H - b) + '"/>' +
+      '<path class="line" d="' + line + '"/>' + ends + ticks +
+      '<line class="cross" x1="' + x(year) + '" x2="' + x(year) + '" y1="' + (t - 6) + '" y2="' + (H - b) + '"/>' +
+      '<circle class="dot" cx="' + x(year) + '" cy="' + y(k.years[year]) + '" r="5"/>' +
+      '<text class="now" x="' + x(year) + '" y="' + (t - 12) + '" text-anchor="' + a + '">' + year + ': ' + esc(fmt(k.years[year], k.unit)) + '</text></svg>';
+  }
+  function spark(k, year) {
+    var W = 96, H = 26, p = 4, ys = Object.keys(k.years).map(Number), vs = ys.map(function (y) { return k.years[y]; });
+    var lo = Math.min.apply(0, vs), hi = Math.max.apply(0, vs);
+    var x = function (y) { return p + (y - FIRST) / (LAST - FIRST) * (W - 2 * p); }, y = function (v) { return H - p - (v - lo) / (hi - lo || 1) * (H - 2 * p); };
+    return '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><path class="line" d="' + ys.map(function (yr, i) { return (i ? 'L' : 'M') + x(yr).toFixed(1) + ' ' + y(vs[i]).toFixed(1); }).join('') +
+      '"/><circle class="dot" cx="' + x(year) + '" cy="' + y(k.years[year]) + '" r="4"/></svg>';
+  }
+
+  var CSS = [
+    ':host{display:block;container-type:inline-size;margin:0;color:#ecfdf5;font-family:"DM Sans",system-ui,sans-serif;font-size:15px;line-height:1.5;text-align:left;letter-spacing:normal;text-transform:none}',
+    ':host([hidden]){display:none}*{box-sizing:border-box}',
+    '.root{background:#022c22;border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:20px}',
+    'h2,h3,h4,p{margin:0}h2{font:700 22px/1.25 Cinzel,Georgia,serif;color:#E8C560;text-wrap:balance}h3{font:700 17px/1.3 Cinzel,Georgia,serif;color:#E8C560;margin:28px 0 12px}',
+    'h4{font-size:15px;line-height:1.35;font-weight:600;color:#ecfdf5}',
+    '.intro{color:#b9d3c8;margin-top:4px;max-width:68ch}.muted{color:#a3bfb3;font-size:13px}',
+    '.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}',
+    'button,select,input[type=search]{font:inherit;color:inherit;background:#064e3b;border:1px solid rgba(201,168,76,.35);border-radius:8px;min-height:44px;padding:8px 14px}',
+    'button{cursor:pointer}button:hover{border-color:#E8C560}[aria-selected=true]{background:#C9A84C;border-color:#C9A84C;color:#022c22;font-weight:700}',
+    ':focus-visible{outline:2px solid #E8C560;outline-offset:2px}',
+    '.filters{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:16px 0 20px}',
+    '.year{display:flex;align-items:center;gap:12px;flex:1 1 280px;max-width:460px}.year output{font-weight:700;font-size:20px;color:#E8C560;min-width:3ch}',
+    'input[type=range]{flex:1;accent-color:#C9A84C;min-width:0;height:44px;margin:0}input[type=search]{flex:1 1 200px;min-width:0}select{flex:0 1 auto;max-width:100%}',
+    '.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}',
+    '@container (min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.root{padding:26px}}',
+    '@container (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}',
+    '.card{background:#043a2d;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}',
+    '.big{font-size:28px;line-height:1.1;font-weight:600;color:#ecfdf5}.big small{font-size:13px;font-weight:400;color:#a3bfb3;margin-left:6px}',
+    '.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:0}.facts dt{color:#a3bfb3}.facts dd{margin:0;color:#ecfdf5;font-weight:600}',
+    '.tags{display:flex;flex-wrap:wrap;gap:5px}.tags i{font-style:normal;font-size:12px;line-height:1.3;padding:2px 7px;border-radius:5px;background:rgba(110,231,183,.12);color:#c6f0dd}.tags .prov{background:rgba(232,197,96,.14);color:#f3dc94}',
+    '.chart{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:6px}.spark{display:block;width:96px;height:26px}',
+    '.line{fill:none;stroke:#C9A84C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}',
+    '.dot{fill:#E8C560;stroke:#043a2d;stroke-width:2}.axis,.gate{stroke:rgba(236,253,245,.16);stroke-width:1}.cross{stroke:rgba(236,253,245,.55);stroke-width:1}',
+    'text{font-family:inherit;fill:#a3bfb3;font-size:12px}text.end{fill:#d5eae0}text.now{fill:#ecfdf5;font-weight:700;font-size:13px}',
+    '.wait{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid rgba(236,253,245,.14)}.wait>div{padding:12px 0;border-bottom:1px solid rgba(236,253,245,.14);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}',
+    '.wait b{font-weight:600}.wait span.st{color:#a3bfb3;font-size:13px}',
+    '.diag{margin-top:14px;padding:16px;border-radius:10px;background:#0a2f3a;display:grid;gap:8px}',
+    '.clusters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}@container (min-width:560px){.clusters{grid-template-columns:repeat(2,minmax(0,1fr))}}@container (min-width:860px){.clusters{grid-template-columns:repeat(3,minmax(0,1fr))}}.clusters button{text-align:left;padding:14px;display:grid;gap:6px;align-content:start;background:#043a2d}.clusters button[aria-pressed=true]{border-color:#E8C560;box-shadow:inset 0 0 0 1px #E8C560}',
+    '.clusters strong{display:flex;justify-content:space-between;gap:8px;font-size:15px}.meter{height:8px;border-radius:4px;background:rgba(201,168,76,.22);overflow:hidden}.meter i{display:block;height:100%;background:#C9A84C;border-radius:4px}',
+    '.scroll{overflow-x:auto;border-radius:10px;background:#043a2d;max-height:640px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:13.5px}',
+    'th,td{padding:9px 12px;text-align:left;vertical-align:middle;border-bottom:1px solid rgba(236,253,245,.1);color:inherit;background:none}thead th{position:sticky;top:0;background:#064e3b;color:#E8C560;font-weight:600;white-space:nowrap;z-index:1}',
+    'td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.nm{min-width:210px}td.nm small{display:block;color:#a3bfb3;font-size:12px}td.none{color:#a3bfb3}',
+    '.map{display:grid;gap:14px}.map svg{display:block;width:100%;height:auto;background:#011a12;border-radius:10px}@container (min-width:860px){.map{grid-template-columns:3fr 2fr;align-items:start}}',
+    '.prv{fill:#0b5a45;stroke:#022c22;stroke-width:1}.site{cursor:pointer}.site .hit{fill:transparent}.site .pt{fill:#C9A84C;stroke:#011a12;stroke-width:2}.site[aria-pressed=true] .pt{fill:#ecfdf5}.site:focus-visible{outline:none}.site:focus-visible .hit{stroke:#E8C560;stroke-width:2}',
+    '.map text{font-size:13px;fill:#d5eae0;pointer-events:none;paint-order:stroke;stroke:#011a12;stroke-width:3px;stroke-linejoin:round}',
+    '.sites{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:430px;overflow:auto}.sites button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;background:none;border-color:transparent;padding:6px 10px}.sites button:hover{background:#064e3b}.sites button[aria-pressed=true]{background:#064e3b;border-color:#E8C560}.sites small{display:block;color:#a3bfb3;font-size:12px}',
+    'details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#E8C560;font-weight:600}.foot{margin-top:18px;color:#a3bfb3;font-size:13px;max-width:90ch}',
+    '@media print{.filters,.tabs{display:none}.scroll{max-height:none;overflow:visible}.root{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}'
+  ].join('');
+
+  function define() {
+    var C = class extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+        var self = this;
+        load().then(function (d) { self.start(d); }).catch(function () {
+          // With fallback content (the report's table), leave that content visible.
+          if (!self.children.length) self.textContent = 'The dashboard could not load its data. Check your connection and reload the page.';
+        });
+      }
+      start(d) {
+        this.d = d;
+        this.k = {}; d.kpis.forEach(function (k) { this.k[k.id] = k; }, this);
+        this.site = {}; d.sites.forEach(function (s) { this.site[s.id] = s; }, this);
+        var v = this.getAttribute('view');
+        var hash = /^#dashboard-(\w+)$/.exec(location.hash);
+        if (hash && !this.hasAttribute('single')) v = hash[1];
+        this.s = { view: INTRO[v] ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '' };
+        var root = this.attachShadow({ mode: 'open' }), self = this;
+        root.innerHTML = '<style>' + CSS + '</style><div class="root"></div>';
+        this.box = root.querySelector('.root');
+        root.addEventListener('click', function (e) { self.click(e); });
+        root.addEventListener('input', function (e) { self.input(e); });
+        root.addEventListener('keydown', function (e) { self.key(e); });
+        ['pointermove', 'pointerdown'].forEach(function (n) { root.addEventListener(n, function (e) { self.hover(e); }); });
+        this.draw();
+      }
+      list(view) {
+        var d = this.d;
+        if (view === 'economics') return [].concat.apply([], ECON_GROUPS.map(function (g) { return g[1]; })).map(function (id) { return this.k[id]; }, this);
+        var label = d.views.filter(function (v) { return v.id === view; })[0].label;
+        return d.kpis.filter(function (k) { return k.views.indexOf(label) >= 0; });
+      }
+      draw() {
+        var s = this.s, d = this.d, single = this.hasAttribute('single');
+        var tabs = single ? '' : '<div class="tabs" role="tablist" aria-label="Dashboards">' + d.views.map(function (v) {
+          var on = v.id === s.view;
+          return '<button role="tab" id="t-' + v.id + '" aria-controls="panel" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-view="' + v.id + '">' + esc(v.label) + '</button>';
+        }).join('') + '</div>';
+        var title = d.views.filter(function (v) { return v.id === s.view; })[0].title;
+        this.box.innerHTML = tabs + '<div id="panel"' + (single ? '' : ' role="tabpanel" aria-labelledby="t-' + s.view + '"') + '>' +
+          (single ? '' : '<h2>' + esc(title) + '</h2>') + '<p class="intro">' + INTRO[s.view] + '</p>' +
+          '<div class="filters"><label class="year"><span>Year</span><input type="range" min="' + FIRST + '" max="' + LAST + '" step="1" value="' + s.year + '" aria-label="Planning year"><output>' + s.year + '</output></label>' +
+          (s.view === 'beie' ? '<select aria-label="Leverage point"><option value="">All leverage points</option>' + ['LP1', 'LP2', 'LP3', 'LP4', 'LP5'].map(function (l) { return '<option' + (s.lp === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select><input type="search" placeholder="Search indicators" aria-label="Search indicators" value="' + esc(s.q) + '">' : '') +
+          '</div><div class="body"></div><p class="foot">' + esc(d.note) + ' A provisional baseline is an estimate or an upper bound that the data owner has yet to confirm. Coverage: five provinces and the Special Geographic Area; Sulu and Isabela City are excluded. Source: ' + esc(d.source) + '.</p></div>';
+        this.body = this.box.querySelector('.body');
+        this.fill();
+      }
+      fill() { this.body.innerHTML = this[this.s.view](); }
+
+      card(k) {
+        var y = this.s.year, u = k.unit;
+        return '<article class="card"><h4>' + esc(clean(k.name)) + '</h4><div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
+          '<dl class="facts"><div><dt>Baseline</dt><dd>' + esc(k.baselineText) + '</dd></div><div><dt>2035 target</dt><dd>' + esc(k.targetText) + '</dd></div></dl>' + tags(k) +
+          '<span class="muted">' + esc(k.cluster) + ' · ' + esc(this.site[k.primary].name) + '</span></article>';
+      }
+      cards(ks) {
+        var ready = ks.filter(function (k) { return k.years; }), wait = ks.filter(function (k) { return !k.years; });
+        return (ready.length ? '<div class="grid">' + ready.map(this.card, this).join('') + '</div>' : '') +
+          (wait.length ? '<div class="wait"' + (ready.length ? ' style="margin-top:14px"' : '') + '>' + wait.map(function (k) {
+            return '<div><div><b>' + esc(clean(k.name)) + '</b><br><span class="st">Baseline and target to be established</span></div>' + tags(k) + '</div>';
+          }).join('') + '</div>' : '');
+      }
+      yearly(ks) {
+        var ys = this.d.years;
+        ks = ks.filter(function (k) { return k.years; });
+        return '<details><summary>Yearly planning values, 2025–2035</summary><div class="scroll" tabindex="0" role="region" aria-label="Yearly planning values"><table><thead><tr><th>KPI ID</th><th>Indicator</th>' +
+          ys.map(function (y) { return '<th class="n">' + y + '</th>'; }).join('') + '</tr></thead><tbody>' + ks.map(function (k) {
+            return '<tr><td>' + k.id + '</td><td class="nm">' + esc(clean(k.name)) + '</td>' + ys.map(function (y) { return '<td class="n">' + esc(fmt(k.years[y], k.unit)) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div></details>';
+      }
+      executive() {
+        var ks = this.list('executive'), icor = this.k['BIRD-048'];
+        return this.cards(ks) + '<h3>Executive diagnostic</h3><div class="diag"><h4>' + esc(icor.name) + '</h4><p>How much investment the region needs for each extra peso of output. A falling ratio means capital is working harder.</p>' +
+          '<p class="muted">' + (icor.baselineText ? 'Baseline: ' + esc(icor.baselineText) : 'Baseline to be established from gross fixed capital formation and GRDP.') + ' Read it with its context; it has no target.</p>' + tags(icor) + '</div>' + this.yearly(ks);
+      }
+      economics() {
+        return ECON_GROUPS.map(function (g) { return '<h3>' + g[0] + '</h3>' + this.cards(g[1].map(function (id) { return this.k[id]; }, this)); }, this).join('') + this.yearly(this.list('economics'));
+      }
+      beie() {
+        var s = this.s, all = this.d.kpis, self = this;
+        var clusters = '<div class="clusters">' + CLUSTERS.map(function (c) {
+          var ks = all.filter(function (k) { return k.cluster === c[0]; }), r = ks.filter(function (k) { return k.years; });
+          var p = Math.round(r.reduce(function (a, k) { return a + share(k, s.year); }, 0) / (r.length || 1));
+          return '<button aria-pressed="' + (s.cluster === c[0]) + '" data-cluster="' + c[0] + '"><strong><span>' + c[0] + '</span><span>' + ks.length + ' KPIs</span></strong><span class="muted">' + c[1] + '</span>' +
+            '<span class="meter" aria-hidden="true"><i style="width:' + p + '%"></i></span><span class="muted">' + p + '% of the way to 2035 planned by ' + s.year + ' (average of ' + r.length + ')</span></button>';
+        }).join('') + '</div>';
+        var q = s.q.trim().toLowerCase();
+        var rows = all.filter(function (k) {
+          return (!s.cluster || k.cluster === s.cluster) && (!s.lp || k.lp.indexOf(s.lp) >= 0) && (!s.site || k.sites.indexOf(s.site) >= 0) &&
+            (!q || (k.id + ' ' + k.name + ' ' + k.cluster + ' ' + k.perspective).toLowerCase().indexOf(q) >= 0);
+        });
+        var filtered = s.cluster || s.lp || s.site || q;
+        return clusters + '<h3>Indicators</h3><p class="filters" style="margin:0 0 10px"><span class="muted" role="status">Showing ' + rows.length + ' of ' + all.length +
+          (s.cluster ? ' · ' + esc(s.cluster) : '') + (s.site ? ' · ' + esc(this.site[s.site].name) : '') + '</span>' + (filtered ? '<button data-clear>Clear filters</button>' : '') + '</p>' +
+          '<div class="scroll" tabindex="0" role="region" aria-label="BEIE indicators"><table><thead><tr><th>Indicator</th><th>Baseline</th><th>2025–2035</th><th class="n">Planned ' + s.year + '</th><th class="n">2035 target</th><th>Primary site</th></tr></thead><tbody>' +
+          (rows.map(function (k) {
+            var p = self.site[k.primary];
+            return '<tr><td class="nm">' + esc(clean(k.name)) + '<small>' + k.id + ' · ' + esc(k.cluster) + ' · ' + esc(k.perspective) + '</small>' + tags(k) + '</td><td' + (k.years ? '>' + esc(k.baselineText) : ' class="none">To be established') + '</td><td>' + (k.years ? spark(k, s.year) : '') +
+              '</td><td class="n">' + (k.years ? esc(fmt(k.years[s.year], k.unit)) : '—') + '</td><td class="n">' + (k.targetText ? esc(k.targetText) : '—') + '</td><td>' + esc(p.name) + '</td></tr>';
+          }).join('') || '<tr><td colspan="6">No indicator matches these filters.</td></tr>') + '</tbody></table></div>' +
+          '<h3>Mapped sites</h3><p class="muted" style="margin:-6px 0 12px">Sites are monitoring points and planning candidates, not approved projects. Select one to filter the indicators.</p>' + this.map() + this.yearly(all);
+      }
+      map() {
+        var s = this.s, count = {}, W = 720, H = 460;
+        this.d.kpis.forEach(function (k) { k.sites.forEach(function (i) { count[i] = (count[i] || 0) + 1; }); });
+        // Three clusters of land far apart: each gets its own frame at its own scale.
+        var frames = [
+          { t: 'Lanao del Sur, Maguindanao, Cotabato City and SGA', x: 330, y: 0, w: 390, h: 460, b: [123.95, 6.45, 125.2, 8.2] },
+          { t: 'Basilan', x: 0, y: 0, w: 322, h: 200, b: [121.45, 6.25, 122.5, 6.9] },
+          { t: 'Tawi-Tawi', x: 0, y: 208, w: 322, h: 252, b: [119.1, 4.5, 120.95, 5.65] }
+        ];
+        var self = this, out = '';
+        frames.forEach(function (f, n) {
+          var kx = Math.cos((f.b[1] + f.b[3]) / 2 * Math.PI / 180), top = 34;
+          var sc = Math.min((f.w - 24) / ((f.b[2] - f.b[0]) * kx), (f.h - top - 12) / (f.b[3] - f.b[1]));
+          var ox = f.x + (f.w - (f.b[2] - f.b[0]) * kx * sc) / 2, oy = f.y + top + (f.h - top - 12 - (f.b[3] - f.b[1]) * sc) / 2;
+          var P = function (c) { return [(ox + (c[0] - f.b[0]) * kx * sc), (oy + (f.b[3] - c[1]) * sc)]; };
+          var land = self.d.boundaries.map(function (b) {
+            var polys = b.geometry.type === 'Polygon' ? [b.geometry.coordinates] : b.geometry.coordinates;
+            return '<path class="prv" d="' + polys.map(function (p) { return p.map(function (ring) { return 'M' + ring.map(function (c) { return P(c).map(function (v) { return v.toFixed(1); }).join(' '); }).join('L') + 'Z'; }).join(''); }).join('') + '"><title>' + esc(b.name) + '</title></path>';
+          }).join('');
+          out += '<svg x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" viewBox="' + [f.x, f.y, f.w, f.h].join(' ') + '" overflow="hidden"><rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" fill="#052a22"/>' + land +
+            self.d.sites.filter(function (p) { return p.lon >= f.b[0] && p.lon <= f.b[2] && p.lat >= f.b[1] && p.lat <= f.b[3]; }).map(function (p) {
+              var c = P([p.lon, p.lat]), on = s.site === p.id, r = 5 + Math.sqrt(count[p.id]) * 0.9;
+              return '<g class="site" role="button" tabindex="0" aria-pressed="' + on + '" data-site="' + p.id + '" aria-label="' + esc(p.name + ', ' + count[p.id] + ' indicators') + '"><title>' + esc(p.name + ' · ' + count[p.id] + ' indicators · ' + p.lat + '°N, ' + p.lon + '°E') + '</title>' +
+                '<circle class="hit" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="13"/><circle class="pt" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '"/>' +
+                (on ? '<text x="' + c[0].toFixed(1) + '" y="' + (c[1] - r - 6).toFixed(1) + '" text-anchor="' + (c[0] > f.x + f.w * .65 ? 'end' : c[0] < f.x + f.w * .35 ? 'start' : 'middle') + '">' + esc(p.name) + '</text>' : '') + '</g>';
+            }).join('') + '<text x="' + (f.x + 12) + '" y="' + (f.y + 22) + '">' + f.t + '</text></svg>';
+        });
+        return '<div class="map"><svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the 16 sites linked to registry indicators">' + out + '</svg><ul class="sites">' +
+          this.d.sites.slice().sort(function (a, b) { return count[b.id] - count[a.id]; }).map(function (p) {
+            return '<li><button data-site="' + p.id + '" aria-pressed="' + (s.site === p.id) + '"><span>' + esc(p.name) + '<small>' + (p.name === 'City of Cotabato' ? 'Independent component city' : esc(p.province)) + ' · ' + p.lat + '°N, ' + p.lon + '°E</small></span><span>' + count[p.id] + '</span></button></li>';
+          }).join('') + '</ul></div>';
+      }
+
+      go(view) {
+        this.s.view = view; this.draw();
+        this.shadowRoot.getElementById('t-' + view).focus();
+      }
+      // Re-render the body, then put keyboard focus and table scroll back where they were.
+      refresh(selector) {
+        var sc = Array.prototype.map.call(this.body.querySelectorAll('.scroll,.sites'), function (e) { return [e.scrollLeft, e.scrollTop]; });
+        var open = !!this.body.querySelector('details[open]');
+        this.fill();
+        Array.prototype.forEach.call(this.body.querySelectorAll('.scroll,.sites'), function (e, i) { if (sc[i]) { e.scrollLeft = sc[i][0]; e.scrollTop = sc[i][1]; } });
+        if (open) this.body.querySelector('details').open = true;
+        var f = selector && this.body.querySelector(selector); if (f) f.focus({ preventScroll: true });
+      }
+      click(e) {
+        var t = e.target.closest('[data-view],[data-cluster],[data-site],[data-clear]'), s = this.s; if (!t) return;
+        if (t.dataset.view) return this.go(t.dataset.view);
+        var tag = t.tagName.toLowerCase();
+        if (t.dataset.cluster) { s.cluster = s.cluster === t.dataset.cluster ? '' : t.dataset.cluster; return this.refresh('[data-cluster="' + t.dataset.cluster + '"]'); }
+        if (t.dataset.site) { s.site = s.site === t.dataset.site ? '' : t.dataset.site; return this.refresh(tag + '[data-site="' + t.dataset.site + '"]'); }
+        s.cluster = s.site = s.lp = s.q = ''; this.draw();
+      }
+      input(e) {
+        var t = e.target, s = this.s;
+        if (t.type === 'range') { s.year = +t.value; this.box.querySelector('output').textContent = s.year; }
+        else if (t.type === 'search') s.q = t.value;
+        else if (t.tagName === 'SELECT') s.lp = t.value;
+        this.refresh();
+      }
+      key(e) {
+        var t = e.target, step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (t.dataset && t.dataset.view && step) {
+          var ids = this.d.views.map(function (v) { return v.id; });
+          e.preventDefault(); e.stopPropagation(); // the report reader also listens for arrow keys
+          this.go(ids[(ids.indexOf(t.dataset.view) + step + ids.length) % ids.length]);
+        } else if (t.classList.contains('chart') && step) {
+          e.preventDefault(); e.stopPropagation();
+          this.point(t, Math.max(FIRST, Math.min(LAST, (+t.dataset.at || this.s.year) + step)));
+        } else if (t.classList.contains('site') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.click(e); }
+        else if (step && /^(range|search)$/.test(t.type)) e.stopPropagation();
+      }
+      hover(e) {
+        var t = e.target.closest && e.target.closest('.chart'); if (!t) return;
+        var r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 360;
+        this.point(t, Math.max(FIRST, Math.min(LAST, Math.round(FIRST + (x - 8) / 344 * (LAST - FIRST)))));
+      }
+      point(svg, year) { // move one chart's crosshair and readout to a year
+        if (+svg.dataset.at === year) return;
+        var k = this.k[svg.dataset.kpi], had = this.shadowRoot.activeElement === svg, box = document.createElement('div');
+        box.innerHTML = chart(k, year);
+        svg.innerHTML = box.firstChild.innerHTML; svg.dataset.at = year;
+        if (had) svg.setAttribute('aria-label', clean(k.name) + ', ' + year + ': ' + fmt(k.years[year], k.unit));
+      }
+    };
+    customElements.define('bird-dashboard', C);
+  }
+  define();
+})();
