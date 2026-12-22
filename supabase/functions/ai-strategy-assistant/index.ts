@@ -23,7 +23,7 @@ const ALLOWED_ORIGINS = [
   // strategy consultant is the offline BIRD Local Intelligence Engine
   // (src/lib/localKnowledgeEngine.ts). Do not add the platform's origins here.
   'http://localhost:5173', 'http://localhost:8080',
-  'https://bird-validation-survey.bolt.host', 'https://asilvainnovations.com',
+  'https://bird-validation-survey.bolt.host', 'https://mtit-barmm.com',
 ];
 function isAllowedOrigin(origin: string | null): boolean {
   if (!origin) return false;
