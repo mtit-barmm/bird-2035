@@ -1,5 +1,17 @@
-import { MODEL_ASSUMPTIONS, MODEL_VERSION, normalizeAllocations } from "./defaults";
-import type { MfsInputs, MfsQuarterResult, MfsSimulationResult } from "./types";
+import {
+  getPresetInputs,
+  MFS_PATHWAYS,
+  MODEL_ASSUMPTIONS,
+  MODEL_VERSION,
+  normalizeAllocations,
+  PATHWAY_STRESS_SHOCK,
+} from "./defaults";
+import type {
+  MfsInputs,
+  MfsPathwayResult,
+  MfsQuarterResult,
+  MfsSimulationResult,
+} from "./types";
 
 const clamp = (value: number, min = 0, max = 100) =>
   Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
@@ -258,4 +270,24 @@ export function simulateBIRD(inputs: MfsInputs): MfsSimulationResult {
       "Poverty, electrification, functional literacy, and other social indicators are not forecast by this first model.",
     ],
   };
+}
+
+/** Runs the four pathways at their preset values, then again under the stress shock. */
+export function comparePathways(): MfsPathwayResult[] {
+  return MFS_PATHWAYS.map((pathway) => {
+    const inputs = getPresetInputs(pathway.id);
+    const { totals } = simulateBIRD(inputs);
+    const stressed = simulateBIRD({
+      ...inputs,
+      levers: { ...inputs.levers, shockSeverity: PATHWAY_STRESS_SHOCK },
+    });
+    return {
+      pathway,
+      totals,
+      stressRealisedChangePct:
+        totals.cumulativeRealisedB > 0
+          ? round((stressed.totals.cumulativeRealisedB / totals.cumulativeRealisedB - 1) * 100, 1)
+          : 0,
+    };
+  });
 }

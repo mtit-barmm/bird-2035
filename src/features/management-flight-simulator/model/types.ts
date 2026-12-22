@@ -112,11 +112,44 @@ export interface MfsSimulationResult {
   modelNotes: string[];
 }
 
+/** The four strategic options evaluated in Chapter 3, Section A.5. */
+export type MfsPathwayId = "heds" | "gems" | "ifes" | "ieds";
+
 export type MfsPresetId =
   | "reference"
   | "accelerated"
   | "deliveryConstraint"
-  | "climateShock";
+  | "climateShock"
+  | MfsPathwayId;
+
+export type MfsEffortLevel = "lead" | "supporting" | "maintained" | "deferred";
+
+export type MfsPolicyLever = Exclude<keyof MfsLevers, "shockSeverity">;
+
+export interface MfsPathway {
+  id: MfsPathwayId;
+  code: string;
+  name: string;
+  /** What the pathway sets out to do (Chapter 3, Section A.5.1). */
+  thesis: string;
+  /** TOWS strategies bundled (Chapter 3, Table 7). */
+  tows: string;
+  /** Constraint treated as binding (Chapter 3, Table 7). */
+  bindingConstraint: string;
+  /** Failure mode if pursued alone (Chapter 3, Table 7). */
+  watchFor: string;
+  /** How the option profile was translated into model settings. */
+  settingsBasis: string;
+  allocations: AllocationMap;
+  effort: Record<MfsPolicyLever, MfsEffortLevel>;
+}
+
+export interface MfsPathwayResult {
+  pathway: MfsPathway;
+  totals: MfsSimulationResult["totals"];
+  /** Change in realised capital under the stress shock, in percent. */
+  stressRealisedChangePct: number;
+}
 
 export interface MfsScenarioRepository {
   save: (
