@@ -322,7 +322,7 @@ img.mtit-seal.mtit-seal--sm{width:44px;height:44px}
 @media(min-width:800px){.role-facts{grid-template-columns:repeat(3,1fr)}}
 #sectionNav{margin:0;padding:var(--sp-6) var(--sp-4);background:var(--cream)}#sectionNav .section-nav-btn{display:inline-flex;align-items:center;min-height:var(--touch-min);text-decoration:none;color:var(--primary-green);background:#fff}#sectionNav .section-nav-btn:hover,#sectionNav .section-nav-btn:focus-visible{color:#fff;background:var(--primary-green)}
 .beie-dark{padding:clamp(1rem,3vw,2.25rem);border-radius:var(--r-lg);background:radial-gradient(120% 60% at 50% 0,#064e3b,#022c22 60%,#011a12);margin-bottom:var(--sp-8);color:var(--cream)}
-.msme h3{font-family:'Cinzel',serif;color:var(--gold-light);font-size:clamp(1.2rem,2.5vw,1.6rem);line-height:1.3;margin-bottom:.6rem}.msme h4{font-size:1rem;color:#fff;margin:0 0 .4rem;line-height:1.35}
+.msme h2{font-family:'Cinzel',serif;color:var(--gold-light);font-size:clamp(1.2rem,2.5vw,1.6rem);line-height:1.3;margin-bottom:.6rem}.msme h3,.msme h4{font-size:1rem;color:#fff;margin:0 0 .4rem;line-height:1.35}
 .msme>p{max-width:80ch;color:#d5eae0;font-size:.96rem;margin-bottom:var(--sp-6)}
 .msme-three{display:grid;gap:var(--sp-4)}.msme-three>div{background:rgba(255,255,255,.05);border:1px solid var(--gold-border);border-radius:var(--r-md);padding:var(--sp-4) var(--sp-6)}
 .msme small{display:block;color:#b9d3c8;font-size:.84rem;line-height:1.5}.msme ul{margin:.7rem 0 0;padding-left:1.1rem;font-size:.9rem;line-height:1.55;color:#d5eae0}.msme li{margin-bottom:.45rem}.msme a{color:var(--gold-light)}
@@ -331,8 +331,12 @@ img.mtit-seal.mtit-seal--sm{width:44px;height:44px}
 .msme-table{width:100%;border-collapse:collapse;font-size:.88rem}.msme-table th,.msme-table td{text-align:left;padding:.5rem .6rem .5rem 0;border-bottom:1px solid rgba(201,168,76,.2);vertical-align:top}.msme-table th{color:var(--gold-light)}.msme-table td{color:#d5eae0}.msme-table td+td,.msme-table th+th{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:900px){.msme-three{grid-template-columns:repeat(3,1fr)}.msme-two{grid-template-columns:1fr 1fr}}
 [data-province-map]{min-height:797px}@media(max-width:860px){[data-province-map]{min-height:1366px}}
+.cluster-card{scroll-margin-top:84px;transition:box-shadow .3s,border-color .3s}.cluster-card.is-on{border-color:var(--gold-light);box-shadow:0 0 0 3px var(--gold-light),0 8px 30px rgba(0,0,0,.25)}
+.card-link{margin-top:.8rem;min-height:var(--touch-min);padding:.4rem 1rem;border-radius:var(--r-full);border:1px solid var(--gold-border);background:transparent;color:var(--gold-light);font-size:.84rem;font-weight:600}.card-link:hover,.is-on .card-link{border-color:var(--gold-light)}
+#basilanBeie{scroll-margin-top:84px}
+.partner{text-align:center;margin:var(--sp-16) 0 var(--sp-8);position:relative;z-index:1}.partner .cta-btn{font-size:1rem;padding:1rem 2.2rem}
 .kpi-band .bird-reg{margin:0 auto}
-.invest-wide{max-width:1500px;margin:0 auto var(--sp-12);display:grid;gap:var(--sp-6);position:relative;z-index:1}.invest-wide img{width:100%;height:auto;border-radius:var(--r-md);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.invest-wide{max-width:1500px;margin:0 auto;display:grid;gap:var(--sp-6);position:relative;z-index:1}.invest-wide img{width:100%;height:auto;border-radius:var(--r-md);box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .table-scroll{overflow-x:auto}
 </style>
 <!-- bird-chrome:head --><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="icon" type="image/png" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head --><style id="bird-kpi-registry-css">
@@ -441,7 +445,7 @@ PROVINCIAL ROLE AND MAP
 <li><h3>Connect</h3>The planned ₱6.67 billion ZBIP power link and the proposed bridge tie Basilan to Zamboanga and the Mindanao grid.</li>
 <li><h3>Send on</h3>Goods move to Polloc Freeport for halal processing and export, and to BIMP-EAGA markets.</li>
 </ol>
-<div data-province-map="assets/maps/basilan.json"></div>
+<div data-province-map="assets/maps/basilan.json"><p style="padding:var(--sp-6)">Loading the map of Basilan… If it does not appear, <a href="bird-territorial-orchestration.html" style="color:var(--gold-light)">open the full BARMM map</a>.</p></div>
 <dl class="role-facts">
 <div><dt>Delivery node: Lamitan City</dt><dd>Basilan’s component city hosts the port, the proposed agro-industrial hub and all 18 of the province’s links to BIRD indicators.</dd></div>
 <div><dt>First moves, 2026–2028</dt><dd>Power interconnection, rubber rehabilitation and disease control, and preparation for rubber processing.</dd></div>
@@ -639,7 +643,7 @@ MACROECONOMIC SECTION
 </article>
 <article class="economic-card fade-in fd3" role="listitem">
 <h3>Price Stability & Inflation Dynamics</h3>
-<p>Basilan posted a year-to-date inflation rate that remained well-controlled in 2024–2025. The province recorded an inflation rate of 0.4 percent in December 2025, significantly lower than the 1.2 percent recorded in December 2024. In February 2025, Basilan's inflation rate was at -0.9 percent, the second lowest in BARMM. This low inflation trajectory provides a stable macroeconomic backdrop for investment planning.</p>
+<p>Basilan posted a year-to-date inflation rate that remained well-controlled in 2024–2025. The province recorded an inflation rate of 0.4 percent in December 2025, significantly lower than the 1.2 percent recorded in December 2024. In February 2025, Basilan's inflation rate was at -0.9 percent, the second lowest in BARMM. Prices have since risen across the region: BARMM inflation was 9.8 percent in November 2026 (PSA), so investors should plan on current costs.</p>
 <div class="economic-chart">
 <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap;">
 <div style="flex:1;min-width:120px;">
@@ -689,7 +693,7 @@ THREE DASHBOARDS
 <span class="section-label">Monitoring</span>
 <h2 id="dashboards-heading">Basilan in the BIRD Dashboards</h2>
 <div class="section-divider"></div>
-<p>Three views of the same indicators: Executive for decisions, BEIE for the whole ecosystem, and Investment Economics for growth and capital.</p>
+<p>Three views of the province’s own figures: Executive for decisions, BEIE for the whole ecosystem, and Investment Economics for growth and capital.</p>
 </div>
 <bird-dashboard province="Basilan"></bird-dashboard>
 </div>
@@ -711,42 +715,13 @@ BEIE FRAMEWORK SECTION
 <div class="beie-dark">
 <div class="beie-head"><p class="beie-eyebrow">Bangsamoro Economic &amp; Investment Ecosystem (BEIE) in Basilan</p>
 <h3>One Ecosystem, <span class="g">Moral Governance at the Centre</span></h3>
-<p class="beie-sub">Moral Governance is the operating system. Around it, five clusters turn Basilan’s rubber, coconut and seas into jobs, with MSME enablers as the link between them. Select a part to see what it means for the province.</p></div>
+<p class="beie-sub">Moral Governance is the operating system. Around it, five clusters turn Basilan’s rubber, coconut and seas into jobs, with MSME enablers as the link between them. Select a part to see what it means for the province and open its card below.</p></div>
 <div id="basilanBeie"></div>
 <p class="beie-src">Framework: BIRD 2026–2035, Chapter 2. Provincial figures: PSA; MFBM Economics Division; BIRD Tables 6-1 and 10-2; Bangsamoro MSME Development Plan 2026–2032.</p>
 </div>
-<div class="beie-dark msme" id="msme">
-<h3>MSME Enablers: what turns resources into local enterprise</h3>
-<p>The Bangsamoro MSME Development Plan 2026–2032 (MTIT) aims for “competitive, resilient, and sustainable MSMEs in a technologically dynamic and formidable halal ecosystem”. It works in three directions. This is how each one applies in Basilan.</p>
-<div class="msme-three">
-<div><h4>Looking within: skills of the enterprise</h4><small>MSME competencies</small><ul>
-<li>20 Lamitan enterprises trained in e-commerce at the Maluso Negosyo Center, August 2026 (<a href="https://www.sunstar.com.ph/zamboanga/20-basilan-msmes-expand-market-reach-through-digital-platforms" rel="noopener">SunStar</a>)</li>
-<li>30 enterprises trained in packaging and labelling, September 2026 (<a href="https://www.sunstar.com.ph/zamboanga/30-basilan-msmes-gain-packaging-labeling-skills" rel="noopener">SunStar</a>)</li></ul></div>
-<div><h4>Looking around: the support that surrounds it</h4><small>Permits, Negosyo Centers, shared facilities, cold chain, finance</small><ul>
-<li>20 enterprises from Lamitan and Maluso trained for halal certification, September 2026 (<a href="https://www.sunstar.com.ph/zamboanga/20-basilan-enterprises-pursue-halal-certification" rel="noopener">SunStar</a>)</li>
-<li>Solar ice plant for fishers in Lawi-Lawi, Lantawan, about one tonne a day, handed over in February 2026 (<a href="https://www.undp.org/philippines/press-releases/grid-fisherfolk-community-basilan-anchors-economic-resilience-solar-ice-plant-coastal-resource-protection-eu-undps-support" rel="noopener">UNDP</a>)</li></ul></div>
-<div><h4>Looking forward: markets and investment</h4><small>Exports, trade fairs, standards, BIMP-EAGA</small><ul>
-<li>Basilan Rubber Industry Roadmap 2026–2035, adopted by stakeholders in June 2026 (<a href="https://www.sunstar.com.ph/zamboanga/basilan-rubber-stakeholders-adopt-10-year-roadmap-to-boost-industry" rel="noopener">SunStar</a>)</li>
-<li>Tennun weaving roadmap 2026–2030 for Yakan weavers (<a href="https://www.sunstar.com.ph/zamboanga/5-year-roadmap-for-basilan-tennun-weavers-crafted" rel="noopener">SunStar</a>)</li></ul></div>
-</div>
-<div class="msme-two">
-<div><h4>Four regional programmes that Basilan MSMEs can use</h4><p style="font-size:.9rem;color:#d5eae0;margin-bottom:1rem">₱298.2 million for the whole of BARMM, 2026–2032. The plan does not divide it by province.</p>
-<div class="msme-bar"><b>Upscale</b><span>₱127.4M</span><i style="width:100%"></i><small>Innovation ₱84M, competitiveness ₱43.4M</small></div>
-<div class="msme-bar"><b>Digital</b><span>₱99.4M</span><i style="width:78%"></i><small>Digital infrastructure ₱73.5M, start-ups ₱25.9M</small></div>
-<div class="msme-bar"><b>Resiliency</b><span>₱42.0M</span><i style="width:33%"></i><small>Financial aid ₱38.5M, recovery ₱3.5M</small></div>
-<div class="msme-bar"><b>Access</b><span>₱29.4M</span><i style="width:23%"></i><small>Starting a business ₱21M, market links ₱8.4M</small></div></div>
-<div><h4>Who does what in Basilan</h4><ul>
-<li><strong>MTIT provincial office</strong> leads until a Provincial MSME Development Council is installed, then serves as its technical secretariat.</li>
-<li><strong>Lamitan City and the 11 municipalities</strong> handle business registration, permits, Negosyo Centers and calamity funds.</li>
-<li><strong>MAFAR</strong> covers cold chain and commodity roadmaps; <strong>MOST</strong> shared service facilities; <strong>CSEA</strong> cooperatives.</li></ul>
-<h4 style="margin-top:1.2rem">Regional MSME targets this supports</h4>
-<div class="table-scroll"><table class="msme-table"><thead><tr><th>Indicator</th><th>2024</th><th>2035</th></tr></thead><tbody>
-<tr><td>Halal-certified MSMEs</td><td>~500</td><td>5,000</td></tr><tr><td>Negosyo Centers operating</td><td>~60</td><td>100</td></tr><tr><td>MSMEs using digital platforms</td><td>&lt;1,000</td><td>5,000</td></tr><tr><td>Shariah-compliant MSME accounts</td><td>&lt;5,000</td><td>50,000</td></tr><tr><td>MSMEs in value chains</td><td>&lt;35%</td><td>75%</td></tr></tbody></table></div></div>
-</div>
-</div>
 <div class="framework-grid fade-in">
 <!-- Foundations -->
-<div class="cluster-card" role="article" aria-labelledby="foundations-title">
+<div class="cluster-card" role="article" id="card-foundations" data-beie="F" tabindex="-1" aria-labelledby="foundations-title">
 <div class="cluster-explanation">
 <span class="cluster-badge badge-foundations">Cluster 1</span>
 <h4 id="foundations-title">Foundations — Agriculture, Fisheries, Forestry & Energy</h4>
@@ -756,10 +731,11 @@ BEIE FRAMEWORK SECTION
 <li><strong>Energy:</strong> The utilities sector has been the most consistent growth driver, expanding 37.8% from 2018 to 2023. The ₱6.67 billion Zamboanga-Basilan Interconnection Project (ZBIP) will connect Basilan to the Mindanao grid.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Rubber plantation rehabilitation and modernization, coconut value chain development, seaweed farming and processing, organic and halal-certified agriculture, solar and biomass energy installations.</div>
+<button type="button" class="card-link" data-show="F">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
 <!-- Transformers -->
-<div class="cluster-card" role="article" aria-labelledby="transformers-title">
+<div class="cluster-card" role="article" id="card-transformers" data-beie="T" tabindex="-1" aria-labelledby="transformers-title">
 <div class="cluster-explanation">
 <span class="cluster-badge badge-transformers">Cluster 2</span>
 <h4 id="transformers-title">Transformers — Industrial Development & Agro-Processing</h4>
@@ -769,10 +745,11 @@ BEIE FRAMEWORK SECTION
 <li><strong>Coconut Processing:</strong> Opportunities for integrated processing facilities producing virgin coconut oil (VCO), desiccated coconut, coconut milk/cream, and activated carbon.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Modern rubber processing plants, integrated coconut processing complexes, cold chain and food processing facilities, feed milling and livestock integration.</div>
+<button type="button" class="card-link" data-show="T">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
 <!-- Enablers -->
-<div class="cluster-card" role="article" aria-labelledby="enablers-title">
+<div class="cluster-card" role="article" id="card-enablers" data-beie="E" tabindex="-1" aria-labelledby="enablers-title">
 <div class="cluster-explanation">
 <span class="cluster-badge badge-enablers">Cluster 3</span>
 <h4 id="enablers-title">Enablers — MSME Support, Infrastructure & Connectivity</h4>
@@ -783,10 +760,11 @@ BEIE FRAMEWORK SECTION
 <li><strong>Digital:</strong> Basilan is one of the provinces planned for a network node under the BICTO connectivity project.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Farm-to-market roads, port and wharf development, warehousing and cold storage, digital infrastructure expansion, water and sanitation systems.</div>
+<button type="button" class="card-link" data-show="E">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
 <!-- Connectors -->
-<div class="cluster-card" role="article" aria-labelledby="connectors-title">
+<div class="cluster-card" role="article" id="card-connectors" data-beie="C" tabindex="-1" aria-labelledby="connectors-title">
 <div class="cluster-explanation">
 <span class="cluster-badge badge-connectors">Cluster 4</span>
 <h4 id="connectors-title">Connectors — Trade, Exports & BIMP-EAGA Integration</h4>
@@ -796,10 +774,11 @@ BEIE FRAMEWORK SECTION
 <li><strong>Domestic Markets:</strong> The Port of Lamitan is the gateway for island cargo. It carries seaweed, rubber and copra towards Zamboanga and Polloc Freeport.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Export-oriented agro-processing, halal certification and production, trade facilitation infrastructure, domestic market integration through improved logistics.</div>
+<button type="button" class="card-link" data-show="C">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
 <!-- Financiers -->
-<div class="cluster-card" role="article" aria-labelledby="financiers-title">
+<div class="cluster-card" role="article" id="card-financiers" data-beie="Fi" tabindex="-1" aria-labelledby="financiers-title">
 <div class="cluster-explanation">
 <span class="cluster-badge badge-financiers">Cluster 5</span>
 <h4 id="financiers-title">Financiers — Islamic Banking & Ethical Finance</h4>
@@ -809,21 +788,57 @@ BEIE FRAMEWORK SECTION
 <li><strong>Islamic Finance:</strong> The expansion of Islamic banking would reduce the barrier to capital access for MSMEs, farmers, and fisherfolk, amplifying the impact of investments across all clusters.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Islamic banking branches, microfinance and cooperative development, agricultural credit and insurance, digital financial services deployment.</div>
+<button type="button" class="card-link" data-show="Fi">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
 <!-- Cross-Cutting -->
-<div class="cluster-card" role="article" aria-labelledby="crosscutting-title">
+<div class="cluster-card" role="article" id="card-crosscutting" data-beie="OS" tabindex="-1" aria-labelledby="crosscutting-title">
 <div class="cluster-explanation">
 <span class="cluster-badge cluster-crosscutting">Cross-Cutting</span>
-<h4 id="crosscutting-title">Cross-Cutting Drivers — Moral Governance, Tourism & Peace</h4>
-<p>These drivers operate across all clusters and determine the effectiveness of the entire ecosystem.</p>
+<h4 id="crosscutting-title">Cross-Cutting Operating Systems — Moral Governance, Peace & Tourism</h4>
+<p>These systems run through all five clusters and decide how well the whole ecosystem works.</p>
 <ul class="recommendation-list">
 <li><strong>Peace and Security:</strong> Basilan's declaration as ASG-free on 9 June 2025 marked a historic milestone, creating a favorable environment for investment and development.</li>
 <li><strong>Tourism:</strong> The province has significant tourism potential including uncharted forest wilderness, marine sanctuaries, cultural heritage sites, and historical landmarks. The Mahatallang War Memorial in Sumisip is a priority site in the Bangsamoro Tourism Development Plan, and Yakan tennun weaving has its own five-year roadmap.</li>
 </ul>
 <div class="cluster-insight"><strong>Investment Opportunities:</strong> Eco-tourism and adventure tourism, cultural and heritage tourism, halal tourism infrastructure, tourism support services.</div>
+<button type="button" class="card-link" data-show="OS">Show in the diagram <span aria-hidden="true">↑</span></button>
 </div>
 </div>
+</div>
+</div>
+</section>
+<!-- =====================================================
+MSME ENABLERS
+===================================================== -->
+<section class="bas-dark" id="msme" aria-labelledby="msme-heading">
+<div class="container msme">
+<h2 id="msme-heading">MSME Enablers: what turns resources into local enterprise</h2>
+<p>The Bangsamoro MSME Development Plan 2026–2032 (MTIT) aims for “competitive, resilient, and sustainable MSMEs in a technologically dynamic and formidable halal ecosystem”. It works in three directions. This is how each one applies in Basilan.</p>
+<div class="msme-three">
+<div><h3>Looking within: skills of the enterprise</h3><small>MSME competencies</small><ul>
+<li>20 Lamitan enterprises trained in e-commerce at the Maluso Negosyo Center, August 2026 (<a href="https://www.sunstar.com.ph/zamboanga/20-basilan-msmes-expand-market-reach-through-digital-platforms" rel="noopener">SunStar</a>)</li>
+<li>30 enterprises trained in packaging and labelling, September 2026 (<a href="https://www.sunstar.com.ph/zamboanga/30-basilan-msmes-gain-packaging-labeling-skills" rel="noopener">SunStar</a>)</li></ul></div>
+<div><h3>Looking around: the support that surrounds it</h3><small>Permits, Negosyo Centers, shared facilities, cold chain, finance</small><ul>
+<li>20 enterprises from Lamitan and Maluso trained for halal certification, September 2026 (<a href="https://www.sunstar.com.ph/zamboanga/20-basilan-enterprises-pursue-halal-certification" rel="noopener">SunStar</a>)</li>
+<li>Solar ice plant for fishers in Lawi-Lawi, Lantawan, about one tonne a day, handed over in February 2026 (<a href="https://www.undp.org/philippines/press-releases/grid-fisherfolk-community-basilan-anchors-economic-resilience-solar-ice-plant-coastal-resource-protection-eu-undps-support" rel="noopener">UNDP</a>)</li></ul></div>
+<div><h3>Looking forward: markets and investment</h3><small>Exports, trade fairs, standards, BIMP-EAGA</small><ul>
+<li>Basilan Rubber Industry Roadmap 2026–2035, adopted by stakeholders in June 2026 (<a href="https://www.sunstar.com.ph/zamboanga/basilan-rubber-stakeholders-adopt-10-year-roadmap-to-boost-industry" rel="noopener">SunStar</a>)</li>
+<li>Tennun weaving roadmap 2026–2030 for Yakan weavers (<a href="https://www.sunstar.com.ph/zamboanga/5-year-roadmap-for-basilan-tennun-weavers-crafted" rel="noopener">SunStar</a>)</li></ul></div>
+</div>
+<div class="msme-two">
+<div><h3>Four regional programmes that Basilan MSMEs can use</h3><p style="font-size:.9rem;color:#d5eae0;margin-bottom:1rem">₱298.2 million for the whole of BARMM, 2026–2032. The plan does not divide it by province.</p>
+<div class="msme-bar"><b>Upscale</b><span>₱127.4M</span><i style="width:100%"></i><small>Innovation ₱84M, competitiveness ₱43.4M</small></div>
+<div class="msme-bar"><b>Digital</b><span>₱99.4M</span><i style="width:78%"></i><small>Digital infrastructure ₱73.5M, start-ups ₱25.9M</small></div>
+<div class="msme-bar"><b>Resiliency</b><span>₱42.0M</span><i style="width:33%"></i><small>Financial aid ₱38.5M, recovery ₱3.5M</small></div>
+<div class="msme-bar"><b>Access</b><span>₱29.4M</span><i style="width:23%"></i><small>Starting a business ₱21M, market links ₱8.4M</small></div></div>
+<div><h3>Who does what in Basilan</h3><ul>
+<li><strong>MTIT provincial office</strong> leads until a Provincial MSME Development Council is installed, then serves as its technical secretariat.</li>
+<li><strong>Lamitan City and the 11 municipalities</strong> handle business registration, permits, Negosyo Centers and calamity funds.</li>
+<li><strong>MAFAR</strong> covers cold chain and commodity roadmaps; <strong>MOST</strong> shared service facilities; <strong>CSEA</strong> cooperatives.</li></ul>
+<h3 style="margin-top:1.2rem">Regional MSME targets this supports</h3>
+<div class="table-scroll"><table class="msme-table"><thead><tr><th>Indicator</th><th>2024</th><th>2035</th></tr></thead><tbody>
+<tr><td>Halal-certified MSMEs</td><td>~500</td><td>5,000</td></tr><tr><td>Negosyo Centers operating</td><td>~60</td><td>100</td></tr><tr><td>MSMEs using digital platforms</td><td>&lt;1,000</td><td>5,000</td></tr><tr><td>Shariah-compliant MSME accounts</td><td>&lt;5,000</td><td>50,000</td></tr><tr><td>MSMEs in value chains</td><td>&lt;35%</td><td>75%</td></tr></tbody></table></div></div>
 </div>
 </div>
 </section>
@@ -1059,12 +1074,6 @@ CONTACT
 <div class="section-divider"></div>
 <p class="light">Connect with our investment facilitation team and explore opportunities in the emerging economic hub of BARMM.</p>
 </div>
-</div>
-<div class="invest-wide">
-<img src="assets/slides/38-choose-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Choose Bangsamoro: a future-ready, resilient and culturally rooted Bangsamoro.">
-<img src="assets/slides/39-invest-in-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Invest in the future of peace and prosperity in the Bangsamoro. Magsukol! Includes a QR code.">
-</div>
-<div class="contact-inner">
 <div class="contact-grid">
 <div class="contact-info fade-in">
 <h3>Investment Facilitation</h3>
@@ -1164,6 +1173,11 @@ CONTACT
 </div>
 </div>
 </div>
+</div>
+<p class="partner"><a class="cta-btn" href="contact.html" target="_self">Partner With Us →</a></p>
+<div class="invest-wide">
+<img src="assets/slides/38-choose-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Choose Bangsamoro: a future-ready, resilient and culturally rooted Bangsamoro.">
+<img src="assets/slides/39-invest-in-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Invest in the future of peace and prosperity in the Bangsamoro. Magsukol! Includes a QR code.">
 </div>
 </section>
 <!-- =====================================================
@@ -1298,7 +1312,13 @@ setTimeout(()=>announcer.textContent='',1000);
 <script src="assets/beie-engine.js" charset="utf-8"></script>
 <script>
 /* The slide 11 figure, told for Basilan. The figure itself is assets/beie-engine.js. */
-BIRDBeie.mount(document.getElementById('basilanBeie'), { council: false, start: 'E', emph: 'E', spots: {
+(function () {
+var calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', cards = {}, figure = document.getElementById('basilanBeie');
+document.querySelectorAll('.cluster-card[data-beie]').forEach(function (c) { cards[c.dataset.beie] = c; });
+var ids = {}; Object.keys(cards).forEach(function (k) { ids[k] = cards[k].id; });
+// Selecting a part marks its card; the panel's button opens the card, and the card's button returns to the diagram.
+var beie = BIRDBeie.mount(figure, { council: false, start: 'E', emph: 'E', cards: ids,
+onShow: function (k) { Object.keys(cards).forEach(function (c) { cards[c].classList.toggle('is-on', c === k); }); }, spots: {
 OS: { kick: 'Operating system', role: 'Moral Governance', title: 'Peace made the gateway possible; trust keeps it open',
   lead: 'Basilan was declared free of the Abu Sayyaf Group on <b>9 June 2025</b>. Moral Governance turns that peace into fair permits, clean spending and shared gains.',
   stats: [['9 June 2025', 'declared ASG-free'], ['33.7% → 10.4%', 'families in poverty, 2023 to 2025']], kind: 'grid',
@@ -1327,6 +1347,15 @@ Fi: { kick: 'Financiers', role: 'Halal capital', title: 'Shariah-compliant capit
   pts: [['Islamic banking', 'Bring a Shariah-compliant outlet to Lamitan in BIRD Phase 2 (2029–2031).'], ['Micro and cooperative finance', 'Fund tappers, fishers and weavers through cooperatives.'], ['Takaful', 'Cover crops, boats and small shops against loss.'], ['Calamity funds', 'Help MSMEs reopen quickly after a shock.']],
   chips: ['Murabaha', 'Musharakah', 'Takaful', 'Blended finance'] }
 } });
+figure.addEventListener('click', function (e) {
+var a = e.target.closest('[data-card]'); if (!a) return;
+e.preventDefault(); var c = cards[a.dataset.card]; c.scrollIntoView({ behavior: calm, block: 'start' }); c.focus({ preventScroll: true });
+});
+Object.keys(cards).forEach(function (k) { cards[k].addEventListener('click', function (e) {
+if (e.target.closest('a')) return;
+beie.show(k); if (e.target.closest('[data-show]')) figure.scrollIntoView({ behavior: calm, block: 'start' });
+}); });
+})();
 </script>
 <!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href='/survey-dashboard'>Validation survey results</a></li><li><a href='/user-manual'>Platform user manual</a></li><li><a href='/resources'>Resource library</a></li><li><a href='/contact'>Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href='/report/executive-summary'>Executive Summary</a></li><li><a href='/report/chapter1'>Read the report</a></li><li><a href='/report/integrated-report'>Integrated report</a></li><li><a href='/report/strategic-dashboard'>Strategic dashboard</a></li><li><a href='/report/indexes'>Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href='/roadmap'>Investment roadmap</a></li><li><a href='/options'>Strategy formulation</a></li><li><a href='/action-plan'>One-year action plan 2026</a></li><li><a href='/strategy-map'>Strategy map</a></li><li><a href='/dashboard'>MEL dashboard</a></li><li><a href='/kpi'>KPIs and metrics</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a aria-current='page' href='/basilan-outlook'>Basilan</a></li><li><a href='/lanao-delsur-outlook'>Lanao del Sur</a></li><li><a href='/lds-poa'>Lanao del Sur · programme of activities</a></li><li><a href='/maguindanao-delnorte-outlook'>Maguindanao del Norte</a></li><li><a href='/maguindanao-delsur-outlook'>Maguindanao del Sur</a></li><li><a href='/sga-outlook'>Special Geographic Area</a></li><li><a href='/tawi-tawi-outlook'>Tawi-Tawi</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bangsamoro Autonomous Region in Muslim Mindanao · MTIT. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href='/privacy-policy'>Privacy</a><a href='/cookie-policy'>Cookies</a><a href='/terms-of-service'>Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
 </html>
