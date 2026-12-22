@@ -75,7 +75,7 @@ Meadows, D. H. (1999). Leverage points: Places to intervene in a system. Sustain
 Republic Act No. 11054. (2018). Organic Law for the Bangsamoro Autonomous Region in Muslim Mindanao. https://…
 Bureau of Investments, Ministry of Trade, Investments and Tourism. (2026). BIRD 2026–2035 workshop records: Regional and provincial workshops, January–June 2026 [Unpublished raw data]. BOI-MTIT.
 BIRD Validation Survey. (2026). Consented responses, 3–20 August 2026 (n = 76) [Unpublished raw data]. BOI-MTIT.
-Silva, A. M. (2026b). BIRD 2026–2035: The emerging Bangsamoro [Slide deck]. BOI-MTIT. https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html
+Silva, A. M. (2026b). BIRD 2026–2035: The emerging Bangsamoro [Slide deck]. BOI-MTIT. https://bird2026-2035.mtit-barmm.com/slides.html
 MindaNews. (2026, April 24). Mindanao average economic growth rate in 2025 above national rate. https://mindanews.com/…
 ```
 
@@ -101,7 +101,7 @@ Markup (keep the `data-label` attributes; the compiler and the index use them):
 <figure class="apa-figure" id="fig-2-4">
 <figcaption data-label="Figure 2-4"><span class="apa-num">Figure 2-4</span><span class="apa-title">Readiness Versus Opportunity Across the Five BEIE Clusters</span></figcaption>
 <img src="../assets/slides/12-Readdiness-vs-Opportunity.webp" alt="(a full sentence describing what the figure shows)" width="1834" height="1024" loading="lazy">
-<p class="apa-note"><em>Note.</em> What the reader should take from it, and any limits of the data. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026 (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+<p class="apa-note"><em>Note.</em> What the reader should take from it, and any limits of the data. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026 (https://bird2026-2035.mtit-barmm.com/slides.html). CC BY-NC-SA 4.0.</p>
 </figure>
 ```
 
