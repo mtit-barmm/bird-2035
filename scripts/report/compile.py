@@ -80,7 +80,7 @@ def build() -> str:
     head = re.sub(r"<style\b[^>]*>.*?</style>", "", shell[:head_end], flags=re.S)
     head = re.sub(r"<title>.*?</title>", "<title>Integrated Report | Bangsamoro Investment Roadmap Development (BIRD) 2026–2035</title>", head, count=1, flags=re.S)
     head = re.sub(r'(<meta name="description" content=")[^"]*', r"\1BIRD 2026–2035 integrated report in one volume: preliminary pages, Executive Summary, Chapters 1–7 and Subject Index.", head, count=1)
-    head = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\1https://bird-boi.mtit-barmm.com/report/integrated-report.html", head, count=1)
+    head = re.sub(r'(<link rel="canonical" href=")[^"]*', r"\1https://bird2026-2035.mtit-barmm.com/report/integrated-report.html", head, count=1)
     rest = shell[head_end:]
     rest = rest[:rest.index('<main id="reader">')] + '<main id="reader">' + "".join(bodies) + "\n" + rest[rest.index("</main>"):]
     # Links in the shell (Contents dialog chapter list) that point at the parts.
