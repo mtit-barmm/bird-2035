@@ -205,10 +205,56 @@ figure.apa-figure img{max-width:100%;height:auto;display:block;margin:0;border:1
 .cover-licence{font-size:.92em;opacity:.95}
 figure.apa-figure img[src*="/slides/"],figure.apa-figure img[src*="Capital_Sequencing"]{width:100%!important;max-width:100%!important;height:auto!important}
 </style>
+<style id="kpi-style">
+.kx-legend{display:inline-block;margin-top:.6mm;padding:0 1mm;border-radius:2px;background:#fff;color:#1a1a1a;font-weight:400;font-size:6.6pt;white-space:nowrap}
+.kx-legend i{display:inline-block;width:2.2mm;height:2.2mm;margin:0 .6mm 0 1.2mm;vertical-align:-.2mm}
+.kx-legend i:first-child{margin-left:0}
+.kx-legend i:nth-of-type(1),.kx-bar i:nth-child(1){background:#14563a}
+.kx-legend i:nth-of-type(2),.kx-bar i:nth-child(2){background:#4f9a75}
+.kx-legend i:nth-of-type(3),.kx-bar i:nth-child(3){background:#c3dfd0}
+table.kx{table-layout:fixed}
+table.kx th{hyphens:none;-webkit-hyphens:none;vertical-align:bottom}
+table.kx td{hyphens:none;-webkit-hyphens:none;text-align:left;padding:1.1mm 1.4mm}
+table.kx tbody tr{background:#fff;break-inside:avoid}
+table.kx tbody tr.kx-g{background:var(--mist)}
+table.kx tbody tr.kx-g td{border-top:1.2px solid var(--green-900);padding-top:1.5mm;font-size:8.6pt}
+table.kx small,.kx-code{display:block;font-size:6.8pt;line-height:1.3;color:#4b5651;font-weight:400}
+table.kx .kx-n{font-variant-numeric:tabular-nums;font-weight:600;color:var(--green-900)}
+table.kx .kx-t{background:#fbf6e8}
+table.kx .kx-m{color:#3d3d3d;font-weight:400;font-size:7.5pt}
+.kx-bar{display:flex;gap:1px;height:2.6mm;margin:.8mm 0 .5mm;overflow:hidden;border-radius:0 1mm 1mm 0}
+.kx-bar i{display:block;height:100%}
+.kx-k{font-weight:600;color:var(--green-900);cursor:help;border-bottom:1px dotted #8b6c28}
+.kx-lps .clp-badge{font-size:6.8pt;margin-left:1mm}
+.kx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6mm;margin:3mm 0 1.5mm;break-inside:avoid}
+.kx-card{border:1px solid var(--mist-line);border-top:3px solid var(--gold);background:#fff;padding:2mm 2.4mm 1.6mm;min-width:0}
+.kx-top{display:flex;justify-content:space-between;gap:2mm;font-size:8.2pt;line-height:1.25}
+.kx-lp{font-size:6.6pt;color:#4b5651;white-space:nowrap}
+.kx-fig{margin-top:.8mm;line-height:1.15}
+.kx-fig b{font-family:'Poppins',sans-serif;font-size:14pt;color:var(--green-900);margin-right:1.5mm}
+.kx-fig small{font-size:7pt;color:#4b5651}
+.kx-card svg{display:block;width:100%;height:auto;overflow:visible}
+.kx-card svg text{font-family:'Montserrat',Arial,sans-serif;font-size:9px;font-weight:600;fill:#1a1a1a}
+.kx-card svg .kx-yr{font-size:7.5px;font-weight:400;fill:#4b5651}
+.kx-card polyline{fill:none;stroke:#2f7d5a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.kx-ax{stroke:#cfdcd5;stroke-width:1}
+.kx-dot{fill:#14563a;stroke:#fff;stroke-width:1.5}.kx-open{fill:#fff;stroke:#14563a}.kx-end{fill:#8b6c28}
+.kx-hit rect{fill:transparent}.kx-hit rect:hover{fill:rgba(201,168,76,.18)}
+.kx-card p:not(:has(span:not(:empty))){display:none}
+.kx-card p{font-size:7.1pt;line-height:1.35;margin:.6mm 0 0;color:#3d3d3d;text-align:left;hyphens:none;-webkit-hyphens:none}
+.kx-tip{position:fixed;z-index:60;max-width:min(330px,calc(100vw - 16px));background:#0a3d2e;color:#eef8f3;border:1px solid var(--gold);border-radius:6px;padding:9px 12px;font:12px/1.45 'Montserrat',Arial,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);pointer-events:none}
+.kx-tip[hidden]{display:none}
+.kx-tip strong,.kx-tip span{display:block}
+.kx-tip strong{color:#f4dc93;margin-bottom:2px}
+img.kx-fit{max-height:98mm!important;width:auto!important;margin:0 auto!important}
+@media screen and (max-width:860px){.kx-cards{grid-template-columns:repeat(2,minmax(0,1fr))}table.kx{min-width:0}table.kx thead,table.kx tbody{display:table;width:660px;table-layout:fixed}.kx-card svg text{font-size:10px}}
+@media screen and (max-width:460px){.kx-cards{grid-template-columns:1fr}.kx-card svg text{font-size:7.5px}.kx-card svg .kx-yr{font-size:6.5px}}
+@media print{.kx-tip{display:none!important}.kx-k{border:0}.sheet:not(.cover){min-height:263mm;position:relative}}
+</style>
 <!-- bird-chrome:head --><link href="https://bird2026-2035.mtit-barmm.com/report/Chapter5.html" rel="canonical"/><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2CNG7D15Q7');</script><link href="../manifest.json" rel="manifest"/><link href="../assets/MTIT-logo-192.png" rel="apple-touch-icon"/><link href="../assets/MTIT-logo-192.png" rel="icon" type="image/png"/><link href="../assets/site-chrome.css" rel="stylesheet"/><script defer="" src="../assets/site-chrome.js"></script><!-- /bird-chrome:head --></head>
 <body class="bc-on">
 <header class="topbar no-print" role="banner">
-<!-- bird-chrome:embed --><span class="bc-scope bc-embedded"><a aria-label="BIRD 2026–2035 Investment Roadmap — home" class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/"><img alt="" class="bc-seal" decoding="async" height="32" onerror="this.onerror=null;this.src='../assets/MTIT-logo-circle.png'" src="../assets/MTIT-logo-circle.webp" width="32"/><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><details class="bc-menu"><summary aria-expanded="false" aria-label="Open site menu"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg><span>Site</span></summary><nav aria-label="Site menu" class="bc-panel"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href="../survey-dashboard.html"><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href="../user-manual.html"><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href="../report/integrated.html#executive-summary"><span>Executive Summary</span></a></li><li><a href="../report/Chapter1.html"><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href="../report/integrated-report.html"><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href="../report/strategic-dashboard.html"><span>Strategic dashboard</span></a></li><li><a href="../report/Indexes.html"><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href="../roadmap.html"><span>Investment roadmap</span></a></li><li><a href="../bangsamoro-investment-roadmap.html"><span>Interactive strategy map<small>Explore the roadmap visually</small></span></a></li><li><a href="../options.html"><span>Strategy formulation</span></a></li><li><a href="../action-plan.html"><span>One-year action plan 2026</span></a></li><li><a class="bc-ext" href="https://bird2026-2035.mtit-barmm.com/mel-dashboard" rel="noopener noreferrer" target="_blank"><span>Strategy map</span></a></li><li><a href="../dashboard.html"><span>MEL dashboard</span></a></li><li><a href="../kpi.html"><span>KPIs and metrics</span></a></li><li><a href="../ieb.html"><span>BEIE ecosystem framework</span></a></li><li><a href="../actors-value-network.html"><span>Actors and value network</span></a></li><li><a href="../bird-territorial-orchestration.html"><span>Territorial orchestration map<small>3D map · targets race</small></span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href="../basilan-outlook.html"><span>Basilan</span></a></li><li><a href="../lanao-delsur-outlook.html"><span>Lanao del Sur</span></a></li><li><a href="../lds-poa.html"><span>Lanao del Sur · programme of activities</span></a></li><li><a href="../maguindanao-delnorte-outlook.html"><span>Maguindanao del Norte</span></a></li><li><a href="../maguindanao-delsur-outlook.html"><span>Maguindanao del Sur</span></a></li><li><a href="../sga-outlook.html"><span>Special Geographic Area</span></a></li><li><a href="../tawi-tawi-outlook.html"><span>Tawi-Tawi</span></a></li><li><a href="../tawi-tawi-validation-workshop.html"><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href="../resources.html"><span>Resource library</span></a></li><li><a href="../slides.html"><span>Presentation slides</span></a></li><li><a href="../student-guide.html"><span>BEIE student's guide</span></a></li><li><a href="../contact.html"><span>Contact us</span></a></li></ul></div></nav></details></span><!-- /bird-chrome:embed -->
+<!-- bird-chrome:embed --><span class="bc-scope bc-embedded"><a aria-label="BIRD 2026–2035 Investment Roadmap — home" class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/"><img alt="" class="bc-seal" decoding="async" height="32" onerror="this.onerror=null;this.src='../assets/MTIT-logo-circle.png'" src="../assets/MTIT-logo-circle.webp" width="32"/><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><details class="bc-menu"><summary aria-expanded="false" aria-label="Open site menu"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg><span>Site</span></summary><nav aria-label="Site menu" class="bc-panel"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href="../survey-dashboard.html"><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href="../user-manual.html"><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href="../report/integrated.html#executive-summary"><span>Executive Summary</span></a></li><li><a href="../report/Chapter1.html"><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href="../report/integrated-report.html"><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href="../report/strategic-dashboard.html"><span>Strategic dashboard</span></a></li><li><a href="../report/Indexes.html"><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href="../roadmap.html"><span>Investment roadmap</span></a></li><li><a href="../bangsamoro-investment-roadmap.html"><span>Interactive strategy map<small>Explore the roadmap visually</small></span></a></li><li><a href="../options.html"><span>Strategy formulation</span></a></li><li><a href="../action-plan.html"><span>One-year action plan 2026</span></a></li><li><a class="bc-ext" href="https://bird2026-2035.mtit-barmm.com/mel-dashboard" rel="noopener noreferrer" target="_blank"><span>Strategy map</span></a></li><li><a href="../dashboard.html"><span>MEL dashboard</span></a></li><li><a href="../kpi.html"><span>KPIs and metrics</span></a></li><li><a href="../ieb.html"><span>BEIE ecosystem framework</span></a></li><li><a href="../actors-value-network.html"><span>Actors and value network</span></a></li><li><a href="../bird-territorial-orchestration.html"><span>Territorial orchestration map<small>Layered map · targets race</small></span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href="../basilan-outlook.html"><span>Basilan</span></a></li><li><a href="../lanao-delsur-outlook.html"><span>Lanao del Sur</span></a></li><li><a href="../lds-poa.html"><span>Lanao del Sur · programme of activities</span></a></li><li><a href="../maguindanao-delnorte-outlook.html"><span>Maguindanao del Norte</span></a></li><li><a href="../maguindanao-delsur-outlook.html"><span>Maguindanao del Sur</span></a></li><li><a href="../sga-outlook.html"><span>Special Geographic Area</span></a></li><li><a href="../tawi-tawi-outlook.html"><span>Tawi-Tawi</span></a></li><li><a href="../tawi-tawi-validation-workshop.html"><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href="../resources.html"><span>Resource library</span></a></li><li><a href="../slides.html"><span>Presentation slides</span></a></li><li><a href="../student-guide.html"><span>BEIE student's guide</span></a></li><li><a href="../contact.html"><span>Contact us</span></a></li></ul></div></nav></details></span><!-- /bird-chrome:embed -->
 <span aria-hidden="true" class="where" id="where"></span>
 <button aria-controls="contents-dialog" aria-haspopup="dialog" aria-label="Open contents" class="btn btn-ghost" id="btn-contents" type="button">
 <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>Contents</span></button>
@@ -288,433 +334,310 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 </figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 6</span></div></section>
 <section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives" id="p3">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
-<h2 id="ch5-b">B. Financial Perspective: Investment and Revenue Objectives</h2><div class="strategy-question">
+<h2 id="ch5-b">B. Financial Perspective: Investment and Revenue Objectives</h2>
+<div class="strategy-question">
 <strong>Strategic question:</strong> How must the region appear to funders, investors and financial stakeholders to achieve its vision?
-</div><p>The Financial Perspective asks how the strategy creates economic value for the region: how much investment it mobilises, what revenue it generates and how fast the economy grows. With a <strong>proposed weight of 30%</strong>, it carries the largest share of the overall score. Most of its measures are lagging indicators, and many are moved by forces outside the roadmap, such as national growth, commodity prices and security.</p><div class="perspective-box financial">
+</div>
+<p>The Financial Perspective asks how the strategy creates economic value for the region: how much investment it mobilises, what revenue it generates and how fast the economy grows. With a <strong>proposed weight of 30%</strong>, it carries the largest share of the overall score. Most of its measures are lagging indicators, and many are moved by forces outside the roadmap, such as national growth, commodity prices and security.</p>
+<div class="perspective-box financial">
 <div class="perspective-title">Financial Perspective Overview</div>
 <p style="font-size:9.5pt;"><strong>Weight:</strong> 30% of BSC Overall Score | <strong>Objectives:</strong> F1–F6 (six strategic objectives) | <strong>Primary Critical Leverage Points (CLPs):</strong> LP1 (halal certification), LP2 (infrastructure–energy–connectivity), LP4 (Islamic finance)</p>
-</div><h3 id="ch5-b-1">B.1 Strategic Objectives and Measures</h3><p>Table 2 lists the six financial objectives with their measures, draft baselines and ambitions for 2030 and 2035.</p><table class="apa"><caption data-label="Table 2" data-title="KPI-Aligned Financial Perspective Objectives"><span class="apa-num">Table 2</span><span class="apa-title">KPI-Aligned Financial Perspective Objectives</span></caption>
+</div>
+<h3 id="ch5-b-1">B.1 Strategic Objectives and Measures</h3>
+<p>Table 2 lists the six financial objectives with their baselines, the 2028 and 2030 milestones and the 2035 targets. Each objective lists its lead measure first, then the supporting KPIs that the BIRD Master KPI Registry assigns to it. The bar shows how much of the change falls due by 2028 and by 2030.</p>
+<table class="apa kx" id="tab-bsc-financial">
+<caption data-label="Table 2" data-title="KPI-Aligned Financial Perspective Objectives"><span class="apa-num">Table 2</span><span class="apa-title">KPI-Aligned Financial Perspective Objectives</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:22%">Objective</th>
-<th style="width:18%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:22%">Strategic Initiative</th>
-<th style="width:12%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>F1:</strong> Increase Investment Approvals</td>
-<td>Annual investment approvals (₱B)</td>
-<td>₱5.0B (2025); ₱5.1B Jan–Apr 2026</td>
-<td>₱10B p.a.</td><td>₱15B+ p.a.</td>
-<td>Investment promotion roadshows; BIMP-EAGA missions; investor aftercare services</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>F2:</strong> Grow Regional Economy</td>
-<td>BARMM GRDP (₱B)</td>
-<td>₱266.59B (2025, five provinces)</td>
-<td>₱383B</td><td>₱550B+</td>
-<td>Synchronising the Bangsamoro Economic and Investment Ecosystem (BEIE); public–private partnership (PPP) frameworks; value-chain development</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp2">LP2</span></td>
-</tr>
-<tr>
-<td><strong>F3:</strong> Expand Export Revenue</td>
-<td>Annual exports from BARMM (₱B)</td>
-<td>&lt;₱10B (draft; verify)</td>
-<td>₱26B</td><td>₱40B+</td>
-<td>UAE halal corridor; BIMP-EAGA trade facilitation; export readiness programmes</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-</tr>
-<tr>
-<td><strong>F4:</strong> Activate Green-Economy Revenue</td>
-<td>Carbon-credit and payment for ecosystem services (PES) revenue (₱M)</td>
-<td>None recorded</td>
-<td>₱100M p.a.</td>
-<td>₱500M p.a.</td>
-<td>REDD+ programme registration; JMC No. 2026–01 implementation; carbon market access</td>
-<td><span class="clp-badge clp-lp5">LP5</span></td>
-</tr>
+<tr class="kx-g"><td colspan="6"><strong>F1:</strong> Increase Investment Approvals <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: Investment promotion roadshows; BIMP-EAGA missions; investor aftercare services</small></td></tr>
+<tr data-kpi="BIRD-002"><td><span class="kx-k" data-tip="Annual investment approvals|BIRD-002 · Financiers · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3, LP1|Baseline: ₱5.0B (2025)|Draft planning path: ₱6.5B (2028), ₱10B (2030), ₱11B (2031), ₱15B+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Annual investment approvals</span><small class="kx-code">BIRD-002 · F1 · LP3 LP1</small></td><td class="kx-n">₱5.0B<small>2025<br/>₱5.1B Jan–Apr 2026</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="15% of the change by 2028, 50% by 2030, all of it by 2035"><i style="width:15%"></i><i style="width:35%"></i><i style="width:50%"></i></span><small>15% · 50%</small></td><td class="kx-n">₱6.5B</td><td class="kx-n">₱10B</td><td class="kx-n kx-t">₱15B+</td></tr>
+<tr data-kpi="BIRD-032"><td><span class="kx-k" data-tip="Ecozone investment pipeline|BIRD-032 · Transformers · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP1, LP2|Baseline: ₱1.35B (2024)|Draft planning path: ₱1.6B (2028), ₱1.8B (2030), ₱1.8B (2031), ₱2B+ (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Ecozone investment pipeline</span><small class="kx-code">BIRD-032 · F1 · LP1 LP2 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">₱1.35B<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="38% of the change by 2028, 69% by 2030, all of it by 2035"><i style="width:38%"></i><i style="width:31%"></i><i style="width:31%"></i></span><small>38% · 69%</small></td><td class="kx-n">₱1.6B</td><td class="kx-n">₱1.8B</td><td class="kx-n kx-t">₱2B+</td></tr>
+<tr class="kx-tbe"><td colspan="6"><small>Baseline and target to be established</small><span class="kx-k" data-tip="Realised private investment|BIRD-045 · Financiers · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3, LP4|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Realised private investment</span> (BIRD-045); <span class="kx-k" data-tip="Investment realisation rate|BIRD-046 · Operating systems · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Investment realisation rate</span> (BIRD-046); <span class="kx-k" data-tip="Actual verified jobs created by supported investments|BIRD-052 · Operating systems · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3, LP1|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Actual verified jobs created by supported investments</span> (BIRD-052); <span class="kx-k" data-tip="Investment per verified job created|BIRD-053 · Operating systems · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3, LP4|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Investment per verified job created</span> (BIRD-053); <span class="kx-k" data-tip="Private capital mobilisation ratio|BIRD-055 · Financiers · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP4, LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Private capital mobilisation ratio</span> (BIRD-055)</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </tbody>
 </table>
 <div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 7</span></div>
-</section><section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives (continued)" id="p3-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 2" data-title="KPI-Aligned Financial Perspective Objectives"><span class="apa-num">Table 2</span><span class="apa-title">KPI-Aligned Financial Perspective Objectives (continued)</span></caption>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives (continued)" id="p3-c1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<table class="apa kx">
+<caption data-title="KPI-Aligned Financial Perspective Objectives" data-cont="Table 2"><span class="apa-num">Table 2</span><span class="apa-title">KPI-Aligned Financial Perspective Objectives (continued)</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:22%">Objective</th>
-<th style="width:18%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:22%">Strategic Initiative</th>
-<th style="width:12%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
-<tbody>
-<tr>
-<td><strong>F5:</strong> Mobilise Islamic Finance</td>
-<td>Islamic banking assets in BARMM (₱B)</td>
-<td>&lt;₱2B</td>
-<td>₱14B</td>
-<td>₱20B+</td>
-<td>Al-Amanah expansion; Islamic finance literacy; fintech integration</td>
-<td><span class="clp-badge clp-lp4">LP4</span></td>
-</tr>
-<tr>
-<td><strong>F6:</strong> Attract Foreign Direct Investment</td>
-<td>FDI approvals (₱B)</td>
-<td>Part of total</td>
-<td>₱2B+ p.a.</td>
-<td>₱3B+ p.a.</td>
-<td>International investor missions; freeport and economic zone promotion; better-targeted incentives</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-</tbody>
-</table><p class="apa-note"><em>Note.</em> Values are planning hypotheses, not verified statistics or adopted targets. Before any value becomes a formal baseline, trajectory or commitment, confirm its definition, reference period, territory, price basis, method and source-owner approval against Chapter 4; where no authoritative baseline exists, record it as "to be established". The 2025 approvals of ₱5.0 billion and the ₱5.1 billion for January–April 2026 are approvals by the Bangsamoro Board of Investments (Bangsamoro Board of Investments [BBOI], 2026). GRDP is at constant 2018 prices for the five provinces that remain in BARMM after Sulu's exclusion (<a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a>). Interim gates for 2028 are ₱331 billion GRDP and ₱6.5 billion in approvals; the ₱383 billion checkpoint for 2030 and the ₱550 billion target for 2035 follow a constant growth path of about 7.5% a year from the 2025 base. Draft baseline (*) and ambition (*) columns are provisional. CLP = Critical Leverage Point; JMC = Joint Memorandum Circular; BIMP-EAGA = Brunei Darussalam–Indonesia–Malaysia–Philippines East ASEAN Growth Area.</p><h3 id="ch5-b-2">B.2 Strategy Map Logic: Financial Perspective</h3><p>The financial objectives form a <strong>value-creation chain</strong> in which each objective is expected to reinforce the others:</p><ul>
+<tbody><tr class="kx-g"><td colspan="6"><strong>F2:</strong> Grow Regional Economy <span class="kx-lps"><span class="clp-badge clp-lp2">LP2</span><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: Synchronising the Bangsamoro Economic and Investment Ecosystem (BEIE); public–private partnership (PPP) frameworks; value-chain development</small></td></tr><tr data-kpi="BIRD-001"><td><span class="kx-k" data-tip="BARMM GRDP (five provinces, constant 2018 prices)|BIRD-001 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP2, LP1|Baseline: ₱266.59B (2025)|Draft planning path: ₱331B (2028), ₱383B (2030), ₱417B (2031), ₱550B+ (2035)|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">BARMM GRDP (five provinces, constant 2018 prices)</span><small class="kx-code">BIRD-001 · F2 · LP2 LP1</small></td><td class="kx-n">₱266.59B<small>2025</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="23% of the change by 2028, 41% by 2030, all of it by 2035"><i style="width:23%"></i><i style="width:18%"></i><i style="width:59%"></i></span><small>23% · 41%</small></td><td class="kx-n">₱331B</td><td class="kx-n">₱383B</td><td class="kx-n kx-t">₱550B+</td></tr><tr data-kpi="BIRD-042"><td><span class="kx-k" data-tip="MSME participation in priority value chains|BIRD-042 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP1|Baseline: &lt;35% (2024, provisional)|Draft planning path: 50% (2028), 60% (2030), 63% (2031), 75%+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">MSME participation in priority value chains</span><small class="kx-code">BIRD-042 · F2 · LP1</small></td><td class="kx-n">&lt;35%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="38% of the change by 2028, 62% by 2030, all of it by 2035"><i style="width:38%"></i><i style="width:24%"></i><i style="width:38%"></i></span><small>38% · 62%</small></td><td class="kx-n">50%</td><td class="kx-n">60%</td><td class="kx-n kx-t">75%+</td></tr><tr class="kx-tbe"><td colspan="6"><small>Baseline and target to be established</small><span class="kx-k" data-tip="Gross fixed capital formation to GRDP|BIRD-047 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP2, LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">Gross fixed capital formation to GRDP</span> (BIRD-047); <span class="kx-k" data-tip="Historical rolling ICOR (gross proxy)|BIRD-048 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP2, LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">Historical rolling ICOR (gross proxy)</span> (BIRD-048); <span class="kx-k" data-tip="Scenario ICOR (planning parameter)|BIRD-049 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP2, LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">Scenario ICOR (planning parameter)</span> (BIRD-049); <span class="kx-k" data-tip="Manufacturing real GVA growth|BIRD-050 · Transformers · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP1, LP2|Baseline and target: to be established|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Manufacturing real GVA growth</span> (BIRD-050); <span class="kx-k" data-tip="Agro-processing domestic value added|BIRD-051 · Transformers · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP1|Baseline and target: to be established|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Agro-processing domestic value added</span> (BIRD-051); <span class="kx-k" data-tip="Priority value-chain functional readiness|BIRD-058 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP1, LP2|Baseline and target: to be established|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Priority value-chain functional readiness</span> (BIRD-058)</td></tr><tr class="kx-g"><td colspan="6"><strong>F3:</strong> Expand Export Revenue <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span><span class="clp-badge clp-lp2">LP2</span></span><small>Initiatives: UAE halal corridor; BIMP-EAGA trade facilitation; export readiness programmes</small></td></tr><tr data-kpi="BIRD-003"><td><span class="kx-k" data-tip="Total export value|BIRD-003 · Connectors · Financial &amp; Economic|Objective: F3 Expand Export Revenue|Leverage points: LP1, LP2|Baseline: &lt;₱10B (2024, provisional)|Draft planning path: ₱20B (2028), ₱26B (2030), ₱28.8B (2031), ₱40B+ (2035)|Mapped sites: Polloc Freeport and Port, Port of Lamitan, Bongao" tabindex="0">Total export value</span><small class="kx-code">BIRD-003 · F3 · LP1 LP2 · Polloc Freeport and Port</small></td><td class="kx-n">&lt;₱10B<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 53% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:20%"></i><i style="width:47%"></i></span><small>33% · 53%</small></td><td class="kx-n">₱20B</td><td class="kx-n">₱26B</td><td class="kx-n kx-t">₱40B+</td></tr><tr data-kpi="BIRD-030"><td><span class="kx-k" data-tip="Halal export value|BIRD-030 · Transformers · Financial &amp; Economic|Objective: F3 Expand Export Revenue|Leverage points: LP1, LP2|Baseline: &lt;₱0.5B (2024, provisional)|Draft planning path: ₱1.5B (2028), ₱3B (2030), ₱3.4B (2031), ₱5B+ (2035)|Mapped sites: Polloc Freeport and Port, Port of Lamitan, Bongao" tabindex="0">Halal export value</span><small class="kx-code">BIRD-030 · F3 · LP1 LP2 · Polloc Freeport and Port</small></td><td class="kx-n">&lt;₱0.5B<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="22% of the change by 2028, 56% by 2030, all of it by 2035"><i style="width:22%"></i><i style="width:34%"></i><i style="width:44%"></i></span><small>22% · 56%</small></td><td class="kx-n">₱1.5B</td><td class="kx-n">₱3B</td><td class="kx-n kx-t">₱5B+</td></tr><tr class="kx-tbe"><td colspan="6"><small>Baseline and target to be established</small><span class="kx-k" data-tip="Export diversification index (HHI)|BIRD-054 · Connectors · Financial &amp; Economic|Objective: F3 Expand Export Revenue|Leverage points: LP1, LP2|Baseline and target: to be established|Mapped sites: Polloc Freeport and Port, Port of Lamitan, Bongao" tabindex="0">Export diversification index (HHI)</span> (BIRD-054)</td></tr><tr class="kx-g"><td colspan="6"><strong>F4:</strong> Activate Green-Economy Revenue <span class="kx-lps"><span class="clp-badge clp-lp5">LP5</span><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: REDD+ programme registration; JMC No. 2026–01 implementation; carbon market access</small></td></tr><tr data-kpi="BIRD-005"><td><span class="kx-k" data-tip="Green revenue: carbon credits and PES|BIRD-005 · Foundations · Financial &amp; Economic|Objective: F4 Activate Green Economy Revenue|Leverage points: LP5, LP3|Baseline: ₱0 (2024)|Draft planning path: ₱66.5M (2028), ₱100M (2030), ₱180M (2031), ₱500M (2035)|Mapped sites: Liguasan Marsh, Ligawasan, South Upi" tabindex="0">Green revenue: carbon credits and PES</span><small class="kx-code">BIRD-005 · F4 · LP5 LP3 · Liguasan Marsh</small></td><td class="kx-n">₱0<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="13% of the change by 2028, 20% by 2030, all of it by 2035"><i style="width:13%"></i><i style="width:7%"></i><i style="width:80%"></i></span><small>13% · 20%</small></td><td class="kx-n">₱66.5M</td><td class="kx-n">₱100M</td><td class="kx-n kx-t">₱500M</td></tr><tr data-kpi="BIRD-041"><td><span class="kx-k" data-tip="NTFP enterprise revenue|BIRD-041 · Foundations · Financial &amp; Economic|Objective: F4 Activate Green Economy Revenue|Leverage points: LP5, LP1|Baseline: ₱0 (2024, provisional)|Draft planning path: ₱50M (2028), ₱100M (2030), ₱110M (2031), ₱150M+ (2035)|Mapped sites: Liguasan Marsh, Ligawasan, South Upi" tabindex="0">NTFP enterprise revenue</span><small class="kx-code">BIRD-041 · F4 · LP5 LP1 · Liguasan Marsh</small></td><td class="kx-n">₱0<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:34%"></i><i style="width:33%"></i></span><small>33% · 67%</small></td><td class="kx-n">₱50M</td><td class="kx-n">₱100M</td><td class="kx-n kx-t">₱150M+</td></tr><tr class="kx-g"><td colspan="6"><strong>F5:</strong> Mobilise Islamic Finance <span class="kx-lps"><span class="clp-badge clp-lp4">LP4</span></span><small>Initiatives: Al-Amanah expansion; Islamic finance literacy; fintech integration</small></td></tr><tr data-kpi="BIRD-004"><td><span class="kx-k" data-tip="Islamic banking assets|BIRD-004 · Financiers · Financial &amp; Economic|Objective: F5 Mobilise Islamic Finance|Leverage points: LP4|Baseline: &lt;₱2B (2024, provisional)|Draft planning path: ₱8B (2028), ₱14B (2030), ₱15.2B (2031), ₱20B+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Islamic banking assets</span><small class="kx-code">BIRD-004 · F5 · LP4</small></td><td class="kx-n">&lt;₱2B<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:34%"></i><i style="width:33%"></i></span><small>33% · 67%</small></td><td class="kx-n">₱8B</td><td class="kx-n">₱14B</td><td class="kx-n kx-t">₱20B+</td></tr><tr class="kx-g"><td colspan="6"><strong>F6:</strong> Attract Foreign Direct Investment <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: International investor missions; freeport and economic zone promotion; better-targeted incentives</small></td></tr><tr><td><strong>FDI approvals</strong></td><td class="kx-n kx-m">Part of total</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n">₱2B+ a year</td><td class="kx-n kx-t">₱3B+ a year</td></tr></tbody>
+</table>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 8</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives (continued)" id="p3-c2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<p class="apa-note"><em>Note.</em> Values are planning hypotheses, not verified statistics or adopted targets. Before any value becomes a formal baseline, trajectory or commitment, confirm its definition, reference period, territory, price basis, method and source-owner approval against Chapter 4; where no authoritative baseline exists, record it as "to be established". The 2025 approvals of ₱5.0 billion and the ₱5.1 billion for January–April 2026 are approvals by the Bangsamoro Board of Investments (Bangsamoro Board of Investments [BBOI], 2026). GRDP is at constant 2018 prices for the five provinces that remain in BARMM after Sulu's exclusion (<a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a>). Interim gates for 2028 are ₱331 billion GRDP and ₱6.5 billion in approvals; the ₱383 billion checkpoint for 2030 and the ₱550 billion target for 2035 follow a constant growth path of about 7.5% a year from the 2025 base. Milestones are draft planning values. CLP = Critical Leverage Point; JMC = Joint Memorandum Circular; BIMP-EAGA = Brunei Darussalam–Indonesia–Malaysia–Philippines East ASEAN Growth Area.</p>
+<h3 id="ch5-b-2">B.2 Strategy Map Logic: Financial Perspective</h3>
+<p>The financial objectives form a <strong>value-creation chain</strong> in which each objective is expected to reinforce the others:</p>
+<ul>
 <li><strong>F1 → F2:</strong> approved investment adds productive capacity and, through multiplier effects, raises GRDP.</li>
 <li><strong>F2 → public services:</strong> a larger economy widens the tax base for public services and infrastructure.</li>
 <li><strong>F3 → F2:</strong> exports earn foreign exchange and add to GRDP through trade multipliers.</li>
 <li><strong>F4 → fiscal resilience:</strong> green-economy revenue diversifies income and reduces dependence on fiscal transfers.</li>
 <li><strong>F5 → F1 and MSMEs:</strong> Islamic finance channels capital into approved projects and MSME lending.</li>
 <li><strong>F6 → F3:</strong> foreign direct investment (FDI) brings technology and market links that strengthen export competitiveness.</li>
-</ul><p>Figure 3 shows the reinforcing loop that ties investment to governance.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 8</span></div></section><section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives (continued)" id="p3-c2"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><figure class="apa-figure" id="fig-5-3">
+</ul>
+<p>Figure 3 shows the reinforcing loop that ties investment to governance.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 9</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="B. Financial Perspective: Investment and Revenue Objectives (continued)" id="p3-c3">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<figure class="apa-figure" id="fig-5-3">
 <figcaption data-label="Figure 3" data-title="Investment and Governance Cycles"><span class="apa-num">Figure 3</span><span class="apa-title">Investment and Governance Cycles</span></figcaption>
-<img alt="Causal loop diagram of the investment and governance cycles, in which investment approvals raise GRDP, growth funds infrastructure and better governance, and these in turn attract further investment." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/public/15.%20Investment%20and%20Governance%20Cycles.png"/>
+<img alt="Causal loop diagram of the investment and governance cycles, in which investment approvals raise GRDP, growth funds infrastructure and better governance, and these in turn attract further investment." loading="eager" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/public/15.%20Investment%20and%20Governance%20Cycles.png" class="kx-fit">
 <p class="apa-note"><em>Note.</em> The loop runs from F1 (investment approvals) to F2 (GRDP growth), which funds infrastructure and governance improvements that make the next round of investment easier to attract. The same loop can run in reverse if approvals stall. From the BIRD systems mapping in <a href="Chapter2.html">Chapter 2</a>.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 9</span></div></section>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 10</span></div>
+</section>
 <section class="sheet" data-group="Chapter 5" data-title="C. Stakeholder Perspective: Investor and Community Outcomes" id="p4">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
-<h2 id="ch5-c">C. Stakeholder Perspective: Investor and Community Outcomes</h2><div class="strategy-question">
+<h2 id="ch5-c">C. Stakeholder Perspective: Investor and Community Outcomes</h2>
+<div class="strategy-question">
 <strong>Strategic question:</strong> How must the region appear to investors, MSMEs, communities and beneficiaries to achieve its vision?
-</div><p>The Stakeholder Perspective states what the strategy offers each group it serves: returns and predictability for investors, market access for MSMEs, inclusive development for communities and a fair share of opportunity for marginalised groups. With a <strong>proposed weight of 25%</strong>, it tracks investor experience, enterprise capability and community outcomes.</p><div class="perspective-box stakeholder">
+</div>
+<p>The Stakeholder Perspective states what the strategy offers each group it serves: returns and predictability for investors, market access for MSMEs, inclusive development for communities and a fair share of opportunity for marginalised groups. With a <strong>proposed weight of 25%</strong>, it tracks investor experience, enterprise capability and community outcomes.</p>
+<div class="perspective-box stakeholder">
 <div class="perspective-title">Stakeholder Perspective Overview</div>
 <p style="font-size:9.5pt;"><strong>Weight:</strong> 25% of BSC Overall Score | <strong>Objectives:</strong> S1–S7 (7 strategic objectives) | <strong>Primary CLPs:</strong> LP1 (halal certification), LP3 (governance–investor confidence), LP4 (Islamic finance)</p>
-</div><h3 id="ch5-c-1">C.1 Strategic Objectives and Measures</h3><p>Table 3 sets out the seven stakeholder objectives.</p><table class="apa"><caption data-label="Table 3" data-title="KPI-Aligned Stakeholder Perspective Objectives"><span class="apa-num">Table 3</span><span class="apa-title">KPI-Aligned Stakeholder Perspective Objectives</span></caption>
+</div>
+<h3 id="ch5-c-1">C.1 Strategic Objectives and Measures</h3>
+<p>Table 3 sets out the seven stakeholder objectives in the same layout.</p>
+<table class="apa kx" id="tab-bsc-stakeholder">
+<caption data-label="Table 3" data-title="KPI-Aligned Stakeholder Perspective Objectives"><span class="apa-num">Table 3</span><span class="apa-title">KPI-Aligned Stakeholder Perspective Objectives</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>S1:</strong> Enhance Investor Satisfaction</td>
-<td>Investor satisfaction score (1–10)</td>
-<td>Not measured</td>
-<td>7.0/10</td>
-<td>8.0+/10</td>
-<td>Aftercare service improvement; investor ombudsman; regulatory stability</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>S2:</strong> Retain Investment Projects</td>
-<td>Project retention rate</td>
-<td>Not measured</td>
-<td>80%</td>
-<td>85%</td>
-<td>Problem resolution mechanisms; one-stop-shop; regulatory predictability</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>S3:</strong> Strengthen MSMEs Through Certification</td>
-<td>MSMEs with halal certification</td>
-<td>~500 (draft; verify)</td>
-<td>3,000</td><td>5,000+</td>
-<td>Bangsamoro Halal Board (BHB) MSME certification programme; BHIDP implementation; capacity building</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-</tr>
-<tr>
-<td><strong>S4:</strong> Reduce Poverty</td>
-<td>Poverty incidence among families (BARMM)</td>
-<td>12.8% (full-year 2025); 26.0% (2023, same basis)</td>
-<td>10% or below (11% or below at the 2028 gate)<sup>a</sup></td>
-<td>Below 8%<sup>a</sup></td>
-<td>Jobs-focused investment facilitation; MSME development; inclusive value chains</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp2">LP2</span></td>
-</tr>
-<tr>
-<td><strong>S5:</strong> Improve Community Access to Finance</td>
-<td>Financial inclusion rate (adults)</td>
-<td>~38%</td>
-<td>55%</td>
-<td>70%+</td>
-<td>Islamic microfinance; fintech deployment; CARD expansion; waqf activation</td>
-<td><span class="clp-badge clp-lp4">LP4</span></td>
-</tr>
-<tr>
-<td><strong>S6:</strong> Create Quality Employment</td>
-<td>Jobs reported by investment-approved firms</td>
-<td>2,029 (2025; verify)</td>
-<td>10,000+</td>
-<td>20,000+</td>
-<td>Priority to labour-intensive sectors; skills matching; TESDA alignment</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
+<tr class="kx-g"><td colspan="6"><strong>S1:</strong> Enhance Investor Satisfaction <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Aftercare service improvement; investor ombudsman; regulatory stability</small></td></tr>
+<tr><td><span class="kx-k" data-tip="Investor satisfaction score|BIRD-056 · Operating systems · Stakeholder|Objective: S1 Enhance Investor Satisfaction|Leverage points: LP3|Baseline and target: to be established|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Investor satisfaction score (1–10)</span><small class="kx-code">BIRD-056 · S1 · LP3</small></td><td class="kx-n kx-m">Not measured</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n">7.0/10</td><td class="kx-n kx-t">8.0+/10</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>S2:</strong> Retain Investment Projects <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Problem resolution mechanisms; one-stop-shop; regulatory predictability</small></td></tr>
+<tr><td><strong>Project retention rate</strong></td><td class="kx-n kx-m">Not measured</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n">80%</td><td class="kx-n kx-t">85%</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>S3:</strong> Strengthen MSMEs Through Certification <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: Bangsamoro Halal Board (BHB) MSME certification programme; BHIDP implementation; capacity building</small></td></tr>
+<tr data-kpi="BIRD-008"><td><span class="kx-k" data-tip="Halal-certified MSMEs|BIRD-008 · Transformers · Stakeholder|Objective: S3 Empower MSMEs through Certification|Leverage points: LP1|Baseline: ~500 (2024, provisional)|Draft planning path: 1,500 (2028), 3,000 (2030), 3,400 (2031), 5,000+ (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Halal-certified MSMEs</span><small class="kx-code">BIRD-008 · S3 · LP1 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">~500<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="22% of the change by 2028, 56% by 2030, all of it by 2035"><i style="width:22%"></i><i style="width:34%"></i><i style="width:44%"></i></span><small>22% · 56%</small></td><td class="kx-n">1,500</td><td class="kx-n">3,000</td><td class="kx-n kx-t">5,000+</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>S4:</strong> Reduce Poverty <span class="kx-lps"><span class="clp-badge clp-lp4">LP4</span><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Jobs-focused investment facilitation; MSME development; inclusive value chains</small></td></tr>
+<tr data-kpi="BIRD-006"><td><span class="kx-k" data-tip="Poverty incidence among families|BIRD-006 · Operating systems · Stakeholder|Objective: S4 Reduce Poverty|Leverage points: LP4, LP3|Baseline: 12.8% (2025)|Draft planning path: ≤11% (2028), ≤10% (2030), ≤9.6% (2031), &lt;8% (2035)|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">Poverty incidence among families</span><small class="kx-code">BIRD-006 · S4 · LP4 LP3</small></td><td class="kx-n">12.8%<small>2025<br/>26.0% in 2023</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="38% of the change by 2028, 58% by 2030, all of it by 2035"><i style="width:38%"></i><i style="width:20%"></i><i style="width:42%"></i></span><small>38% · 58%</small></td><td class="kx-n">≤11%</td><td class="kx-n">≤10%</td><td class="kx-n kx-t">&lt;8%</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>S5:</strong> Improve Community Access to Finance <span class="kx-lps"><span class="clp-badge clp-lp4">LP4</span></span><small>Initiatives: Islamic microfinance; fintech deployment; CARD expansion; waqf activation</small></td></tr>
+<tr data-kpi="BIRD-009"><td><span class="kx-k" data-tip="Adult financial inclusion rate|BIRD-009 · Financiers · Stakeholder|Objective: S5 Improve Community Access to Finance|Leverage points: LP4|Baseline: ~38% (2024, provisional)|Draft planning path: 49.3% (2028), 55% (2030), 58% (2031), 70%+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Adult financial inclusion rate</span><small class="kx-code">BIRD-009 · S5 · LP4</small></td><td class="kx-n">~38%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="35% of the change by 2028, 53% by 2030, all of it by 2035"><i style="width:35%"></i><i style="width:18%"></i><i style="width:47%"></i></span><small>35% · 53%</small></td><td class="kx-n">49.3%</td><td class="kx-n">55%</td><td class="kx-n kx-t">70%+</td></tr>
+
+
+
+
+
+
 </tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 10</span></div>
-</section><section class="sheet" data-group="Chapter 5" data-title="C. Stakeholder Perspective: Investor and Community Outcomes (continued)" id="p4-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 3" data-title="KPI-Aligned Stakeholder Perspective Objectives"><span class="apa-num">Table 3</span><span class="apa-title">KPI-Aligned Stakeholder Perspective Objectives (continued)</span></caption>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 11</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="C. Stakeholder Perspective: Investor and Community Outcomes (continued)" id="p4-c1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<table class="apa kx">
+<caption data-title="KPI-Aligned Stakeholder Perspective Objectives" data-cont="Table 3"><span class="apa-num">Table 3</span><span class="apa-title">KPI-Aligned Stakeholder Perspective Objectives (continued)</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
-<tbody>
-<tr>
-<td><strong>S7:</strong> Ensure Provincial Equity</td>
-<td>Inter-provincial growth disparity</td>
-<td>3.9 pp (2024; unverified)</td>
-<td>&lt;2.0 pp</td>
-<td>&lt;1.5 pp</td>
-<td>Affirmative infrastructure investment; provincial facilitation offices</td>
-<td><span class="clp-badge clp-lp2">LP2</span></td>
-</tr>
-</tbody>
-</table><p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Poverty incidence among families was 12.8% in full-year 2025 and 26.0% in 2023, both on PSA's five-province series (Philippine Statistics Authority [PSA], 2026). The jobs ambition matches the roadmap target of at least 20,000. pp = percentage points; BHIDP = Bangsamoro Halal Industry Development Plan; CARD = Center for Agriculture and Rural Development.<br/><sup>a</sup> Set from the 2025 baseline on a steady path of about 4.6% a year relative decline; PSA reads poverty every two years, so the 2028 and 2030 milestones are tested on the 2027 and 2029 surveys (<a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a>). S4 asks the roadmap to deepen the 2025 gains and keep families from falling back below the line.</p><h3 id="ch5-c-2">C.2 Strategy Map Logic: Stakeholder Perspective</h3><p>The stakeholder objectives form a <strong>value-delivery chain</strong> that runs from investor confidence to household welfare:</p><ul>
+<tbody><tr class="kx-g"><td colspan="6"><strong>S6:</strong> Create Quality Employment <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: Priority to labour-intensive sectors; skills matching; TESDA alignment</small></td></tr><tr data-kpi="BIRD-007"><td><span class="kx-k" data-tip="Jobs reported by investment-approved firms|BIRD-007 · Financiers · Stakeholder|Objective: S6 Create Quality Employment|Leverage points: LP3, LP1|Baseline: 2,029 (2025)|Draft planning path: 6,800 (2028), 10,000 (2030), 12,000 (2031), 20,000+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Jobs reported by investment-approved firms</span><small class="kx-code">BIRD-007 · S6 · LP3 LP1</small></td><td class="kx-n">2,029<small>2025</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="27% of the change by 2028, 44% by 2030, all of it by 2035"><i style="width:27%"></i><i style="width:17%"></i><i style="width:56%"></i></span><small>27% · 44%</small></td><td class="kx-n">6,800</td><td class="kx-n">10,000</td><td class="kx-n kx-t">20,000+</td></tr><tr data-kpi="BIRD-043"><td><span class="kx-k" data-tip="Women in registered-firm employment|BIRD-043 · Operating systems · Stakeholder|Objective: S6 Create Quality Employment|Leverage points: LP4, LP3|Baseline: ~42% (2024, provisional)|Draft planning path: 48% (2028), 50% (2030), 50% (2031), 50%+ (2035)|Monitoring points: City of Marawi, Mamasapano, City of Lamitan" tabindex="0">Women in registered-firm employment</span><small class="kx-code">BIRD-043 · S6 · LP4 LP3</small></td><td class="kx-n">~42%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="75% of the change by 2028, 100% by 2030, all of it by 2035"><i style="width:75%"></i><i style="width:25%"></i><i style="width:0%"></i></span><small>75% · 100%</small></td><td class="kx-n">48%</td><td class="kx-n">50%</td><td class="kx-n kx-t">50%+</td></tr><tr data-kpi="BIRD-044"><td><span class="kx-k" data-tip="Combatant reintegration rate|BIRD-044 · Operating systems · Stakeholder|Objective: S6 Create Quality Employment|Leverage points: LP3, LP4|Baseline: ~62% (2024, provisional)|Draft planning path: 80% (2028), 95% (2030), 95% (2031), 95%+ (2035)|Monitoring points: City of Marawi, Mamasapano, City of Lamitan" tabindex="0">Combatant reintegration rate</span><small class="kx-code">BIRD-044 · S6 · LP3 LP4</small></td><td class="kx-n">~62%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="54% of the change by 2028, 100% by 2030, all of it by 2035"><i style="width:54%"></i><i style="width:46%"></i><i style="width:0%"></i></span><small>54% · 100%</small></td><td class="kx-n">80%</td><td class="kx-n">95%</td><td class="kx-n kx-t">95%+</td></tr><tr class="kx-g"><td colspan="6"><strong>S7:</strong> Ensure Provincial Equity <span class="kx-lps"><span class="clp-badge clp-lp2">LP2</span><span class="clp-badge clp-lp4">LP4</span></span><small>Initiatives: Affirmative infrastructure investment; provincial facilitation offices</small></td></tr><tr data-kpi="BIRD-010"><td><span class="kx-k" data-tip="Provincial growth disparity|BIRD-010 · Operating systems · Stakeholder|Objective: S7 Ensure Provincial Equity|Leverage points: LP2, LP4|Baseline: ~3.9 pp (2024, provisional)|Draft planning path: &lt;2.5 pp (2028), &lt;2 pp (2030), &lt;1.9 pp (2031), ≤1.5 pp (2035)|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">Provincial growth disparity</span><small class="kx-code">BIRD-010 · S7 · LP2 LP4</small></td><td class="kx-n">~3.9 pp<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="58% of the change by 2028, 79% by 2030, all of it by 2035"><i style="width:58%"></i><i style="width:21%"></i><i style="width:21%"></i></span><small>58% · 79%</small></td><td class="kx-n">&lt;2.5 pp</td><td class="kx-n">&lt;2 pp</td><td class="kx-n kx-t">≤1.5 pp</td></tr></tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Poverty incidence among families was 12.8% in full-year 2025 and 26.0% in 2023, both on PSA's five-province series (Philippine Statistics Authority [PSA], 2026). The jobs ambition matches the roadmap target of at least 20,000. pp = percentage points; BHIDP = Bangsamoro Halal Industry Development Plan; CARD = Center for Agriculture and Rural Development.<br>The poverty path (S4) is set from the 2025 baseline on a steady path of about 4.6% a year relative decline; PSA reads poverty every two years, so the 2028 and 2030 milestones are tested on the 2027 and 2029 surveys (<a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a>). S4 asks the roadmap to deepen the 2025 gains and keep families from falling back below the line.</p>
+<h3 id="ch5-c-2">C.2 Strategy Map Logic: Stakeholder Perspective</h3>
+<p>The stakeholder objectives form a <strong>value-delivery chain</strong> that runs from investor confidence to household welfare:</p>
+<ul>
 <li><strong>S1 + S2 → F1:</strong> satisfied investors who stay and expand sustain the flow of approvals and the capital base for growth.</li>
 <li><strong>S3 + S5 → S4:</strong> halal certification and access to finance let MSMEs grow, which spreads income more widely and reduces poverty.</li>
 <li><strong>S6 → S4:</strong> quality jobs raise household income directly through wages.</li>
 <li><strong>S7 → S4:</strong> provincial equity guards against the "Success to the Successful" archetype (Silva &amp; Unsi, 2026) by testing whether investment and its benefits reach every territory.</li>
-</ul><p>S7 matters more in BARMM than in most regions, because the provinces start from very different levels of readiness. The draft cites an inter-provincial growth gap of 3.9 percentage points in 2024. Treat it as an unverified diagnostic until its method, territorial coverage and data owner are confirmed, and judge which provinces lag only against a consistent territorial baseline. The proposed ambition is a gap below 1.5 percentage points by 2035. Options such as infrastructure allocation rules and support for provincial facilitation offices should pass a territorial equity analysis and be adopted only through the normal budget and governance processes.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 11</span></div></section>
+</ul>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 12</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="C. Stakeholder Perspective: Investor and Community Outcomes (continued)" id="p4-c2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<p>S7 matters more in BARMM than in most regions, because the provinces start from very different levels of readiness. The draft cites an inter-provincial growth gap of 3.9 percentage points in 2024. Treat it as an unverified diagnostic until its method, territorial coverage and data owner are confirmed, and judge which provinces lag only against a consistent territorial baseline. The proposed ambition is a gap below 1.5 percentage points by 2035. Options such as infrastructure allocation rules and support for provincial facilitation offices should pass a territorial equity analysis and be adopted only through the normal budget and governance processes.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 13</span></div>
+</section>
 <section class="sheet" data-group="Chapter 5" data-title="D. Internal Process Perspective: Critical Excellence Areas" id="p5">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
-<h2 id="ch5-d">D. Internal Process Perspective: Critical Excellence Areas</h2><div class="strategy-question">
+<h2 id="ch5-d">D. Internal Process Perspective: Critical Excellence Areas</h2>
+<div class="strategy-question">
 <strong>Strategic question:</strong> Which internal processes must the region excel at to satisfy stakeholders and reach its financial objectives?
-</div><p>The Internal Process Perspective names the operating and management processes through which BARMM delivers what it offers stakeholders. They cover investment facilitation, governance, infrastructure delivery and coordination across the ecosystem. With a <strong>proposed weight of 25%</strong>, this perspective tracks whether the machinery of execution is working.</p><div class="perspective-box internal">
+</div>
+<p>The Internal Process Perspective names the operating and management processes through which BARMM delivers what it offers stakeholders. They cover investment facilitation, governance, infrastructure delivery and coordination across the ecosystem. With a <strong>proposed weight of 25%</strong>, this perspective tracks whether the machinery of execution is working.</p>
+<div class="perspective-box internal">
 <div class="perspective-title">Internal Process Perspective Overview</div>
 <p style="font-size:9.5pt;"><strong>Weight:</strong> 25% of BSC Overall Score | <strong>Objectives:</strong> P1–P7 (7 strategic objectives) | <strong>Primary CLPs:</strong> LP1–LP5 (all five leverage points)</p>
-</div><h3 id="ch5-d-1">D.1 Strategic Objectives and Measures</h3><p>Table 4 sets out the seven internal process objectives.</p><table class="apa"><caption data-label="Table 4" data-title="KPI-Aligned Internal Process Perspective Objectives"><span class="apa-num">Table 4</span><span class="apa-title">KPI-Aligned Internal Process Perspective Objectives</span></caption>
+</div>
+<h3 id="ch5-d-1">D.1 Strategic Objectives and Measures</h3>
+<p>Table 4 sets out the seven internal process objectives in the same layout.</p>
+<table class="apa kx" id="tab-bsc-process">
+<caption data-label="Table 4" data-title="KPI-Aligned Internal Process Perspective Objectives"><span class="apa-num">Table 4</span><span class="apa-title">KPI-Aligned Internal Process Perspective Objectives</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>P1:</strong> Streamline Investment Facilitation</td>
-<td>Business registration time</td>
-<td>Multiple days</td>
-<td>2 days</td>
-<td>1 day (digital)</td>
-<td>Digital business name registration (BNR) system; Bangsamoro e-Governance Master Plan (BEGMP); one-stop-shop expansion</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>P2:</strong> Accelerate Permit Processing</td>
-<td>Permit processing time</td>
-<td>Not measured</td>
-<td>10 days</td>
-<td>7 days</td>
-<td>One-stop shops in all provinces; digital business permit and licensing system (BPLS)</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>P3:</strong> Strengthen Halal Certification</td>
-<td>BHB OIC/SMIIC accreditation</td>
-<td>Pending</td>
-<td>Provisional alignment</td>
-<td>Full accreditation + MRA</td>
-<td>BHB capacity building; international mutual recognition agreements (MRAs); quality-assurance laboratories</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-</tr>
-<tr>
-<td><strong>P4:</strong> Accelerate Infrastructure Delivery</td>
-<td>Infrastructure budget execution rate</td>
-<td>&lt;80%</td>
-<td>88%</td>
-<td>&gt;90%</td>
-<td>Coordination among MPW, BOI-MTIT and local government units (LGUs); right-of-way (ROW) resolution; PPP frameworks</td>
-<td><span class="clp-badge clp-lp2">LP2</span></td>
-</tr>
+<tr class="kx-g"><td colspan="6"><strong>P1:</strong> Streamline Investment Facilitation <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Digital business name registration (BNR) system; Bangsamoro e-Governance Master Plan (BEGMP); one-stop-shop expansion</small></td></tr>
+<tr><td><strong>Business registration time</strong></td><td class="kx-n kx-m">Multiple days</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n">2 days</td><td class="kx-n kx-t">1 day (digital)</td></tr>
+<tr data-kpi="BIRD-016"><td><span class="kx-k" data-tip="Digital procurement and licensing adoption|BIRD-016 · Enablers · Internal Process|Objective: P1 Streamline Investment Facilitation|Leverage points: LP3|Baseline: &lt;30% (2024, provisional)|Draft planning path: 70% (2028), 90% (2030), 92% (2031), 100% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Digital procurement and licensing adoption</span><small class="kx-code">BIRD-016 · P1 · LP3</small></td><td class="kx-n">&lt;30%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="57% of the change by 2028, 86% by 2030, all of it by 2035"><i style="width:57%"></i><i style="width:29%"></i><i style="width:14%"></i></span><small>57% · 86%</small></td><td class="kx-n">70%</td><td class="kx-n">90%</td><td class="kx-n kx-t">100%</td></tr>
+<tr data-kpi="BIRD-034"><td><span class="kx-k" data-tip="Digital customs clearance adoption|BIRD-034 · Connectors · Internal Process|Objective: P1 Streamline Investment Facilitation|Leverage points: LP2, LP3|Baseline: &lt;15% (2024, provisional)|Draft planning path: 40% (2028), 65% (2030), 69% (2031), 85% (2035)|Mapped sites: Polloc Freeport and Port, Port of Lamitan, Bongao" tabindex="0">Digital customs clearance adoption</span><small class="kx-code">BIRD-034 · P1 · LP2 LP3 · Polloc Freeport and Port</small></td><td class="kx-n">&lt;15%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="36% of the change by 2028, 71% by 2030, all of it by 2035"><i style="width:36%"></i><i style="width:35%"></i><i style="width:29%"></i></span><small>36% · 71%</small></td><td class="kx-n">40%</td><td class="kx-n">65%</td><td class="kx-n kx-t">85%</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>P2:</strong> Accelerate Permit Processing <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: One-stop shops in all provinces; digital business permit and licensing system (BPLS)</small></td></tr>
+<tr><td><strong>Permit processing time</strong></td><td class="kx-n kx-m">Not measured</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n">10 days</td><td class="kx-n kx-t">7 days</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>P3:</strong> Strengthen Halal Certification <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: BHB capacity building; international mutual recognition agreements (MRAs); quality-assurance laboratories</small></td></tr>
+<tr><td><span class="kx-k" data-tip="Halal international accreditation status|BIRD-057 · Transformers · Internal Process|Objective: P3 Strengthen Halal Certification|Leverage points: LP1|Baseline and target: to be established|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">BHB OIC/SMIIC accreditation</span><small class="kx-code">BIRD-057 · P3 · LP1 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n kx-m">Pending</td><td class="kx-p"><small>Staged milestones</small></td><td class="kx-n kx-m">–</td><td class="kx-n kx-m">Provisional alignment</td><td class="kx-n kx-t kx-m">Full accreditation + MRA</td></tr>
+<tr data-kpi="BIRD-015"><td><span class="kx-k" data-tip="Halal certification processing time|BIRD-015 · Transformers · Internal Process|Objective: P3 Strengthen Halal Certification|Leverage points: LP1, LP3|Baseline: ≤60 days (2024, provisional)|Draft planning path: ≤40 days (2028), ≤30 days (2030), ≤28.2 days (2031), ≤21 days (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Halal certification processing time</span><small class="kx-code">BIRD-015 · P3 · LP1 LP3 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">≤60 days<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="51% of the change by 2028, 77% by 2030, all of it by 2035"><i style="width:51%"></i><i style="width:26%"></i><i style="width:23%"></i></span><small>51% · 77%</small></td><td class="kx-n">≤40 days</td><td class="kx-n">≤30 days</td><td class="kx-n kx-t">≤21 days</td></tr>
+
+
+
+
+
+
+
+
+
 </tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 12</span></div>
-</section><section class="sheet" data-group="Chapter 5" data-title="D. Internal Process Perspective: Critical Excellence Areas (continued)" id="p5-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 4" data-title="KPI-Aligned Internal Process Perspective Objectives"><span class="apa-num">Table 4</span><span class="apa-title">KPI-Aligned Internal Process Perspective Objectives (continued)</span></caption>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 14</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="D. Internal Process Perspective: Critical Excellence Areas (continued)" id="p5-c1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<table class="apa kx">
+<caption data-title="KPI-Aligned Internal Process Perspective Objectives" data-cont="Table 4"><span class="apa-num">Table 4</span><span class="apa-title">KPI-Aligned Internal Process Perspective Objectives (continued)</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
-<tbody>
-<tr>
-<td><strong>P5:</strong> Synchronise BMOA Programmes</td>
-<td>Inter-agency coordination score</td>
-<td>~5.5/10</td>
-<td>7.5/10</td>
-<td>8/10</td>
-<td>Institutionalising Bangsamoro Corp; joint monitoring and evaluation; memoranda of agreement (MOAs)</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>P6:</strong> Activate Green-Economy Programmes</td>
-<td>JMC No. 2026–01 implementation rate</td>
-<td>0%</td>
-<td>60%</td>
-<td>100%</td>
-<td>MENRE–MILG coordination; LGU capacity building; measurement, reporting and verification (MRV) systems</td>
-<td><span class="clp-badge clp-lp5">LP5</span></td>
-</tr>
-<tr>
-<td><strong>P7:</strong> Ensure Climate Resilience</td>
-<td>Climate-risk screening coverage</td>
-<td>0%</td>
-<td>85%</td>
-<td>100%</td>
-<td>Climate-resilient design standards; early warning systems</td>
-<td><span class="clp-badge clp-lp2">LP2</span> <span class="clp-badge clp-lp5">LP5</span></td>
-</tr>
-</tbody>
-</table><p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. "Not measured" and "0%" mark indicators with no recorded baseline; record them as "to be established" until a first measurement is taken. MPW = Ministry of Public Works; MENRE = Ministry of Environment, Natural Resources and Energy; MILG = Ministry of the Interior and Local Government; OIC/SMIIC = Organisation of Islamic Cooperation / Standards and Metrology Institute for Islamic Countries.</p><h3 id="ch5-d-2">D.2 Strategy Map Logic: Internal Process Perspective</h3><p>The process objectives form an <strong>operational-excellence chain</strong> that turns capabilities into results stakeholders can see:</p><ul>
+<tbody><tr class="kx-g"><td colspan="6"><strong>P4:</strong> Accelerate Infrastructure Delivery <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Coordination among MPW, BOI-MTIT and local government units (LGUs); right-of-way (ROW) resolution; PPP frameworks</small></td></tr><tr data-kpi="BIRD-011"><td><span class="kx-k" data-tip="Budget execution rate|BIRD-011 · Operating systems · Internal Process|Objective: P4 Accelerate Infrastructure Delivery|Leverage points: LP3|Baseline: &lt;80% (2024, provisional)|Draft planning path: 85% (2028), 88% (2030), 88.4% (2031), 90%+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Budget execution rate</span><small class="kx-code">BIRD-011 · P4 · LP3</small></td><td class="kx-n">&lt;80%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="50% of the change by 2028, 80% by 2030, all of it by 2035"><i style="width:50%"></i><i style="width:30%"></i><i style="width:20%"></i></span><small>50% · 80%</small></td><td class="kx-n">85%</td><td class="kx-n">88%</td><td class="kx-n kx-t">90%+</td></tr><tr class="kx-g"><td colspan="6"><strong>P5:</strong> Synchronise BMOA Programmes <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Institutionalising Bangsamoro Corp; joint monitoring and evaluation; memoranda of agreement (MOAs)</small></td></tr><tr data-kpi="BIRD-012"><td><span class="kx-k" data-tip="Inter-agency coordination score|BIRD-012 · Operating systems · Internal Process|Objective: P5 Synchronise BMOA Programs|Leverage points: LP3|Baseline: ~5.5/10 (2024, provisional)|Draft planning path: 6.5/10 (2028), 7.5/10 (2030), 7.6/10 (2031), 8/10 (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Inter-agency coordination score</span><small class="kx-code">BIRD-012 · P5 · LP3</small></td><td class="kx-n">~5.5/10<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="40% of the change by 2028, 80% by 2030, all of it by 2035"><i style="width:40%"></i><i style="width:40%"></i><i style="width:20%"></i></span><small>40% · 80%</small></td><td class="kx-n">6.5/10</td><td class="kx-n">7.5/10</td><td class="kx-n kx-t">8/10</td></tr><tr data-kpi="BIRD-017"><td><span class="kx-k" data-tip="Public financial disclosure compliance|BIRD-017 · Operating systems · Internal Process|Objective: P5 Synchronise BMOA Programs|Leverage points: LP3|Baseline: ~65% (2024, provisional)|Draft planning path: 80% (2028), 95% (2030), 96% (2031), 100% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Public financial disclosure compliance</span><small class="kx-code">BIRD-017 · P5 · LP3</small></td><td class="kx-n">~65%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="43% of the change by 2028, 86% by 2030, all of it by 2035"><i style="width:43%"></i><i style="width:43%"></i><i style="width:14%"></i></span><small>43% · 86%</small></td><td class="kx-n">80%</td><td class="kx-n">95%</td><td class="kx-n kx-t">100%</td></tr><tr class="kx-g"><td colspan="6"><strong>P6:</strong> Activate Green-Economy Programmes <span class="kx-lps"><span class="clp-badge clp-lp5">LP5</span><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: MENRE–MILG coordination; LGU capacity building; measurement, reporting and verification (MRV) systems</small></td></tr><tr data-kpi="BIRD-013"><td><span class="kx-k" data-tip="JMC No. 2026–01 implementation|BIRD-013 · Foundations · Internal Process|Objective: P6 Activate Green Economy Programs|Leverage points: LP5, LP3|Baseline: 0% (2025)|Draft planning path: 36% (2028), 60% (2030), 68% (2031), 100% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">JMC No. 2026–01 implementation</span><small class="kx-code">BIRD-013 · P6 · LP5 LP3</small></td><td class="kx-n">0%<small>2025</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="36% of the change by 2028, 60% by 2030, all of it by 2035"><i style="width:36%"></i><i style="width:24%"></i><i style="width:40%"></i></span><small>36% · 60%</small></td><td class="kx-n">36%</td><td class="kx-n">60%</td><td class="kx-n kx-t">100%</td></tr><tr class="kx-g"><td colspan="6"><strong>P7:</strong> Ensure Climate Resilience <span class="kx-lps"><span class="clp-badge clp-lp5">LP5</span><span class="clp-badge clp-lp2">LP2</span></span><small>Initiatives: Climate-resilient design standards; early warning systems</small></td></tr><tr data-kpi="BIRD-014"><td><span class="kx-k" data-tip="Climate-risk screening of major projects|BIRD-014 · Operating systems · Internal Process|Objective: P7 Ensure Climate Resilience|Leverage points: LP5, LP2|Baseline: 0% (2024)|Draft planning path: 60% (2028), 85% (2030), 88% (2031), 100% (2035)|Mapped sites: Liguasan Marsh, Ligawasan, South Upi" tabindex="0">Climate-risk screening of major projects</span><small class="kx-code">BIRD-014 · P7 · LP5 LP2 · Liguasan Marsh</small></td><td class="kx-n">0%<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="60% of the change by 2028, 85% by 2030, all of it by 2035"><i style="width:60%"></i><i style="width:25%"></i><i style="width:15%"></i></span><small>60% · 85%</small></td><td class="kx-n">60%</td><td class="kx-n">85%</td><td class="kx-n kx-t">100%</td></tr></tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. "Not measured" marks indicators with no recorded baseline; record them as "to be established" until a first measurement is taken. MPW = Ministry of Public Works; MENRE = Ministry of Environment, Natural Resources and Energy; MILG = Ministry of the Interior and Local Government; OIC/SMIIC = Organisation of Islamic Cooperation / Standards and Metrology Institute for Islamic Countries.</p>
+<h3 id="ch5-d-2">D.2 Strategy Map Logic: Internal Process Perspective</h3>
+<p>The process objectives form an <strong>operational-excellence chain</strong> that turns capabilities into results stakeholders can see:</p>
+<ul>
 <li><strong>P1 + P2 → S1:</strong> faster registration and permits shorten the time to start operating, which investors notice first.</li>
 <li><strong>P3 → S3 + F3:</strong> credible halal certification opens markets that require OIC/SMIIC-compliant products, for MSMEs and exporters alike.</li>
 <li><strong>P4 → F2:</strong> infrastructure delivery lifts the ceiling on growth set by the balancing loop (B1) identified in the Chapter 2 systems mapping.</li>
 <li><strong>P5 → P4:</strong> synchronised BMOA programmes reduce fragmentation and make infrastructure delivery easier to coordinate.</li>
-<li><strong>P6 → F4:</strong> active green-economy programmes earn revenue from carbon credits and payments for ecosystem services.</li>
-<li><strong>P7 → F2 (protection):</strong> climate-risk screening protects GRDP from climate shocks and avoids the "Fixes that Fail" pattern, in which unprotected infrastructure is lost to extreme weather.</li>
-</ul><p>Several of these objectives act on deep leverage points in Meadows' (1999) hierarchy, as Figure 4 shows.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 13</span></div></section><section class="sheet" data-group="Chapter 5" data-title="D. Internal Process Perspective: Critical Excellence Areas (continued)" id="p5-c2"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><figure class="apa-figure" id="fig-5-4">
+
+
+</ul>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 15</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="D. Internal Process Perspective: Critical Excellence Areas (continued)" id="p5-c2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<ul><li><strong>P6 → F4:</strong> active green-economy programmes earn revenue from carbon credits and payments for ecosystem services.</li><li><strong>P7 → F2 (protection):</strong> climate-risk screening protects GRDP from climate shocks and avoids the "Fixes that Fail" pattern, in which unprotected infrastructure is lost to extreme weather.</li></ul>
+<p>Several of these objectives act on deep leverage points in Meadows' (1999) hierarchy, as Figure 4 shows.</p>
+<figure class="apa-figure" id="fig-5-4">
 <figcaption data-label="Figure 4" data-title="Meadows' Hierarchy of Leverage Points"><span class="apa-num">Figure 4</span><span class="apa-title">Meadows' Hierarchy of Leverage Points</span></figcaption>
-<img alt="Meadows' hierarchy of 12 places to intervene in a system, ranked from shallow parameters such as numbers and subsidies to deep levers such as rules, self-organisation, goals and paradigms." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/public/24.%20Meadows%20Hierarchy%20of%20Leverage%20Points.png"/>
+<img alt="Meadows' hierarchy of 12 places to intervene in a system, ranked from shallow parameters such as numbers and subsidies to deep levers such as rules, self-organisation, goals and paradigms." loading="eager" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/public/24.%20Meadows%20Hierarchy%20of%20Leverage%20Points.png" class="kx-fit">
 <p class="apa-note"><em>Note.</em> The internal process objectives work mainly at places 5 to 3 of the hierarchy: the rules of the system (P1 redesigns registration rules), its power to self-organise (P5 builds standing inter-agency coordination) and its goals (P6 writes green-economy revenue into regional goals). Hierarchy from Meadows (1999); application from the BIRD systems mapping in Chapter 2.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 14</span></div></section>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 16</span></div>
+</section>
 <section class="sheet" data-group="Chapter 5" data-title="E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities" id="p6">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
-<h2 id="ch5-e">E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities</h2><div class="strategy-question">
+<h2 id="ch5-e">E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities</h2>
+<div class="strategy-question">
 <strong>Strategic question:</strong> How will the region sustain its ability to change, improve and achieve its vision?
-</div><p>The Learning &amp; Growth Perspective covers the intangible assets on which every internal process depends: <strong>human capital</strong> (skills and knowledge), <strong>information capital</strong> (systems and databases) and <strong>organisation capital</strong> (culture, leadership and alignment). With a <strong>proposed weight of 20%</strong>, it is the foundation of the chain. Its returns arrive slowly, which is why it is easy to underfund and expensive to neglect.</p><div class="perspective-box learning">
+</div>
+<p>The Learning &amp; Growth Perspective covers the intangible assets on which every internal process depends: <strong>human capital</strong> (skills and knowledge), <strong>information capital</strong> (systems and databases) and <strong>organisation capital</strong> (culture, leadership and alignment). With a <strong>proposed weight of 20%</strong>, it is the foundation of the chain. Its returns arrive slowly, which is why it is easy to underfund and expensive to neglect.</p>
+<div class="perspective-box learning">
 <div class="perspective-title">Learning &amp; Growth Perspective Overview</div>
 <p style="font-size:9.5pt;"><strong>Weight:</strong> 20% of BSC Overall Score | <strong>Objectives:</strong> L1–L7 (7 strategic objectives) | <strong>Primary CLPs:</strong> LP1 (halal), LP3 (governance), LP4 (Islamic finance), LP5 (green economy)</p>
-</div><h3 id="ch5-e-1">E.1 Strategic Objectives and Measures</h3><p>Table 5 sets out the seven learning and growth objectives.</p><table class="apa"><caption data-label="Table 5" data-title="KPI-Aligned Learning &amp; Growth Perspective Objectives"><span class="apa-num">Table 5</span><span class="apa-title">KPI-Aligned Learning &amp; Growth Perspective Objectives</span></caption>
+</div>
+<h3 id="ch5-e-1">E.1 Strategic Objectives and Measures</h3>
+<p>Table 5 sets out the seven learning and growth objectives in the same layout.</p>
+<table class="apa kx" id="tab-bsc-learning">
+<caption data-label="Table 5" data-title="KPI-Aligned Learning &amp; Growth Perspective Objectives"><span class="apa-num">Table 5</span><span class="apa-title">KPI-Aligned Learning &amp; Growth Perspective Objectives</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>L1:</strong> Build Halal Expertise</td>
-<td>Halal certification officers trained</td>
-<td>&lt;50</td>
-<td>70</td>
-<td>100+</td>
-<td>Halal Training Academy; BHB–SMIIC partnership; international secondments</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-</tr>
-<tr>
-<td><strong>L2:</strong> Develop Islamic Finance Professionals</td>
-<td>Islamic finance professionals in BARMM</td>
-<td>&lt;20</td>
-<td>35</td>
-<td>50+</td>
-<td>Scholarships aligned with Bangko Sentral ng Pilipinas (BSP) rules; professional certification; Islamic Development Bank (IsDB) training</td>
-<td><span class="clp-badge clp-lp4">LP4</span></td>
-</tr>
-<tr>
-<td><strong>L3:</strong> Strengthen IPA Capacity</td>
-<td>IPA staff with certification/training</td>
-<td>&lt;50%</td>
-<td>70%</td>
-<td>80%</td>
-<td>Capacity-building programmes; BOI-MTIT capacity-development plan; performance incentives</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>L4:</strong> Foster Digital Innovation</td>
-<td>Digital services launched (BEGMP)</td>
-<td>&lt;5</td>
-<td>15</td>
-<td>20+</td>
-<td>BEGMP implementation; partnership with the Department of Information and Communications Technology (DICT); innovation labs</td>
-<td><span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-<tr>
-<td><strong>L5:</strong> Improve Functional Literacy</td>
-<td>BARMM functional literacy rate (ages 10–64)</td>
-<td>64.7% (2024)</td>
-<td>72%</td>
-<td>75%+</td>
-<td>TESDA programmes; alternative learning system; adult literacy campaigns</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-</tr>
+<tr class="kx-g"><td colspan="6"><strong>L1:</strong> Build Halal Expertise <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: Halal Training Academy; BHB–SMIIC partnership; international secondments</small></td></tr>
+<tr data-kpi="BIRD-019"><td><span class="kx-k" data-tip="Halal certification officers trained|BIRD-019 · Transformers · Learning &amp; Growth|Objective: L1 Build Halal Expertise|Leverage points: LP1|Baseline: &lt;50 (2024, provisional)|Draft planning path: 63 (2028), 70 (2030), 76 (2031), 100+ (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Halal certification officers trained</span><small class="kx-code">BIRD-019 · L1 · LP1 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">&lt;50<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="27% of the change by 2028, 40% by 2030, all of it by 2035"><i style="width:27%"></i><i style="width:13%"></i><i style="width:60%"></i></span><small>27% · 40%</small></td><td class="kx-n">63</td><td class="kx-n">70</td><td class="kx-n kx-t">100+</td></tr>
+<tr data-kpi="BIRD-035"><td><span class="kx-k" data-tip="Certified halal hospitality facilities|BIRD-035 · Connectors · Learning &amp; Growth|Objective: L1 Build Halal Expertise|Leverage points: LP1|Baseline: ~20 (2024, provisional)|Draft planning path: 50 (2028), 100 (2030), 120 (2031), 200+ (2035)|Mapped sites: Bongao, Sitangkai, Port of Lamitan" tabindex="0">Certified halal hospitality facilities</span><small class="kx-code">BIRD-035 · L1 · LP1 · Bongao</small></td><td class="kx-n">~20<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="17% of the change by 2028, 44% by 2030, all of it by 2035"><i style="width:17%"></i><i style="width:27%"></i><i style="width:56%"></i></span><small>17% · 44%</small></td><td class="kx-n">50</td><td class="kx-n">100</td><td class="kx-n kx-t">200+</td></tr>
+<tr class="kx-g"><td colspan="6"><strong>L2:</strong> Develop Islamic Finance Professionals <span class="kx-lps"><span class="clp-badge clp-lp4">LP4</span></span><small>Initiatives: Scholarships aligned with Bangko Sentral ng Pilipinas (BSP) rules; professional certification; Islamic Development Bank (IsDB) training</small></td></tr>
+<tr data-kpi="BIRD-020"><td><span class="kx-k" data-tip="Islamic finance professionals|BIRD-020 · Financiers · Learning &amp; Growth|Objective: L2 Develop Islamic Finance Professionals|Leverage points: LP4|Baseline: &lt;20 (2024, provisional)|Draft planning path: 30 (2028), 35 (2030), 38 (2031), 50+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Islamic finance professionals</span><small class="kx-code">BIRD-020 · L2 · LP4</small></td><td class="kx-n">&lt;20<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 50% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:17%"></i><i style="width:50%"></i></span><small>33% · 50%</small></td><td class="kx-n">30</td><td class="kx-n">35</td><td class="kx-n kx-t">50+</td></tr>
+<tr data-kpi="BIRD-036"><td><span class="kx-k" data-tip="Islamic banking branches and outlets|BIRD-036 · Financiers · Learning &amp; Growth|Objective: L2 Develop Islamic Finance Professionals|Leverage points: LP4|Baseline: ~15 (2024, provisional)|Draft planning path: 40 (2028), 70 (2030), 76 (2031), 100+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Islamic banking branches and outlets</span><small class="kx-code">BIRD-036 · L2 · LP4</small></td><td class="kx-n">~15<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="29% of the change by 2028, 65% by 2030, all of it by 2035"><i style="width:29%"></i><i style="width:36%"></i><i style="width:35%"></i></span><small>29% · 65%</small></td><td class="kx-n">40</td><td class="kx-n">70</td><td class="kx-n kx-t">100+</td></tr>
+<tr data-kpi="BIRD-037"><td><span class="kx-k" data-tip="MSME accounts with Shariah-compliant products|BIRD-037 · Financiers · Learning &amp; Growth|Objective: L2 Develop Islamic Finance Professionals|Leverage points: LP4|Baseline: &lt;5,000 (2024, provisional)|Draft planning path: 20,000 (2028), 35,000 (2030), 38,000 (2031), 50,000+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">MSME accounts with Shariah-compliant products</span><small class="kx-code">BIRD-037 · L2 · LP4</small></td><td class="kx-n">&lt;5,000<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:34%"></i><i style="width:33%"></i></span><small>33% · 67%</small></td><td class="kx-n">20,000</td><td class="kx-n">35,000</td><td class="kx-n kx-t">50,000+</td></tr>
+<tr data-kpi="BIRD-038"><td><span class="kx-k" data-tip="Waqf-managed community enterprises|BIRD-038 · Financiers · Learning &amp; Growth|Objective: L2 Develop Islamic Finance Professionals|Leverage points: LP4|Baseline: ~12 (2024, provisional)|Draft planning path: 25 (2028), 40 (2030), 44 (2031), 60+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Waqf-managed community enterprises</span><small class="kx-code">BIRD-038 · L2 · LP4</small></td><td class="kx-n">~12<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="27% of the change by 2028, 58% by 2030, all of it by 2035"><i style="width:27%"></i><i style="width:31%"></i><i style="width:42%"></i></span><small>27% · 58%</small></td><td class="kx-n">25</td><td class="kx-n">40</td><td class="kx-n kx-t">60+</td></tr>
+<tr data-kpi="BIRD-039"><td><span class="kx-k" data-tip="Climate-takaful products deployed|BIRD-039 · Financiers · Learning &amp; Growth|Objective: L2 Develop Islamic Finance Professionals|Leverage points: LP5, LP4|Baseline: 0 (2024)|Draft planning path: 2 (2028), 5 (2030), 6 (2031), 10+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Climate-takaful products deployed</span><small class="kx-code">BIRD-039 · L2 · LP5 LP4</small></td><td class="kx-n">0<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="20% of the change by 2028, 50% by 2030, all of it by 2035"><i style="width:20%"></i><i style="width:30%"></i><i style="width:50%"></i></span><small>20% · 50%</small></td><td class="kx-n">2</td><td class="kx-n">5</td><td class="kx-n kx-t">10+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 15</span></div>
-</section><section class="sheet" data-group="Chapter 5" data-title="E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities (continued)" id="p6-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 5" data-title="KPI-Aligned Learning &amp; Growth Perspective Objectives"><span class="apa-num">Table 5</span><span class="apa-title">KPI-Aligned Learning &amp; Growth Perspective Objectives (continued)</span></caption>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 17</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities (continued)" id="p6-c1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<table class="apa kx">
+<caption data-title="KPI-Aligned Learning &amp; Growth Perspective Objectives" data-cont="Table 5"><span class="apa-num">Table 5</span><span class="apa-title">KPI-Aligned Learning &amp; Growth Perspective Objectives (continued)</span></caption>
+<colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:10%"><col style="width:11.5%"><col style="width:12.5%"></colgroup>
 <thead>
-<tr>
-<th style="width:20%">Objective</th>
-<th style="width:16%">Measure (KPI)</th>
-<th style="width:10%">Draft baseline* </th>
-<th style="width:8%">2030 ambition*</th>
-<th style="width:8%">2035 ambition*</th>
-<th style="width:24%">Strategic Initiative</th>
-<th style="width:14%">CLPs</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th></tr>
 </thead>
-<tbody>
-<tr>
-<td><strong>L6:</strong> Develop Green Economy Expertise</td>
-<td>LGU staff trained on carbon/PES</td>
-<td>0</td>
-<td>120</td>
-<td>200+</td>
-<td>MENRE–MILG training programme; JMC implementation; carbon accounting</td>
-<td><span class="clp-badge clp-lp5">LP5</span></td>
-</tr>
-<tr>
-<td><strong>L7:</strong> Align TESDA Training With Industry</td>
-<td>Training regulations developed</td>
-<td>0 (priority sectors)</td>
-<td>5 TRs</td>
-<td>15 TRs</td>
-<td>TESDA–industry councils; skills forecasting; curriculum development</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp3">LP3</span></td>
-</tr>
-</tbody>
-</table><p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Functional literacy of 64.7% (2024) is from the 2024 Functional Literacy, Education and Mass Media Survey; BARMM's basic literacy of 81.0% is the lowest of any region (PSA, 2025). IPA = investment promotion agency; TR = TESDA training regulation.</p><h3 id="ch5-e-2">E.2 Strategy Map Logic: Learning &amp; Growth Perspective</h3><p>The learning and growth objectives form a <strong>capability-development chain</strong> that builds the human, information and organisation capital the processes need:</p><ul>
+<tbody><tr class="kx-g"><td colspan="6"><strong>L3:</strong> Strengthen IPA Capacity <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: Capacity-building programmes; BOI-MTIT capacity-development plan; performance incentives</small></td></tr><tr data-kpi="BIRD-021"><td><span class="kx-k" data-tip="IPA staff certified or trained|BIRD-021 · Financiers · Learning &amp; Growth|Objective: L3 Strengthen IPA Capacity|Leverage points: LP3|Baseline: &lt;50% (2024, provisional)|Draft planning path: 63.3% (2028), 70% (2030), 72% (2031), 80% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">IPA staff certified or trained</span><small class="kx-code">BIRD-021 · L3 · LP3</small></td><td class="kx-n">&lt;50%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="44% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:44%"></i><i style="width:23%"></i><i style="width:33%"></i></span><small>44% · 67%</small></td><td class="kx-n">63.3%</td><td class="kx-n">70%</td><td class="kx-n kx-t">80%</td></tr><tr data-kpi="BIRD-028"><td><span class="kx-k" data-tip="Functional Negosyo Centers|BIRD-028 · Enablers · Learning &amp; Growth|Objective: L3 Strengthen IPA Capacity|Leverage points: LP1, LP3|Baseline: ~60 (2024, provisional)|Draft planning path: 80 (2028), 90 (2030), 92 (2031), 100+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Functional Negosyo Centers</span><small class="kx-code">BIRD-028 · L3 · LP1 LP3</small></td><td class="kx-n">~60<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="50% of the change by 2028, 75% by 2030, all of it by 2035"><i style="width:50%"></i><i style="width:25%"></i><i style="width:25%"></i></span><small>50% · 75%</small></td><td class="kx-n">80</td><td class="kx-n">90</td><td class="kx-n kx-t">100+</td></tr><tr data-kpi="BIRD-033"><td><span class="kx-k" data-tip="Industrial locators operational|BIRD-033 · Transformers · Learning &amp; Growth|Objective: L3 Strengthen IPA Capacity|Leverage points: LP1, LP2|Baseline: ~40 (2024, provisional)|Draft planning path: 60 (2028), 80 (2030), 84 (2031), 100+ (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Industrial locators operational</span><small class="kx-code">BIRD-033 · L3 · LP1 LP2 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">~40<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:34%"></i><i style="width:33%"></i></span><small>33% · 67%</small></td><td class="kx-n">60</td><td class="kx-n">80</td><td class="kx-n kx-t">100+</td></tr><tr class="kx-g"><td colspan="6"><strong>L4:</strong> Foster Digital Innovation <span class="kx-lps"><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: BEGMP implementation; partnership with the Department of Information and Communications Technology (DICT); innovation labs</small></td></tr><tr data-kpi="BIRD-022"><td><span class="kx-k" data-tip="BEGMP digital services launched|BIRD-022 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP3|Baseline: &lt;5 (2024, provisional)|Draft planning path: 12 (2028), 15 (2030), 16 (2031), 20+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">BEGMP digital services launched</span><small class="kx-code">BIRD-022 · L4 · LP3</small></td><td class="kx-n">&lt;5<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="44% of the change by 2028, 67% by 2030, all of it by 2035"><i style="width:44%"></i><i style="width:23%"></i><i style="width:33%"></i></span><small>44% · 67%</small></td><td class="kx-n">12</td><td class="kx-n">15</td><td class="kx-n kx-t">20+</td></tr><tr data-kpi="BIRD-025"><td><span class="kx-k" data-tip="Broadband connectivity|BIRD-025 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP2|Baseline: &lt;30% (2024, provisional)|Draft planning path: 58% (2028), 70% (2030), 73% (2031), 85% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Broadband connectivity</span><small class="kx-code">BIRD-025 · L4 · LP2</small></td><td class="kx-n">&lt;30%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="51% of the change by 2028, 73% by 2030, all of it by 2035"><i style="width:51%"></i><i style="width:22%"></i><i style="width:27%"></i></span><small>51% · 73%</small></td><td class="kx-n">58%</td><td class="kx-n">70%</td><td class="kx-n kx-t">85%</td></tr><tr data-kpi="BIRD-026"><td><span class="kx-k" data-tip="Household electrification (EC areas)|BIRD-026 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP2|Baseline: 39.5% (2023)|Draft planning path: 60.6% (2028), 68.9% (2030), 73.2% (2031), 90% (2035)|Mapped sites: Agus I Hydroelectric Plant, City of Lamitan, Bongao" tabindex="0">Household electrification (EC areas)</span><small class="kx-code">BIRD-026 · L4 · LP2 · Agus I Hydroelectric Plant</small></td><td class="kx-n">39.5%<small>2023</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="42% of the change by 2028, 58% by 2030, all of it by 2035"><i style="width:42%"></i><i style="width:16%"></i><i style="width:42%"></i></span><small>42% · 58%</small></td><td class="kx-n">60.6%</td><td class="kx-n">68.9%</td><td class="kx-n kx-t">90%<small>100% by 2040</small></td></tr><tr data-kpi="BIRD-027"><td><span class="kx-k" data-tip="Government offices with broadband|BIRD-027 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP2, LP3|Baseline: &lt;40% (2024, provisional)|Draft planning path: 70% (2028), 90% (2030), 92% (2031), 100% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Government offices with broadband</span><small class="kx-code">BIRD-027 · L4 · LP2 LP3</small></td><td class="kx-n">&lt;40%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="50% of the change by 2028, 83% by 2030, all of it by 2035"><i style="width:50%"></i><i style="width:33%"></i><i style="width:17%"></i></span><small>50% · 83%</small></td><td class="kx-n">70%</td><td class="kx-n">90%</td><td class="kx-n kx-t">100%</td></tr><tr data-kpi="BIRD-031"><td><span class="kx-k" data-tip="Digitally enabled MSMEs|BIRD-031 · Transformers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP1, LP2|Baseline: &lt;1,000 (2024, provisional)|Draft planning path: 2,500 (2028), 3,500 (2030), 3,800 (2031), 5,000+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Digitally enabled MSMEs</span><small class="kx-code">BIRD-031 · L4 · LP1 LP2</small></td><td class="kx-n">&lt;1,000<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="38% of the change by 2028, 62% by 2030, all of it by 2035"><i style="width:38%"></i><i style="width:24%"></i><i style="width:38%"></i></span><small>38% · 62%</small></td><td class="kx-n">2,500</td><td class="kx-n">3,500</td><td class="kx-n kx-t">5,000+</td></tr><tr class="kx-g"><td colspan="6"><strong>L5:</strong> Improve Functional Literacy <span class="kx-lps"><span class="clp-badge clp-lp2">LP2</span><span class="clp-badge clp-lp1">LP1</span></span><small>Initiatives: TESDA programmes; alternative learning system; adult literacy campaigns</small></td></tr><tr data-kpi="BIRD-018"><td><span class="kx-k" data-tip="Functional literacy rate (ages 10–64)|BIRD-018 · Enablers · Learning &amp; Growth|Objective: L5 Improve Functional Literacy|Leverage points: LP2, LP1|Baseline: 64.7% (2024)|Draft planning path: 68% (2028), 72% (2030), 72.6% (2031), 75%+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Functional literacy rate (ages 10–64)</span><small class="kx-code">BIRD-018 · L5 · LP2 LP1</small></td><td class="kx-n">64.7%<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="32% of the change by 2028, 71% by 2030, all of it by 2035"><i style="width:32%"></i><i style="width:39%"></i><i style="width:29%"></i></span><small>32% · 71%</small></td><td class="kx-n">68%</td><td class="kx-n">72%</td><td class="kx-n kx-t">75%+</td></tr><tr class="kx-g"><td colspan="6"><strong>L6:</strong> Develop Green Economy Expertise <span class="kx-lps"><span class="clp-badge clp-lp5">LP5</span></span><small>Initiatives: MENRE–MILG training programme; JMC implementation; carbon accounting</small></td></tr><tr data-kpi="BIRD-023"><td><span class="kx-k" data-tip="LGU staff trained on carbon/PES|BIRD-023 · Foundations · Learning &amp; Growth|Objective: L6 Develop Green Economy Expertise|Leverage points: LP5|Baseline: 0 (2024)|Draft planning path: 80 (2028), 120 (2030), 136 (2031), 200+ (2035)|Mapped sites: Liguasan Marsh, Ligawasan, South Upi" tabindex="0">LGU staff trained on carbon/PES</span><small class="kx-code">BIRD-023 · L6 · LP5 · Liguasan Marsh</small></td><td class="kx-n">0<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="40% of the change by 2028, 60% by 2030, all of it by 2035"><i style="width:40%"></i><i style="width:20%"></i><i style="width:40%"></i></span><small>40% · 60%</small></td><td class="kx-n">80</td><td class="kx-n">120</td><td class="kx-n kx-t">200+</td></tr><tr class="kx-g"><td colspan="6"><strong>L7:</strong> Align TESDA Training With Industry <span class="kx-lps"><span class="clp-badge clp-lp1">LP1</span><span class="clp-badge clp-lp3">LP3</span></span><small>Initiatives: TESDA–industry councils; skills forecasting; curriculum development</small></td></tr><tr data-kpi="BIRD-024"><td><span class="kx-k" data-tip="TESDA training regulations for priority sectors|BIRD-024 · Enablers · Learning &amp; Growth|Objective: L7 Align TESDA with Industry|Leverage points: LP1, LP3|Baseline: 0 (2024)|Draft planning path: 3 (2028), 5 (2030), 7 (2031), 15 (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">TESDA training regulations for priority sectors</span><small class="kx-code">BIRD-024 · L7 · LP1 LP3</small></td><td class="kx-n">0<small>2024</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="22% of the change by 2028, 33% by 2030, all of it by 2035"><i style="width:22%"></i><i style="width:11%"></i><i style="width:67%"></i></span><small>22% · 33%</small></td><td class="kx-n">3</td><td class="kx-n">5</td><td class="kx-n kx-t">15</td></tr><tr data-kpi="BIRD-029"><td><span class="kx-k" data-tip="Annual tourist arrivals|BIRD-029 · Connectors · Learning &amp; Growth|Objective: L7 Align TESDA with Industry|Leverage points: LP1, LP2|Baseline: &lt;0.5M (2024, provisional)|Draft planning path: 1M (2028), 2M (2030), 2.2M (2031), 3M (2035)|Mapped sites: Bongao, Sitangkai, Port of Lamitan" tabindex="0">Annual tourist arrivals</span><small class="kx-code">BIRD-029 · L7 · LP1 LP2 · Bongao</small></td><td class="kx-n">&lt;0.5M<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="20% of the change by 2028, 60% by 2030, all of it by 2035"><i style="width:20%"></i><i style="width:40%"></i><i style="width:40%"></i></span><small>20% · 60%</small></td><td class="kx-n">1M</td><td class="kx-n">2M</td><td class="kx-n kx-t">3M</td></tr><tr data-kpi="BIRD-040"><td><span class="kx-k" data-tip="Farmer and fisher cooperatives strengthened|BIRD-040 · Foundations · Learning &amp; Growth|Objective: L7 Align TESDA with Industry|Leverage points: LP1, LP4|Baseline: ~300 (2024, provisional)|Draft planning path: 400 (2028), 450 (2030), 460 (2031), 500+ (2035)|Mapped sites: Buluan, Datu Paglas, Wao" tabindex="0">Farmer and fisher cooperatives strengthened</span><small class="kx-code">BIRD-040 · L7 · LP1 LP4 · Buluan</small></td><td class="kx-n">~300<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="50% of the change by 2028, 75% by 2030, all of it by 2035"><i style="width:50%"></i><i style="width:25%"></i><i style="width:25%"></i></span><small>50% · 75%</small></td><td class="kx-n">400</td><td class="kx-n">450</td><td class="kx-n kx-t">500+</td></tr></tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Functional literacy of 64.7% (2024) is from the 2024 Functional Literacy, Education and Mass Media Survey; BARMM's basic literacy of 81.0% is the lowest of any region (PSA, 2025). IPA = investment promotion agency; TR = TESDA training regulation.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 18</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="E. Learning &amp; Growth Perspective: Intangible Assets and Capabilities (continued)" id="p6-c2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<h3 id="ch5-e-2">E.2 Strategy Map Logic: Learning &amp; Growth Perspective</h3>
+<p>The learning and growth objectives form a <strong>capability-development chain</strong> that builds the human, information and organisation capital the processes need:</p>
+<ul>
 <li><strong>L1 + L2 → P3 + F5:</strong> halal auditors and Islamic finance professionals make certification credible and expand Shariah-compliant financing.</li>
 <li><strong>L3 → P1 → S1:</strong> a more capable IPA facilitates investment better, and investors feel the difference.</li>
 <li><strong>L4 → P1 + P2:</strong> digital services make faster registration and permitting possible.</li>
 <li><strong>L5 → S6:</strong> functional literacy is the base on which a skilled workforce, and quality jobs, are built.</li>
 <li><strong>L6 → P6 → F4:</strong> green-economy expertise in LGUs is what allows carbon and PES programmes to start and earn revenue.</li>
 <li><strong>L7 → S6:</strong> aligning TESDA training with industry closes the skills mismatch found in the Chapter 2 provincial diagnostics.</li>
-</ul><p>Figure 5 places moral governance at the base of these capabilities.</p><figure class="apa-figure" id="fig-5-5">
+</ul>
+<p>Figure 5 places moral governance at the base of these capabilities.</p>
+<figure class="apa-figure" id="fig-5-5">
 <figcaption data-label="Figure 5" data-title="Moral Governance as a Leverage Point"><span class="apa-num">Figure 5</span><span class="apa-title">Moral Governance as a Leverage Point</span></figcaption>
-<img alt="Diagram showing moral governance as a deep leverage point that shapes governance, institutions and investment facilitation in the BIRD system." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/26.png"/>
+<img alt="Diagram showing moral governance as a deep leverage point that shapes governance, institutions and investment facilitation in the BIRD system." loading="eager" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/26.png" class="kx-fit">
 <p class="apa-note"><em>Note.</em> Moral governance works as a meta-leverage point that strengthens all seven learning and growth objectives. Capacity building for the IPA (L3), for example, is meant to make investment facilitation serve community welfare as well as efficiency. From the BIRD systems mapping in Chapter 2.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 16</span></div></section>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 19</span></div>
+</section>
 <section class="sheet" data-group="Chapter 5" data-title="F. Strategy Map: Causal Linkages Across Perspectives" id="p7">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
 <h2 id="ch5-f">F. Strategy Map: Causal Linkages Across Perspectives</h2><p>The strategy map states the scorecard's <strong>causal hypotheses</strong> (Kaplan &amp; Norton, 2004). It proposes that investment in capability (Learning &amp; Growth) improves delivery (Internal Process), that better delivery improves outcomes for investors and communities (Stakeholder), and that these outcomes add up to economic results (Financial). It is a learning model, not a forecast. Each review should test the links against verified evidence, note outside factors and time lags, and revise or drop any pathway the evidence does not support.</p>
@@ -737,12 +660,12 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <li><strong>Economic growth:</strong> F2, GRDP.</li>
 <li><strong>Revenue diversification:</strong> F3–F5, exports, green-economy revenue and Islamic finance.</li>
 </ul>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 17</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 20</span></div>
 </section><section class="sheet" data-group="Chapter 5" data-title="F. Strategy Map: Causal Linkages Across Perspectives (continued)" id="p7-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><figure class="apa-figure" id="fig-5-6">
 <figcaption data-label="Figure 6" data-title="Operationalising Balanced Scorecard Causal Linkages"><span class="apa-num">Figure 6</span><span class="apa-title">Operationalising Balanced Scorecard Causal Linkages</span></figcaption>
 <img alt="Four stacked panels joined by upward arrows. Learning and Growth (intangible assets): building halal and digital expertise and TESDA alignment. Internal Processes (operational excellence): one-day digital registration and executing infrastructure budgets. Stakeholders (value proposition): empowering MSMEs, investor retention and financial inclusion with a 25% target. Financial (economic compounding): ₱550 billion GRDP, ₱15 billion annual approvals and ₱500 million carbon revenue." height="1024" loading="lazy" src="../assets/slides/25-BSC-causal-linkages.webp?v=20261213" width="1834"/>
 <p class="apa-note"><em>Note.</em> Each perspective carries its headline 2035 ambition: GRDP of ₱550 billion or more (F2), approvals of ₱15 billion or more a year (F1) and green revenue of ₱500 million a year (F4); financial inclusion of 70% or more (S5); one-day digital registration (P1); and halal and digital expertise aligned with TESDA standards in Learning and Growth. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://bird2026-2035.mtit-barmm.com/slides.html). CC BY-NC-SA 4.0.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 18</span></div></section>
+</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 21</span></div></section>
 <section class="sheet" data-group="Chapter 5" data-title="F.2 Five Critical Causal Pathways" id="p7a">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
 <h3 id="ch5-f-2">F.2 Five Critical Causal Pathways</h3><p>The map traces five proposed pathways from capability objectives to financial outcomes. Each is a distinct theory of change tied to one or more CLPs, and each should be checked against measurable intermediate results. Together they apply the IEDS sequencing logic of Chapter 3: build foundations first, put enabling conditions in place, scale the productive sectors, strengthen connectors and finance, then consolidate. The order of individual projects still depends on readiness, interdependencies and financing.</p><div class="pathway-grid">
@@ -771,15 +694,17 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <div class="pathway-flow">L2 → P3 + S5 → F5 → F1</div>
 <p style="font-size:9pt;">Islamic finance professionals support Shariah-compliant certification and financial inclusion; Islamic finance assets grow and channel capital into new investment. <strong>CLP:</strong> <span class="clp-badge clp-lp4">LP4</span></p>
 </div><p>Each pathway acts on a systems archetype identified in Chapter 2, as Figure 7 shows.</p>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 19</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 22</span></div>
 </section><section class="sheet" data-group="Chapter 5" data-title="F.2 Five Critical Causal Pathways (continued)" id="p7a-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><figure class="apa-figure" id="fig-5-7">
 <figcaption data-label="Figure 7" data-title="Leverage Points in the Systems Archetypes"><span class="apa-num">Figure 7</span><span class="apa-title">Leverage Points in the Systems Archetypes</span></figcaption>
 <img alt="Diagram mapping leverage points onto the systems archetypes identified in the BIRD systems analysis." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/22.png"/>
 <p class="apa-note"><em>Note.</em> Pathway 1 addresses "Fixes that Fail" by setting halal standards before problems arise; Pathway 2 addresses "Limits to Growth" by removing infrastructure constraints; Pathway 3 addresses the "Tragedy of the Commons" by giving forests and ecosystems a revenue value; Pathway 4 counters "Success to the Successful" through inclusive development; and Pathway 5 addresses "Shifting the Burden" by building local Islamic finance capacity. Leverage-point concept from Meadows (1999); archetype analysis from the BIRD systems mapping in Chapter 2.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 20</span></div></section>
+</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 23</span></div></section>
 <section class="sheet" data-group="Chapter 5" data-title="G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard" id="p8">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
-<h2 id="ch5-g">G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard</h2><p>A scorecard only works if someone collects the data, reads the signals and acts on them. In BIRD that operating layer is the <strong>BIF-Net</strong> and its <strong>MEL dashboard</strong>, which are meant to track, display and manage scorecard execution as close to real time as the data allow.</p><div class="bifnet-box">
+<h2 id="ch5-g">G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard</h2>
+<p>A scorecard only works if someone collects the data, reads the signals and acts on them. In BIRD that operating layer is the <strong>BIF-Net</strong> and its <strong>MEL dashboard</strong>, which are meant to track, display and manage scorecard execution as close to real time as the data allow.</p>
+<div class="bifnet-box">
 <div class="perspective-title">BIF-Net: Three-View Facilitation Architecture</div>
 <p>The proposed BIF-Net would offer three role-based views. Its access model, Supabase row-level security (RLS), audit logging and rules for public data release must be built and security-tested before the design is described as operational.</p>
 <ul style="font-size:9.5pt;">
@@ -787,97 +712,45 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <li><strong>Executive view:</strong> a summary for authorised decision-makers, showing trends, gaps to approved trajectories and leverage-point coverage.</li>
 <li><strong>Public view:</strong> a proposed, disclosure-reviewed open-data page with read-only access to approved investment-climate indicators.</li>
 </ul>
-</div><h3 id="ch5-g-1">G.1 Six Pareto-Style Headline KPIs</h3><p>The MEL dashboard leads with <strong>six headline KPIs</strong>, listed in Table 6, as a short management list. "Pareto-style" describes only the idea of a shortlist. It does not mean that these six indicators account for 80% of impact, and they do not replace the full KPI register in Chapter 4. Each KPI maps to Financial or Stakeholder objectives and carries badges for the leverage points it serves.</p> <table class="apa"><caption data-label="Table 6" data-title="Six Headline KPIs and Management Navigation"><span class="apa-num">Table 6</span><span class="apa-title">Six Headline KPIs and Management Navigation</span></caption>
+</div>
+<h3 id="ch5-g-1">G.1 Six Pareto-Style Headline KPIs</h3>
+<p>The MEL dashboard leads with <strong>six headline KPIs</strong>, listed in Table 6, as a short management list. "Pareto-style" describes only the idea of a shortlist. It does not mean that these six indicators account for 80% of impact, and they do not replace the full KPI register in Chapter 4. The line under each name gives its registry code, scorecard objective and leverage points.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 24</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard (continued)" id="p8-c1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<table class="apa kx" id="tab-headline-kpis">
+<caption data-label="Table 6" data-title="Six Headline KPIs and Management Navigation"><span class="apa-num">Table 6</span><span class="apa-title">Six Headline KPIs and Management Navigation</span></caption>
+<colgroup><col style="width:26%"><col style="width:14%"><col style="width:14%"><col style="width:9.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:15%"></colgroup>
 <thead>
-<tr>
-<th style="width:5%">#</th>
-<th style="width:22%">KPI</th>
-<th style="width:12%">Draft baseline*</th>
-<th style="width:12%">2035 ambition*</th>
-<th style="width:15%">Primary CLPs</th>
-<th style="width:20%">Data Source</th>
-<th style="width:14%">BSC Link</th>
-</tr>
+<tr><th>KPI</th><th>Baseline</th><th>Share of Change Due <span class="kx-legend"><i></i>’28<i></i>’30<i></i>’35</span></th><th>2028 Gate</th><th>2030 Check­point</th><th>2035 Target</th><th>Data Source</th></tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>1</strong></td>
-<td>Annual Investment Approvals</td>
-<td>₱5.0B (2025; verify)</td>
-<td>₱15B p.a.</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp3">LP3</span></td>
-<td>BBOI investment approvals; refresh agreement to be confirmed</td>
-<td>F1, F6</td>
-</tr>
-<tr>
-<td><strong>2</strong></td>
-<td>BARMM GRDP</td>
-<td>₱266.59B (2025, five provinces; verify)</td>
-<td>₱550B+</td>
-<td><span class="clp-badge clp-lp1">LP1</span> <span class="clp-badge clp-lp2">LP2</span></td>
-<td>PSA regional accounts; confirm release schedule and permitted interface</td>
-<td>F2</td>
-</tr>
-<tr>
-<td><strong>3</strong></td>
-<td>Total Export Value</td>
-<td>&lt;₱10B (draft; verify)</td>
-<td>₱40B+</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-<td>PSA-BARMM trade data</td>
-<td>F3</td>
-</tr>
-<tr>
-<td><strong>4</strong></td>
-<td>Halal-Certified MSMEs</td>
-<td>~500 (draft; verify)</td>
-<td>5,000+</td>
-<td><span class="clp-badge clp-lp1">LP1</span></td>
-<td>Bangsamoro Halal Board registry; confirm data-sharing, quality and refresh arrangements</td>
-<td>S3, F3</td>
-</tr>
-</tbody>
+<tr data-kpi="BIRD-002"><td><span class="kx-k" data-tip="Annual investment approvals|BIRD-002 · Financiers · Financial &amp; Economic|Objective: F1 Increase Investment Approvals|Leverage points: LP3, LP1|Baseline: ₱5.0B (2025)|Draft planning path: ₱6.5B (2028), ₱10B (2030), ₱11B (2031), ₱15B+ (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Annual investment approvals</span><small class="kx-code">BIRD-002 · F1 · LP3 LP1</small></td><td class="kx-n">₱5.0B<small>2025<br/>₱5.1B Jan–Apr 2026</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="15% of the change by 2028, 50% by 2030, all of it by 2035"><i style="width:15%"></i><i style="width:35%"></i><i style="width:50%"></i></span><small>15% · 50%</small></td><td class="kx-n">₱6.5B</td><td class="kx-n">₱10B</td><td class="kx-n kx-t">₱15B+</td><td>BBOI investment approvals; refresh agreement to be confirmed</td></tr>
+<tr data-kpi="BIRD-001"><td><span class="kx-k" data-tip="BARMM GRDP (five provinces, constant 2018 prices)|BIRD-001 · Operating systems · Financial &amp; Economic|Objective: F2 Grow Regional Economy|Leverage points: LP2, LP1|Baseline: ₱266.59B (2025)|Draft planning path: ₱331B (2028), ₱383B (2030), ₱417B (2031), ₱550B+ (2035)|Monitoring points: City of Cotabato, Buluan, Bongao" tabindex="0">BARMM GRDP (five provinces, constant 2018 prices)</span><small class="kx-code">BIRD-001 · F2 · LP2 LP1</small></td><td class="kx-n">₱266.59B<small>2025</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="23% of the change by 2028, 41% by 2030, all of it by 2035"><i style="width:23%"></i><i style="width:18%"></i><i style="width:59%"></i></span><small>23% · 41%</small></td><td class="kx-n">₱331B</td><td class="kx-n">₱383B</td><td class="kx-n kx-t">₱550B+</td><td>PSA regional accounts; release schedule to be confirmed</td></tr>
+
+
+
+
+<tr data-kpi="BIRD-003"><td><span class="kx-k" data-tip="Total export value|BIRD-003 · Connectors · Financial &amp; Economic|Objective: F3 Expand Export Revenue|Leverage points: LP1, LP2|Baseline: &lt;₱10B (2024, provisional)|Draft planning path: ₱20B (2028), ₱26B (2030), ₱28.8B (2031), ₱40B+ (2035)|Mapped sites: Polloc Freeport and Port, Port of Lamitan, Bongao" tabindex="0">Total export value</span><small class="kx-code">BIRD-003 · F3 · LP1 LP2 · Polloc Freeport and Port</small></td><td class="kx-n">&lt;₱10B<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="33% of the change by 2028, 53% by 2030, all of it by 2035"><i style="width:33%"></i><i style="width:20%"></i><i style="width:47%"></i></span><small>33% · 53%</small></td><td class="kx-n">₱20B</td><td class="kx-n">₱26B</td><td class="kx-n kx-t">₱40B+</td><td>PSA-BARMM trade data</td></tr><tr data-kpi="BIRD-008"><td><span class="kx-k" data-tip="Halal-certified MSMEs|BIRD-008 · Transformers · Stakeholder|Objective: S3 Empower MSMEs through Certification|Leverage points: LP1|Baseline: ~500 (2024, provisional)|Draft planning path: 1,500 (2028), 3,000 (2030), 3,400 (2031), 5,000+ (2035)|Mapped sites: Wow Matanog SEZ and Bangsamoro Halal Park, Polloc Freeport and Port, City of Lamitan" tabindex="0">Halal-certified MSMEs</span><small class="kx-code">BIRD-008 · S3 · LP1 · Wow Matanog SEZ and Bangsamoro Halal Park</small></td><td class="kx-n">~500<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="22% of the change by 2028, 56% by 2030, all of it by 2035"><i style="width:22%"></i><i style="width:34%"></i><i style="width:44%"></i></span><small>22% · 56%</small></td><td class="kx-n">1,500</td><td class="kx-n">3,000</td><td class="kx-n kx-t">5,000+</td><td>Bangsamoro Halal Board registry; data-sharing to be confirmed</td></tr><tr data-kpi="BIRD-026"><td><span class="kx-k" data-tip="Household electrification (EC areas)|BIRD-026 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP2|Baseline: 39.5% (2023)|Draft planning path: 60.6% (2028), 68.9% (2030), 73.2% (2031), 90% (2035)|Mapped sites: Agus I Hydroelectric Plant, City of Lamitan, Bongao" tabindex="0">Household electrification (EC areas)</span><small class="kx-code">BIRD-026 · L4 · LP2 · Agus I Hydroelectric Plant</small></td><td class="kx-n">39.5%<small>2023</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="42% of the change by 2028, 58% by 2030, all of it by 2035"><i style="width:42%"></i><i style="width:16%"></i><i style="width:42%"></i></span><small>42% · 58%</small></td><td class="kx-n">60.6%</td><td class="kx-n">68.9%</td><td class="kx-n kx-t">90%<small>100% by 2040</small></td><td>NEA and MENRE; refresh to be confirmed</td></tr><tr data-kpi="BIRD-025"><td><span class="kx-k" data-tip="Broadband connectivity|BIRD-025 · Enablers · Learning &amp; Growth|Objective: L4 Foster Digital Innovation|Leverage points: LP2|Baseline: &lt;30% (2024, provisional)|Draft planning path: 58% (2028), 70% (2030), 73% (2031), 85% (2035)|Monitoring points: City of Cotabato, City of Marawi, Bongao" tabindex="0">Broadband connectivity</span><small class="kx-code">BIRD-025 · L4 · LP2</small></td><td class="kx-n">&lt;30%<small>2024 · provisional</small></td><td class="kx-p"><span class="kx-bar" role="img" aria-label="51% of the change by 2028, 73% by 2030, all of it by 2035"><i style="width:51%"></i><i style="width:22%"></i><i style="width:27%"></i></span><small>51% · 73%</small></td><td class="kx-n">58%</td><td class="kx-n">70%</td><td class="kx-n kx-t">85%</td><td>DICT and MICT; definition to be confirmed</td></tr></tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 21</span></div>
-</section><section class="sheet" data-group="Chapter 5" data-title="G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard (continued)" id="p8-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 6" data-title="Six Headline KPIs and Management Navigation"><span class="apa-num">Table 6</span><span class="apa-title">Six Headline KPIs and Management Navigation (continued)</span></caption>
-<thead>
-<tr>
-<th style="width:5%">#</th>
-<th style="width:22%">KPI</th>
-<th style="width:12%">Draft baseline*</th>
-<th style="width:12%">2035 ambition*</th>
-<th style="width:15%">Primary CLPs</th>
-<th style="width:20%">Data Source</th>
-<th style="width:14%">BSC Link</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>5</strong></td>
-<td>Household electrification (EC areas)</td>
-<td>~39–40% of potential connections in EC areas (NEA, 2023; one metric to be adopted)</td>
-<td>90% (100% by 2040)</td>
-<td><span class="clp-badge clp-lp2">LP2</span></td>
-<td>Authoritative energy/infrastructure data owners; coverage and refresh to be confirmed</td>
-<td>S7, F2</td>
-</tr>
-<tr>
-<td><strong>6</strong></td>
-<td>Broadband Connectivity</td>
-<td>&lt;30% (draft; verify)</td>
-<td>85%</td>
-<td><span class="clp-badge clp-lp2">LP2</span></td>
-<td>Authoritative connectivity data owners; indicator definition and refresh to be confirmed</td>
-<td>S7, F2</td>
-</tr>
-</tbody>
-</table><p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Household electrification is measured against potential connections in electric cooperative (EC) areas (National Electrification Administration [NEA], 2023); other published rates use different denominators, and <a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a> requires one metric to be adopted. The halal MSME ambition for 2030 is 3,000 and the export ambition ₱26 billion (Tables 2 and 3). PSA-BARMM = Philippine Statistics Authority, Regional Statistical Services Office for BARMM.</p><h3 id="ch5-g-2">G.2 Dashboard Display Requirements</h3><p>Once data-sharing and governance arrangements are approved, each KPI card should show the items below. None should be presented as live until it has been built and tested.</p><ul>
+<p class="apa-note"><em>Note.</em> Values are planning hypotheses until verified against Chapter 4, as for Table 2. Household electrification is measured against potential connections in electric cooperative (EC) areas (National Electrification Administration [NEA], 2023); other published rates use different denominators, and <a href="Chapter7.html#ch7-b1">Chapter 7, Table 6</a> requires one metric to be adopted. PSA-BARMM = Philippine Statistics Authority, Regional Statistical Services Office for BARMM.</p>
+<h3 id="ch5-g-2">G.2 Dashboard Display Requirements</h3>
+<p>Once data-sharing and governance arrangements are approved, each KPI card should show the items below. None should be presented as live until it has been built and tested.</p>
+<ul>
 <li><strong>Sparkline:</strong> the five-year trailing trend.</li>
 <li><strong>Gap to target:</strong> actual value against the planned trajectory, with percentage completion.</li>
 <li><strong>CLP badges:</strong> colour-coded tags for the leverage points the KPI serves.</li>
 <li><strong>Traffic light:</strong> on track (green), at risk (amber) or off track (red), based on deviation from the trajectory.</li>
 <li><strong>Drill-down:</strong> provincial and municipal breakdowns for monitoring spatial equity.</li>
-</ul><h3 id="ch5-g-3">G.3 Data Integration Requirements and Readiness</h3><p>Table 7 lists the proposed data sources and how ready each connection is. Most depend on agreements that are not yet in place.</p><table class="apa"><caption data-label="Table 7" data-title="Proposed BIF-Net MEL Data Integration"><span class="apa-num">Table 7</span><span class="apa-title">Proposed BIF-Net MEL Data Integration</span></caption>
+</ul>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 25</span></div>
+</section>
+<section class="sheet" data-group="Chapter 5" data-title="G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard (continued)" id="p8-c2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
+<h3 id="ch5-g-3">G.3 Data Integration Requirements and Readiness</h3>
+<p>Table 7 lists the proposed data sources and how ready each connection is. Most depend on agreements that are not yet in place.</p>
+<table class="apa"><caption data-label="Table 7" data-title="Proposed BIF-Net MEL Data Integration"><span class="apa-num">Table 7</span><span class="apa-title">Proposed BIF-Net MEL Data Integration</span></caption>
 <thead>
 <tr>
 <th>Source</th>
@@ -899,17 +772,6 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <td>Near real time (proposed)</td>
 <td>Supabase real-time subscription, once data sharing is agreed</td>
 </tr>
-</tbody>
-</table><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 22</span></div></section><section class="sheet" data-group="Chapter 5" data-title="G. Bangsamoro Investment Facilitation Network (BIF-Net) and MEL Dashboard (continued)" id="p8-c2"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 7" data-title="Proposed BIF-Net MEL Data Integration"><span class="apa-num">Table 7</span><span class="apa-title">Proposed BIF-Net MEL Data Integration (continued)</span></caption>
-<thead>
-<tr>
-<th>Source</th>
-<th>Data Type</th>
-<th>Refresh Frequency</th>
-<th>Integration Method</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>BBOI approval records</td>
 <td>Investment approvals, project status</td>
@@ -935,7 +797,10 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <td>Approved manual upload or validated interface</td>
 </tr>
 </tbody>
-</table><p class="apa-note"><em>Note.</em> No connection in this table is operational. Each needs a data-sharing agreement with the owning agency, an agreed indicator definition and refresh schedule, and testing before its data feed the dashboard. DOE = Department of Energy; MICT = Ministry of Information and Communications Technology (BARMM); ZBIP = Zamboanga–Basilan Interconnection Project.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 23</span></div></section>
+</table>
+<p class="apa-note"><em>Note.</em> No connection in this table is operational. Each needs a data-sharing agreement with the owning agency, an agreed indicator definition and refresh schedule, and testing before its data feed the dashboard. DOE = Department of Energy; MICT = Ministry of Information and Communications Technology (BARMM); ZBIP = Zamboanga–Basilan Interconnection Project.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 26</span></div>
+</section>
 <section class="sheet" data-group="Chapter 5" data-title="G.4 Automated Alerting and Adaptive Management" id="p9">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
 <h3 id="ch5-g-4">G.4 Automated Alerting and Adaptive Management</h3><p>The proposed operating model would raise a <strong>variance alert</strong> when a verified KPI departs from its approved trajectory. The threshold must be standardised with Chapter 4 and formally adopted; this chapter uses 15% as an illustrative value, not a rule already built into any system. Alerts feed the quarterly strategy reviews, so that managers respond to evidence rather than wait for the annual cycle. When a KPI goes off track:</p><ol>
@@ -949,7 +814,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <img alt="Graphic of the BIRD investment roadmap across its three implementation phases from 2026 to 2035." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/28.png"/>
 <p class="apa-note"><em>Note.</em> The roadmap runs in three phases: Phase 1, 2026–2028 (foundations and enabling conditions, indicative ₱35–45 billion); Phase 2, 2029–2031 (value addition and market formation, ₱50–65 billion); and Phase 3, 2032–2035 (consolidation and global integration, ₱35–50 billion). Where the graphic shows other phase boundaries or amounts, these values apply. The MEL dashboard is designed to track progress against this schedule. From the BIRD Strategic Planning Platform.</p>
 </figure>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 24</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 27</span></div>
 </section>
 <section class="sheet" data-group="Chapter 5" data-title="H. Phase 1 Priority Action Plan (2026–2028)" id="p10">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
@@ -1019,7 +884,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 </tr>
 </tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 25</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 28</span></div>
 </section><section class="sheet" data-group="Chapter 5" data-title="H. Phase 1 Priority Action Plan (2026–2028) (continued)" id="p10-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 8" data-title="Proposed Phase 1 Actions and CLP Alignment"><span class="apa-num">Table 8</span><span class="apa-title">Proposed Phase 1 Actions and CLP Alignment (continued)</span></caption>
 <thead>
 <tr>
@@ -1079,7 +944,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <td>Proposed for Phase 1; readiness and budget to be confirmed</td>
 </tr>
 </tbody>
-</table><p class="apa-note"><em>Note.</em> Costs are indicative and unverified; every action is proposed for Phase 1, with readiness and budget still to be confirmed. The ₱6,670 million for item 5 is the draft cost of the Zamboanga–Basilan Interconnection Project and its associated solar mini-grids. Lead-agency abbreviations follow the draft pipeline and are to be confirmed with each agency. MAFAR = Ministry of Agriculture, Fisheries and Agrarian Reform; MFBM = Ministry of Finance, and Budget and Management; SPDA = Southern Philippines Development Authority.</p><div class="data-callout"><strong>Chapter 7 alignment and decision gates.</strong> Before an action moves from the pipeline to funded implementation, apply the relevant <a href="Chapter7.html">Chapter 7</a> recommendations: verify the evidence owner and baseline; complete readiness and safeguards checks; reconcile legal mandates and approvals; test financing additionality and the proposed capital stack; assess territorial equity and investor aftercare needs; and define measurable output, outcome and risk indicators. Record the recommendation numbers, decision authority, conditions precedent, funding status and review date in the action register. Proposed legal or institutional arrangements remain design options until reconciled with the applicable legal framework.</div><h3 id="ch5-h-1">H.1 CLP Coverage Analysis</h3><p>The pipeline covers all five CLPs, but one action often serves more than one. Action counts per CLP therefore cannot be added up as if each action belonged to a single category. Each action's cost should be counted once in the pipeline total; any split of costs across CLPs needs its own, documented method.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 26</span></div></section><section class="sheet" data-group="Chapter 5" data-title="H. Phase 1 Priority Action Plan (2026–2028) (continued)" id="p10-c2"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><div class="data-callout"><strong>Financial reconciliation.</strong> Recheck the ten indicative costs in Table 8 against their scope and price basis before adding them up. Their sum is not the Phase 1 envelope of ₱35–45 billion. Reconcile the pipeline with the phased envelope in Chapter 3 and the programmes, activities and projects (PAP) register in <a href="Chapter6.html">Chapter 6</a>, identifying overlaps, multi-year costs, funding sources, approvals and annual cash needs.</div><h3 id="ch5-h-2">H.2 Action Tracking Requirements</h3><p>Once the action register or BIF-Net is in place, each Phase 1 action should be tracked with:</p><ul>
+</table><p class="apa-note"><em>Note.</em> Costs are indicative and unverified; every action is proposed for Phase 1, with readiness and budget still to be confirmed. The ₱6,670 million for item 5 is the draft cost of the Zamboanga–Basilan Interconnection Project and its associated solar mini-grids. Lead-agency abbreviations follow the draft pipeline and are to be confirmed with each agency. MAFAR = Ministry of Agriculture, Fisheries and Agrarian Reform; MFBM = Ministry of Finance, and Budget and Management; SPDA = Southern Philippines Development Authority.</p><div class="data-callout"><strong>Chapter 7 alignment and decision gates.</strong> Before an action moves from the pipeline to funded implementation, apply the relevant <a href="Chapter7.html">Chapter 7</a> recommendations: verify the evidence owner and baseline; complete readiness and safeguards checks; reconcile legal mandates and approvals; test financing additionality and the proposed capital stack; assess territorial equity and investor aftercare needs; and define measurable output, outcome and risk indicators. Record the recommendation numbers, decision authority, conditions precedent, funding status and review date in the action register. Proposed legal or institutional arrangements remain design options until reconciled with the applicable legal framework.</div><h3 id="ch5-h-1">H.1 CLP Coverage Analysis</h3><p>The pipeline covers all five CLPs, but one action often serves more than one. Action counts per CLP therefore cannot be added up as if each action belonged to a single category. Each action's cost should be counted once in the pipeline total; any split of costs across CLPs needs its own, documented method.</p><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 29</span></div></section><section class="sheet" data-group="Chapter 5" data-title="H. Phase 1 Priority Action Plan (2026–2028) (continued)" id="p10-c2"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><div class="data-callout"><strong>Financial reconciliation.</strong> Recheck the ten indicative costs in Table 8 against their scope and price basis before adding them up. Their sum is not the Phase 1 envelope of ₱35–45 billion. Reconcile the pipeline with the phased envelope in Chapter 3 and the programmes, activities and projects (PAP) register in <a href="Chapter6.html">Chapter 6</a>, identifying overlaps, multi-year costs, funding sources, approvals and annual cash needs.</div><h3 id="ch5-h-2">H.2 Action Tracking Requirements</h3><p>Once the action register or BIF-Net is in place, each Phase 1 action should be tracked with:</p><ul>
 <li><strong>a timeline view</strong> (Gantt chart, 2026–2028) with quarterly milestones and dependencies;</li>
 <li><strong>budget use against allocation</strong>, with variance alerts at the adopted threshold (15% is the illustrative value used in Section G.4);</li>
 <li><strong>an accountability view</strong> showing the lead agency and the status of cross-agency coordination;</li>
@@ -1089,7 +954,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <figcaption data-label="Figure 10" data-title="The Investment–Development Virtuous Cycle"><span class="apa-num">Figure 10</span><span class="apa-title">The Investment–Development Virtuous Cycle</span></figcaption>
 <img alt="Causal loop diagram of the investment–development virtuous cycle, in which investor confidence, infrastructure and finance raise investment, investment creates jobs and reduces poverty, and those gains build support for further reform." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/14.%20Investment-Development%20Virtuous%20Cycle.png"/>
 <p class="apa-note"><em>Note.</em> Actions 1 (BHB) and 4 (Halal Park) are meant to raise investor confidence; Actions 5 (ZBIP) and 8 (agro-industrial corridor) to remove infrastructure constraints; and Action 6 (Al-Amanah) to channel Islamic finance into productive investment. If the cycle turns, it creates jobs (S6), reduces poverty (S4) and builds political support for further reform. From the BIRD systems mapping in Chapter 2.</p>
-</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 27</span></div></section>
+</figure><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 30</span></div></section>
 <section class="sheet" data-group="Chapter 5" data-title="I. From Measurement to Strategy Execution" id="p11">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div>
 <h2 id="ch5-i">I. From Measurement to Strategy Execution</h2><p>The scorecard turns the IEDS from a framework into a roadmap that can be executed. By linking the four perspectives, it does four things:</p><ol>
@@ -1122,7 +987,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 </tr>
 </tbody>
 </table>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 28</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 31</span></div>
 </section><section class="sheet" data-group="Chapter 5" data-title="I. From Measurement to Strategy Execution (continued)" id="p11-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · Balanced Scorecard and Strategy Execution</span></div><table class="apa"><caption data-cont="Table 9" data-title="BSC Governance and Review Cycle"><span class="apa-num">Table 9</span><span class="apa-title">BSC Governance and Review Cycle (continued)</span></caption>
 <thead>
 <tr>
@@ -1169,7 +1034,7 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 <div class="stat-number">6</div>
 <div class="stat-label">Headline KPIs<br/>management shortlist</div>
 </div>
-</div><div class="continue no-print"><p><strong>Continue reading</strong><br/>Chapter 6: Implementation, Action and Annual Investment Plan</p><a class="btn btn-green" href="Chapter6.html">Open Chapter 6</a></div><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 29</span></div></section>
+</div><div class="continue no-print"><p><strong>Continue reading</strong><br/>Chapter 6: Implementation, Action and Annual Investment Plan</p><a class="btn btn-green" href="Chapter6.html">Open Chapter 6</a></div><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 32</span></div></section>
 <section class="sheet" data-group="Back matter" data-title="References" id="p12">
 <div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · References</span></div>
 <h2 id="ch5-references">References</h2>
@@ -1188,14 +1053,15 @@ December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · License
 
 
 <p>Bangsamoro Board of Investments. (2026, April 30). [Investment approvals for January–April 2026 and full-year 2025, reported at the 3rd regular board meeting]. MindaNews. https://mindanews.com/business/2026/05/investments-in-barmm-reach-p5-1-b-as-of-april-exceeds-2025-overall-record/</p><p>BIRD Validation Survey. (2026). <em>Consented responses, 3–20 August 2026 (n = 76)</em> [Unpublished raw data]. BOI-MTIT.</p><p>Kaplan, R. S., &amp; Norton, D. P. (1992). The balanced scorecard: Measures that drive performance. <em>Harvard Business Review, 70</em>(1), 71–79.</p><p>Kaplan, R. S., &amp; Norton, D. P. (1996). <em>The balanced scorecard: Translating strategy into action</em>. Harvard Business School Press.</p><p>Kaplan, R. S., &amp; Norton, D. P. (2004). <em>Strategy maps: Converting intangible assets into tangible outcomes</em>. Harvard Business School Press.</p><p>Meadows, D. H. (1999). <em>Leverage points: Places to intervene in a system</em>. Sustainability Institute.</p><p>National Electrification Administration. (2023). <em>NEA hopes I-PURE projects will boost Mindanao electrification rate</em>. https://nea.gov.ph</p><p>Philippine Statistics Authority. (2025, June 30). <em>2024 Functional Literacy, Education and Mass Media Survey (FLEMMS): Final results</em> [Press release]. https://psa.gov.ph</p><p>Philippine Statistics Authority. (2026, August). <em>2025 full-year official poverty statistics of the Philippines</em> [Press release]. https://psa.gov.ph</p><p>Silva, A. M. (2026a). <em>Reimagining BARMM's economic sectors: Building an integrated investment roadmap</em>. AS Strategic Insights. <a href="https://asilvainnovations.github.io/barmm-investment-roadmap/ieb.html">https://asilvainnovations.github.io/barmm-investment-roadmap/ieb.html</a></p><p>Silva, A. M. (2026b). <em>BIRD 2026–2035: The emerging Bangsamoro</em> [Slide deck]. BOI-MTIT. <a href="https://bird2026-2035.mtit-barmm.com/slides.html">https://bird2026-2035.mtit-barmm.com/slides.html</a></p><p>Silva, A. M., &amp; Unsi, M. (2026). <em>The emerging Bangsamoro: A hub for resilient and ethical growth. Strategic investment analysis report</em>. AS Strategic Insights.</p></div>
-<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 30</span></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 33</span></div>
 </section><section class="sheet" data-group="Back matter" data-title="References (continued)" id="p12-c1"><div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 5 · References</span></div><div style="margin-top:50px; padding-top:20px; border-top:2px solid var(--green-900); text-align:center; font-size:9pt; color:var(--ink-3);">
 <p><strong>Bangsamoro Investment Roadmap Development (BIRD) 2026–2035</strong></p>
 <p>Chapter 5: Balanced Scorecard, Causal Architecture and Strategy Execution</p>
 <p>Bureau of Investments (BOI-MTIT), Ministry of Trade, Investments and Tourism, BARMM</p>
 <p style="margin-top:10px;">Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</p>
-</div><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 31</span></div></section>
+</div><div class="folio"><span>BIRD 2026–2035 · Chapter 5</span><span>Page 34</span></div></section>
 </main>
+<script src="../assets/report-kpi.js" charset="utf-8" defer=""></script>
 <p class="hint no-print">Use the arrow keys or swipe to turn pages. Press C for contents.</p>
 <nav aria-label="Page navigation" class="navbar no-print">
 <button aria-label="Previous page" class="btn btn-line" id="btn-back" type="button">
