@@ -12,13 +12,24 @@ import {
   YAxis,
 } from "recharts";
 import { BIRD_KPI_REGISTRY } from "../model/kpiRegistry";
-import { DEFAULT_INPUTS, getPresetInputs, normalizeAllocations } from "../model/defaults";
-import { simulateBIRD } from "../model/simulate";
+import {
+  DEFAULT_INPUTS,
+  findMatchingPathway,
+  getPresetInputs,
+  MFS_PATHWAYS,
+  normalizeAllocations,
+  PATHWAY_EFFORT,
+  PATHWAY_STRESS_SHOCK,
+} from "../model/defaults";
+import { comparePathways, simulateBIRD } from "../model/simulate";
 import type {
   AllocationMap,
   BeieCluster,
   BirdKpiMetadata,
+  MfsEffortLevel,
   MfsInputs,
+  MfsPathwayResult,
+  MfsPolicyLever,
   MfsPresetId,
   MfsScenarioRepository,
 } from "../model/types";
@@ -96,6 +107,20 @@ const COMPARE_OPTIONS: Array<{ value: MfsPresetId; label: string }> = [
   { value: "climateShock", label: "Climate and logistics shock" },
 ];
 
+const POLICY_LEVERS = LEVER_LABELS.filter(
+  (lever): lever is (typeof LEVER_LABELS)[number] & { key: MfsPolicyLever } =>
+    lever.key !== "shockSeverity",
+);
+
+const EFFORT_LABELS: Record<MfsEffortLevel, string> = {
+  lead: "Lead",
+  supporting: "Supporting",
+  maintained: "Maintained",
+  deferred: "Deferred",
+};
+
+const PATHWAY_RESULTS = comparePathways();
+
 const moneyB = (value: number) =>
   `₱${Number(value || 0).toLocaleString("en-PH", {
     minimumFractionDigits: 2,
@@ -104,6 +129,24 @@ const moneyB = (value: number) =>
 
 const number = (value: number) =>
   Number(value || 0).toLocaleString("en-PH", { maximumFractionDigits: 0 });
+
+const PATHWAY_MEASURES: Array<{
+  label: string;
+  value: (row: MfsPathwayResult) => number;
+  format: (value: number) => string;
+}> = [
+  { label: "Approvals", value: (row) => row.totals.cumulativeApprovalsB, format: moneyB },
+  { label: "Realised capital", value: (row) => row.totals.cumulativeRealisedB, format: moneyB },
+  { label: "Commissioned capital", value: (row) => row.totals.cumulativeCommissionedB, format: moneyB },
+  { label: "Modelled jobs supported", value: (row) => row.totals.modelledJobsSupported, format: number },
+  { label: "Investor confidence index", value: (row) => row.totals.finalInvestorConfidenceIndex, format: (value) => value.toFixed(1) },
+  { label: "Implementation health index", value: (row) => row.totals.finalImplementationHealthIndex, format: (value) => value.toFixed(1) },
+  {
+    label: `Realised capital under a shock of ${PATHWAY_STRESS_SHOCK}`,
+    value: (row) => row.stressRealisedChangePct,
+    format: (value) => `${value.toFixed(1)}%`,
+  },
+];
 
 function RangeControl({
   label,
@@ -190,6 +233,8 @@ export default function ManagementFlightSimulator({
     [comparatorInputs],
   );
 
+  const activePathway = useMemo(() => findMatchingPathway(inputs), [inputs]);
+
   const allocationTotal = CLUSTERS.reduce(
     (sum, cluster) => sum + (Number(inputs.allocations[cluster]) || 0),
     0,
@@ -219,7 +264,11 @@ export default function ManagementFlightSimulator({
   };
 
   const applyPreset = (preset: MfsPresetId) => {
-    setInputs(getPresetInputs(preset));
+    // Keep the workshop note when switching settings; only Reset clears it.
+    setInputs((current) => ({
+      ...getPresetInputs(preset),
+      facilitatorNote: preset === "reference" ? "" : current.facilitatorNote,
+    }));
     setSaveMessage("");
   };
 
@@ -291,6 +340,12 @@ export default function ManagementFlightSimulator({
             <span className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs text-white/90">
               Five provisional leverage points
             </span>
+            <a
+              href="/management-flight-simulator"
+              className="rounded-full border border-white/20 bg-white/5 px-3 py-1 text-xs text-white underline underline-offset-2 hover:bg-white/15"
+            >
+              Open the public web version
+            </a>
           </div>
         </header>
 
@@ -336,6 +391,62 @@ export default function ManagementFlightSimulator({
           />
         </section>
 
+        <section
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+          aria-labelledby="mfs-pathways-title"
+        >
+          <h2 id="mfs-pathways-title" className="text-lg font-bold">Choose a strategic pathway</h2>
+          <p className="mt-1 max-w-4xl text-sm text-slate-500">
+            Load one of the four options from Chapter 3, then adjust it below. All four use the same
+            envelope and the same total policy effort, so only the emphasis differs.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {MFS_PATHWAYS.map((pathway) => {
+              const active = activePathway?.id === pathway.id;
+              return (
+                <button
+                  key={pathway.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => applyPreset(pathway.id)}
+                  className={`flex flex-col rounded-xl border p-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${
+                    active
+                      ? "border-emerald-800 bg-emerald-50 ring-1 ring-emerald-800"
+                      : "border-slate-200 hover:border-emerald-700 hover:bg-slate-50"
+                  }`}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="text-lg font-bold text-emerald-900">{pathway.code}</span>
+                    <span className={`text-xs font-semibold ${active ? "text-emerald-900" : "text-slate-500"}`}>
+                      {active ? "Loaded" : "Load"}
+                    </span>
+                  </span>
+                  <span className="mt-1 text-sm font-semibold text-slate-900">{pathway.name}</span>
+                  <span className="mt-2 text-xs leading-relaxed text-slate-600">{pathway.thesis}</span>
+                </button>
+              );
+            })}
+          </div>
+          {activePathway && (
+            <dl className="mt-4 grid gap-4 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700 lg:grid-cols-3">
+              <div>
+                <dt className="font-bold text-slate-900">Constraint it treats as binding</dt>
+                <dd className="mt-1">
+                  {activePathway.bindingConstraint}. TOWS strategies: {activePathway.tows}.
+                </dd>
+              </div>
+              <div>
+                <dt className="font-bold text-slate-900">What to watch for</dt>
+                <dd className="mt-1">{activePathway.watchFor}</dd>
+              </div>
+              <div>
+                <dt className="font-bold text-slate-900">How it is set here</dt>
+                <dd className="mt-1">{activePathway.settingsBasis}</dd>
+              </div>
+            </dl>
+          )}
+        </section>
+
         <section className="grid gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(360px,0.85fr)]">
           <div className="space-y-6">
             <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -377,7 +488,7 @@ export default function ManagementFlightSimulator({
                     Scenario name
                   </span>
                   <input
-                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                    className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none bg-white text-slate-900 placeholder:text-slate-500 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
                     value={inputs.scenarioName}
                     onChange={(event) =>
                       setInputs((current) => ({
@@ -398,7 +509,7 @@ export default function ManagementFlightSimulator({
                       min="0"
                       max="500"
                       step="0.25"
-                      className="w-full py-2 text-sm outline-none"
+                      className="w-full py-2 text-sm outline-none bg-white text-slate-900 placeholder:text-slate-500"
                       value={inputs.publicInvestmentEnvelopeB}
                       onChange={(event) =>
                         setInputs((current) => ({
@@ -423,7 +534,7 @@ export default function ManagementFlightSimulator({
                       min="0"
                       max="1000"
                       step="0.25"
-                      className="w-full py-2 text-sm outline-none"
+                      className="w-full py-2 text-sm outline-none bg-white text-slate-900 placeholder:text-slate-500"
                       value={inputs.openingQualifiedPipelineB}
                       onChange={(event) =>
                         setInputs((current) => ({
@@ -480,7 +591,7 @@ export default function ManagementFlightSimulator({
                           jobsPerCommissionedB: Math.max(0, Number(event.target.value)),
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white text-slate-900 placeholder:text-slate-500"
                     />
                     <span className="whitespace-nowrap text-xs text-slate-500">jobs/₱B</span>
                   </div>
@@ -525,7 +636,7 @@ export default function ManagementFlightSimulator({
                       step="1"
                       value={inputs.allocations[cluster]}
                       onChange={(event) => setAllocation(cluster, Number(event.target.value))}
-                      className="mt-2 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm"
+                      className="mt-2 w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm bg-white text-slate-900 placeholder:text-slate-500"
                     />
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
                       <div
@@ -596,13 +707,23 @@ export default function ManagementFlightSimulator({
               <select
                 value={comparePreset}
                 onChange={(event) => setComparePreset(event.target.value as MfsPresetId)}
-                className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                aria-label="Comparison scenario"
+                className="mt-3 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900"
               >
-                {COMPARE_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
+                <optgroup label="Strategic pathways">
+                  {MFS_PATHWAYS.map((pathway) => (
+                    <option key={pathway.id} value={pathway.id}>
+                      {pathway.code}: {pathway.name}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="Test conditions">
+                  {COMPARE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </optgroup>
               </select>
               <div className="mt-4 space-y-3">
                 {[
@@ -661,6 +782,100 @@ export default function ManagementFlightSimulator({
               )}
             </section>
           </aside>
+        </section>
+
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-bold">Four pathways side by side</h2>
+          <p className="mt-1 max-w-4xl text-sm text-slate-500">
+            Results at Q4 2027 with each pathway at its preset values; your changes above do not affect
+            this table. The highest value in each row is in bold.
+          </p>
+          <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Pathway results table">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th scope="col" className="px-3 py-2 font-semibold">Result</th>
+                  {PATHWAY_RESULTS.map(({ pathway }) => (
+                    <th key={pathway.id} scope="col" className="px-3 py-2 text-right font-semibold">
+                      <abbr title={pathway.name} className="no-underline">{pathway.code}</abbr>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PATHWAY_MEASURES.map((measure) => {
+                  const best = Math.max(...PATHWAY_RESULTS.map(measure.value));
+                  return (
+                    <tr key={measure.label} className="border-b border-slate-100">
+                      <th scope="row" className="px-3 py-2 font-normal text-slate-700">{measure.label}</th>
+                      {PATHWAY_RESULTS.map((row) => {
+                        const value = measure.value(row);
+                        return (
+                          <td
+                            key={row.pathway.id}
+                            className={`px-3 py-2 text-right tabular-nums ${
+                              value === best ? "font-bold text-emerald-800" : "text-slate-700"
+                            }`}
+                          >
+                            {measure.format(value)}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-600">
+            This is a two-year view and does not replace the ten-year ranking in Chapter 3, where IEDS
+            has the highest overall score across seven criteria. The model adds up cluster contributions; it does not
+            multiply cluster readiness along the chain, which is the main argument for IEDS.
+          </p>
+          <details className="mt-3 rounded-xl border border-slate-200 p-3">
+            <summary className="cursor-pointer text-sm font-semibold text-slate-800">
+              Preset settings for each pathway
+            </summary>
+            <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Pathway settings table">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-700">
+                    <th scope="col" className="px-3 py-2 font-semibold">Setting</th>
+                    {MFS_PATHWAYS.map((pathway) => (
+                      <th key={pathway.id} scope="col" className="px-3 py-2 font-semibold">{pathway.code}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {CLUSTERS.map((cluster) => (
+                    <tr key={cluster} className="border-b border-slate-100">
+                      <th scope="row" className="px-3 py-2 font-normal text-slate-700">Capital: {cluster}</th>
+                      {MFS_PATHWAYS.map((pathway) => (
+                        <td key={pathway.id} className="px-3 py-2 tabular-nums">{pathway.allocations[cluster]}%</td>
+                      ))}
+                    </tr>
+                  ))}
+                  {POLICY_LEVERS.map((lever) => (
+                    <tr key={lever.key} className="border-b border-slate-100">
+                      <th scope="row" className="px-3 py-2 font-normal text-slate-700">{lever.label}</th>
+                      {MFS_PATHWAYS.map((pathway) => {
+                        const effort = pathway.effort[lever.key];
+                        return (
+                          <td key={pathway.id} className="px-3 py-2 tabular-nums">
+                            {PATHWAY_EFFORT[effort]} · {EFFORT_LABELS[effort]}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              The emphasis follows Chapter 3 (Section A.5, Tables 7 and 12). The percentages and lever
+              values are illustrative and should be reviewed with BOI-MTIT.
+            </p>
+          </details>
         </section>
 
         <section className="grid gap-6 xl:grid-cols-2">
@@ -814,7 +1029,7 @@ export default function ManagementFlightSimulator({
                 }))
               }
               placeholder="Example: If approvals awaiting implementation grow faster than realised capital for two consecutive quarters, prioritise project preparation and delivery capacity before expanding promotion."
-              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm leading-relaxed outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              className="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm leading-relaxed outline-none bg-white text-slate-900 placeholder:text-slate-500 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
             />
             <span className="mt-1 block text-xs text-slate-500">
               Saved with the scenario as a workshop note. It does not trigger automated policy action.
