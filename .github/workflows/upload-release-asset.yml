@@ -1,0 +1,75 @@
+name: Upload ZIP to GitHub Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      asset_url:
+        description: Direct HTTPS URL of the ZIP file (must be publicly downloadable)
+        required: true
+        type: string
+      tag_name:
+        description: Existing or new release tag (for example, v1.0.0)
+        required: true
+        type: string
+      asset_name:
+        description: ZIP filename to attach to the release
+        required: true
+        default: archive.zip
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and validate ZIP
+        id: download
+        env:
+          ASSET_URL: ${{ inputs.asset_url }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$ASSET_URL" != https://* ]]; then
+            echo "asset_url must use HTTPS" >&2
+            exit 1
+          fi
+          if [[ ! "$ASSET_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.zip$ ]]; then
+            echo "asset_name must be a simple .zip filename" >&2
+            exit 1
+          fi
+
+          asset_path="$RUNNER_TEMP/$ASSET_NAME"
+          curl --fail --location --show-error --silent \
+            --proto '=https' --proto-redir '=https' --tlsv1.2 \
+            --connect-timeout 30 --max-time 1800 \
+            --output "$asset_path" "$ASSET_URL"
+
+          size_bytes=$(stat -c%s "$asset_path")
+          if (( size_bytes == 0 || size_bytes > 2147483648 )); then
+            echo "ZIP must be non-empty and no larger than 2 GiB (GitHub release asset limit)" >&2
+            exit 1
+          fi
+          unzip -tq "$asset_path"
+          echo "asset_path=$asset_path" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update release and upload ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.tag_name }}
+          ASSET_PATH: ${{ steps.download.outputs.asset_path }}
+        run: |
+          set -euo pipefail
+
+          if ! gh release view "$TAG_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$TAG_NAME" \
+              --generate-notes
+          fi
+
+          gh release upload "$TAG_NAME" "$ASSET_PATH" \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
