@@ -156,6 +156,7 @@ Slides live in `public/assets/slides/` (1834 × 1024 px). Use the relative path 
 
 ```
 python3 scripts/check-figures.py          # superseded figures
+python3 scripts/report/kpi_rows.py        # refresh KPI tables and cards from the registry
 python3 scripts/report/compile.py         # rebuild the single volume
 python3 scripts/site-chrome/apply.py      # refresh shared chrome
 python3 scripts/kb/build.py               # refresh the assistant corpus
