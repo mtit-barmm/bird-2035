@@ -50,7 +50,7 @@ const publicPageGroups = [
       { id: 'pub-dashboard', label: 'MEL Dashboard (Public)', href: '/dashboard.html', icon: LayoutDashboard, description: 'Strategic MEL dashboard' },
       { id: 'pub-options', label: 'Strategy Formulation', href: '/options.html', icon: Sparkles, description: 'Strategic options' },
       { id: 'pub-action-plan', label: 'One-Year Action Plan', href: '/action-plan.html', icon: ClipboardCheck, description: 'Action plan 2026' },
-      { id: 'pub-territorial', label: 'Territorial Orchestration', href: '/bird-territorial-orchestration.html', icon: MapPin, description: '3D map & targets race' },
+      { id: 'pub-territorial', label: 'Territorial Orchestration', href: '/bird-territorial-orchestration.html', icon: MapPin, description: 'Layered map & targets race' },
       { id: 'pub-actors', label: 'Actors-Value Network', href: '/actors-value-network.html', icon: Network, description: 'BEIE actor mapping' },
       { id: 'pub-report', label: 'Integrated Report', href: '/report/integrated-report.html', icon: FileText, description: 'Full BIRD report' },
       { id: 'pub-slides', label: 'Consultation Deck', href: '/slides.html', icon: Presentation, description: 'Public consultation slides' },
