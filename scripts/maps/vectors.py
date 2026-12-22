@@ -158,7 +158,8 @@ def write(theme, ids, parts):
     print(theme, {i: (len(v), sum(len(r) // 2 for p in v for r in p)) for i, v in layers.items()}, os.path.getsize(OUT + theme + '.json') // 1024, 'KB')
 
 if __name__ == '__main__':
+    import outer_islands as outer
     t = sys.argv[1:] or ['admin', 'slope', 'coastal']
-    if 'admin' in t: write('admin', [n for n, _ in ADMIN], [admin()])
-    if 'slope' in t: write('slope', ['s1', 's2', 's3', 's4', 's5'], [slope('mainland_slope'), slope('island_slope')])
-    if 'coastal' in t: write('coastal', ['coral', 'mangrove', 'seagrass', 'waters'], [coastal('mainland_coastal'), coastal('island_coastal')])
+    if 'admin' in t: write('admin', [n for n, _ in ADMIN], [admin(), outer.admin(trace)])
+    if 'slope' in t: write('slope', ['s1', 's2', 's3', 's4', 's5'], [slope('mainland_slope'), slope('island_slope'), outer.slope(trace)])
+    if 'coastal' in t: write('coastal', ['coral', 'mangrove', 'seagrass', 'waters'], [coastal('mainland_coastal'), coastal('island_coastal'), outer.coastal(trace)])

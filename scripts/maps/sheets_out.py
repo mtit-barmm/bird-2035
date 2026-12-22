@@ -38,6 +38,8 @@ def sheet(n):
 
 if __name__ == '__main__':
     t = sys.argv[1:]
-    if not t or 'relief' in t: relief()
+    if not t or 'relief' in t:
+        import outer_islands
+        relief(); outer_islands.relief()
     for n in GAMMA:
         if not t or n in t: sheet(n)
