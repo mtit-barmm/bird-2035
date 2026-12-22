@@ -232,8 +232,7 @@
       },
       "poverty": {
         "rows": [
-          ["Basilan", 33.7, 10.4],
-          ["BARMM, five provinces", 26.0, 12.8]
+          ["Basilan", 33.7, 10.4]
         ],
         "years": ["2023", "2025"],
         "source": {
@@ -279,6 +278,41 @@
         "Connectors": ["Port of Lamitan", "the province's main BARMM seaport"],
         "Financiers": ["₱77.1M", "finance and insurance output in 2023, up from ₱50.5M in 2018"],
         "Operating systems": ["9 June 2025", "declared free of the Abu Sayyaf Group"]
+      },
+      "training": {
+        "rows": [["Packaging and labelling, September", 30], ["E-commerce, August", 20], ["Halal certification, September", 20]],
+        "total": 70,
+        "year": "2026",
+        "source": {"name": "SunStar Zamboanga, August to September 2026", "url": "https://www.sunstar.com.ph/zamboanga/30-basilan-msmes-gain-packaging-labeling-skills"}
+      },
+      "peace": {
+        "rows": [["Former ASG members, October 2025", 370], ["Former MILF combatants, February 2026", 150]],
+        "source": {"name": "Daily Tribune, October 2025", "url": "https://tribune.net.ph/2025/10/18/370-ex-asg-members-join-basilan-peace-drive"},
+        "source2": {"name": "MindaNews, February 2026", "url": "https://mindanews.com/top-stories/2026/02/150-decommissioned-milf-combatants-in-basilan-receive-aid/"}
+      },
+      "prices": {
+        "values": {"Dec 2024": 1.2, "Feb 2025": -0.9, "Dec 2025": 0.4},
+        "source": {"name": "PSA Basilan price reports"}
+      },
+      "kpis": {
+        "BIRD-003": {"focus": "Rubber, coconut and seaweed leaving through the Port of Lamitan"},
+        "BIRD-008": {"value": "20", "note": "enterprises trained for halal certification, September 2026", "focus": "Food makers in Lamitan and Maluso", "source": {"name": "SunStar Zamboanga", "url": "https://www.sunstar.com.ph/zamboanga/20-basilan-enterprises-pursue-halal-certification"}},
+        "BIRD-015": {"focus": "Shorter certification waits for Lamitan and Maluso producers"},
+        "BIRD-019": {"focus": "Certification officers who can serve Basilan on site"},
+        "BIRD-026": {"value": "₱600M", "note": "planned repair of the Basilan Electric Cooperative network, announced October 2025", "focus": "Reliable supply for homes, ice plants and processors", "source": {"name": "Power Philippines", "url": "https://powerphilippines.com/tag/baselco/"}},
+        "BIRD-029": {"value": "100", "note": "provincial staff trained in tourism service, August 2026", "focus": "Visitors arriving through Lamitan", "source": {"name": "SunStar Zamboanga", "url": "https://www.sunstar.com.ph/zamboanga/mtit-trains-100-basilan-provincial-personnel-to-boost-tourism-standards"}},
+        "BIRD-030": {"focus": "Halal-certified seafood, coconut and seaweed products sent through Polloc Freeport"},
+        "BIRD-032": {"value": "1", "note": "proposed ecozone: the Lamitan agro-industrial hub", "focus": "Rubber, coconut and seaweed processing", "source": {"name": "MindaNews, December 2025", "url": "https://mindanews.com/business/2025/12/barmm-eyes-more-economic-zones-in-2026/"}},
+        "BIRD-033": {"focus": "First locators at the proposed Lamitan hub"},
+        "BIRD-034": {"focus": "Digital clearance of cargo at the Port of Lamitan"},
+        "BIRD-035": {"focus": "Halal-certified hotels and restaurants in Lamitan"},
+        "BIRD-043": {"focus": "Women in registered firms, food making and tennun weaving"},
+        "BIRD-044": {"value": "150", "note": "former MILF combatants given aid, February 2026", "focus": "Livelihood, literacy and scholarships for their families", "source": {"name": "MindaNews", "url": "https://mindanews.com/top-stories/2026/02/150-decommissioned-milf-combatants-in-basilan-receive-aid/"}},
+        "BIRD-050": {"growth": "Manufacturing", "focus": "Rubber, copra and sardine processing"},
+        "BIRD-051": {"output": "Manufacturing", "focus": "Rubber plant in Maluso and coconut processing"},
+        "BIRD-054": {"focus": "A wider mix than raw rubber and copra"},
+        "BIRD-057": {"focus": "Recognition that lets Basilan products enter Gulf and ASEAN markets"},
+        "BIRD-058": {"value": "2", "note": "industry roadmaps in place in 2026: rubber and tennun weaving", "focus": "Rubber, coconut, seaweed and tennun value chains", "source": {"name": "SunStar Zamboanga", "url": "https://www.sunstar.com.ph/zamboanga/basilan-rubber-stakeholders-adopt-10-year-roadmap-to-boost-industry"}}
       }
     }
   }
