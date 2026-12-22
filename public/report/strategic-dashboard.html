@@ -251,6 +251,8 @@
 <div class="subtitle">The Emerging Bangsamoro: A Hub for Resilient and Ethical Growth</div>
 </header>
 <!-- SECTION 1: WHERE THE REGION STARTS -->
+<section aria-label="KPI dashboards"><bird-dashboard></bird-dashboard></section>
+<script src="../assets/bird-dashboards.js" charset="utf-8" defer></script>
 <section aria-labelledby="sd-start" class="reveal-sec">
 <h2 class="section-title" id="sd-start">Where the Region Starts: 2025 Baselines</h2>
 <p class="lead-note">Four separate readings, not one trend. All are official 2025 figures for the five-province region, except approvals, which add the first four months of 2026.</p>
@@ -264,7 +266,7 @@
 <!-- SECTION 2: SIX HEADLINE KPIS -->
 <section aria-labelledby="sd-kpis" class="reveal-sec">
 <h2 class="section-title" id="sd-kpis">Six Headline (Pareto) KPIs: Progress Towards 2035</h2>
-<p class="lead-note">The same six KPIs, baselines and milestones as Chapter 4, Table 2. Rings show the latest reading as a share of the 2035 target. Baselines marked “draft; verify” are provisional until the data owner confirms them.</p>
+<p class="lead-note">The same six KPIs, baselines and milestones as Chapter 4, Table 2. Rings show the latest reading as a share of the 2035 target. Baselines marked “provisional” stay provisional until the data owner confirms them.</p>
 <div class="kpis" id="sdKpis"></div>
 </section>
 <!-- SECTION 3: TRAJECTORIES -->
@@ -347,10 +349,10 @@
     kpis: [
       { label: 'Annual Investment Approvals', p: 34, now: '₱5.1B (Jan–Apr 2026); ₱5.0B (2025)', steps: ['₱5.0B', '₱6.5B', '₱10B', '₱15B+'], src: 'BBOI approvals · F1 · LP1+LP3' },
       { label: 'Regional GRDP (five provinces)', p: 48, now: '₱266.59B (2025, constant 2018 prices)', steps: ['₱266.59B', '₱331B', '₱383B', '₱550B+'], src: 'PSA-RSSO BARMM · F2 · LP1+LP2' },
-      { label: 'Total Export Value', p: 25, now: 'Under ₱10B (draft; verify)', steps: ['<₱10B', '₱20B', '₱26B', '₱40B+'], src: 'PSA / Customs · F3 · LP1' },
-      { label: 'Halal-Certified MSMEs', p: 10, now: 'About 500 (draft; verify)', steps: ['~500', '1,500', '3,000', '5,000+'], src: 'BHB registry · S3 · LP1' },
-      { label: 'Household Electrification', p: 44, now: '~39–40% of potential EC connections (NEA, 2023)', steps: ['~39–40%', 'TBC', 'TBC', '90%'], src: 'NEA / MENRE · LP2 · 100% by 2040' },
-      { label: 'Broadband Connectivity', p: 35, now: 'Under 30% (draft; verify)', steps: ['<30%', '58%', '70%', '85%'], src: 'DICT / MICT · LP2' }
+      { label: 'Total Export Value', p: 25, now: 'Under ₱10B (provisional)', steps: ['<₱10B', '₱20B', '₱26B', '₱40B+'], src: 'PSA / Customs · F3 · LP1' },
+      { label: 'Halal-Certified MSMEs', p: 10, now: 'About 500 (provisional)', steps: ['~500', '1,500', '3,000', '5,000+'], src: 'BHB registry · S3 · LP1' },
+      { label: 'Household Electrification', p: 44, now: '39.5% of potential EC connections (NEA, 2023)', steps: ['39.5%', '60.6%', '68.9%', '90%'], src: 'NEA / MENRE · LP2 · 100% by 2040' },
+      { label: 'Broadband Connectivity', p: 35, now: 'Under 30% (provisional)', steps: ['<30%', '58%', '70%', '85%'], src: 'DICT / MICT · LP2' }
     ],
     mix: [
       { label: 'BARMM, incl. block grant', v: 35, fmt: '35% · ₱42–56B', c: C.gold },
