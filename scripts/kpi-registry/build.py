@@ -6,7 +6,7 @@
 
 Sources (edit these, never the outputs):
     docs/data/BIRD-Master-KPI-Registry-Integrated.xlsx   (save it in Excel first, so formulas hold values)
-    docs/data/bird-kpi-notes.json                        (tooltip wording and published PSA readings)
+    docs/data/bird-kpi-notes.json                        (tooltip wording, published PSA readings and province readings)
 
 Outputs:
     public/data/bird-kpi-registry.json                                   web dashboards
@@ -156,6 +156,17 @@ def proxies(notes: dict, base: dict) -> dict:
     }
 
 
+def provinces(notes: dict) -> dict:
+    """Published province readings for <bird-dashboard province="...">. Totals are computed here, never typed."""
+    out = {}
+    for name, p in notes.get("provinces", {}).items():
+        sectors = p["gdp"]["sectors"]
+        total = {y: round(sum(s[y] for s in sectors.values()), 2) for y in next(iter(sectors.values()))}
+        assert sum(n for _, n in p["population"]["rows"]) == p["population"]["total"], f"{name}: towns do not add up to the province"
+        out[name] = {**{k: v for k, v in p.items() if k != "note"}, "gdp": {**p["gdp"], "total": total}}
+    return out
+
+
 def data_json(d: dict) -> str:
     notes = json.loads(NOTES.read_text(encoding="utf-8"))
     actual = readings(notes["psa"])
@@ -179,6 +190,7 @@ def data_json(d: dict) -> str:
         "years": list(YEARS), "views": [{"id": i, "label": l, "title": t} for i, l, t in VIEWS],
         "leveragePoints": notes["leveragePoints"], "scenarioIcor": notes["scenarioIcor"],
         "kpis": kpis, "sites": d["sites"], "boundaries": d["boundaries"],
+        "provinces": provinces(notes),
     }
     return json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n"
 
