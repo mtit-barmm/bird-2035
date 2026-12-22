@@ -25,6 +25,7 @@
 .beie-x .beie-node.sel .bn-halo,.beie-x .beie-node:focus-visible .bn-halo{opacity:1}
 .beie-x .beie-eng.has-sel:not(.os-sel) .beie-node:not(.sel){opacity:.55}
 .beie-x .beie-eng.has-sel:not(.os-sel) .beie-node:not(.sel):hover{opacity:.9}
+.beie-x .beie-eng.has-sel:not(.os-sel) .beie-node.beie-emph:not(.sel){opacity:1}
 .beie-x .beie-flow{stroke-dasharray:3 9;animation:beiexFlow 1.8s linear infinite}
 .beie-x .beie-spoke{stroke-dasharray:2 6;animation:beiexFlow 2.4s linear infinite reverse;transition:stroke-opacity .3s ease}
 .beie-x .beie-spoke.on{stroke-opacity:.95}

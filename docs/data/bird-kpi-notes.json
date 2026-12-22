@@ -191,5 +191,95 @@
     "planSource": "BIRD report, Chapter 6, Table 5 (illustrative)",
     "benchmark": 1.06,
     "benchmarkUrl": "https://cdn.odi.org/media/documents/12666.pdf"
+  },
+  "provinces": {
+    "Basilan": {
+      "note": "Province readings for <bird-dashboard province=\"Basilan\">. Basilan excludes Isabela City (Region IX) throughout. Every figure is published; none is a target.",
+      "role": "Archipelagic Logistics Gateway",
+      "gdp": {
+        "unit": "₱B",
+        "basis": "constant 2018 prices",
+        "sectors": {
+          "Agriculture, forestry and fishing": {"2018": 8.24, "2019": 8.4, "2020": 8.92, "2021": 9.26, "2022": 9.72, "2023": 9.51},
+          "Industry": {"2018": 4.39, "2019": 4.65, "2020": 4.52, "2021": 4.78, "2022": 5.05, "2023": 5.32},
+          "Services": {"2018": 6.41, "2019": 6.8, "2020": 7.34, "2021": 7.61, "2022": 7.73, "2023": 8.32}
+        },
+        "latest": {
+          "year": "2024",
+          "value": 23.45,
+          "growth": 1.6
+        },
+        "source": {
+          "name": "MFBM Economics Division, 2025, from PSA provincial accounts"
+        },
+        "latestSource": {
+          "name": "PSA Basilan, August 2025",
+          "url": "https://rssobarmm.psa.gov.ph/basilan"
+        }
+      },
+      "industries": {
+        "from": "2018",
+        "to": "2023",
+        "rows": [
+          ["Utilities", 1.76, 2.42],
+          ["Manufacturing", 1.77, 2.01],
+          ["Wholesale and retail trade", 1.38, 1.69],
+          ["Transport and storage", 0.704, 1.21],
+          ["Construction", 0.681, 0.71],
+          ["Information and communication", 0.304, 0.419],
+          ["Finance and insurance", 0.05, 0.077]
+        ]
+      },
+      "poverty": {
+        "rows": [
+          ["Basilan", 33.7, 10.4],
+          ["BARMM, five provinces", 26.0, 12.8]
+        ],
+        "years": ["2023", "2025"],
+        "source": {
+          "name": "PSA, 2025 Full-Year Official Poverty Statistics"
+        }
+      },
+      "population": {
+        "year": "2024",
+        "total": 541947,
+        "rows": [
+          ["City of Lamitan", 116652],
+          ["Maluso", 66817],
+          ["Sumisip", 55778],
+          ["Lantawan", 48777],
+          ["Tabuan-Lasa", 38964],
+          ["Hadji Mohammad Ajul", 32806],
+          ["Tipo-Tipo", 32734],
+          ["Ungkaya Pukan", 31041],
+          ["Al-Barka", 30318],
+          ["Hadji Muhtamad", 30122],
+          ["Tuburan", 30027],
+          ["Akbar", 27911]
+        ],
+        "source": {
+          "name": "PSA, 2024 Census of Population",
+          "url": "https://psa.gov.ph/classification/psgc/citimuni/1900700000"
+        }
+      },
+      "pipeline": {
+        "rows": [
+          ["ZBIP power link (planned cost)", 6.67],
+          ["Public works projects, 2025 (MPW)", 0.627],
+          ["Rubber industry programme, 2024 (BARMM)", 0.195]
+        ],
+        "source": {
+          "name": "Basilan Economic and Investment Outlook, 2026"
+        }
+      },
+      "clusters": {
+        "Foundations": ["48,366 ha", "planted to rubber, with coconut, seaweed and fisheries"],
+        "Transformers": ["₱2.01B", "manufacturing output in 2023, led by rubber and copra"],
+        "Enablers": ["₱6.67B", "planned power link to the Mindanao grid (ZBIP)"],
+        "Connectors": ["Port of Lamitan", "the province's main BARMM seaport"],
+        "Financiers": ["₱77.1M", "finance and insurance output in 2023, up from ₱50.5M in 2018"],
+        "Operating systems": ["9 June 2025", "declared free of the Abu Sayyaf Group"]
+      }
+    }
   }
 }

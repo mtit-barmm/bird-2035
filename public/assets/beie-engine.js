@@ -79,7 +79,10 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ORD = ['F', 'T', 'E', 'C', 'Fi'], ANG = [-126, -54, 18, 90, 162], uid = 0;
 
-  function svgHTML(p) {
+  // A page may retell the figure for one place: opts.spots replaces the text of a cluster, opts.emph keeps one cluster highlighted.
+  var spotOf = function (k, o) { return (o.spots && o.spots[k]) || D.beieSpot[k]; };
+
+  function svgHTML(p, o) {
     var S = 480, cx = 240, cy = 240, R0 = 168, rn = 54, rc = 64, body = '';
     var P = function (a, r) { var q = a * Math.PI / 180; return [cx + r * Math.cos(q), cy + r * Math.sin(q)]; };
     var f = function (n) { return n.toFixed(1); };
@@ -103,10 +106,11 @@
       '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" style="font-family:Cinzel,serif;font-size:12.5px;font-weight:700;fill:#E8C560;pointer-events:none">Moral</text>' +
       '<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" style="font-family:Cinzel,serif;font-size:11.5px;font-weight:700;fill:#E8C560;pointer-events:none">Governance</text></g></g></g>';
     ORD.forEach(function (k, i) {
-      var q = P(ANG[i], R0), x = q[0], y = q[1], c = CL[k].c, sp = D.beieSpot[k];
+      var q = P(ANG[i], R0), x = q[0], y = q[1], c = CL[k].c, sp = spotOf(k, o), em = o.emph === k;
       body += '<g class="grow" style="transform-origin:' + f(x) + 'px ' + f(y) + 'px;transition-delay:' + (i * .1).toFixed(1) + 's">' +
-        '<g class="beie-r beie-node" data-k="' + k + '" tabindex="0" role="button" aria-label="' + esc(CL[k].n + ': ' + sp.role) + '" style="color:' + c + '"><g class="bn-body">' +
+        '<g class="beie-r beie-node' + (em ? ' beie-emph' : '') + '" data-k="' + k + '" tabindex="0" role="button" aria-label="' + esc(CL[k].n + ': ' + sp.role) + '" style="color:' + c + '"><g class="bn-body">' +
         '<circle class="bn-halo" cx="' + f(x) + '" cy="' + f(y) + '" r="' + (rn + 7) + '" fill="none" stroke="' + c + '" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 4"/>' +
+        (em ? '<circle class="bn-emph" cx="' + f(x) + '" cy="' + f(y) + '" r="' + (rn + 5) + '" fill="none" stroke="#E8C560" stroke-width="2.5"/>' : '') +
         '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + rn + '" fill="#011a12"/>' +
         '<circle class="bn-tint bn-ring" cx="' + f(x) + '" cy="' + f(y) + '" r="' + rn + '" fill="' + c + '" fill-opacity=".18" stroke="' + c + '" stroke-width="2.5"/>' +
         '<g transform="translate(' + f(x - 14) + ' ' + f(y - 41) + ') scale(1.17)" fill="none" stroke="#E8C560" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="' + BEIE_ICON[k] + '"/></g>' +
@@ -117,7 +121,7 @@
   }
 
   function spotHTML(k, o) {
-    var s = D.beieSpot[k], b = D.beie[k], c = D.clusters.filter(function (x) { return x.k === k; })[0], L = LEAD[k], h = '';
+    var s = spotOf(k, o), b = D.beie[k], c = D.clusters.filter(function (x) { return x.k === k; })[0], L = LEAD[k], h = '';
     var pt = function (p, hot) { return '<div class="bs-pt' + (hot ? ' hot' : '') + '"><h5>' + esc(p[0]) + '</h5><p>' + esc(p[1]) + '</p></div>'; };
     h += '<div class="bs-kick">' + esc(s.kick) + '<span>' + esc(s.role) + '</span></div>';
     h += '<h4 class="bs-title">' + esc(s.title) + '</h4>';
@@ -135,7 +139,7 @@
       h += '<div class="bs-route"><b>Ask us about</b>' + ROUTE[k].map(function (r, i) { return '<button type="button" data-route="' + i + '">' + esc(r[0]) + ' →</button>'; }).join('') + '</div>';
       h += '<div class="bs-foot">BIF-Net routes your inquiry to the lead office; permits and incentives stay with the agencies that grant them by law. <a href="' + o.report + L[2] + '">How BIF-Net works →</a></div>';
     } else {
-      h += '<div class="bs-foot"><b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a>' + (o.council ? ' · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a>' : '') + '</div>';
+      h += '<div class="bs-foot">' + (o.spots ? 'Region-wide diagnostic. ' : '') + '<b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a>' + (o.council ? ' · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a>' : '') + '</div>';
     }
     return h;
   }
@@ -145,7 +149,7 @@
     for (var key in (opts || {})) o[key] = opts[key];
     var p = 'beie' + (++uid);
     root.classList.add('beie-x');
-    root.innerHTML = '<div class="beie-stage"><figure class="beie-fig"><div class="beie-chart">' + svgHTML(p) + '</div>' +
+    root.innerHTML = '<div class="beie-stage"><figure class="beie-fig"><div class="beie-chart">' + svgHTML(p, o) + '</div>' +
       '<div class="beie-pick" role="group" aria-label="Choose a part of the ecosystem">' + ['OS'].concat(ORD).map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false"><i style="background:' + (k === 'OS' ? '#E8C560' : CL[k].c) + '"></i>' + (k === 'OS' ? 'Moral Governance' : esc(CL[k].n)) + '</button>'; }).join('') + '</div></figure>' +
       '<article class="beie-spot" aria-live="polite" tabindex="-1"></article></div>';
     var eng = root.querySelector('.beie-eng'), spot = root.querySelector('.beie-spot');

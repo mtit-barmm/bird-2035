@@ -28,6 +28,10 @@ python3 vectors.py      # slope.json, coastal.json, admin.json
 python3 sheets_out.py   # relief and enlarged sheets
 ```
 
+For the map on a provincial outlook page, `python3 scripts/maps/province.py` (standard library only, no sheets needed) cuts one
+province's layers, towns and sites into `public/assets/maps/<province>.json`, drawn by `public/assets/province-map.js`. Run it again
+after the layers, the territorial page's `DATA` or the KPI registry change. Provinces are listed at the top of the script.
+
 `outer_islands.py` supplies Mapun and the Turtle Islands to `vectors.py` and `sheets_out.py`, and downloads two Copernicus tiles on first use.
 `build.py` holds the shared masks that the last two scripts use.
 

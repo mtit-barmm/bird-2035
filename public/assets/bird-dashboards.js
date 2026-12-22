@@ -2,6 +2,8 @@
  *
  *   <bird-dashboard></bird-dashboard>                      all three views, with tabs
  *   <bird-dashboard view="economics" single></bird-dashboard>   one view, no tabs
+ *   <bird-dashboard province="Basilan"></bird-dashboard>   the three views for one province: its published readings
+ *                                          (docs/data/bird-kpi-notes.json, "provinces") and the regional KPIs mapped to its sites
  *
  * Every figure comes from data/bird-kpi-registry.json, which scripts/kpi-registry/build.py generates from
  * the Master KPI Registry workbook and docs/data/bird-kpi-notes.json. Do not write figures in this file.
@@ -100,13 +102,43 @@
   function svg(w, h, label, inner) { return '<svg class="fig" viewBox="0 0 ' + w + ' ' + h + '" role="group" aria-label="' + esc(label) + '">' + inner + '</svg>'; }
   function columns(k, values, lead) { // one column per published value, from zero; lead is the one the headline quotes
     var W = 360, H = 170, b = 24, t = 24, ys = Object.keys(values), vs = ys.map(function (y) { return values[y]; });
-    var hi = Math.max.apply(0, vs), step = W / ys.length, bw = 56;
+    var hi = Math.max.apply(0, vs), step = W / ys.length, bw = Math.min(56, Math.round(step * 0.7)), many = ys.length > 4;
     return svg(W, H, clean(k.name) + ', published values', '<line class="axis" x1="0" x2="' + W + '" y1="' + (H - b) + '" y2="' + (H - b) + '"/>' + ys.map(function (y, i) {
       var h = vs[i] / hi * (H - b - t), x = step * (i + 0.5), top = H - b - h, l = x - bw / 2, last = y === lead;
       return mark(fmt(vs[i], k.unit) + ', ' + y, '<rect class="hit" x="' + (x - step / 2) + '" y="0" width="' + step + '" height="' + H + '"/>' +
         '<path class="col' + (last ? ' on' : '') + '" d="M' + l + ' ' + (H - b) + 'V' + (top + 4).toFixed(1) + 'q0 -4 4 -4h' + (bw - 8) + 'q4 0 4 4V' + (H - b) + 'Z"/>' +
-        '<text class="' + (last ? 'now' : 'end') + '" x="' + x + '" y="' + (top - 7).toFixed(1) + '" text-anchor="middle">' + esc(fmt(vs[i], k.unit)) + '</text>' +
+        '<text class="' + (last ? 'now' : 'end') + '" x="' + x + '" y="' + (top - 7).toFixed(1) + '" text-anchor="middle">' + (many && i && !last ? '' : esc(k.text ? k.text(vs[i]) : fmt(vs[i], k.unit))) + '</text>' +
         '<text class="tick" x="' + x + '" y="' + (H - 6) + '" text-anchor="middle">' + y + '</text>');
+    }).join(''));
+  }
+  // Province figures. Horizontal bars, one row each: [label, value, value text]; on marks the row the card is about.
+  function rowBars(label, rows, on) {
+    var W = 360, rh = 40, hi = Math.max.apply(0, rows.map(function (r) { return r[1]; }));
+    return svg(W, rows.length * rh, label, rows.map(function (r, i) {
+      var y = i * rh, w = Math.max(3, r[1] / hi * W);
+      return mark(r[0] + ': ' + r[2], '<rect class="hit" x="0" y="' + y + '" width="' + W + '" height="' + rh + '"/><text class="end" x="0" y="' + (y + 14) + '">' + esc(r[0]) + '</text><text class="now" x="' + W + '" y="' + (y + 14) + '" text-anchor="end">' + esc(r[2]) + '</text>' +
+        '<rect class="col' + (on === undefined || on === i ? ' on' : '') + '" x="0" y="' + (y + 20) + '" width="' + w.toFixed(1) + '" height="10" rx="3"/>');
+    }).join(''));
+  }
+  // Change between two years, one line per row: [label, from, to]. text(v) writes a value.
+  function dumbbells(label, rows, years, text, max) {
+    var W = 360, rh = 52, l = 8, r = 8, x = function (v) { return l + v / max * (W - l - r); };
+    return svg(W, rows.length * rh + 4, label, rows.map(function (q, i) {
+      var y = i * rh + 32, a = x(q[1]), b = x(q[2]);
+      return mark(q[0] + ': ' + text(q[1]) + ' in ' + years[0] + ', ' + text(q[2]) + ' in ' + years[1], '<rect class="hit" x="0" y="' + (y - 32) + '" width="' + W + '" height="' + rh + '"/><text class="end" x="0" y="' + (y - 16) + '">' + esc(q[0]) + '</text><text class="now" x="' + W + '" y="' + (y - 16) + '" text-anchor="end">' + esc(text(q[1]) + ' → ' + text(q[2])) + '</text>' +
+        '<line class="axis" x1="' + l + '" x2="' + (W - r) + '" y1="' + y + '" y2="' + y + '"/><line class="line" x1="' + a.toFixed(1) + '" x2="' + b.toFixed(1) + '" y1="' + y + '" y2="' + y + '"/><circle class="ring" cx="' + a.toFixed(1) + '" cy="' + y + '" r="5"/><circle class="dot" cx="' + b.toFixed(1) + '" cy="' + y + '" r="7"/>');
+    }).join(''));
+  }
+  var SECTOR = ['#199e70', '#c98500', '#3987e5'];
+  function stacks(label, g) { // output by sector, one stack per year
+    var W = innerWidth < 700 ? 360 : 720, H = 250, b = 24, t = 24, ys = Object.keys(g.total), names = Object.keys(g.sectors), step = W / ys.length, bw = Math.round(step * 0.55);
+    var hi = Math.max.apply(0, ys.map(function (y) { return g.total[y]; })), h = function (v) { return v / hi * (H - b - t); };
+    return svg(W, H, label, '<line class="axis" x1="0" x2="' + W + '" y1="' + (H - b) + '" y2="' + (H - b) + '"/>' + ys.map(function (y, i) {
+      var x = step * (i + 0.5), at = H - b;
+      return names.map(function (n, j) {
+        var v = g.sectors[n][y], z = h(v); at -= z;
+        return mark(n + ', ' + y + ': ' + fmt(v, '₱B') + ' (' + Math.round(v / g.total[y] * 100) + '%)', '<rect class="seg" x="' + (x - bw / 2) + '" y="' + at.toFixed(1) + '" width="' + bw + '" height="' + (z - 2).toFixed(1) + '" rx="3" fill="' + SECTOR[j] + '"/>' + (i === 0 || i === ys.length - 1 ? '<text class="in" x="' + x + '" y="' + (at + z / 2 + 3).toFixed(1) + '" text-anchor="middle">' + Math.round(v / g.total[y] * 100) + '%</text>' : ''));
+      }).join('') + '<text class="now" x="' + x + '" y="' + (at - 7).toFixed(1) + '" text-anchor="middle">₱' + (W < 700 ? g.total[y].toFixed(1) : g.total[y] + 'B') + '</text><text class="tick" x="' + x + '" y="' + (H - 6) + '" text-anchor="middle">' + y + '</text>';
     }).join(''));
   }
   // Observed ICOR and the planning range on one scale. big names the part the card is about.
@@ -180,6 +212,8 @@
     '.map text{font-size:13px;fill:#d5eae0;pointer-events:none;paint-order:stroke;stroke:#011a12;stroke-width:3px;stroke-linejoin:round}',
     '.sites{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:430px;overflow:auto}.sites button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;background:none;border-color:transparent;padding:6px 10px}.sites button:hover{background:#064e3b}.sites button[aria-pressed=true]{background:#064e3b;border-color:#E8C560}.sites small{display:block;color:#a3bfb3;font-size:12px}',
     'details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#E8C560;font-weight:600}.foot{margin-top:18px;color:#a3bfb3;font-size:13px;max-width:90ch}',
+    '.wide{grid-column:1/-1}.wide .fig{max-width:820px}.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#d5eae0}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:12px;height:12px;border-radius:3px}text.in{fill:#fff;font-weight:700;paint-order:stroke;stroke:rgba(1,26,18,.55);stroke-width:3px}.mark:hover .seg,.mark:focus-visible .seg{stroke:#ecfdf5;stroke-width:2}',
+    '.here{font-size:13px;font-weight:600;color:#f3dc94}.sub{color:#b9d3c8;margin:-6px 0 14px;max-width:75ch}.kpiv{font-size:20px;font-weight:600;color:#ecfdf5;line-height:1.2}',
     '@media print{.filters,.tabs,.tip,.q{display:none}.scroll{max-height:none;overflow:visible}.root{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}'
   ].join('');
 
@@ -197,10 +231,14 @@
         this.d = d;
         this.k = {}; d.kpis.forEach(function (k) { this.k[k.id] = k; }, this);
         this.site = {}; d.sites.forEach(function (s) { this.site[s.id] = s; }, this);
+        // One province: its published readings and the KPIs mapped to its sites
+        this.area = this.getAttribute('province') || '';
+        this.p = (d.provinces || {})[this.area];
+        this.own = this.p ? d.sites.filter(function (s) { return s.province === this.area; }, this).map(function (s) { return s.id; }, this) : [];
         var v = this.getAttribute('view');
         var hash = /^#dashboard-(\w+)$/.exec(location.hash);
         if (hash && !this.hasAttribute('single')) v = hash[1];
-        this.s = { view: INTRO[v] ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '' };
+        this.s = { view: INTRO[v] ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '', all: false };
         for (var l in d.leveragePoints) LPS[l] = d.leveragePoints[l];
         var root = this.attachShadow({ mode: 'open' }), self = this;
         root.innerHTML = '<style>' + CSS + '</style><div class="root"></div><div class="tip" id="tip" role="tooltip" hidden></div>';
@@ -230,6 +268,12 @@
         var label = d.views.filter(function (v) { return v.id === view; })[0].label;
         return d.kpis.filter(function (k) { return k.views.indexOf(label) >= 0; });
       }
+      here(k) { return this.own.filter(function (i) { return k.sites.indexOf(i) >= 0; }); } // this province's sites for a KPI
+      place(k) { // where a KPI is observed, for the foot of a card
+        var at = this.here(k), self = this;
+        return at.length ? '<span class="here">Observed at ' + esc(at.map(function (i) { return self.site[i].name; }).join(', ')) + '</span><span class="muted">' + esc(k.cluster) + ' · regional figure</span>'
+          : '<span class="muted">' + esc(k.cluster) + ' · ' + (this.p ? 'regional figure' : esc(this.site[k.primary].name)) + '</span>';
+      }
       draw() {
         var s = this.s, d = this.d, single = this.hasAttribute('single');
         var tabs = single ? '' : '<div class="tabs" role="tablist" aria-label="Dashboards">' + d.views.map(function (v) {
@@ -238,10 +282,11 @@
         }).join('') + '</div>';
         var title = d.views.filter(function (v) { return v.id === s.view; })[0].title;
         this.box.innerHTML = tabs + '<div id="panel"' + (single ? '' : ' role="tabpanel" aria-labelledby="t-' + s.view + '"') + '>' +
-          (single ? '' : '<h2>' + esc(title) + '</h2>') + '<p class="intro">' + INTRO[s.view] + '</p>' +
+          (single ? '' : '<h2>' + (this.p ? esc(this.area) + ' · ' : '') + esc(title) + '</h2>') + '<p class="intro">' + (this.p ? this.intro() : INTRO[s.view]) + '</p>' +
           '<div class="filters"><label class="year"><span>Year</span><input type="range" min="' + FIRST + '" max="' + LAST + '" step="1" value="' + s.year + '" aria-label="Planning year"><output>' + s.year + '</output></label>' +
+          (s.view === 'beie' && this.p ? '<select data-scope aria-label="Indicators shown"><option value="">Indicators with a ' + esc(this.area) + ' site</option><option value="all"' + (s.all ? ' selected' : '') + '>All ' + d.kpis.length + ' regional indicators</option></select>' : '') +
           (s.view === 'beie' ? '<select aria-label="Leverage point"><option value="">All leverage points</option>' + ['LP1', 'LP2', 'LP3', 'LP4', 'LP5'].map(function (l) { return '<option' + (s.lp === l ? ' selected' : '') + '>' + l + '</option>'; }).join('') + '</select><input type="search" placeholder="Search indicators" aria-label="Search indicators" value="' + esc(s.q) + '">' : '') +
-          '</div><div class="body"></div><p class="foot">' + esc(d.note) + ' A provisional baseline is an estimate or an upper bound that the data owner has yet to confirm. Coverage: five provinces and the Special Geographic Area; Sulu and Isabela City are excluded. Source: ' + esc(d.source) + '.</p></div>';
+          '</div><div class="body"></div><p class="foot">' + esc(d.note) + ' A provisional baseline is an estimate or an upper bound that the data owner has yet to confirm. Coverage: five provinces and the Special Geographic Area; Sulu and Isabela City are excluded.' + (this.p ? ' Targets are regional: no provincial quota has been set.' : '') + ' Source: ' + esc(d.source) + '.</p></div>';
         this.body = this.box.querySelector('.body');
         this.fill();
       }
@@ -271,13 +316,12 @@
         if (this.tipFor) this.tipFor.removeAttribute('aria-describedby');
         this.tip.hidden = true; this.tipFor = null;
       }
-      fill() { this.hideTip(); this.body.innerHTML = this[this.s.view](); }
+      fill() { this.hideTip(); this.body.innerHTML = this[(this.p ? 'p_' : '') + this.s.view](); }
 
       card(k) {
         var y = this.s.year, u = k.unit;
         return '<article class="card">' + this.name(k) + '<div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
-          '<dl class="facts"><div><dt>Baseline</dt><dd>' + esc(k.baselineText) + '</dd></div><div><dt>2035 target</dt><dd>' + esc(k.targetText) + '</dd></div></dl>' + tags(k) +
-          '<span class="muted">' + esc(k.cluster) + ' · ' + esc(this.site[k.primary].name) + '</span></article>';
+          '<dl class="facts"><div><dt>Baseline</dt><dd>' + esc(k.baselineText) + '</dd></div><div><dt>2035 target</dt><dd>' + esc(k.targetText) + '</dd></div></dl>' + tags(k) + this.place(k) + '</article>';
       }
       name(k) { var name = clean(k.name), cut = name.lastIndexOf(' ') + 1; return '<h4><button type="button" class="name" data-about="' + k.id + '">' + esc(name.slice(0, cut)) + '<span class="nb">' + esc(name.slice(cut)) + '<span class="q" aria-hidden="true">i</span></span></button></h4>'; }
       part(p, extra) {
@@ -307,7 +351,7 @@
           }
         }
         return '<article class="card">' + this.name(k) + (big ? '<div class="big">' + big + '</div>' : '<div class="big none">No verified reading yet</div>') + fig +
-          '<span class="status">' + this.status(k) + '</span>' + tags(k) + '<span class="muted">' + (foot || esc(k.cluster) + ' · ' + esc(this.site[k.primary].name)) + '</span></article>';
+          '<span class="status">' + this.status(k) + '</span>' + tags(k) + (this.p || !foot ? this.place(k) : '') + (foot ? '<span class="muted">' + foot + '</span>' : '') + '</article>';
       }
       status(k) {
         return k.id === 'BIRD-048' ? 'Baseline to be established. It has no target.' : k.id === 'BIRD-049' ? 'A planning assumption, set through an approved scenario.' : 'Baseline and target to be established';
@@ -327,21 +371,66 @@
           }).join('') + '</tbody></table></div></details>';
       }
       executive() {
-        var ks = this.list('executive'), k = this.k['BIRD-048'], a = k.actual;
-        return this.cards(ks) + '<h3>Executive diagnostic</h3><div class="diag"><div>' + this.name(k) + '<div class="big">' + a.rolling + '<small>two-year average, ' + a.window + '</small></div><p>' + esc(k.plain) + '</p>' +
-          '<div class="sum">' + this.part({ label: 'Average investment a year', value: '₱' + a.investment + 'B' }) + '<span>÷</span>' + this.part({ label: 'Average output gain a year', value: '₱' + a.gain + 'B' }) + '</div>' + tags(k) + '</div>' +
-          '<div>' + icorScale(a, this.d.scenarioIcor) + '<p class="status">' + this.status(k) + '</p><p class="muted">Calculated from ' + this.source(a.source) + ', constant 2018 prices, with no time lag. One year alone can swing widely, so read the average first. In ' + a.window.slice(-4) + ', ' + a.farmShare + '% of fixed investment was orchards and breeding stock, which take years to add output.</p></div></div>' + this.yearly(ks);
+        var ks = this.list('executive');
+        return this.cards(ks) + this.diagnostic() + this.yearly(ks);
       }
+      diagnostic() {
+        var k = this.k['BIRD-048'], a = k.actual;
+        return '<h3>Executive diagnostic</h3><div class="diag"><div>' + this.name(k) + '<div class="big">' + a.rolling + '<small>two-year average, ' + a.window + '</small></div><p>' + esc(k.plain) + '</p>' +
+          '<div class="sum">' + this.part({ label: 'Average investment a year', value: '₱' + a.investment + 'B' }) + '<span>÷</span>' + this.part({ label: 'Average output gain a year', value: '₱' + a.gain + 'B' }) + '</div>' + tags(k) + '</div>' +
+          '<div>' + icorScale(a, this.d.scenarioIcor) + '<p class="status">' + this.status(k) + '</p><p class="muted">Calculated from ' + this.source(a.source) + ', constant 2018 prices, with no time lag. One year alone can swing widely, so read the average first. In ' + a.window.slice(-4) + ', ' + a.farmShare + '% of fixed investment was orchards and breeding stock, which take years to add output.</p></div></div>';
+      }
+      /* ---- One province ---- */
+      intro() {
+        var n = this.d.kpis.filter(function (k) { return this.here(k).length; }, this).length, a = esc(this.area);
+        return { executive: 'Where ' + a + ' stands today, and the regional targets its sites help to deliver.',
+          beie: n + ' of the ' + this.d.kpis.length + ' regional indicators are observed at a ' + a + ' site. Each cluster shows what ' + a + ' brings to it.',
+          economics: 'What ' + a + ' earns, where growth came from, and the regional investment indicators its sites carry.' }[this.s.view];
+      }
+      fact(title, big, note, fig, src, wide) {
+        return '<article class="card' + (wide ? ' wide' : '') + '"><h4>' + esc(title) + '</h4><div class="big">' + esc(big) + '<small>' + esc(note) + '</small></div>' + fig + '<span class="muted">Source: ' + src + '</span></article>';
+      }
+      split(view) { // the view's KPIs: those with a site here first
+        var ks = this.list(view), self = this;
+        return [ks.filter(function (k) { return self.here(k).length; }), ks.filter(function (k) { return !self.here(k).length; })];
+      }
+      p_executive() {
+        var p = this.p, g = p.gdp, all = Object.assign({}, g.total), pov = p.poverty.rows[0], pop = p.population, top = pop.rows.slice(0, 5), rest = pop.rows.slice(5), s = this.split('executive');
+        var others = rest.reduce(function (a, r) { return a + r[1]; }, 0); all[g.latest.year] = g.latest.value;
+        var rows = top.concat([[rest.length + ' other municipalities', others]]);
+        var pct = function (v) { return v + '%'; }, count = function (v) { return v.toLocaleString('en-US'); };
+        return '<h3>' + esc(this.area) + ' today</h3><div class="grid">' +
+          this.fact('Size of the economy', '₱' + g.latest.value + 'B', 'PSA, ' + g.latest.year + ', up ' + g.latest.growth + '%', columns({ name: 'Provincial output', unit: '₱B', text: function (v) { return '₱' + v + 'B'; } }, all, g.latest.year), esc(g.source.name) + ' (2018–2023); ' + this.source(g.latestSource) + ' (' + g.latest.year + '). Constant 2018 prices.') +
+          this.fact('Families below the poverty line', pov[2] + '%', p.poverty.years[1] + ', from ' + pov[1] + '% in ' + p.poverty.years[0], dumbbells('Family poverty', p.poverty.rows, p.poverty.years, pct, 40), this.source(p.poverty.source)) +
+          this.fact('People and local markets', count(pop.total), 'people, ' + pop.year, rowBars('Population by city and municipality', rows.map(function (r) { return [r[0], r[1], count(r[1])]; }), 0), this.source(pop.source)) + '</div>' +
+          '<h3>Regional targets with a site in ' + esc(this.area) + '</h3>' + this.cards(s[0]) +
+          '<h3>Region-wide targets ' + esc(this.area) + ' contributes to</h3>' + this.cards(s[1]) + this.diagnostic() + this.yearly(this.list('executive'));
+      }
+      p_economics() {
+        var p = this.p, g = p.gdp, ys = Object.keys(g.total), a = ys[0], z = ys[ys.length - 1], ind = p.industries, s = this.split('economics');
+        var peso = function (v) { return v < 1 ? '₱' + Math.round(v * 1000) + 'M' : '₱' + v + 'B'; };
+        var up = ind.rows.map(function (r) { return [r[0], Math.round((r[2] / r[1] - 1) * 100), r]; }).sort(function (x, y) { return y[2][2] - y[2][1] - (x[2][2] - x[2][1]); });
+        return '<h3>What ' + esc(this.area) + ' earns</h3><div class="grid">' +
+          this.fact('Output by sector', '₱' + g.total[z] + 'B', 'in ' + z + ', from ₱' + g.total[a] + 'B in ' + a, '<div class="legend">' + Object.keys(g.sectors).map(function (n, i) { return '<span><i style="background:' + SECTOR[i] + '"></i>' + esc(n) + '</span>'; }).join('') + '</div>' + stacks('Output by sector, ' + a + ' to ' + z, g), esc(g.source.name) + ', constant 2018 prices', true) +
+          this.fact('Industries that added the most output', up[0][0], 'added ' + peso(+(up[0][2][2] - up[0][2][1]).toFixed(2)) + ', ' + ind.from + '–' + ind.to, dumbbells('Output by industry', up.slice(0, 5).map(function (u) { return u[2]; }), [ind.from, ind.to], peso, 2.6), esc(g.source.name)) +
+          this.fact('Public investment named for ' + this.area, peso(p.pipeline.rows[0][1]), 'largest single project', rowBars('Public investment', p.pipeline.rows.map(function (r) { return [r[0], r[1], peso(r[1])]; }), 0), esc(p.pipeline.source.name) + '. Planned and budgeted amounts, not spending to date.') + '</div>' +
+          '<h3>Investment indicators with a site in ' + esc(this.area) + '</h3>' + this.cards(s[0]) +
+          '<details><summary>Show the other ' + s[1].length + ' region-wide investment indicators</summary>' + this.cards(s[1]) + '</details>' + this.yearly(this.list('economics'));
+      }
+      p_beie() { return this.beie(); }
       economics() {
         return ECON_GROUPS.map(function (g) { return '<h3>' + g[0] + '</h3>' + this.cards(g[1].map(function (id) { return this.k[id]; }, this)); }, this).join('') + this.yearly(this.list('economics'));
       }
       beie() {
-        var s = this.s, all = this.d.kpis, self = this;
+        var s = this.s, self = this, p = this.p;
+        var all = p && !s.all ? this.d.kpis.filter(function (k) { return self.here(k).length; }) : this.d.kpis;
         var clusters = '<div class="clusters">' + CLUSTERS.map(function (c) {
           var ks = all.filter(function (k) { return k.cluster === c[0]; }), r = ks.filter(function (k) { return k.years; });
-          var p = Math.round(r.reduce(function (a, k) { return a + share(k, s.year); }, 0) / (r.length || 1));
+          var pc = Math.round(r.reduce(function (a, k) { return a + share(k, s.year); }, 0) / (r.length || 1));
+          if (p) return '<button aria-pressed="' + (s.cluster === c[0]) + '" data-cluster="' + c[0] + '"' + (ks.length ? '' : ' disabled') + '><strong><span>' + c[0] + '</span><span>' + (ks.length ? ks.length + ' KPI' + (ks.length > 1 ? 's' : '') : 'No site yet') + '</span></strong>' +
+            '<span class="kpiv">' + esc(p.clusters[c[0]][0]) + '</span><span class="muted">' + esc(p.clusters[c[0]][1]) + '</span>' + (r.length ? '<span class="meter" aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="muted">Region: ' + pc + '% of the way to 2035 planned by ' + s.year + '</span>' : '') + '</button>';
           return '<button aria-pressed="' + (s.cluster === c[0]) + '" data-cluster="' + c[0] + '"><strong><span>' + c[0] + '</span><span>' + ks.length + ' KPIs</span></strong><span class="muted">' + c[1] + '</span>' +
-            '<span class="meter" aria-hidden="true"><i style="width:' + p + '%"></i></span><span class="muted">' + p + '% of the way to 2035 planned by ' + s.year + ' (average of ' + r.length + ')</span></button>';
+            '<span class="meter" aria-hidden="true"><i style="width:' + pc + '%"></i></span><span class="muted">' + pc + '% of the way to 2035 planned by ' + s.year + ' (average of ' + r.length + ')</span></button>';
         }).join('') + '</div>';
         var q = s.q.trim().toLowerCase();
         var rows = all.filter(function (k) {
@@ -351,19 +440,29 @@
         var filtered = s.cluster || s.lp || s.site || q;
         return clusters + '<h3>Indicators</h3><p class="filters" style="margin:0 0 10px"><span class="muted" role="status">Showing ' + rows.length + ' of ' + all.length +
           (s.cluster ? ' · ' + esc(s.cluster) : '') + (s.site ? ' · ' + esc(this.site[s.site].name) : '') + '</span>' + (filtered ? '<button data-clear>Clear filters</button>' : '') + '</p>' +
-          '<div class="scroll" tabindex="0" role="region" aria-label="BEIE indicators"><table><thead><tr><th>Indicator</th><th>Baseline</th><th>2025–2035</th><th class="n">Planned ' + s.year + '</th><th class="n">2035 target</th><th>Primary site</th></tr></thead><tbody>' +
+          '<div class="scroll" tabindex="0" role="region" aria-label="BEIE indicators"><table><thead><tr><th>Indicator</th><th>Baseline</th><th>2025–2035</th><th class="n">Planned ' + s.year + '</th><th class="n">2035 target</th><th>' + (p ? 'Site in ' + esc(this.area) : 'Primary site') + '</th></tr></thead><tbody>' +
           (rows.map(function (k) {
-            var p = self.site[k.primary];
+            var at = p ? self.here(k).map(function (i) { return self.site[i].name; }).join(', ') || '—' : self.site[k.primary].name;
             return '<tr><td class="nm">' + esc(clean(k.name)) + '<small>' + k.id + ' · ' + esc(k.cluster) + ' · ' + esc(k.perspective) + '</small>' + tags(k) + '</td><td' + (k.years ? '>' + esc(k.baselineText) : ' class="none">To be established') + '</td><td>' + (k.years ? spark(k, s.year) : '') +
-              '</td><td class="n">' + (k.years ? esc(fmt(k.years[s.year], k.unit)) : '—') + '</td><td class="n">' + (k.targetText ? esc(k.targetText) : '—') + '</td><td>' + esc(p.name) + '</td></tr>';
+              '</td><td class="n">' + (k.years ? esc(fmt(k.years[s.year], k.unit)) : '—') + '</td><td class="n">' + (k.targetText ? esc(k.targetText) : '—') + '</td><td>' + esc(at) + '</td></tr>';
           }).join('') || '<tr><td colspan="6">No indicator matches these filters.</td></tr>') + '</tbody></table></div>' +
           '<h3>Mapped sites</h3><p class="muted" style="margin:-6px 0 12px">Sites are monitoring points and planning candidates, not approved projects. Select one to filter the indicators.</p>' + this.map() + this.yearly(all);
+      }
+      frame() { // the whole map for one province
+        var b = [180, 90, -180, -90], area = this.area;
+        this.d.boundaries.filter(function (f) { return f.name === area; }).forEach(function (f) {
+          (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).forEach(function (p) { p[0].forEach(function (c) { b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; }); });
+        });
+        return { t: area, x: 0, y: 0, w: 720, h: 460, b: b };
       }
       map() {
         var s = this.s, count = {}, W = 720, H = 460;
         this.d.kpis.forEach(function (k) { k.sites.forEach(function (i) { count[i] = (count[i] || 0) + 1; }); });
+        var sites = this.d.sites, own = this.own;
+        if (this.p) sites = sites.filter(function (x) { return own.indexOf(x.id) >= 0; });
+        var west = sites.slice().sort(function (a, b) { return a.lon - b.lon; })[0]; // its label goes to the left, the others to the right
         // Three clusters of land far apart: each gets its own frame at its own scale.
-        var frames = [
+        var frames = this.p ? [this.frame()] : [
           { t: 'Lanao del Sur, Maguindanao, Cotabato City and SGA', x: 330, y: 0, w: 390, h: 460, b: [123.95, 6.45, 125.2, 8.2] },
           { t: 'Basilan', x: 0, y: 0, w: 322, h: 200, b: [121.45, 6.25, 122.5, 6.9] },
           { t: 'Tawi-Tawi', x: 0, y: 208, w: 322, h: 252, b: [119.1, 4.5, 120.95, 5.65] }
@@ -379,15 +478,15 @@
             return '<path class="prv" d="' + polys.map(function (p) { return p.map(function (ring) { return 'M' + ring.map(function (c) { return P(c).map(function (v) { return v.toFixed(1); }).join(' '); }).join('L') + 'Z'; }).join(''); }).join('') + '"><title>' + esc(b.name) + '</title></path>';
           }).join('');
           out += '<svg x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" viewBox="' + [f.x, f.y, f.w, f.h].join(' ') + '" overflow="hidden"><rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" fill="#052a22"/>' + land +
-            self.d.sites.filter(function (p) { return p.lon >= f.b[0] && p.lon <= f.b[2] && p.lat >= f.b[1] && p.lat <= f.b[3]; }).map(function (p) {
+            sites.filter(function (p) { return p.lon >= f.b[0] && p.lon <= f.b[2] && p.lat >= f.b[1] && p.lat <= f.b[3]; }).map(function (p) {
               var c = P([p.lon, p.lat]), on = s.site === p.id, r = 5 + Math.sqrt(count[p.id]) * 0.9;
               return '<g class="site" role="button" tabindex="0" aria-pressed="' + on + '" data-site="' + p.id + '" aria-label="' + esc(p.name + ', ' + count[p.id] + ' indicators') + '"><title>' + esc(p.name + ' · ' + count[p.id] + ' indicators · ' + p.lat + '°N, ' + p.lon + '°E') + '</title>' +
                 '<circle class="hit" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="13"/><circle class="pt" cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="' + r.toFixed(1) + '"/>' +
-                (on ? '<text x="' + c[0].toFixed(1) + '" y="' + (c[1] - r - 6).toFixed(1) + '" text-anchor="' + (c[0] > f.x + f.w * .65 ? 'end' : c[0] < f.x + f.w * .35 ? 'start' : 'middle') + '">' + esc(p.name) + '</text>' : '') + '</g>';
+                (self.p ? '<text x="' + (c[0] + (p === west ? -r - 6 : r + 6)).toFixed(1) + '" y="' + (c[1] + 4).toFixed(1) + '" text-anchor="' + (p === west ? 'end' : 'start') + '">' + esc(p.name) + '</text>' : on ? '<text x="' + c[0].toFixed(1) + '" y="' + (c[1] - r - 6).toFixed(1) + '" text-anchor="' + (c[0] > f.x + f.w * .65 ? 'end' : c[0] < f.x + f.w * .35 ? 'start' : 'middle') + '">' + esc(p.name) + '</text>' : '') + '</g>';
             }).join('') + '<text x="' + (f.x + 12) + '" y="' + (f.y + 22) + '">' + f.t + '</text></svg>';
         });
-        return '<div class="map"><svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the 16 sites linked to registry indicators">' + out + '</svg><ul class="sites">' +
-          this.d.sites.slice().sort(function (a, b) { return count[b.id] - count[a.id]; }).map(function (p) {
+        return '<div class="map"><svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Map of the ' + sites.length + ' sites linked to registry indicators">' + out + '</svg><ul class="sites">' +
+          sites.slice().sort(function (a, b) { return count[b.id] - count[a.id]; }).map(function (p) {
             return '<li><button data-site="' + p.id + '" aria-pressed="' + (s.site === p.id) + '"><span>' + esc(p.name) + '<small>' + (p.name === 'City of Cotabato' ? 'Independent component city' : esc(p.province)) + ' · ' + p.lat + '°N, ' + p.lon + '°E</small></span><span>' + count[p.id] + '</span></button></li>';
           }).join('') + '</ul></div>';
       }
@@ -418,6 +517,7 @@
         var t = e.target, s = this.s;
         if (t.type === 'range') { s.year = +t.value; this.box.querySelector('output').textContent = s.year; }
         else if (t.type === 'search') s.q = t.value;
+        else if (t.dataset.scope !== undefined) { s.all = !!t.value; s.cluster = ''; }
         else if (t.tagName === 'SELECT') s.lp = t.value;
         this.refresh();
       }
