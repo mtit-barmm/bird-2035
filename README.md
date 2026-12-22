@@ -231,8 +231,8 @@ Supporting methodologies: **7-Criteria Matrix** (strategy scoring), **BSC causal
 ### Installation
 
 ```bash
-git clone https://github.com/asilvainnovations/BIRD-2026-2035.git
-cd BIRD-2026-2035
+git clone https://github.com/mtit-barmm/bird-2035.git
+cd bird-2035
 npm ci
 ```
 
