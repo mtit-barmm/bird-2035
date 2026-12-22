@@ -71,18 +71,18 @@
       if (s.callout) h += '<div class="bs-callout"><h5>' + esc(s.callout[0]) + '</h5><p>' + esc(s.callout[1]) + '</p></div>';
       if (s.chips) h += '<div class="bs-chips"><b>Key capital mechanisms</b>' + s.chips.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
     }
-    h += '<div class="bs-lead-org"><span class="tag">' + (k === 'OS' ? 'Coordination' : 'Cluster council lead') + '</span><b>' + esc(L[0]) + '</b><small>' + esc(L[1]) + '</small></div>';
+    if (o.council) h += '<div class="bs-lead-org"><span class="tag">' + (k === 'OS' ? 'Coordination' : 'Cluster council lead') + '</span><b>' + esc(L[0]) + '</b><small>' + esc(L[1]) + '</small></div>';
     if (o.mode === 'route') {
       h += '<div class="bs-route"><b>Ask us about</b>' + ROUTE[k].map(function (r, i) { return '<button type="button" data-route="' + i + '">' + esc(r[0]) + ' →</button>'; }).join('') + '</div>';
       h += '<div class="bs-foot">BIF-Net routes your inquiry to the lead office; permits and incentives stay with the agencies that grant them by law. <a href="' + o.report + L[2] + '">How BIF-Net works →</a></div>';
     } else {
-      h += '<div class="bs-foot"><b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a> · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a></div>';
+      h += '<div class="bs-foot"><b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a>' + (o.council ? ' · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a>' : '') + '</div>';
     }
     return h;
   }
 
   function mount(root, opts) {
-    var o = { mode: 'diagnose', report: 'report/', start: 'OS', onRoute: null };
+    var o = { mode: 'diagnose', report: 'report/', start: 'OS', council: true, onRoute: null };
     for (var key in (opts || {})) o[key] = opts[key];
     var p = 'beie' + (++uid);
     root.classList.add('beie-x');
@@ -110,4 +110,7 @@
     return { show: show };
   }
   window.BIRDBeie = { mount: mount };
+  // Pages can place the slide 11 figure with <div data-beie-engine></div>.
+  function auto() { Array.prototype.forEach.call(document.querySelectorAll('[data-beie-engine]'), function (el) { if (!el.classList.contains('beie-x')) mount(el, { council: false }); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
