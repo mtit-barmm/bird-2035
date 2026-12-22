@@ -18,7 +18,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = [ROOT / "public/report" / f for f in ("integrated.html", "Chapter4.html", "Chapter5.html", "integrated-report.html")]
+PAGES = [ROOT / "public/report" / f for f in ("executive-summary.html", "Chapter4.html", "Chapter5.html", "integrated-report.html")]
 DATA = json.loads((ROOT / "public/data/bird-kpi-registry.json").read_text(encoding="utf-8"))
 KPIS = {k["id"]: k for k in DATA["kpis"]}
 SITES = {s["id"]: s["name"] for s in DATA["sites"]}
