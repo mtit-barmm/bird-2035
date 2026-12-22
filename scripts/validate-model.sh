@@ -18,4 +18,4 @@ tsc --outDir "$OUT" \
 
 cp tests/model-smoke.test.cjs "$OUT/model-smoke.test.cjs"
 cd "$OUT"
-node model-smoke.test.cjs
+MFS_PAGE="$ROOT/public/management-flight-simulator.html" node model-smoke.test.cjs
