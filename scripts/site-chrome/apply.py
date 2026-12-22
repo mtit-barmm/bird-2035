@@ -25,9 +25,9 @@ import html, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2] / "public"
-HOME = "https://bird-boi.mtit-barmm.com/"            # the roadmap (public/roadmap.html) is the home page
-PLATFORM = "https://bird-boi.mtit-barmm.com/platform"  # the BIRD Strategic Planning Platform (React SPA)
-SITE = "https://bird-boi.mtit-barmm.com/"               # canonical origin for every public page
+HOME = "https://bird2026-2035.mtit-barmm.com/"            # the roadmap (public/roadmap.html) is the home page
+PLATFORM = "https://bird2026-2035.mtit-barmm.com/platform"  # the BIRD Strategic Planning Platform (React SPA)
+SITE = "https://bird2026-2035.mtit-barmm.com/"               # canonical origin for every public page
 GA_ID = "G-2CNG7D15Q7"                                  # site analytics (see privacy-policy.html, cookie-policy.html)
 
 # ── Information architecture (single source of truth) ────────────────────────
@@ -57,7 +57,7 @@ NAV = [
         ("Interactive strategy map", "bangsamoro-investment-roadmap.html", "Explore the roadmap visually"),
         ("Strategy formulation", "options.html", None),
         ("One-year action plan 2026", "action-plan.html", None),
-        ("Strategy map", "https://bird-boi.mtit-barmm.com/mel-dashboard", None),
+        ("Strategy map", "https://bird2026-2035.mtit-barmm.com/mel-dashboard", None),
         ("MEL dashboard", "dashboard.html", None),
         ("KPIs and metrics", "kpi.html", None),
         ("BEIE ecosystem framework", "ieb.html", None),
