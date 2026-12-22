@@ -56,7 +56,7 @@ select
     calls,
     round(total_exec_time::numeric, 2) as total_exec_time_ms,
     round(
-        100.0 * total_exec_time / nullif(sum(total_exec_time) over (), 0),
+        (100.0 * total_exec_time / nullif(sum(total_exec_time) over (), 0))::numeric,
         2
     ) as share_of_total_pct,
     round(mean_exec_time::numeric, 2) as mean_exec_time_ms,
