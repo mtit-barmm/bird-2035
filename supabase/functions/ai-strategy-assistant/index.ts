@@ -19,7 +19,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 // computed per-request inside the handler below so it can check the actual
 // requesting origin.
 const ALLOWED_ORIGINS = [
-  // The BIRD platform (bird-boi.mtit-barmm.com) does NOT call this function: its
+  // The BIRD platform (bird2026-2035.mtit-barmm.com) does NOT call this function: its
   // strategy consultant is the offline BIRD Local Intelligence Engine
   // (src/lib/localKnowledgeEngine.ts). Do not add the platform's origins here.
   'http://localhost:5173', 'http://localhost:8080',
