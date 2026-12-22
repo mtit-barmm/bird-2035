@@ -71,7 +71,12 @@ body{
 .hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:rgba(236,253,245,.75);max-width:800px;margin:0 auto var(--s8);line-height:1.7;}
 
 /* BEIE Framework Image - Wide Full View */
-.beie-framework-img{width:100%;max-width:100%;height:auto;display:block;margin:var(--s8) auto;border-radius:var(--r-xl);box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--gold-border);}
+.beie-framework-img{width:100%;max-width:1100px;height:auto;display:block;margin:var(--s6) auto var(--s8);border-radius:var(--r-xl);box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--gold-border);}
+
+/* Section image banners: centred inside their section */
+.section-banner-img{width:100%;max-width:1100px;height:auto;display:block;margin:var(--s6) auto;border-radius:var(--r-lg);border:1px solid var(--gold-border);box-shadow:0 10px 40px rgba(0,0,0,.35);}
+.cluster1-foundations-img{width:100%;height:auto;display:block;margin:0 auto;}
+.beie-block{margin:var(--s8) 0;}
 
 /* Engine metaphor - Hidden when image is present */
 .engine-visual{display:none;}
@@ -101,6 +106,7 @@ body{
 .tip:hover .tip-box,.tip:focus .tip-box{opacity:1;visibility:visible;transform:translate(-50%,0);}
 .tip-box{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);width:280px;background:rgba(2,44,34,.98);backdrop-filter:blur(12px);border:1px solid var(--gold-border-strong);border-radius:var(--r-md);padding:var(--s3) var(--s4);opacity:0;visibility:hidden;transition:all .25s ease;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.5);pointer-events:none;}
 .tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--gold-border-strong);}
+.tip-title,.tip-text{display:block;}
 .tip-title{font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:.3rem;}
 .tip-text{font-size:.72rem;color:rgba(236,253,245,.85);line-height:1.5;}
 
@@ -334,7 +340,6 @@ body{
 .cycle-arrow{text-align:center;color:var(--gold);font-size:1.2rem;}
 
 /* Operating Systems Image - Wide Full View */
-.operating-systems-img{width:100%;max-width:100%;height:auto;display:block;margin:var(--s6) auto;border-radius:var(--r-xl);box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--gold-border);}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    TAKEAWAYS
@@ -409,6 +414,7 @@ html.light .bird-reg .br-id,[data-theme="light"] .bird-reg .br-id{color:#065f46}
 html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summary,html.light .bird-reg h2,[data-theme="light"] .bird-reg .br-chip,[data-theme="light"] .bird-reg a,[data-theme="light"] .bird-reg summary,[data-theme="light"] .bird-reg h2{color:#7a5c1e}
 @media print{.bird-reg{background:#fff;color:#000;border-color:#999}.bird-reg th{position:static;background:#022c22;color:#fff}}
 </style>
+<link rel="stylesheet" href="assets/beie-engine.css"><script defer src="assets/beie-engine.js" charset="utf-8"></script>
 </head>
 <body class="bc-on">
 
@@ -421,19 +427,20 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
      HERO
      ═══════════════════════════════════════════════════════════════════════════ -->
 <header class="hero" id="main">
-  <div class="hero-eyebrow">Famework 101 · BIRD 2026–2035</div>
+  <div class="hero-eyebrow">Framework 101 · BIRD 2026–2035</div>
   <h1 class="hero-title">
     Understanding the <span class="gold">Bangsamoro Economic and Investment Ecosystem</span>
   </h1>
+
+  <!-- BEIE framework image, directly under the title -->
+  <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/BEIE-v3.png" alt="Bangsamoro BEIE Framework - Complete Ecosystem Visualization" class="beie-framework-img">
+
   <p class="hero-subtitle">
-    Welcome, future leader of the Bangsamoro! You are witnessing a historic transformation. Our region is moving away from a past of fragmentation toward a future of <strong style="color:var(--gold-light);">Resilient and Ethical Growth</strong>. To navigate this journey, we use a blueprint called the <span class="tip" tabindex="0">BEIE Framework<span class="tip-box"><div class="tip-title">Bangsamoro Economic and Investment Ecosystem</div><div class="tip-text">An integrated analytical model that organizes BARMM's economic landscape into five functional clusters anchored by Moral Governance.</div></span></span>.
+    Welcome, future leader of the Bangsamoro! You are witnessing a historic transformation. Our region is moving away from a past of fragmentation toward a future of <strong style="color:var(--gold-light);">Resilient and Ethical Growth</strong>. To navigate this journey, we use a blueprint called the <span class="tip" tabindex="0">BEIE Framework<span class="tip-box"><span class="tip-title">Bangsamoro Economic and Investment Ecosystem</span><span class="tip-text">An integrated analytical model that organizes BARMM's economic landscape into five functional clusters anchored by Moral Governance.</span></span></span>.
   </p>
   <p class="hero-subtitle" style="font-size:1rem;margin-top:-1rem;">
     This is more than just a plan; it is an <strong style="color:var(--gold-light);">"Investment Engine."</strong> For this engine to run, every part must be connected.
   </p>
-
-  <!-- BEIE Framework Image - Wide Full View -->
-  <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/BEIE-v3.png" alt="Bangsamoro BEIE Framework - Complete Ecosystem Visualization" class="beie-framework-img">
 
   <!-- Engine Visual - Hidden when image is present -->
   <div class="engine-visual" aria-hidden="true">
@@ -454,12 +461,12 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
        SECTION 1: SILOS vs ECOSYSTEM
        ═══════════════════════════════════════════════════════════════════════════ -->
 <section class="section-card reveal" id="section-1" aria-labelledby="s1-title">
-<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/From%20Sector-Based%20Planning%20to%20BEIE%20Approach.png" alt="Bangsamoro BEIE Framework - Complete Ecosystem Visualization" class="beie-framework-img">
     <span class="section-kicker">Section 1 · The Big Picture</span>
     <h2 class="section-title" id="s1-title">From Silos to Ecosystems</h2>
     <div class="section-rule"></div>
+    <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/From%20Sector-Based%20Planning%20to%20BEIE%20Approach.png" alt="From sector-based planning to the BEIE approach" class="section-banner-img">
     <p class="section-intro">
-      In the past, economic planning often happened in "<span class="tip" tabindex="0">silos<span class="tip-box"><div class="tip-title">Siloed Thinking</div><div class="tip-text">Treating farming, roads, and banks as if they were unrelated projects — leading to fragmented execution and stranded investments.</div></span></span>" — treating farming, roads, and banks as if they were unrelated projects. The BEIE Framework makes a critical shift to <strong style="color:var(--gold-light);">Systems Thinking</strong>.
+      In the past, economic planning often happened in "<span class="tip" tabindex="0">silos<span class="tip-box"><span class="tip-title">Siloed Thinking</span><span class="tip-text">Treating farming, roads, and banks as if they were unrelated projects — leading to fragmented execution and stranded investments.</span></span></span>" — treating farming, roads, and banks as if they were unrelated projects. The BEIE Framework makes a critical shift to <strong style="color:var(--gold-light);">Systems Thinking</strong>.
     </p>
 
     <!-- Toggle -->
@@ -508,11 +515,23 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
   <!-- ═══════════════════════════════════════════════════════════════════════════
        SECTION 2: FIVE CLUSTERS
        ═══════════════════════════════════════════════════════════════════════════ -->
-<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/4%20The%20parts%20of%20the%20Engine.png" alt="The Five Interconnected Clusters" class="beie-framework-img">
   <section class="section-card reveal" id="section-2" aria-labelledby="s2-title">
     <span class="section-kicker">Section 2 · The Engine's Clusters</span>
     <h2 class="section-title" id="s2-title">Meet the Five Clusters</h2>
     <div class="section-rule"></div>
+    <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/4%20The%20parts%20of%20the%20Engine.png" alt="The parts of the engine: the five interconnected BEIE clusters" class="section-banner-img">
+
+    <!-- BEIE engine (slides.html, slide 11) -->
+    <div class="beie-block">
+      <div class="beie-head">
+        <p class="beie-eyebrow">Bangsamoro Economic &amp; Investment Ecosystem (BEIE)</p>
+        <h3 id="beie-engine-h">One Ecosystem, <span class="g">Moral Governance at the Centre</span></h3>
+        <p class="beie-sub">Foundations that sustain, Transformers that create, Enablers that support, Connectors that expand, Financiers that empower. Arrows show the clusters feeding one another in a closed cycle; every cluster runs on the moral-governance core. Select the centre or a cluster.</p>
+      </div>
+      <div data-beie-engine></div>
+      <p class="beie-src">Archetype accuracy: BIRD Validation Survey (2026), Table 2-5. Figures: PSA 2024 sector shares, BSEMP, PSA FLEMMS 2024, BTDP 2024–2033 and the Tawi-Tawi outlook.</p>
+    </div>
+
     <p class="section-intro">
       The BEIE Framework organizes our economy into five functional clusters. Think of these as the primary components that make the regional engine hum. <em style="color:var(--gold-light);">Click each cluster to expand.</em>
     </p>
@@ -669,9 +688,8 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
   <section class="section-card reveal" id="section-3" aria-labelledby="s3-title">
     <span class="section-kicker">Section 3 · A Systems Story</span>
     <h2 class="section-title" id="s3-title">The Journey of a Resource</h2>
- <!-- Cluster Image - Wide Full View -->
-<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/Synchronized%20Impact-The%20Journey%20of%20a%20Resource.png" alt="Cluster 5: Financiers - Islamic Banking, Takaful, Waqf, Microfinance" class="cluster-img">
     <div class="section-rule"></div>
+    <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/Synchronized%20Impact-The%20Journey%20of%20a%20Resource.png" alt="Synchronized impact: the journey of a resource through the ecosystem" class="section-banner-img">
     <p class="section-intro">
       To see the engine in action, let's trace how a raw resource — like <strong style="color:var(--gold-light);">Rubber from Basilan</strong> or a <strong style="color:var(--gold-light);">Coconut from Maguindanao</strong> — moves through the ecosystem to become wealth.
     </p>
@@ -748,12 +766,11 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
     <span class="section-kicker">Section 4 · The Anchor</span>
     <h2 class="section-title" id="s4-title">Moral Governance & the Operating System</h2>
     <div class="section-rule"></div>
+    <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/20.%20Operating%20Systems_%20Trust%20as%20the%20Currency.png" alt="Operating Systems: Trust as the Currency - Moral Governance Framework" class="section-banner-img">
     <p class="section-intro">
-      Every engine needs a stable foundation, or it will vibrate apart. In our ecosystem, that foundation is <span class="tip" tabindex="0">Moral Governance<span class="tip-box"><div class="tip-title">Moral Governance OS</div><div class="tip-text">The "Operating System" of the BEIE Framework — an operational prerequisite based on transparency, accountability, and the rule of law. Without it, the engine simply will not start.</div></span></span>.
+      Every engine needs a stable foundation, or it will vibrate apart. In our ecosystem, that foundation is <span class="tip" tabindex="0">Moral Governance<span class="tip-box"><span class="tip-title">Moral Governance OS</span><span class="tip-text">The "Operating System" of the BEIE Framework — an operational prerequisite based on transparency, accountability, and the rule of law. Without it, the engine simply will not start.</span></span></span>.
     </p>
 
-    <!-- Operating Systems Image - Wide Full View -->
-    <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/20.%20Operating%20Systems_%20Trust%20as%20the%20Currency.png" alt="Operating Systems: Trust as the Currency - Moral Governance Framework" class="operating-systems-img">
 
     <div class="iceberg-wrap">
       <!-- Iceberg Visual -->
@@ -804,7 +821,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
     <!-- Virtuous Cycle -->
     <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-top:var(--s8);margin-bottom:var(--s3);">The Virtuous Cycle of Governance</h3>
     <p style="font-size:.88rem;color:rgba(236,253,245,.8);margin-bottom:var(--s3);">
-      By implementing systems like <span class="tip" tabindex="0">BIFOSS<span class="tip-box"><div class="tip-title">Bangsamoro Investment Facilitation One-Stop Shop</div><div class="tip-text">A digital platform that reduces bureaucratic friction and creates a virtuous cycle of investor confidence and revenue generation.</div></span></span>, the government reduces bureaucratic friction and creates a virtuous cycle:
+      By implementing systems like <span class="tip" tabindex="0">BIFOSS<span class="tip-box"><span class="tip-title">Bangsamoro Investment Facilitation One-Stop Shop</span><span class="tip-text">A digital platform that reduces bureaucratic friction and creates a virtuous cycle of investor confidence and revenue generation.</span></span></span>, the government reduces bureaucratic friction and creates a virtuous cycle:
     </p>
     <div class="cycle">
       <div class="cycle-step"><div class="cycle-num">1</div><div class="cycle-text"><strong>Stronger Governance</strong> — Transparency, accountability, rule of law</div></div>

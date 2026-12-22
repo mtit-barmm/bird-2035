@@ -301,32 +301,23 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
 }
 
 /* ==========================================
-   HERO BANNER — Wide Full-View Format
+   HERO — title, then the framework image
    ========================================== */
 .hero-banner-section{
   width:100%;
   position:relative;
-  min-height:60vh;
-  display:flex;
-  align-items:flex-end;
-  overflow:hidden;
 }
-.hero-banner-section::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:linear-gradient(180deg,rgba(1,26,18,0) 0%,rgba(2,44,34,.35) 50%,rgba(2,44,34,.82) 100%);
-  z-index:1;
+.hero-figure{
+  max-width:1100px;
+  margin:1.75rem auto 2rem;
 }
-.hero-bg{
-  position:absolute;
-  inset:0;
+.hero-figure img{
+  display:block;
   width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-  z-index:0;
-  opacity:1;
+  height:auto;
+  border-radius:1rem;
+  border:1px solid var(--gold-border-strong);
+  box-shadow:0 10px 40px rgba(0,0,0,.4);
 }
 .hero-content{
   position:relative;
@@ -334,10 +325,10 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
   width:100%;
   max-width:1400px;
   margin:0 auto;
-  padding:4rem 1.5rem 3rem;
+  padding:3rem 1.25rem 2rem;
+  text-align:center;
 }
-@media (min-width:640px){.hero-content{padding:5rem 2rem 3.5rem;}}
-@media (min-width:900px){.hero-content{padding:6rem 3rem 4rem;}}
+@media (min-width:640px){.hero-content{padding:3.5rem 2rem 2rem;}}
 
 .header-eyebrow{
   display:inline-block;
@@ -362,14 +353,14 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
   -webkit-text-fill-color:transparent;
   background-clip:text;
   line-height:1.2;
-  margin-bottom:.75rem;
+  margin:0 auto .75rem;
   max-width:900px;
 }
 .hero-subtitle{
   font-size:clamp(1rem,2.5vw,1.35rem);
   font-weight:500;
   color:var(--light-green);
-  margin-bottom:.5rem;
+  margin:0 auto .5rem;
   max-width:700px;
 }
 .hero-tagline{
@@ -377,11 +368,13 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
   color:rgba(255,255,255,.55);
   font-style:italic;
   max-width:600px;
+  margin:0 auto;
 }
 .hero-meta{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
+  justify-content:center;
   gap:1rem;
   margin-top:1.5rem;
   font-size:.8rem;
@@ -532,49 +525,27 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
 .pill:hover{border-color:var(--gold-border-strong);background:rgba(201,168,76,.1);color:var(--gold);}
 
 /* ==========================================
-   FULL-WIDTH IMAGE SECTIONS
+   SECTION IMAGE BANNERS
    ========================================== */
 .image-section{
-  width:100vw;
-  margin-left:50%;
-  transform:translateX(-50%);
-  position:relative;
-  margin-top:3rem;
-  margin-bottom:3rem;
+  max-width:960px;
+  margin:2.5rem auto;
 }
 .image-section img{
-  width:100%;
-  max-height:500px;
-  object-fit:cover;
   display:block;
-}
-.image-section::after{
-  content:'';
-  position:absolute;
-  bottom:0;
-  left:0;
-  right:0;
-  height:120px;
-  background:linear-gradient(to top,rgba(2,44,34,.95),transparent);
-  pointer-events:none;
+  width:100%;
+  height:auto;
+  margin:0 auto;
+  border-radius:1rem;
+  border:1px solid var(--gold-border);
 }
 .image-caption{
-  position:absolute;
-  bottom:1rem;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:2;
-  background:rgba(2,44,34,.85);
-  backdrop-filter:blur(8px);
-  border:1px solid var(--gold-border);
-  border-radius:.5rem;
-  padding:.5rem 1rem;
-  font-size:.75rem;
+  margin:.75rem auto 0;
+  font-size:.8rem;
   color:var(--gold);
   font-family:'Cinzel',serif;
   font-weight:600;
   text-align:center;
-  max-width:90%;
 }
 
 /* ==========================================
@@ -967,7 +938,7 @@ h1,h2,h3,h4,h5,h6{font-family:'Cinzel',serif;font-weight:700;}
   .no-print{display:none!important;}
   body{background:white!important;color:black!important;}
   .glass-card{box-shadow:none!important;border:1px solid #ccc!important;background:white!important;}
-  .site-nav,.hero-banner-section::before{display:none!important;}
+  .site-nav{display:none!important;}
   .hero-content{padding:2rem!important;}
   .hero-title{-webkit-text-fill-color:black!important;color:black!important;}
 }
@@ -1020,6 +991,7 @@ html.light .bird-reg .br-id,[data-theme="light"] .bird-reg .br-id{color:#065f46}
 html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summary,html.light .bird-reg h2,[data-theme="light"] .bird-reg .br-chip,[data-theme="light"] .bird-reg a,[data-theme="light"] .bird-reg summary,[data-theme="light"] .bird-reg h2{color:#7a5c1e}
 @media print{.bird-reg{background:#fff;color:#000;border-color:#999}.bird-reg th{position:static;background:#022c22;color:#fff}}
 </style>
+<link rel="stylesheet" href="assets/beie-engine.css"><script defer src="assets/beie-engine.js" charset="utf-8"></script>
 </head>
 
 <body class="bc-on"><!-- bird-chrome:stub --><div hidden aria-hidden="true" data-legacy-stub><div id="siteNav"></div><div id="mobileMenuToggle"></div><div id="navLinks"></div></div><!-- /bird-chrome:stub --><!-- bird-chrome:bar --><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href='/report/executive-summary'>Report</a><a href='/roadmap'>Roadmap</a><a href='/dashboard'>Dashboard</a><a href='/kpi'>KPIs</a><a aria-current='page' href='/ieb'>Ecosystem</a><a href='/resources'>Resources</a></nav><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href='/survey-dashboard'><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href='/user-manual'><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href='/report/executive-summary'><span>Executive Summary</span></a></li><li><a href='/report/chapter1'><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href='/report/integrated-report'><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href='/report/strategic-dashboard'><span>Strategic dashboard</span></a></li><li><a href='/report/indexes'><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href='/roadmap'><span>Investment roadmap</span></a></li><li><a href='/options'><span>Strategy formulation</span></a></li><li><a href='/action-plan'><span>One-year action plan 2026</span></a></li><li><a href='/strategy-map'><span>Strategy map</span></a></li><li><a href='/dashboard'><span>MEL dashboard</span></a></li><li><a href='/kpi'><span>KPIs and metrics</span></a></li><li><a aria-current='page' href='/ieb'><span>BEIE ecosystem framework</span></a></li><li><a href='/actors-value-network'><span>Actors and value network</span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'><span>Basilan</span></a></li><li><a href='/lanao-delsur-outlook'><span>Lanao del Sur</span></a></li><li><a href='/lds-poa'><span>Lanao del Sur · programme of activities</span></a></li><li><a href='/maguindanao-delnorte-outlook'><span>Maguindanao del Norte</span></a></li><li><a href='/maguindanao-delsur-outlook'><span>Maguindanao del Sur</span></a></li><li><a href='/sga-outlook'><span>Special Geographic Area</span></a></li><li><a href='/tawi-tawi-outlook'><span>Tawi-Tawi</span></a></li><li><a href='/tawi-tawi-validation-workshop'><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href='/resources'><span>Resource library</span></a></li><li><a href='/slides'><span>Presentation slides</span></a></li><li><a href='/student-guide'><span>BEIE student&#x27;s guide</span></a></li><li><a href='/contact'><span>Contact us</span></a></li></ul></div></nav></details></div></header><!-- /bird-chrome:bar --><!-- Reading Progress Bar -->
@@ -1034,19 +1006,15 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 
 
 <!-- ==========================================
-     HERO BANNER — Wide Full-View Format
+     HERO — title, then the framework image
      ========================================== -->
 <section class="hero-banner-section" aria-label="BEIE Framework Hero">
-  <img 
-    src="https://paibpwwszlfpsyytdnal.databasepad.com/storage/v1/object/public/barmm-images/public/Bangsamoro%20Economic%20and%20%20Investment%20Ecosystem.png" 
-    alt="Bangsamoro Economic and Investment Ecosystem Framework — Five integrated clusters surrounding Moral Governance" 
-    class="hero-bg"
-    loading="eager"
-    fetchpriority="high"
-  >
   <div class="hero-content">
     <div class="header-eyebrow">Investment Ecosystem Framework &bull; 2026&ndash;2035</div>
     <h1 class="hero-title">Reimagining Priority Investment Sectors in BARMM</h1>
+    <figure class="hero-figure">
+      <img src="https://paibpwwszlfpsyytdnal.databasepad.com/storage/v1/object/public/barmm-images/public/Bangsamoro%20Economic%20and%20%20Investment%20Ecosystem.png" alt="Bangsamoro Economic and Investment Ecosystem Framework — Five integrated clusters surrounding Moral Governance" loading="eager" fetchpriority="high">
+    </figure>
     <p class="hero-subtitle">Building an Integrated Investment Ecosystem for Inclusive Growth and Resilience</p>
     <p class="hero-tagline">"A Hub for Resilient and Ethical Growth"</p>
     <div class="hero-meta">
@@ -1071,6 +1039,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
       <li><a href="#overview">Understanding BARMM's Current Economic Landscape</a></li>
       <li><a href="#agenda">The Bangsamoro 12-Point Agenda and Investment Sectors</a></li>
       <li><a href="#systems">Why a Systems-Based Reframing is Needed</a></li>
+      <li><a href="#one-ecosystem">One Ecosystem, Moral Governance at the Centre</a></li>
       <li><a href="#operating-system">Cross-Cutting Operating Systems: Moral Governance, Resilience &amp; Peace</a></li>
       <li><a href="#clusters">The Five BEIE Clusters: An Integrated Architecture</a></li>
       <li><a href="#interdependence">Interdependence Across the Ecosystem</a></li>
@@ -1212,6 +1181,21 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
     <div class="section-divider"></div>
 
     <!-- ==========================================
+         SECTION: BEIE ENGINE (slides.html, slide 11)
+         ========================================== -->
+    <section id="one-ecosystem" class="fade-in" aria-labelledby="one-ecosystem-h">
+      <div class="beie-head">
+        <p class="beie-eyebrow">Bangsamoro Economic &amp; Investment Ecosystem (BEIE)</p>
+        <h2 id="one-ecosystem-h">One Ecosystem, <span class="g">Moral Governance at the Centre</span></h2>
+        <p class="beie-sub">Foundations that sustain, Transformers that create, Enablers that support, Connectors that expand, Financiers that empower. Arrows show the clusters feeding one another in a closed cycle; every cluster runs on the moral-governance core. Select the centre or a cluster.</p>
+      </div>
+      <div data-beie-engine></div>
+      <p class="beie-src">Archetype accuracy: BIRD Validation Survey (2026), Table 2-5. Figures: PSA 2024 sector shares, BSEMP, PSA FLEMMS 2024, BTDP 2024–2033 and the Tawi-Tawi outlook.</p>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==========================================
          SECTION: OPERATING SYSTEMS
          ========================================== -->
     <section id="operating-system" class="fade-in">
@@ -1325,7 +1309,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
         </div>
 
         <!-- Cluster 1 Image -->
-        <div class="image-section" style="margin:1.5rem 0 2rem;">
+        <div class="image-section">
           <img 
             src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/10.%20Cluster%201.png" 
             alt="Cluster 1 - Foundations: Agriculture, Fisheries, Forestry, Energy and Environment forming the resource base of BARMM"
@@ -1388,7 +1372,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
         </div>
 
         <!-- Cluster 2 Image -->
-        <div class="image-section" style="margin:1.5rem 0 2rem;">
+        <div class="image-section">
           <img 
             src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/11.%20Cluster%202%20_%20Transformers.png" 
             alt="Cluster 2 - Transformers: Industry, Manufacturing, Logistics and Halal Processing driving value creation"
@@ -1474,7 +1458,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
         </div>
 
         <!-- Cluster 3 Image -->
-        <div class="image-section" style="margin:1.5rem 0 2rem;">
+        <div class="image-section">
           <img 
             src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/Cluster%203%20Enablers.png" 
             alt="Cluster 3 - Enablers: Infrastructure, Social Services, Health, Education and Human Capital"
@@ -1557,7 +1541,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
         </div>
 
         <!-- Cluster 4 Image -->
-        <div class="image-section" style="margin:1.5rem 0 2rem;">
+        <div class="image-section">
           <img 
             src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/Cluster%204_%20Connectors.png" 
             alt="Cluster 4 - Connectors: Tourism, Digital Connectivity, Trade, Exports and BIMP-EAGA Integration"
@@ -1636,7 +1620,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
         </div>
 
         <!-- Cluster 5 Image -->
-        <div class="image-section" style="margin:1.5rem 0 2rem;">
+        <div class="image-section">
           <img 
             src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/38.%20Cluster%205_%20Financiers.png" 
             alt="Cluster 5 - Financiers: Islamic Banking, Takaful and Microfinance powering investment flows"
