@@ -187,7 +187,7 @@ Financial Perspective (30%):
   F2: GRDP ₱266.59B (2025) → ₱383B (2030) → ₱550B+ (2035), about 7.5% a year
   F3: Export value <₱10B (draft; verify) → ₱26B (2030) → ₱40B+ (2035)
   F4: Green revenue ₱0 → ₱100M p.a. (2030) → ₱500M p.a. (2035)
-  F5: Islamic banking assets <₱2B → ₱8B (2030) → ₱20B+ (2035)
+  F5: Islamic banking assets <₱2B → ₱14B (2030) → ₱20B+ (2035)
   F6: FDI approvals (not yet separated) → ₱2B+ p.a. (2030) → ₱3B+ p.a. (2035)
 Stakeholder Perspective (25%):
   S1: Investor satisfaction (baseline to be established) → 7.0/10 (2030) → 8.0+/10 (2035)
@@ -196,7 +196,7 @@ Stakeholder Perspective (25%):
   S4: Poverty incidence, families 12.8% (full-year 2025, five-province) → 11% or below (2028 gate) → 10% or below (2030) → below 8% (2035)
   S5: Adult financial inclusion ~38% → 55% (2030) → 70%+ (2035)
   S6: Jobs in investment-approved firms 2,029 (2025) → 10,000+ (2030) → 20,000+ (2035)
-  S7: Inter-provincial growth disparity 3.9 pp → <2.5 pp (2030) → <1.5 pp (2035)
+  S7: Inter-provincial growth disparity 3.9 pp → <2.0 pp (2030) → <1.5 pp (2035)
 Internal Process Perspective (25%):
   P1: Business registration multiple days → 2 days (2030) → 1 day digital (2035)
   P2: Permit processing → 10 days (2030) → 7 days (2035)
