@@ -37,5 +37,5 @@ Allow: /
 
 # ========================================================================
 # Sitemap
-Sitemap: https://bird-boi.mtit-barmm.com/sitemap.xml
+Sitemap: https://bird2026-2035.mtit-barmm.com/sitemap.xml
 # ========================================================================
