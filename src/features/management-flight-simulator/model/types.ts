@@ -44,6 +44,7 @@ export interface BirdKpiMetadata {
   strategicPillar: string;
   bscCode: string;
   bscPerspective: string;
+  bscObjective: string;
   resultsLevel: string;
   primaryLeveragePoint: string;
   secondaryLeveragePoints: string | null;
@@ -57,6 +58,11 @@ export interface BirdKpiMetadata {
   target2035Value: number | null;
   target2035Status: string;
   targetApprovalStatus: string;
+  /** Display text, e.g. "Below ₱10B (2024)". */
+  baselineText: string | null;
+  target2035Text: string | null;
+  /** Draft planning value by year, 2025–2035; not actuals or approved targets. */
+  planningValues: Record<string, number> | null;
 }
 
 export interface MfsQuarterResult {
