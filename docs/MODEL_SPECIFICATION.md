@@ -138,6 +138,33 @@ modelledJobsSupported =
 
 This is not a verified employment count and must not be reported as BIRD-052 actuals.
 
+## Strategic pathway presets
+
+Four presets translate the strategic options of Chapter 3 (Section A.5, Tables 7 and 12) into model inputs. They are defined in `MFS_PATHWAYS` in `model/defaults.ts`. The equations are unchanged, so `MODEL_VERSION` is unchanged.
+
+Common basis: ₱10B envelope, ₱12B opening pipeline, confidence 50, 750 jobs per ₱B, no shock, and 435 points of policy effort in total (the same as the reference case). Only the emphasis differs. Effort levels: lead 75, supporting 60, maintained 45, deferred 30.
+
+| Input | HEDS | GEMS | IFES | IEDS |
+|---|---|---|---|---|
+| Foundations | 15% | 35% | 20% | 20% |
+| Transformers | 35% | 10% | 10% | 15% |
+| Enablers | 10% | 15% | 35% | 25% |
+| Connectors | 20% | 10% | 10% | 10% |
+| Financiers | 10% | 20% | 10% | 10% |
+| Operating systems | 10% | 10% | 15% | 20% |
+| Pipeline development | 75 | 60 | 30 | 60 |
+| Investor promotion | 75 | 30 | 30 | 45 |
+| Governance efficiency | 60 | 60 | 60 | 60 |
+| Infrastructure readiness | 30 | 60 | 75 | 60 |
+| Finance access | 60 | 75 | 45 | 45 |
+| Workforce skills | 45 | 45 | 75 | 60 |
+| Climate resilience | 30 | 75 | 60 | 45 |
+| Project delivery capacity | 60 | 30 | 60 | 60 |
+
+The report gives the emphasis; the numbers are assumptions to be reviewed with BOI-MTIT. IEDS uses the Phase 1 (2026–2028) cluster emphasis because the simulated years fall in that phase. The model adds cluster contributions and does not multiply cluster readiness along the chain, so it does not test the serial-throughput argument for IEDS and does not replace the Chapter 3 ranking.
+
+`public/management-flight-simulator.html` is a standalone page with a compiled copy of `model/defaults.ts` and `model/simulate.ts`. `scripts/validate-model.sh` fails if the two give different results.
+
 ## Indicative outputs
 
 - cumulative simulated approvals (₱B);
