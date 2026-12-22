@@ -1,0 +1,195 @@
+{
+  "about": "Plain-language notes and official readings for the KPI dashboards. scripts/kpi-registry/build.py merges this file into public/data/bird-kpi-registry.json. Baselines, targets and definitions stay in the Master KPI Registry workbook. The readings here are published statistics, not approved BIRD baselines. A proxy is a related published figure, shown under its own name until the KPI itself is measured.",
+  "leveragePoints": {
+    "LP1": "Halal certification system integrity",
+    "LP2": "Infrastructure, energy and connectivity",
+    "LP3": "Governance and investor confidence",
+    "LP4": "Islamic finance ecosystem",
+    "LP5": "Green economy revenue"
+  },
+  "psa": {
+    "note": "PSA Regional Accounts 2023 to 2025, BARMM rows, thousand pesos. Sulu is counted in Region IX.",
+    "grde": "https://psa.gov.ph/system/files/pad/2_2025%20GRDE%20Publication-signed_2.pdf",
+    "grdp": "https://psa.gov.ph/system/files/pad/3_2025%20GRDP%20Publication-signed.pdf",
+    "grdpCurrent": {
+      "2023": 298127336,
+      "2024": 323956033,
+      "2025": 336759754
+    },
+    "grdpReal": {
+      "2023": 245325722,
+      "2024": 253910495,
+      "2025": 266586148
+    },
+    "gfcfCurrent": {
+      "2023": 63141467,
+      "2024": 67611133,
+      "2025": 71826148
+    },
+    "gfcfReal": {
+      "2023": 53778964,
+      "2024": 56211474,
+      "2025": 57029046
+    },
+    "manufacturingReal": {
+      "2023": 26757191,
+      "2024": 28317459,
+      "2025": 29002015
+    },
+    "constructionCurrent": {
+      "2023": 11503499,
+      "2024": 14580257,
+      "2025": 13887431
+    },
+    "equipmentCurrent": {
+      "2023": 5008682,
+      "2024": 3881701,
+      "2025": 4080387
+    },
+    "intellectualPropertyCurrent": {
+      "2023": 606791,
+      "2024": 656613,
+      "2025": 696760
+    },
+    "orchardsAndBreedingStockCurrent": {
+      "2023": 46022496,
+      "2024": 48492562,
+      "2025": 53161570
+    }
+  },
+  "scenarioIcor": {
+    "low": 3.5,
+    "high": 4.0,
+    "source": "BIRD report, Chapter 7"
+  },
+  "kpis": {
+    "BIRD-001": {
+      "plain": "The value of everything the region produces in a year, with price changes removed."
+    },
+    "BIRD-002": {
+      "plain": "The value of projects the Bangsamoro Board of Investments approves in a year. It shows intent, not money already spent."
+    },
+    "BIRD-003": {
+      "plain": "The value of goods the region sells abroad in a year."
+    },
+    "BIRD-006": {
+      "plain": "The share of families whose income is below the official poverty threshold."
+    },
+    "BIRD-007": {
+      "plain": "Jobs that firms report when their investments are approved. They are not yet verified on the ground."
+    },
+    "BIRD-032": {
+      "plain": "The value of projects lined up for the region's economic zones."
+    },
+    "BIRD-045": {
+      "plain": "Private money actually spent on projects in the region during the year. Approvals alone do not count.",
+      "lead": "BOI-MTIT / BBOI",
+      "visual": {
+        "form": "proxy"
+      },
+      "proxyNote": "Buildings, equipment and intellectual property. Public and private money together, so the private part is smaller.",
+      "proxyLabel": "Proxy: fixed investment, without orchards and livestock"
+    },
+    "BIRD-046": {
+      "plain": "Of every ₱100 approved, how many pesos were really invested. It compares the same group of projects.",
+      "lead": "BOI-MTIT / BBOI",
+      "visual": {
+        "form": "fraction",
+        "parts": [
+          {
+            "label": "Realized investment"
+          },
+          {
+            "label": "Approved investment",
+            "kpi": "BIRD-002"
+          }
+        ]
+      }
+    },
+    "BIRD-047": {
+      "plain": "How much of the region's output goes into buildings, roads, machinery and other lasting assets.",
+      "lead": "PSA / BPDA",
+      "visual": {
+        "form": "columns"
+      }
+    },
+    "BIRD-048": {
+      "plain": "How much investment the region needs for each extra peso of output. A falling ratio means capital is working harder.",
+      "lead": "PSA / BPDA",
+      "visual": {
+        "form": "icor"
+      }
+    },
+    "BIRD-049": {
+      "plain": "The investment-to-output ratio that BIRD assumes when it estimates how much capital the 2035 goal needs. It is an assumption, not a result.",
+      "lead": "BPDA / BOI-MTIT",
+      "visual": {
+        "form": "scenario"
+      }
+    },
+    "BIRD-050": {
+      "plain": "How fast factory output grows in a year, with price changes removed.",
+      "lead": "PSA / BPDA",
+      "visual": {
+        "form": "columns"
+      }
+    },
+    "BIRD-051": {
+      "plain": "The value that local processors add when they turn crops, fish and livestock into products.",
+      "lead": "PSA / MTIT",
+      "visual": {
+        "form": "proxy"
+      },
+      "proxyNote": "All factory output, in 2018 prices. Agro-processing is one part of it, so the true figure is lower.",
+      "proxyLabel": "Proxy: all manufacturing"
+    },
+    "BIRD-052": {
+      "plain": "People really hired by supported investments, checked against employer or project records and counted once.",
+      "lead": "BOI-MTIT / MOLE",
+      "visual": {
+        "form": "proxy"
+      },
+      "proxyNote": "Jobs that firms project when approved. No source reports how many were filled.",
+      "proxyLabel": "Proxy: projected jobs"
+    },
+    "BIRD-053": {
+      "plain": "How much realized investment stands behind each verified job. Lower means more jobs per peso, as long as job quality holds.",
+      "lead": "BOI-MTIT / MOLE",
+      "visual": {
+        "form": "proxy"
+      },
+      "proxyNote": "Approved investment divided by projected jobs, not realized investment or verified jobs.",
+      "proxyLabel": "Proxy: per projected job"
+    },
+    "BIRD-054": {
+      "plain": "Whether exports depend on a few products or markets, or are spread across many.",
+      "lead": "BOI-MTIT / PSA / Customs",
+      "visual": {
+        "form": "hhi"
+      }
+    },
+    "BIRD-055": {
+      "plain": "How many private pesos come in for each peso of public or development finance in the same projects.",
+      "lead": "MFBM / BPDA / BOI-MTIT",
+      "visual": {
+        "form": "proxy"
+      },
+      "proxyNote": "Private pesos per public or development peso in BIRD's planned mix, beside what development banks drew in lower-middle-income countries in 2013–2015. Neither is a BARMM result.",
+      "proxyLabel": "Reference: BIRD plan"
+    }
+  },
+  "bboi": {
+    "note": "Approvals and the jobs firms project at approval. 2025 comes from BIRD-002 and BIRD-007 in the registry.",
+    "period": "Jan–Apr 2026",
+    "approvals": 5.1,
+    "projectedJobs": 2583,
+    "url": "https://bangsamoro.gov.ph/news/latest-news/barmm-investments-hit-p5-1b-surpass-2025-total/"
+  },
+  "financing": {
+    "privateSharePct": 10,
+    "publicSharePct": 90,
+    "planSource": "BIRD report, Chapter 6, Table 5 (illustrative)",
+    "benchmark": 1.06,
+    "benchmarkUrl": "https://cdn.odi.org/media/documents/12666.pdf"
+  }
+}
