@@ -24,7 +24,7 @@ const AppLoadingFallback = React.memo(() => (
       <MTITLogo size="xl" withGlow className="animate-pulse" />
       <div className="absolute -bottom-2 -right-2 w-8 h-8 border-2 border-[#C9A84C] border-t-transparent rounded-full animate-spin" />
     </div>
-    <h2 className="text-[#ecfdf5] font-bold text-xl mb-2">Loading bird2026-2035</h2>
+    <h2 className="text-[#ecfdf5] font-bold text-xl mb-2">Loading BIRD 2026-2035</h2>
     <p className="text-[#a3bfb3] text-sm">Initializing your strategic workspace…</p>
   </div>
 ));
