@@ -32,7 +32,7 @@ GA_ID = "G-2CNG7D15Q7"                                  # site analytics (see pr
 
 # ── Information architecture (single source of truth) ────────────────────────
 PRIMARY = [  # desktop inline links (≥1100px)
-    ("Report", "report/integrated.html"),
+    ("Report", "report/integrated-report.html"),
     ("Roadmap", "roadmap.html"),
     ("Dashboard", "dashboard.html"),
     ("KPIs", "kpi.html"),
@@ -46,7 +46,7 @@ NAV = [
         ("Platform user manual", "user-manual.html", None),
     ]),
     ("The Report", [
-        ("Executive Summary", "report/integrated.html#executive-summary", None),
+        ("Executive Summary", "report/executive-summary.html", None),
         ("Read the report", "report/Chapter1.html", "Chapters 1–7"),
         ("Integrated report", "report/integrated-report.html", "Single-volume edition"),
         ("Strategic dashboard", "report/strategic-dashboard.html", None),
@@ -97,8 +97,11 @@ EMBED_SLOT = {
 # Pages whose own bar is too tight for the wordmark: seal + menu only.
 COMPACT = {"tawi-tawi-validation-workshop.html"}
 for _n in ["Chapter1", "Chapter2", "Chapter3", "Chapter4", "Chapter5", "Chapter6", "Chapter7",
-           "Indexes", "integrated-report", "integrated"]:
+           "Indexes", "integrated-report", "executive-summary"]:
     MODES[f"report/{_n}.html"] = "embedded"
+
+# Forwarding pages: no chrome.
+FORWARDERS = {"report/integrated.html"}
 
 # Pages whose first <nav> is page furniture, not the site nav — never removed.
 KEEP_NAV = {"user-manual.html"}
@@ -337,6 +340,8 @@ def main() -> int:
     pages = sorted(list(ROOT.glob("*.html")) + list(ROOT.glob("report/*.html")))
     stale = []
     for p in pages:
+        if p.relative_to(ROOT).as_posix() in FORWARDERS:
+            continue
         new = apply(p)
         old = p.read_text(encoding="utf-8")
         if new != old:
