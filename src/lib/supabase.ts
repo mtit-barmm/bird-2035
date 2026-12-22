@@ -1,26 +1,26 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // BIRD 2026–2035 · Supabase Client & Edge Function Service Layer
-// Primary Supabase project: lydsisparsmvextskevw.supabase.co
-// Edge functions hosted on: lydsisparsmvextskevw.supabase.co
+// Primary Supabase project: vlhhkrzvygabrcyuhoxd.supabase.co
+// Edge functions hosted on: vlhhkrzvygabrcyuhoxd.supabase.co
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { createClient } from '@supabase/supabase-js';
 
 // ── Primary Supabase project (auth + data) ────────────────────────────────────
-// Values come from VITE_ env vars (set them in Netlify → Site configuration →
-// Environment variables). The fallbacks are the PUBLIC anon key of project
-// lydsisparsmvextskevw (publishable key) — public by design, protected by RLS. Never put a
+// Values come from VITE_ env vars (set them in Vercel → Project → Settings →
+// Environment Variables). The fallbacks are the PUBLIC anon key of project
+// vlhhkrzvygabrcyuhoxd (publishable key) — public by design, protected by RLS. Never put a
 // service-role key here or in any VITE_ variable.
 const supabaseUrl =
   (import.meta.env.VITE_SUPABASE_URL as string) ||
-  'https://lydsisparsmvextskevw.supabase.co';
+  'https://vlhhkrzvygabrcyuhoxd.supabase.co';
 
 // Accepts either the modern publishable key (sb_publishable_…, the name the
 // Supabase dashboard now suggests) or the legacy anon JWT. Both are public.
 const supabaseKey =
   (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string) ||
   (import.meta.env.VITE_SUPABASE_ANON_KEY as string) ||
-  'sb_publishable_kZuP0YeYa9lCe6Leg67c6w_82EQEF9V';
+  'sb_publishable_UP7B_YF2Id31a1t_UJABog_m9LRJK7l';
 
 export const supabase = createClient(supabaseUrl, supabaseKey, {
   auth: {
@@ -42,9 +42,23 @@ export const getAppUrl = (): string => {
   return (configured || window.location.origin).replace(/\/+$/, '');
 };
 
+// ── Supabase REST + Auth / OAuth 2.1 server endpoints ─────────────────────────
+// REST (PostgREST) is what supabase.from() calls. The OAuth entries are what
+// third-party apps use when this Supabase project acts as their OAuth 2.1 / OIDC
+// provider; its consent screen is /oauth/consent (src/pages/OAuthConsent.tsx).
+const SUPABASE_BASE = supabaseUrl.replace(/\/+$/, '');
+export const SUPABASE_ENDPOINTS = {
+  REST:            `${SUPABASE_BASE}/rest/v1/`,
+  AUTH:            `${SUPABASE_BASE}/auth/v1`,
+  OAUTH_AUTHORIZE: `${SUPABASE_BASE}/auth/v1/oauth/authorize`,
+  OAUTH_TOKEN:     `${SUPABASE_BASE}/auth/v1/oauth/token`,
+  JWKS:            `${SUPABASE_BASE}/auth/v1/.well-known/jwks.json`,
+  OIDC_DISCOVERY:  `${SUPABASE_BASE}/auth/v1/.well-known/openid-configuration`,
+} as const;
+
 // ── Edge Function Endpoints ───────────────────────────────────────────────────
 // Single source of truth for Edge Function URLs. All functions are deployed on
-// the same project as auth/data (lydsisparsmvextskevw, verified 2026-11-20).
+// the same project as auth/data (vlhhkrzvygabrcyuhoxd).
 // Components must import from here — never hard-code a functions/v1 URL.
 const EDGE_BASE =
   ((import.meta.env.VITE_SUPABASE_FUNCTIONS_URL as string) || `${supabaseUrl}/functions/v1`).replace(/\/$/, '');

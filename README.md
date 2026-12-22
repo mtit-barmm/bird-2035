@@ -255,7 +255,7 @@ npm run preview      # serve the production build
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` for development; in production set these in **Netlify → Site configuration → Environment variables**. A fallback for the public key of project `lydsisparsmvextskevw` is baked in, but production should set them explicitly.
+Copy `.env.example` to `.env.local` for development; in production set these in **Vercel → Project → Settings → Environment Variables**. A fallback for the public key of project `vlhhkrzvygabrcyuhoxd` is baked in, but production should set them explicitly.
 
 | Variable | Purpose |
 |----------|---------|

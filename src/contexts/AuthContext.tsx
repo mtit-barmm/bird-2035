@@ -149,18 +149,16 @@ function useAuthState() {
     }
   }, []);
 
-  const logVisit = useCallback(async (userId: string | null, email: string | null) => {
+  const logVisit = useCallback(async (userId: string | null) => {
     try {
-      const ua = navigator.userAgent;
-      let device = 'Desktop';
-      if (/mobile/i.test(ua)) device = 'Mobile';
-      else if (/tablet|ipad/i.test(ua)) device = 'Tablet';
+      // visit_logs columns: user_id, page, referrer, user_agent, ip_address.
+      // (The old payload sent email/device/location, which do not exist, so
+      // every insert failed silently.)
       await supabase.from('visit_logs').insert({
         user_id: userId,
-        email,
         page: window.location.pathname,
-        device,
-        location: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
+        referrer: document.referrer || null,
+        user_agent: navigator.userAgent,
       });
     } catch {
       // best-effort logging
@@ -224,14 +222,14 @@ function useAuthState() {
         if (cancelled) return;
         if (session?.user) {
           await hydrate(session);
-          void logVisit(session.user.id, session.user.email ?? null);
+          void logVisit(session.user.id);
           // A Google redirect completes during client start-up, *before* this
           // component subscribes, so its SIGNED_IN event is never delivered
           // here. Check on boot too; the first-sign-in window + guard dedupe.
           void sendWelcomeIfFirstSignIn(session.user);
         } else {
           setAuthState(SIGNED_OUT);
-          void logVisit(null, null);
+          void logVisit(null);
         }
       } catch (error) {
         console.error('Error initializing auth:', error);
