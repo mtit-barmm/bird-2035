@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-2CNG7D15Q7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#022c22">
+<meta name="description" content="Understanding the Bangsamoro Investment Engine: A Student's Guide to the BEIE Framework">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<title>BEIE Framework · Student's Guide · BIRD 2026–2035</title>
+<style>
+:root{
+  --primary-green:#064e3b;--dark-green:#022c22;--mid-green:#065f46;
+  --light-green:#6ee7b7;--cream:#ecfdf5;
+  --gold:#C9A84C;--gold-light:#E8C560;--gold-dark:#8B6C28;
+  --gold-border:rgba(201,168,76,0.32);--gold-border-strong:rgba(201,168,76,0.55);
+  --gold-grad:linear-gradient(135deg,#7a5c1e 0%,#c9a84c 35%,#e8c560 50%,#c9a84c 65%,#7a5c1e 100%);
+  --focus-ring:0 0 0 3px rgba(201,168,76,.5);
+  --touch-target:44px;
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;
+  --r-sm:.5rem;--r-md:.875rem;--r-lg:1.25rem;--r-xl:1.5rem;
+  /* Cluster colors */
+  --c-foundations:#228B22;--c-transformers:#800000;--c-enablers:#4169E1;
+  --c-connectors:#DAA520;--c-financiers:#008080;--c-governance:#C9A84C;
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(160deg,#011a12 0%,#022c22 45%,#0a1628 100%);
+  min-height:100vh;color:var(--cream);
+  background-attachment:fixed;overflow-x:hidden;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.skip-link{position:absolute;top:-40px;left:0;background:var(--gold);color:var(--dark-green);padding:8px 16px;text-decoration:none;z-index:9999;font-weight:bold;border-radius:0 0 4px 4px;}
+.skip-link:focus{top:0;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════════════════════════════════════════ */
+.site-nav{background:rgba(2,44,34,.97);backdrop-filter:blur(18px);position:sticky;top:0;width:100%;z-index:200;border-bottom:2px solid var(--gold-border);transition:box-shadow .4s;}
+.site-nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.5);}
+.nav-inner{max-width:1400px;margin:0 auto;padding:.65rem 1rem;display:flex;align-items:center;gap:var(--s3);min-height:var(--touch-target);}
+.nav-logo-wrap{display:flex;align-items:center;gap:var(--s3);text-decoration:none;flex-shrink:0;}
+.nav-logo-wrap img{height:40px;width:auto;object-fit:contain;}
+.nav-title{display:none;font-family:'Cinzel',serif;font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.06em;line-height:1.3;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;}
+.nav-link{color:var(--light-green);text-decoration:none;font-size:.78rem;font-weight:500;padding:.4rem .7rem;border-radius:var(--r-sm);border:1px solid var(--gold-border);transition:color .2s,border-color .2s;}
+.nav-link:hover{color:var(--gold);border-color:var(--gold-border-strong);}
+.nav-link.active-nav{color:var(--gold);border-color:var(--gold-border-strong);background:rgba(201,168,76,.08);}
+@media(min-width:768px){.nav-title{display:block;}.nav-inner{padding:.55rem 2rem;}.nav-logo-wrap img{height:48px;}}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hero{max-width:1400px;margin:0 auto;padding:var(--s12) var(--s4) var(--s10);position:relative;text-align:center;}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:3px;background:var(--gold-grad);border-radius:2px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(201,168,76,.12);border:1px solid var(--gold-border-strong);color:var(--gold);padding:.4rem 1.2rem;border-radius:2rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:var(--s5);backdrop-filter:blur(8px);}
+.hero-title{font-family:'Cinzel',serif;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:900;line-height:1.1;margin-bottom:var(--s5);}
+.hero-title .gold{background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.25rem);color:rgba(236,253,245,.75);max-width:800px;margin:0 auto var(--s8);line-height:1.7;}
+
+/* BEIE Framework Image - Wide Full View */
+.beie-framework-img{width:100%;max-width:100%;height:auto;display:block;margin:var(--s8) auto;border-radius:var(--r-xl);box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--gold-border);}
+
+/* Engine metaphor - Hidden when image is present */
+.engine-visual{display:none;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTAINER
+   ═══════════════════════════════════════════════════════════════════════════ */
+.container{max-width:1400px;margin:0 auto;padding:0 var(--s4) var(--s12);display:flex;flex-direction:column;gap:var(--s10);}
+@media(min-width:768px){.container{padding:0 var(--s8) var(--s12);}}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SECTION CARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+.section-card{background:rgba(6,78,59,.15);border:1px solid var(--gold-border);border-radius:var(--r-xl);padding:var(--s6);position:relative;overflow:hidden;}
+.section-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);}
+.section-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(201,168,76,.04) 0%,transparent 60%);pointer-events:none;}
+@media(min-width:768px){.section-card{padding:var(--s8);}}
+.section-kicker{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;color:white;line-height:1.2;margin-bottom:var(--s3);}
+.section-rule{width:50px;height:3px;background:var(--gold-grad);border-radius:2px;margin-bottom:var(--s5);}
+.section-intro{font-size:.95rem;color:rgba(236,253,245,.8);line-height:1.7;margin-bottom:var(--s6);max-width:900px;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TOOLTIP
+   ═══════════════════════════════════════════════════════════════════════════ */
+.tip{position:relative;display:inline;border-bottom:1px dotted var(--gold);color:var(--gold-light);cursor:help;font-weight:600;}
+.tip:hover .tip-box,.tip:focus .tip-box{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.tip-box{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);width:280px;background:rgba(2,44,34,.98);backdrop-filter:blur(12px);border:1px solid var(--gold-border-strong);border-radius:var(--r-md);padding:var(--s3) var(--s4);opacity:0;visibility:hidden;transition:all .25s ease;z-index:100;box-shadow:0 10px 40px rgba(0,0,0,.5);pointer-events:none;}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--gold-border-strong);}
+.tip-title{font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:.3rem;}
+.tip-text{font-size:.72rem;color:rgba(236,253,245,.85);line-height:1.5;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPARISON TOGGLE (Siloed vs Ecosystem)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.compare-toggle{display:flex;background:rgba(2,44,34,.6);border:1px solid var(--gold-border);border-radius:2rem;padding:4px;margin-bottom:var(--s6);max-width:480px;}
+.compare-btn{flex:1;padding:.7rem 1rem;border:none;background:transparent;color:rgba(236,253,245,.6);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;border-radius:2rem;transition:all .3s;}
+.compare-btn.active{background:var(--gold-grad);color:var(--dark-green);box-shadow:0 4px 15px rgba(201,168,76,.3);}
+.compare-panel{display:none;animation:fadeIn .4s ease;}
+.compare-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.compare-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:768px){.compare-grid{grid-template-columns:1fr 1fr;}}
+.compare-item{background:rgba(2,44,34,.55);border:1px solid var(--gold-border);border-radius:var(--r-lg);padding:var(--s5);position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.compare-item:hover{transform:translateY(-3px);border-color:var(--gold-border-strong);}
+.compare-item.old::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#ef4444,#f59e0b);}
+.compare-item.new::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#10b981,#6ee7b7);}
+.compare-label{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:var(--s2);}
+.compare-item.old .compare-label{color:#fca5a5;}
+.compare-item.new .compare-label{color:#6ee7b7;}
+.compare-text{font-size:.88rem;color:rgba(236,253,245,.85);line-height:1.6;}
+.compare-result{margin-top:var(--s6);padding:var(--s5);background:rgba(201,168,76,.08);border:1px solid var(--gold-border-strong);border-radius:var(--r-lg);text-align:center;}
+.compare-result-label{font-family:'Cinzel',serif;font-size:.72rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;}
+.compare-result-text{font-size:1rem;color:white;font-weight:600;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CLUSTER CARDS (Collapsible)
+   ═══════════════════════════════════════════════════════════════════════════ */
+.cluster-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:768px){.cluster-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1100px){.cluster-grid{grid-template-columns:repeat(3,1fr);}}
+.cluster-card{background:rgba(2,44,34,.55);border:1px solid var(--gold-border);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s,border-color .3s;}
+.cluster-card:hover{transform:translateY(-3px);border-color:var(--gold-border-strong);}
+.cluster-header{padding:var(--s5);cursor:pointer;display:flex;align-items:center;gap:var(--s4);position:relative;}
+.cluster-header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.cluster-card[data-cluster="foundations"] .cluster-header::before{background:var(--c-foundations);}
+.cluster-card[data-cluster="transformers"] .cluster-header::before{background:var(--c-transformers);}
+.cluster-card[data-cluster="enablers"] .cluster-header::before{background:var(--c-enablers);}
+.cluster-card[data-cluster="connectors"] .cluster-header::before{background:var(--c-connectors);}
+.cluster-card[data-cluster="financiers"] .cluster-header::before{background:var(--c-financiers);}
+.cluster-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.cluster-card[data-cluster="foundations"] .cluster-icon{background:rgba(34,139,34,.2);color:var(--c-foundations);}
+.cluster-card[data-cluster="transformers"] .cluster-icon{background:rgba(128,0,0,.2);color:#f87171;}
+.cluster-card[data-cluster="enablers"] .cluster-icon{background:rgba(65,105,225,.2);color:var(--c-enablers);}
+.cluster-card[data-cluster="connectors"] .cluster-icon{background:rgba(218,165,32,.2);color:var(--c-connectors);}
+.cluster-card[data-cluster="financiers"] .cluster-icon{background:rgba(0,128,128,.2);color:#5eead4;}
+.cluster-title-wrap{flex:1;min-width:0;}
+.cluster-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:white;margin-bottom:.2rem;}
+.cluster-subtitle{font-size:.72rem;color:rgba(236,253,245,.6);letter-spacing:.05em;}
+.cluster-chevron{width:24px;height:24px;color:var(--gold);transition:transform .3s;flex-shrink:0;}
+.cluster-card.open .cluster-chevron{transform:rotate(180deg);}
+.cluster-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.cluster-card.open .cluster-body{max-height:800px;}
+.cluster-content{padding:0 var(--s5) var(--s5);border-top:1px solid var(--gold-border);}
+.cluster-sectors{display:flex;flex-wrap:wrap;gap:.4rem;margin:var(--s3) 0;}
+.cluster-sector{font-size:.7rem;background:rgba(201,168,76,.1);border:1px solid var(--gold-border);color:var(--gold-light);padding:.2rem .6rem;border-radius:2rem;}
+
+/* Cluster Image - Wide Full View */
+.cluster-img{width:100%;max-width:100%;height:auto;display:block;margin:var(--s4) 0;border-radius:var(--r-md);box-shadow:0 4px 20px rgba(0,0,0,.3);}
+
+.cluster-so-what{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);padding:var(--s3) var(--s4);margin-top:var(--s3);border-radius:0 var(--r-sm) var(--r-sm) 0;}
+.cluster-so-what-label{font-family:'Cinzel',serif;font-size:.68rem;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem;font-weight:700;}
+.cluster-so-what-text{font-size:.82rem;color:rgba(236,253,245,.85);line-height:1.6;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   JOURNEY CAROUSEL
+   ═══════════════════════════════════════════════════════════════════════════ */
+.journey-progress{display:flex;gap:.5rem;margin-bottom:var(--s5);}
+.journey-dot{flex:1;height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;cursor:pointer;transition:background .3s;}
+.journey-dot.active{background:rgba(201,168,76,.3);}
+.journey-dot-fill{height:100%;background:var(--gold-grad);width:0;transition:width .6s ease;}
+.journey-dot.active .journey-dot-fill{width:100%;}
+.journey-viewport{position:relative;overflow:hidden;border-radius:var(--r-lg);}
+.journey-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.journey-slide{min-width:100%;padding:var(--s6);background:rgba(2,44,34,.55);border:1px solid var(--gold-border);border-radius:var(--r-lg);position:relative;}
+.journey-step-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-grad);color:var(--dark-green);padding:.3rem .8rem;border-radius:2rem;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:var(--s4);}
+.journey-step-title{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;color:white;margin-bottom:var(--s3);}
+.journey-step-cluster{font-size:.78rem;color:var(--gold);margin-bottom:var(--s3);letter-spacing:.08em;text-transform:uppercase;font-weight:600;}
+.journey-step-text{font-size:.92rem;color:rgba(236,253,245,.85);line-height:1.7;}
+.journey-controls{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s5);gap:var(--s3);}
+.journey-btn{background:rgba(2,44,34,.6);border:1px solid var(--gold-border);color:var(--gold);padding:.6rem 1.2rem;border-radius:2rem;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:.4rem;}
+.journey-btn:hover:not(:disabled){background:rgba(201,168,76,.1);border-color:var(--gold-border-strong);}
+.journey-btn:disabled{opacity:.3;cursor:not-allowed;}
+.journey-counter{font-size:.78rem;color:rgba(236,253,245,.6);font-weight:600;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ICEBERG MODEL
+   ═══════════════════════════════════════════════════════════════════════════ */
+.iceberg-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s6);
+  align-items: center;
+}
+@media (min-width:900px) {
+  .iceberg-wrap { grid-template-columns: 1fr 1fr; }
+}
+
+.iceberg {
+  position: relative;
+  height: 420px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--gold-border);
+
+  /* Combined gradient + silhouette image */
+  background: 
+    linear-gradient(180deg,
+      rgba(59,130,246,.08) 0%,
+      rgba(59,130,246,.08) 35%,
+      rgba(6,78,59,.4) 35%,
+      rgba(6,78,59,.4) 100%
+    ),
+    url("https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/16.%20The%20Iceberg%20Model%20in%20Governance%20and%20Investment%20Dyamic.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Silhouette effect */
+  filter: grayscale(100%) brightness(40%);
+  color: white; /* ensure text is readable */
+}
+
+.iceberg-waterline {
+  position: absolute;
+  top: 35%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  z-index: 5;
+}
+.iceberg-waterline::before {
+  content: 'WATERLINE · VISIBLE EVENTS';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: .62rem;
+  color: var(--gold);
+  letter-spacing: .12em;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(2,44,34,.9);
+  padding: .2rem .6rem;
+  border-radius: 2rem;
+  border: 1px solid var(--gold-border);
+}
+
+/* Layer styles */
+.iceberg-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: all .3s;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  z-index: 2;
+}
+.iceberg-layer:hover { transform: translateX(-50%) scale(1.03); z-index: 3; }
+.iceberg-layer.active { box-shadow: 0 0 30px rgba(201,168,76,.4); z-index: 4; }
+.iceberg-layer .layer-num {
+  font-family: 'Cinzel', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold);
+  flex-shrink: 0;
+  width: 32px;
+}
+.iceberg-layer .layer-title {
+  font-family: 'Cinzel', serif;
+  font-size: .82rem;
+  font-weight: 700;
+  color: white;
+}
+.iceberg-layer .layer-sub {
+  font-size: .7rem;
+  color: rgba(236,253,245,.7);
+  margin-top: .1rem;
+}
+.iceberg-layer.l1 { top: 15%; background: rgba(201,168,76,.15); border: 1px solid var(--gold-border-strong); }
+.iceberg-layer.l2 { top: 45%; background: rgba(65,105,225,.15); border: 1px solid rgba(65,105,225,.4); }
+.iceberg-layer.l3 { top: 65%; background: rgba(139,92,246,.15); border: 1px solid rgba(139,92,246,.4); }
+.iceberg-layer.l4 { top: 82%; background: rgba(201,168,76,.2); border: 1px solid var(--gold-border-strong); }
+
+/* Detail panel */
+.iceberg-detail {
+  background: rgba(2,44,34,.55);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--r-lg);
+  padding: var(--s5);
+  min-height: 300px;
+}
+.iceberg-detail-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: var(--s3);
+}
+.iceberg-detail-text {
+  font-size: .92rem;
+  color: rgba(236,253,245,.85);
+  line-height: 1.7;
+  margin-bottom: var(--s4);
+}
+.iceberg-detail-example {
+  background: rgba(201,168,76,.06);
+  border-left: 3px solid var(--gold);
+  padding: var(--s3) var(--s4);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: .85rem;
+  color: rgba(236,253,245,.9);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   VIRTUOUS CYCLE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.cycle{display:flex;flex-direction:column;gap:var(--s3);margin-top:var(--s5);}
+.cycle-step{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4);background:rgba(2,44,34,.4);border:1px solid var(--gold-border);border-radius:var(--r-md);transition:all .3s;cursor:default;}
+.cycle-step:hover{background:rgba(201,168,76,.08);border-color:var(--gold-border-strong);transform:translateX(6px);}
+.cycle-num{width:32px;height:32px;border-radius:50%;background:var(--gold-grad);color:var(--dark-green);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-weight:900;font-size:.85rem;flex-shrink:0;}
+.cycle-text{font-size:.88rem;color:rgba(236,253,245,.9);line-height:1.5;}
+.cycle-arrow{text-align:center;color:var(--gold);font-size:1.2rem;}
+
+/* Operating Systems Image - Wide Full View */
+.operating-systems-img{width:100%;max-width:100%;height:auto;display:block;margin:var(--s6) auto;border-radius:var(--r-xl);box-shadow:0 10px 40px rgba(0,0,0,.4);border:2px solid var(--gold-border);}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TAKEAWAYS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.takeaway-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:768px){.takeaway-grid{grid-template-columns:repeat(3,1fr);}}
+.takeaway{background:rgba(2,44,34,.55);border:1px solid var(--gold-border);border-radius:var(--r-lg);padding:var(--s6);position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.takeaway:hover{transform:translateY(-4px);border-color:var(--gold-border-strong);}
+.takeaway::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);}
+.takeaway-num{font-family:'Cinzel',serif;font-size:2.5rem;font-weight:900;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:var(--s3);}
+.takeaway-title{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:white;margin-bottom:var(--s3);}
+.takeaway-text{font-size:.88rem;color:rgba(236,253,245,.8);line-height:1.7;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CTA
+   ═══════════════════════════════════════════════════════════════════════════ */
+.cta{text-align:center;padding:var(--s10) var(--s4);background:linear-gradient(135deg,rgba(6,78,59,.4) 0%,rgba(2,44,34,.6) 100%);border:1px solid var(--gold-border-strong);border-radius:var(--r-xl);position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);}
+.cta-title{font-family:'Cinzel',serif;font-size:clamp(1.3rem,3vw,2rem);font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:var(--s4);}
+.cta-text{font-size:1rem;color:rgba(236,253,245,.85);max-width:700px;margin:0 auto var(--s6);line-height:1.7;}
+.cta-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold-grad);color:var(--dark-green);padding:.9rem 2rem;border-radius:2rem;text-decoration:none;font-weight:700;font-size:.95rem;transition:transform .3s,box-shadow .3s;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.4);}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REVEAL ANIMATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════════════════════ */
+footer{text-align:center;padding:var(--s8) var(--s4);border-top:1px solid var(--gold-border);margin-top:var(--s8);}
+footer p{font-size:.75rem;color:rgba(255,255,255,.35);}
+footer .gold{color:var(--gold);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:rgba(2,44,34,.5);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+<style id="mtit-seal">
+/* Shared MTIT seal: one circular treatment on every page (matches the SPA's <MTITLogo/>). */
+img.mtit-seal{width:52px;height:52px;max-width:none;border-radius:50%;object-fit:contain;border:2px solid rgba(201,168,76,.32);background:#022c22;display:block;flex-shrink:0}
+img.mtit-seal.mtit-seal--sm{width:44px;height:44px}
+</style>
+
+
+<!-- bird-chrome:head --><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="icon" type="image/png" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head --><style id="bird-kpi-registry-css">
+.bird-reg{max-width:1200px;margin:2.5rem auto;padding:1.5rem;border:1px solid rgba(201,168,76,.3);border-radius:16px;background:rgba(2,44,34,.72);color:#ecfdf5;font-family:'DM Sans',system-ui,sans-serif;font-size:.86rem;line-height:1.5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bird-reg h2{font-family:'Cinzel',serif;color:#E8C560;font-size:1.35rem;margin:0 0 .35rem}
+.bird-reg .br-sub{color:rgba(209,250,229,.78);margin:0 0 1rem}
+.bird-reg .br-note{border-left:3px solid #C9A84C;background:rgba(201,168,76,.08);padding:.6rem .85rem;margin:0 0 1rem;border-radius:0 8px 8px 0;color:rgba(236,253,245,.9)}
+.bird-reg .br-wrap{overflow-x:auto;border-radius:10px;border:1px solid rgba(201,168,76,.18)}
+.bird-reg table{width:100%;border-collapse:collapse;min-width:860px}
+.bird-reg th{position:sticky;top:0;background:#011a12;color:#E8C560;text-align:left;font-weight:700;padding:.55rem .6rem;border-bottom:1px solid rgba(201,168,76,.35);white-space:nowrap}
+.bird-reg td{padding:.5rem .6rem;border-bottom:1px solid rgba(201,168,76,.1);vertical-align:top}
+.bird-reg tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.bird-reg .br-id{font-family:'Space Mono',ui-monospace,monospace;color:#6ee7b7;white-space:nowrap}
+.bird-reg .br-muted{color:rgba(209,250,229,.65);font-size:.78rem}
+.bird-reg .br-chip{display:inline-block;padding:.05rem .45rem;margin:0 .2rem .2rem 0;border-radius:999px;border:1px solid rgba(201,168,76,.35);font-size:.72rem;color:#E8C560;white-space:nowrap}
+.bird-reg details{margin-top:.25rem}
+.bird-reg summary{cursor:pointer;color:#E8C560;font-weight:700;margin:.25rem 0 .75rem}
+.bird-reg a{color:#E8C560}
+.bird-reg .br-src{margin-top:.85rem;color:rgba(209,250,229,.65);font-size:.76rem}
+html.light .bird-reg,[data-theme="light"] .bird-reg{background:#f8faf9;color:#022c22;border-color:rgba(201,168,76,.5)}
+html.light .bird-reg td,[data-theme="light"] .bird-reg td{color:#022c22}
+html.light .bird-reg th,[data-theme="light"] .bird-reg th{background:#022c22}
+html.light .bird-reg .br-sub,html.light .bird-reg .br-muted,html.light .bird-reg .br-src,[data-theme="light"] .bird-reg .br-sub,[data-theme="light"] .bird-reg .br-muted,[data-theme="light"] .bird-reg .br-src{color:#475569}
+html.light .bird-reg .br-id,[data-theme="light"] .bird-reg .br-id{color:#065f46}
+html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summary,html.light .bird-reg h2,[data-theme="light"] .bird-reg .br-chip,[data-theme="light"] .bird-reg a,[data-theme="light"] .bird-reg summary,[data-theme="light"] .bird-reg h2{color:#7a5c1e}
+@media print{.bird-reg{background:#fff;color:#000;border-color:#999}.bird-reg th{position:static;background:#022c22;color:#fff}}
+</style>
+</head>
+<body class="bc-on">
+
+<a href="#main" class="skip-link">Skip to main content</a><!-- bird-chrome:stub --><div hidden aria-hidden="true" data-legacy-stub><div id="siteNav"></div></div><!-- /bird-chrome:stub --><!-- bird-chrome:bar --><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href='/report/executive-summary'>Report</a><a href='/roadmap'>Roadmap</a><a href='/dashboard'>Dashboard</a><a href='/kpi'>KPIs</a><a href='/ieb'>Ecosystem</a><a href='/resources'>Resources</a></nav><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href='/survey-dashboard'><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href='/user-manual'><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href='/report/executive-summary'><span>Executive Summary</span></a></li><li><a href='/report/chapter1'><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href='/report/integrated-report'><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href='/report/strategic-dashboard'><span>Strategic dashboard</span></a></li><li><a href='/report/indexes'><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href='/roadmap'><span>Investment roadmap</span></a></li><li><a href='/options'><span>Strategy formulation</span></a></li><li><a href='/action-plan'><span>One-year action plan 2026</span></a></li><li><a href='/strategy-map'><span>Strategy map</span></a></li><li><a href='/dashboard'><span>MEL dashboard</span></a></li><li><a href='/kpi'><span>KPIs and metrics</span></a></li><li><a href='/ieb'><span>BEIE ecosystem framework</span></a></li><li><a href='/actors-value-network'><span>Actors and value network</span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'><span>Basilan</span></a></li><li><a href='/lanao-delsur-outlook'><span>Lanao del Sur</span></a></li><li><a href='/lds-poa'><span>Lanao del Sur · programme of activities</span></a></li><li><a href='/maguindanao-delnorte-outlook'><span>Maguindanao del Norte</span></a></li><li><a href='/maguindanao-delsur-outlook'><span>Maguindanao del Sur</span></a></li><li><a href='/sga-outlook'><span>Special Geographic Area</span></a></li><li><a href='/tawi-tawi-outlook'><span>Tawi-Tawi</span></a></li><li><a href='/tawi-tawi-validation-workshop'><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href='/resources'><span>Resource library</span></a></li><li><a href='/slides'><span>Presentation slides</span></a></li><li><a aria-current='page' href='/student-guide'><span>BEIE student&#x27;s guide</span></a></li><li><a href='/contact'><span>Contact us</span></a></li></ul></div></nav></details></div></header><!-- /bird-chrome:bar --><!-- bird-chrome:subnav --><nav class="bc-scope bc-subnav" aria-label="On this page"><ul><li><a href="#section-1">Ecosystem</a></li><li><a href="#section-2">Clusters</a></li><li><a href="#section-3">Journey</a></li><li><a href="#section-4">Governance</a></li><li><a href="#section-5">Your Future</a></li></ul></nav><!-- /bird-chrome:subnav --><!-- ═══════════════════════════════════════════════════════════════════════════
+     NAV
+     ═══════════════════════════════════════════════════════════════════════════ -->
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════════════════════ -->
+<header class="hero" id="main">
+  <div class="hero-eyebrow">Famework 101 · BIRD 2026–2035</div>
+  <h1 class="hero-title">
+    Understanding the <span class="gold">Bangsamoro Economic and Investment Ecosystem</span>
+  </h1>
+  <p class="hero-subtitle">
+    Welcome, future leader of the Bangsamoro! You are witnessing a historic transformation. Our region is moving away from a past of fragmentation toward a future of <strong style="color:var(--gold-light);">Resilient and Ethical Growth</strong>. To navigate this journey, we use a blueprint called the <span class="tip" tabindex="0">BEIE Framework<span class="tip-box"><div class="tip-title">Bangsamoro Economic and Investment Ecosystem</div><div class="tip-text">An integrated analytical model that organizes BARMM's economic landscape into five functional clusters anchored by Moral Governance.</div></span></span>.
+  </p>
+  <p class="hero-subtitle" style="font-size:1rem;margin-top:-1rem;">
+    This is more than just a plan; it is an <strong style="color:var(--gold-light);">"Investment Engine."</strong> For this engine to run, every part must be connected.
+  </p>
+
+  <!-- BEIE Framework Image - Wide Full View -->
+  <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/BEIE-v3.png" alt="Bangsamoro BEIE Framework - Complete Ecosystem Visualization" class="beie-framework-img">
+
+  <!-- Engine Visual - Hidden when image is present -->
+  <div class="engine-visual" aria-hidden="true">
+    <div class="engine-cluster ec-foundations" data-label="Foundations">🌾</div>
+    <div class="engine-cluster ec-transformers" data-label="Transformers">⚙️</div>
+    <div class="engine-core">
+      <div class="engine-core-label">BEIE<br>Framework</div>
+    </div>
+    <div class="engine-cluster ec-enablers" data-label="Enablers">🏗️</div>
+    <div class="engine-cluster ec-connectors" data-label="Connectors">🌐</div>
+    <div class="engine-cluster ec-financiers" data-label="Financiers">💰</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 1: SILOS vs ECOSYSTEM
+       ═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section-card reveal" id="section-1" aria-labelledby="s1-title">
+<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/From%20Sector-Based%20Planning%20to%20BEIE%20Approach.png" alt="Bangsamoro BEIE Framework - Complete Ecosystem Visualization" class="beie-framework-img">
+    <span class="section-kicker">Section 1 · The Big Picture</span>
+    <h2 class="section-title" id="s1-title">From Silos to Ecosystems</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      In the past, economic planning often happened in "<span class="tip" tabindex="0">silos<span class="tip-box"><div class="tip-title">Siloed Thinking</div><div class="tip-text">Treating farming, roads, and banks as if they were unrelated projects — leading to fragmented execution and stranded investments.</div></span></span>" — treating farming, roads, and banks as if they were unrelated projects. The BEIE Framework makes a critical shift to <strong style="color:var(--gold-light);">Systems Thinking</strong>.
+    </p>
+
+    <!-- Toggle -->
+    <div class="compare-toggle" role="tablist" aria-label="Comparison view">
+      <button class="compare-btn active" data-panel="old" role="tab" aria-selected="true">The Old Way (Silos)</button>
+      <button class="compare-btn" data-panel="new" role="tab" aria-selected="false">The New Way (Ecosystem)</button>
+    </div>
+
+    <!-- Old Way Panel -->
+    <div class="compare-panel active" id="panel-old" role="tabpanel">
+      <div class="compare-grid">
+        <div class="compare-item old">
+          <div class="compare-label">⚠ Static Checklists</div>
+          <div class="compare-text">Treats regional strengths and weaknesses as a simple to-do list.</div>
+        </div>
+        <div class="compare-item old">
+          <div class="compare-label">⚠ Fragmented Execution</div>
+          <div class="compare-text">Building farms but forgetting the processing plants (Transformers) to turn crops into products.</div>
+        </div>
+      </div>
+      <div class="compare-result">
+        <div class="compare-result-label">The Result</div>
+        <div class="compare-result-text">"Farms without processing" or "Tourism without transport."</div>
+      </div>
+    </div>
+
+    <!-- New Way Panel -->
+    <div class="compare-panel" id="panel-new" role="tabpanel">
+      <div class="compare-grid">
+        <div class="compare-item new">
+          <div class="compare-label">✓ Dynamic Synthesis</div>
+          <div class="compare-text">Understands how different elements interact and reinforce each other over time.</div>
+        </div>
+        <div class="compare-item new">
+          <div class="compare-label">✓ Synchronized Development</div>
+          <div class="compare-text">Ensuring that if a farmer grows a crop, the factory, the road, and the global buyer are all ready.</div>
+        </div>
+      </div>
+      <div class="compare-result">
+        <div class="compare-result-label">The Result</div>
+        <div class="compare-result-text">A "Virtuous Cycle" where growth in one area accelerates growth in all others.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 2: FIVE CLUSTERS
+       ═══════════════════════════════════════════════════════════════════════════ -->
+<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/4%20The%20parts%20of%20the%20Engine.png" alt="The Five Interconnected Clusters" class="beie-framework-img">
+  <section class="section-card reveal" id="section-2" aria-labelledby="s2-title">
+    <span class="section-kicker">Section 2 · The Engine's Clusters</span>
+    <h2 class="section-title" id="s2-title">Meet the Five Clusters</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      The BEIE Framework organizes our economy into five functional clusters. Think of these as the primary components that make the regional engine hum. <em style="color:var(--gold-light);">Click each cluster to expand.</em>
+    </p>
+
+    <div class="cluster-grid">
+
+      <!-- Foundations -->
+      <div class="cluster-card" data-cluster="foundations">
+<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/10.%20Cluster%201.png" alt="Cluster 1 - Foundations (Resource Base)" class="cluster1-foundations-img">
+        <div class="cluster-header" role="button" tabindex="0" aria-expanded="false">
+          <div class="cluster-icon">🌾</div>
+          <div class="cluster-title-wrap">
+            <div class="cluster-title">Foundations</div>
+            <div class="cluster-subtitle">The Resource Base</div>
+          </div>
+          <svg class="cluster-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="cluster-body">
+          <div class="cluster-content">
+            <!-- Cluster Image - Wide Full View -->
+            <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/Cluster%201-Foundations.png" alt="Cluster 1: Foundations - Agriculture, Fisheries, Forestry, Energy" class="cluster-img">
+            <div class="cluster-sectors">
+              <span class="cluster-sector">Agriculture</span>
+              <span class="cluster-sector">Fisheries</span>
+              <span class="cluster-sector">Forestry</span>
+              <span class="cluster-sector">Energy</span>
+            </div>
+            <div class="cluster-so-what">
+              <div class="cluster-so-what-label">So What?</div>
+              <div class="cluster-so-what-text">This is the "upstream" part of the engine. It provides the raw materials and the power required to drive every other part of the system.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transformers -->
+      <div class="cluster-card" data-cluster="transformers">
+        <div class="cluster-header" role="button" tabindex="0" aria-expanded="false">
+          <div class="cluster-icon">⚙️</div>
+          <div class="cluster-title-wrap">
+            <div class="cluster-title">Transformers</div>
+            <div class="cluster-subtitle">The Value Creators</div>
+          </div>
+          <svg class="cluster-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="cluster-body">
+          <div class="cluster-content">
+            <!-- Cluster Image - Wide Full View -->
+            <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/26.%20Cluster%202%20_%20Transformers.png" alt="Cluster 2: Transformers - Manufacturing, Halal Processing, Agro-Industrial" class="cluster-img">
+            <div class="cluster-sectors">
+              <span class="cluster-sector">Manufacturing</span>
+              <span class="cluster-sector">Halal Processing</span>
+              <span class="cluster-sector">Agro-Industrial</span>
+            </div>
+            <div class="cluster-so-what">
+              <div class="cluster-so-what-label">So What?</div>
+              <div class="cluster-so-what-text">Without Transformers, we only sell raw goods at low prices. Processing creates high-value products and skilled, higher-paying jobs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Enablers -->
+      <div class="cluster-card" data-cluster="enablers">
+        <div class="cluster-header" role="button" tabindex="0" aria-expanded="false">
+          <div class="cluster-icon">🏗️</div>
+          <div class="cluster-title-wrap">
+            <div class="cluster-title">Enablers</div>
+            <div class="cluster-subtitle">The Support System</div>
+          </div>
+          <svg class="cluster-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="cluster-body">
+          <div class="cluster-content">
+            <!-- Cluster Image - Wide Full View -->
+            <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/28.%20Cluster%203%20_%20Enablers.png" alt="Cluster 3: Enablers - Infrastructure, Roads & Bridges, Health, Education" class="cluster-img">
+            <div class="cluster-sectors">
+              <span class="cluster-sector">Infrastructure</span>
+              <span class="cluster-sector">Roads & Bridges</span>
+              <span class="cluster-sector">Health</span>
+              <span class="cluster-sector">Education</span>
+            </div>
+            <div class="cluster-so-what">
+              <div class="cluster-so-what-label">So What?</div>
+              <div class="cluster-so-what-text">Enablers reduce the "cost of doing business." A factory cannot run without a healthy, educated workforce or reliable roads.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connectors -->
+      <div class="cluster-card" data-cluster="connectors">
+        <div class="cluster-header" role="button" tabindex="0" aria-expanded="false">
+          <div class="cluster-icon">🌐</div>
+          <div class="cluster-title-wrap">
+            <div class="cluster-title">Connectors</div>
+            <div class="cluster-subtitle">The Gateways</div>
+          </div>
+          <svg class="cluster-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="cluster-body">
+          <div class="cluster-content">
+            <!-- Cluster Image - Wide Full View -->
+            <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/33.%20Cluster%204_%20Connectors.png" alt="Cluster 4: Connectors - Digital Connectivity, Exports, Tourism, BIMP-EAGA" class="cluster-img">
+            <div class="cluster-sectors">
+              <span class="cluster-sector">Digital Connectivity</span>
+              <span class="cluster-sector">Exports</span>
+              <span class="cluster-sector">Tourism</span>
+              <span class="cluster-sector">BIMP-EAGA</span>
+            </div>
+            <div class="cluster-so-what">
+              <div class="cluster-so-what-label">So What?</div>
+              <div class="cluster-so-what-text">Connectors link our culture and our goods to global markets, ensuring the Bangsamoro is a trade hub for our neighbors and the world.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financiers -->
+      <div class="cluster-card" data-cluster="financiers">
+        <div class="cluster-header" role="button" tabindex="0" aria-expanded="false">
+          <div class="cluster-icon">💰</div>
+          <div class="cluster-title-wrap">
+            <div class="cluster-title">Financiers</div>
+            <div class="cluster-subtitle">The Fuel</div>
+          </div>
+          <svg class="cluster-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </div>
+        <div class="cluster-body">
+          <div class="cluster-content">
+            <!-- Cluster Image - Wide Full View -->
+            <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/38.%20Cluster%205_%20Financiers.png" alt="Cluster 5: Financiers - Islamic Banking, Takaful, Waqf, Microfinance" class="cluster-img">
+            <img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/Financiers.png" alt="Financiers - Islamic Banking, Takaful, Waqf, Microfinance" class="cluster-img">
+            <div class="cluster-sectors">
+              <span class="cluster-sector">Islamic Banking</span>
+              <span class="cluster-sector">Takaful</span>
+              <span class="cluster-sector">Waqf</span>
+              <span class="cluster-sector">Microfinance</span>
+            </div>
+            <div class="cluster-so-what">
+              <div class="cluster-so-what-label">So What?</div>
+              <div class="cluster-so-what-text">Money is the fuel for growth. By using Shari'ah-compliant finance, we protect the system from speculative bubbles and ensure capital is used ethically to build the community.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 3: JOURNEY OF A RESOURCE
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="section-card reveal" id="section-3" aria-labelledby="s3-title">
+    <span class="section-kicker">Section 3 · A Systems Story</span>
+    <h2 class="section-title" id="s3-title">The Journey of a Resource</h2>
+ <!-- Cluster Image - Wide Full View -->
+<img src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/images-swot-systems-maps/Synchronized%20Impact-The%20Journey%20of%20a%20Resource.png" alt="Cluster 5: Financiers - Islamic Banking, Takaful, Waqf, Microfinance" class="cluster-img">
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      To see the engine in action, let's trace how a raw resource — like <strong style="color:var(--gold-light);">Rubber from Basilan</strong> or a <strong style="color:var(--gold-light);">Coconut from Maguindanao</strong> — moves through the ecosystem to become wealth.
+    </p>
+
+    <!-- Progress Bar -->
+    <div class="journey-progress" role="tablist" aria-label="Journey steps">
+      <div class="journey-dot active" data-slide="0" role="tab"><div class="journey-dot-fill"></div></div>
+      <div class="journey-dot" data-slide="1" role="tab"><div class="journey-dot-fill"></div></div>
+      <div class="journey-dot" data-slide="2" role="tab"><div class="journey-dot-fill"></div></div>
+      <div class="journey-dot" data-slide="3" role="tab"><div class="journey-dot-fill"></div></div>
+      <div class="journey-dot" data-slide="4" role="tab"><div class="journey-dot-fill"></div></div>
+    </div>
+
+    <!-- Carousel -->
+    <div class="journey-viewport">
+      <div class="journey-track" id="journeyTrack">
+
+        <div class="journey-slide">
+          <div class="journey-step-badge">Step 1 of 5</div>
+          <div class="journey-step-cluster">🌾 Foundations</div>
+          <h3 class="journey-step-title">The Foundation</h3>
+          <p class="journey-step-text">A farmer harvests raw latex or coconuts. This is the resource base — the starting point of the entire economic engine. Without this upstream foundation, nothing downstream can exist.</p>
+        </div>
+
+        <div class="journey-slide">
+          <div class="journey-step-badge">Step 2 of 5</div>
+          <div class="journey-step-cluster">⚙️ Transformers</div>
+          <h3 class="journey-step-title">The Transformation</h3>
+          <p class="journey-step-text">A local factory processes that latex into <strong>"Technically Specified Rubber" (TSR)</strong> or turns coconuts into <strong>Virgin Coconut Oil (VCO)</strong>, significantly increasing its value. This is where raw materials become wealth.</p>
+        </div>
+
+        <div class="journey-slide">
+          <div class="journey-step-badge">Step 3 of 5</div>
+          <div class="journey-step-cluster">🏗️ Enablers</div>
+          <h3 class="journey-step-title">The Enabler</h3>
+          <p class="journey-step-text">Massive infrastructure, such as the <strong>₱6.67 billion Zamboanga-Basilan Interconnection Project (ZBIP)</strong>, provides the reliable energy needed to keep these factories running 24/7. Without enablers, transformers stall.</p>
+        </div>
+
+        <div class="journey-slide">
+          <div class="journey-step-badge">Step 4 of 5</div>
+          <div class="journey-step-cluster">🌐 Connectors</div>
+          <h3 class="journey-step-title">The Connector</h3>
+          <p class="journey-step-text">These processed goods are shipped through trade corridors to the <strong>UAE</strong>, opening the door to a <strong>$2.3 trillion global Halal market</strong>. Connectors turn local production into global prosperity.</p>
+        </div>
+
+        <div class="journey-slide">
+          <div class="journey-step-badge">Step 5 of 5</div>
+          <div class="journey-step-cluster">💰 Financiers</div>
+          <h3 class="journey-step-title">The Financier</h3>
+          <p class="journey-step-text">The profits return to the region, where <strong>Islamic Banking and Takaful</strong> provide the ethical capital for the farmer to expand their business. The cycle completes — and begins again, stronger.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="journey-controls">
+      <button class="journey-btn" id="journeyPrev" disabled>
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Previous
+      </button>
+      <div class="journey-counter"><span id="journeyCurrent">1</span> / 5</div>
+      <button class="journey-btn" id="journeyNext">
+        Next
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 4: MORAL GOVERNANCE & ICEBERG
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="section-card reveal" id="section-4" aria-labelledby="s4-title">
+    <span class="section-kicker">Section 4 · The Anchor</span>
+    <h2 class="section-title" id="s4-title">Moral Governance & the Operating System</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      Every engine needs a stable foundation, or it will vibrate apart. In our ecosystem, that foundation is <span class="tip" tabindex="0">Moral Governance<span class="tip-box"><div class="tip-title">Moral Governance OS</div><div class="tip-text">The "Operating System" of the BEIE Framework — an operational prerequisite based on transparency, accountability, and the rule of law. Without it, the engine simply will not start.</div></span></span>.
+    </p>
+
+    <!-- Operating Systems Image - Wide Full View -->
+    <img src="https://rgvteytgkugdqdodedxq.databasepad.com/storage/v1/object/public/images-context-beie-framewoek/public/20.%20Operating%20Systems_%20Trust%20as%20the%20Currency.png" alt="Operating Systems: Trust as the Currency - Moral Governance Framework" class="operating-systems-img">
+
+    <div class="iceberg-wrap">
+      <!-- Iceberg Visual -->
+      <div class="iceberg" role="img" aria-label="Iceberg Model of Systems Thinking">
+        <div class="iceberg-waterline"></div>
+        <div class="iceberg-layer l1 active" data-layer="1">
+          <div class="layer-num">1</div>
+          <div>
+            <div class="layer-title">Events</div>
+            <div class="layer-sub">What just happened?</div>
+          </div>
+        </div>
+        <div class="iceberg-layer l2" data-layer="2">
+          <div class="layer-num">2</div>
+          <div>
+            <div class="layer-title">Patterns</div>
+            <div class="layer-sub">What's been happening?</div>
+          </div>
+        </div>
+        <div class="iceberg-layer l3" data-layer="3">
+          <div class="layer-num">3</div>
+          <div>
+            <div class="layer-title">Structures</div>
+            <div class="layer-sub">What causes these patterns?</div>
+          </div>
+        </div>
+        <div class="iceberg-layer l4" data-layer="4">
+          <div class="layer-num">4</div>
+          <div>
+            <div class="layer-title">Mental Models</div>
+            <div class="layer-sub">What beliefs sustain this?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Panel -->
+      <div class="iceberg-detail" id="icebergDetail">
+        <div class="iceberg-detail-title" id="icebergTitle">1. Events · The Visible Surface</div>
+        <div class="iceberg-detail-text" id="icebergText">
+          While investment numbers (₱5.1B approvals in January–April 2026) are the "events" on the surface, they are only symptoms of deeper system dynamics.
+        </div>
+        <div class="iceberg-detail-example" id="icebergExample">
+          <strong>Example:</strong> A new factory opening is an event. But it only happened because of patterns of infrastructure investment, structures of governance, and mental models of ethical leadership.
+        </div>
+      </div>
+    </div>
+
+    <!-- Virtuous Cycle -->
+    <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-top:var(--s8);margin-bottom:var(--s3);">The Virtuous Cycle of Governance</h3>
+    <p style="font-size:.88rem;color:rgba(236,253,245,.8);margin-bottom:var(--s3);">
+      By implementing systems like <span class="tip" tabindex="0">BIFOSS<span class="tip-box"><div class="tip-title">Bangsamoro Investment Facilitation One-Stop Shop</div><div class="tip-text">A digital platform that reduces bureaucratic friction and creates a virtuous cycle of investor confidence and revenue generation.</div></span></span>, the government reduces bureaucratic friction and creates a virtuous cycle:
+    </p>
+    <div class="cycle">
+      <div class="cycle-step"><div class="cycle-num">1</div><div class="cycle-text"><strong>Stronger Governance</strong> — Transparency, accountability, rule of law</div></div>
+      <div class="cycle-arrow">↓</div>
+      <div class="cycle-step"><div class="cycle-num">2</div><div class="cycle-text"><strong>Reduced Friction</strong> — via BIFOSS one-stop shop</div></div>
+      <div class="cycle-arrow">↓</div>
+      <div class="cycle-step"><div class="cycle-num">3</div><div class="cycle-text"><strong>Higher Investor Confidence</strong> — Ethical, predictable environment</div></div>
+      <div class="cycle-arrow">↓</div>
+      <div class="cycle-step"><div class="cycle-num">4</div><div class="cycle-text"><strong>More Investment</strong> — ₱5.1B approvals in January–April 2026</div></div>
+      <div class="cycle-arrow">↓</div>
+      <div class="cycle-step"><div class="cycle-num">5</div><div class="cycle-text"><strong>Higher Tax Revenue</strong> — Expanding the fiscal base</div></div>
+      <div class="cycle-arrow">↓</div>
+      <div class="cycle-step"><div class="cycle-num">6</div><div class="cycle-text"><strong>Better Social Services</strong> — Health, education, infrastructure</div></div>
+    </div>
+
+    <!-- Warning -->
+    <div style="margin-top:var(--s6);padding:var(--s5);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:var(--r-lg);border-left:4px solid #ef4444;">
+      <div style="font-family:'Cinzel',serif;font-size:.85rem;color:#fca5a5;font-weight:700;margin-bottom:.4rem;">⚠ A Warning for Future Leaders</div>
+      <p style="font-size:.88rem;color:rgba(236,253,245,.9);line-height:1.7;">
+        Without this anchor, we fall into the "<strong style="color:#fca5a5;">Fixes that Fail</strong>" trap — when a government provides tax incentives (a quick fix) but fails to build capacity or security. The result? The engine stalls as infrastructure bottlenecks and skills shortages lead to "stranded capital" and investor flight.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       SECTION 5: YOUR FUTURE
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <section class="section-card reveal" id="section-5" aria-labelledby="s5-title">
+    <span class="section-kicker">Section 5 · Your Role</span>
+    <h2 class="section-title" id="s5-title">Your Future in the Ecosystem</h2>
+    <div class="section-rule"></div>
+    <p class="section-intro">
+      The BEIE Framework is already delivering results. As of April 2026, the region achieved a record <strong style="color:var(--gold-light);">₱5.1 billion in investment approvals</strong>. This is a signal to the world that the Bangsamoro is open for ethical, resilient business.
+    </p>
+
+    <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:var(--s4);">Top 3 Takeaways for an Aspiring Learner</h3>
+
+    <div class="takeaway-grid">
+      <div class="takeaway">
+        <div class="takeaway-num">01</div>
+        <div class="takeaway-title">Everything is Interlinked</div>
+        <div class="takeaway-text">Your future career — whether in Islamic Finance, Halal Science, or Green Energy — is a vital part of a larger, interconnected engine.</div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-num">02</div>
+        <div class="takeaway-title">Shift the Paradigm</div>
+        <div class="takeaway-text">True leadership isn't about chasing short-term "events." It's about strengthening the "structure" of the system through Moral Governance and Environmental Sustainability.</div>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-num">03</div>
+        <div class="takeaway-title">Value-Addition is Wealth</div>
+        <div class="takeaway-text">For our region to thrive, we must move from being a source of raw materials to becoming a global hub for "Transformed" and "Certified" Halal products.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════════
+       CTA
+       ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="cta reveal">
+    <h2 class="cta-title">The Decade Ahead (2026–2035) Belongs to You</h2>
+    <p class="cta-text">
+      Whether you are the engineer maintaining the energy grid, the entrepreneur accessing Waqf capital, or the leader upholding Moral Governance — <strong>you are the driver of this emerging engine of prosperity.</strong>
+    </p>
+    <a href="https://bird-app.bolt.host/" class="cta-btn" target="_blank" rel="noopener">
+      Explore the BIRD App
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    </a>
+  </div>
+
+<!-- BIRD-KPI-REGISTRY:START -->
+<section class="bird-reg" id="bird-kpi-update" aria-labelledby="bird-kpi-update-h"><h2 id="bird-kpi-update-h">KPI targets and locations: December 2026 update</h2><p class="br-sub">The BIRD KPI registry now covers 58 indicators with proposed 2035 targets and indicative locations across the five provinces, the SGA and Cotabato City. See the full table on <a href="kpi.html#bird-kpi-registry">KPIs and metrics</a>, the headline set on the <a href="dashboard.html#bird-kpi-registry">MEL dashboard</a>, and the site list for each province on its outlook page.</p><p class="br-note"><strong>Pre-launch draft.</strong> BIRD has not been launched and these figures are not final. Baselines and 2035 targets are proposed and await custodian verification and formal adoption; a newer official figure is an update to the record, not a claim that a target has been met. Mapped sites are <strong>planning candidates and representative monitoring points, not approved project sites</strong>: project boundaries, land tenure, feasibility and agency approval still need to be verified. Coverage is the five provinces (Basilan excluding Isabela City, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur, Tawi-Tawi) plus the Special Geographic Area and Cotabato City; Sulu is excluded.</p><p class="br-src">Sources: BIRD Master KPI Registry (integrated), Updated BIRD Targets and Updated BIRD Targets with Locations (BOI-MTIT / ASilva Innovations, December 2026); coordinates WGS84 from the BARMM map atlas and PSGC 2026 Q3 province boundaries. Registry update: 20 December 2026.</p></section>
+<!-- BIRD-KPI-REGISTRY:END -->
+</main>
+
+
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   NAV SCROLL
+   ═══════════════════════════════════════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('siteNav').classList.toggle('scrolled',window.scrollY>40);
+},{passive:true});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REVEAL ON SCROLL
+   ═══════════════════════════════════════════════════════════════════════════ */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target);}
+  });
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPARE TOGGLE
+   ═══════════════════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.compare-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.compare-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false');});
+    btn.classList.add('active');btn.setAttribute('aria-selected','true');
+    document.querySelectorAll('.compare-panel').forEach(p=>p.classList.remove('active'));
+    document.getElementById('panel-'+btn.dataset.panel).classList.add('active');
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CLUSTER COLLAPSIBLE
+   ═══════════════════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.cluster-header').forEach(header=>{
+  const toggle=()=>{
+    const card=header.closest('.cluster-card');
+    const isOpen=card.classList.toggle('open');
+    header.setAttribute('aria-expanded',isOpen);
+  };
+  header.addEventListener('click',toggle);
+  header.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   JOURNEY CAROUSEL
+   ═══════════════════════════════════════════════════════════════════════════ */
+const track=document.getElementById('journeyTrack');
+const dots=document.querySelectorAll('.journey-dot');
+const prevBtn=document.getElementById('journeyPrev');
+const nextBtn=document.getElementById('journeyNext');
+const counter=document.getElementById('journeyCurrent');
+let currentSlide=0;
+const totalSlides=5;
+
+function goToSlide(i){
+  currentSlide=Math.max(0,Math.min(totalSlides-1,i));
+  track.style.transform=`translateX(-${currentSlide*100}%)`;
+  dots.forEach((d,idx)=>d.classList.toggle('active',idx<=currentSlide));
+  counter.textContent=currentSlide+1;
+  prevBtn.disabled=currentSlide===0;
+  nextBtn.disabled=currentSlide===totalSlides-1;
+}
+prevBtn.addEventListener('click',()=>goToSlide(currentSlide-1));
+nextBtn.addEventListener('click',()=>goToSlide(currentSlide+1));
+dots.forEach(d=>d.addEventListener('click',()=>goToSlide(parseInt(d.dataset.slide))));
+
+// Keyboard navigation for carousel
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('section-3').getBoundingClientRect().top<window.innerHeight)return;
+  if(e.key==='ArrowLeft')goToSlide(currentSlide-1);
+  if(e.key==='ArrowRight')goToSlide(currentSlide+1);
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ICEBERG MODEL
+   ═══════════════════════════════════════════════════════════════════════════ */
+const icebergData={
+  1:{
+    title:'1. Events · The Visible Surface',
+    text:'While investment numbers (₱5.1B approvals in January–April 2026) are the "events" on the surface, they are only symptoms of deeper system dynamics.',
+    example:'<strong>Example:</strong> A new factory opening is an event. But it only happened because of patterns of infrastructure investment, structures of governance, and mental models of ethical leadership.'
+  },
+  2:{
+    title:'2. Patterns · Trends Over Time',
+    text:'Beneath events lie patterns — recurring trends that reveal systemic behavior. In BARMM, we see patterns of underinvestment in processing, skills mismatches, and infrastructure gaps.',
+    example:'<strong>Example:</strong> The consistent 20-40% post-harvest losses in AFF is not a one-time event — it is a pattern revealing a structural gap in cold chain and Transformers capacity.'
+  },
+  3:{
+    title:'3. Structures · System Design',
+    text:'Structures are the institutional, physical, and policy architectures that create patterns. The BEIE Framework maps these structures across five clusters to reveal where interventions will have the greatest leverage.',
+    example:'<strong>Example:</strong> Fragmented BMOA coordination is a structural flaw. The proposed Bangsamoro Investment Command Center (BICC) is a structural intervention to synchronize delivery.'
+  },
+  4:{
+    title:'4. Mental Models · The Deepest Leverage',
+    text:'At the deepest level lie mental models — the beliefs, values, and paradigms that sustain structures. Moral Governance is the mental model shift required: from "fixing problems" to "building systems."',
+    example:'<strong>Example:</strong> Shifting from short-term tax incentives (a symptomatic fix) to institutional capacity-building (a structural solution) requires a paradigm shift in leadership mindset.'
+  }
+};
+
+document.querySelectorAll('.iceberg-layer').forEach(layer=>{
+  layer.addEventListener('click',()=>{
+    const n=layer.dataset.layer;
+    document.querySelectorAll('.iceberg-layer').forEach(l=>l.classList.remove('active'));
+    layer.classList.add('active');
+    const d=icebergData[n];
+    document.getElementById('icebergTitle').textContent=d.title;
+    document.getElementById('icebergText').textContent=d.text;
+    document.getElementById('icebergExample').innerHTML=d.example;
+  });
+});
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SMOOTH SCROLL FOR NAV
+   ═══════════════════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.nav-link').forEach(link=>{
+  link.addEventListener('click',e=>{
+    const href=link.getAttribute('href');
+    if(href.startsWith('#')){
+      e.preventDefault();
+      const target=document.querySelector(href);
+      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+});
+</script>
+
+
+
+
+<!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href='/survey-dashboard'>Validation survey results</a></li><li><a href='/user-manual'>Platform user manual</a></li><li><a href='/resources'>Resource library</a></li><li><a href='/contact'>Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href='/report/executive-summary'>Executive Summary</a></li><li><a href='/report/chapter1'>Read the report</a></li><li><a href='/report/integrated-report'>Integrated report</a></li><li><a href='/report/strategic-dashboard'>Strategic dashboard</a></li><li><a href='/report/indexes'>Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href='/roadmap'>Investment roadmap</a></li><li><a href='/options'>Strategy formulation</a></li><li><a href='/action-plan'>One-year action plan 2026</a></li><li><a href='/strategy-map'>Strategy map</a></li><li><a href='/dashboard'>MEL dashboard</a></li><li><a href='/kpi'>KPIs and metrics</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'>Basilan</a></li><li><a href='/lanao-delsur-outlook'>Lanao del Sur</a></li><li><a href='/lds-poa'>Lanao del Sur · programme of activities</a></li><li><a href='/maguindanao-delnorte-outlook'>Maguindanao del Norte</a></li><li><a href='/maguindanao-delsur-outlook'>Maguindanao del Sur</a></li><li><a href='/sga-outlook'>Special Geographic Area</a></li><li><a href='/tawi-tawi-outlook'>Tawi-Tawi</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bangsamoro Autonomous Region in Muslim Mindanao · MTIT. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href='/privacy-policy'>Privacy</a><a href='/cookie-policy'>Cookies</a><a href='/terms-of-service'>Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
+</html>

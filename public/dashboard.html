@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-2CNG7D15Q7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#022c22">
+<meta name="description" content="BOI-MTIT Strategic MEL Dashboard 2026–2035 — Real-time Monitoring, Evaluation & Learning for the Bangsamoro Investment Roadmap (BIRD)">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<title>BOI-MTIT Strategic MEL Dashboard — BIRD 2026–2035</title>
+<style>
+/* ============================================================
+   DESIGN TOKENS — mirrors roadmap.html exactly
+   ============================================================ */
+:root{
+  --primary-green:#064e3b;--dark-green:#022c22;--mid-green:#065f46;
+  --light-green:#6ee7b7;--cream:#ecfdf5;
+  --text-dark:#0f172a;--text-muted:#64748b;
+  --gold:#C9A84C;--gold-light:#E8C560;--gold-dark:#8B6C28;
+  --gold-border:rgba(201,168,76,0.32);--gold-border-strong:rgba(201,168,76,0.55);
+  --gold-glow:rgba(201,168,76,0.20);
+  --gold-grad:linear-gradient(135deg,#7a5c1e 0%,#c9a84c 35%,#e8c560 50%,#c9a84c 65%,#7a5c1e 100%);
+  --focus-ring:0 0 0 3px rgba(201,168,76,.5);
+  --touch-target:44px;
+  /* Status colours */
+  --status-critical:#ef4444;
+  --status-high:#f59e0b;
+  --status-on-track:#10b981;
+  --status-watch:#3b82f6;
+  --status-critical-bg:rgba(239,68,68,.12);
+  --status-high-bg:rgba(245,158,11,.12);
+  --status-on-track-bg:rgba(16,185,129,.12);
+  --status-watch-bg:rgba(59,130,246,.12);
+  /* Spacing */
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;
+  --r-sm:.5rem;--r-md:.875rem;--r-lg:1.25rem;--r-xl:1.5rem;
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(160deg,#011a12 0%,#022c22 45%,#0a1628 100%);
+  min-height:100vh;color:var(--cream);
+  background-attachment:fixed;overflow-x:hidden;
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+.skip-link{position:absolute;top:-40px;left:0;background:var(--gold);color:var(--dark-green);padding:8px 16px;text-decoration:none;z-index:9999;font-weight:bold;border-radius:0 0 4px 4px;}
+.skip-link:focus{top:0;}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+
+/* ============================================================
+   NAV — consistent with roadmap.html
+   ============================================================ */
+.site-nav{
+  background:rgba(2,44,34,.97);backdrop-filter:blur(18px);
+  position:sticky;top:0;width:100%;z-index:200;
+  border-bottom:2px solid var(--gold-border);transition:box-shadow .4s;
+}
+.site-nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.5);}
+.nav-inner{
+  max-width:1400px;margin:0 auto;padding:.65rem 1rem;
+  display:flex;align-items:center;gap:var(--s3);min-height:var(--touch-target);
+}
+.nav-logo-wrap{display:flex;align-items:center;gap:var(--s3);text-decoration:none;flex-shrink:0;}
+.nav-logo-wrap img{height:40px;width:auto;object-fit:contain;}
+.nav-title{display:none;font-family:'Cinzel',serif;font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.06em;line-height:1.3;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;}
+.nav-back{color:var(--light-green);text-decoration:none;font-size:.82rem;font-weight:500;display:flex;align-items:center;gap:.4rem;transition:color .2s;padding:.4rem .6rem;border-radius:var(--r-sm);border:1px solid var(--gold-border);}
+.nav-back:hover{color:var(--gold);border-color:var(--gold-border-strong);}
+.nav-back.active-nav{color:var(--gold);border-color:var(--gold-border-strong);background:rgba(201,168,76,.08);}
+.live-badge{display:flex;align-items:center;gap:.4rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:2rem;padding:.3rem .8rem;font-size:.72rem;font-weight:700;color:#10b981;letter-spacing:.04em;text-transform:uppercase;}
+.live-dot{width:7px;height:7px;background:#10b981;border-radius:50%;animation:livePulse 2s infinite;}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+@media(min-width:768px){.nav-title{display:block;}.nav-inner{padding:.55rem 2rem;}.nav-logo img {
+height:52px; width:52px; border-radius: 50%;
+object-fit:contain; display:block;
+border: 2px solid var(--gold-border);
+}}
+
+/* ============================================================
+   DASHBOARD HEADER
+   ============================================================ */
+.dash-header{
+  max-width:1400px;margin:0 auto;padding:var(--s8) var(--s4) var(--s6);
+  position:relative;
+}
+.dash-header::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:200px;height:3px;background:var(--gold-grad);border-radius:2px;
+}
+.dash-eyebrow{display:inline-block;background:rgba(201,168,76,.10);border:1px solid var(--gold-border-strong);color:var(--gold);padding:.3rem 1rem;border-radius:2rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:var(--s4);}
+.dash-title{font-family:'Cinzel',serif;font-size:clamp(1.4rem,4vw,2.4rem);font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2;margin-bottom:var(--s2);}
+.dash-subtitle{font-size:.92rem;color:rgba(255,255,255,.6);max-width:680px;line-height:1.6;}
+.dash-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4);margin-top:var(--s4);}
+.dash-timestamp{font-size:.78rem;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:.4rem;}
+.pareto-note{font-size:.76rem;background:rgba(201,168,76,.08);border:1px solid var(--gold-border);border-radius:var(--r-sm);padding:.35rem .85rem;color:var(--gold);display:flex;align-items:center;gap:.4rem;}
+@media(min-width:768px){.dash-header{padding:var(--s10) var(--s8) var(--s8);}.dash-header::before{width:280px;height:4px;}}
+
+/* ============================================================
+   LAYOUT — MAIN CONTAINER
+   ============================================================ */
+.dash-container{max-width:1400px;margin:0 auto;padding:0 var(--s4) var(--s12);display:flex;flex-direction:column;gap:var(--s8);}
+@media(min-width:768px){.dash-container{padding:0 var(--s8) var(--s12);}}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s5);}
+.section-label-wrap{}
+.section-kicker{font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.3rem;}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1rem,2.5vw,1.35rem);font-weight:700;color:white;line-height:1.2;}
+.section-rule{width:40px;height:3px;background:var(--gold-grad);border-radius:2px;margin-top:var(--s2);}
+.section-count{font-size:.72rem;color:rgba(167,243,208,.7);background:rgba(6,78,59,.4);border:1px solid var(--gold-border);border-radius:2rem;padding:.25rem .75rem;white-space:nowrap;align-self:flex-start;}
+
+/* ============================================================
+   SECTION WRAPPER CARD
+   ============================================================ */
+.dash-section{
+  background:rgba(6,78,59,.15);border:1px solid var(--gold-border);
+  border-radius:var(--r-xl);padding:var(--s6);position:relative;overflow:hidden;
+}
+.dash-section::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);}
+.dash-section::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(201,168,76,.04) 0%,transparent 60%);pointer-events:none;}
+@media(min-width:768px){.dash-section{padding:var(--s8);}}
+
+/* ============================================================
+   PANEL A: KEY INVESTMENT TARGETS — Circular Progress + KPI grid
+   ============================================================ */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);}
+@media(min-width:480px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:768px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:1100px){.kpi-grid{grid-template-columns:repeat(6,1fr);}}
+
+.kpi-card{
+  background:rgba(2,44,34,.6);border:1px solid var(--gold-border);
+  border-radius:var(--r-lg);padding:var(--s5) var(--s4);
+  text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;cursor:default;
+}
+.kpi-card:hover{transform:translateY(-4px);border-color:var(--gold-border-strong);box-shadow:0 8px 30px rgba(0,0,0,.4);}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:opacity .3s;}
+.kpi-card.on-track::before{background:linear-gradient(90deg,#10b981,#6ee7b7);}
+.kpi-card.watch::before{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
+.kpi-card.behind::before{background:linear-gradient(90deg,#f59e0b,#fcd34d);}
+
+/* Circular progress ring */
+.kpi-ring-wrap{position:relative;width:76px;height:76px;margin:0 auto var(--s3);}
+.kpi-ring{transform:rotate(-90deg);}
+.kpi-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5;}
+.kpi-ring-fill{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);}
+.kpi-ring-fill.green{stroke:#10b981;}
+.kpi-ring-fill.gold{stroke:var(--gold);}
+.kpi-ring-fill.blue{stroke:#3b82f6;}
+.kpi-ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.kpi-ring-pct{font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:var(--gold);line-height:1;}
+.kpi-ring-sub{font-size:.6rem;color:rgba(167,243,208,.6);margin-top:.1rem;}
+
+.kpi-label{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;color:white;letter-spacing:.03em;margin-bottom:.35rem;line-height:1.3;}
+.kpi-current{font-size:.78rem;color:var(--light-green);margin-bottom:.2rem;font-weight:600;}
+.kpi-target{font-size:.68rem;color:rgba(255,255,255,.4);line-height:1.4;}
+.kpi-delta{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:2rem;margin-top:.4rem;}
+.kpi-delta.up{background:rgba(16,185,129,.15);color:#10b981;}
+.kpi-delta.flat{background:rgba(245,158,11,.15);color:#f59e0b;}
+.kpi-delta.down{background:rgba(239,68,68,.15);color:#ef4444;}
+.kpi-source{font-size:.6rem;color:rgba(255,255,255,.28);margin-top:.4rem;}
+
+/* ============================================================
+   PANEL B: BSC CRITICAL LEVERAGE POINTS
+   ============================================================ */
+.bsc-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:640px){.bsc-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1000px){.bsc-grid{grid-template-columns:repeat(5,1fr);}}
+
+.bsc-card{
+  background:rgba(2,44,34,.55);border:1px solid var(--gold-border);
+  border-radius:var(--r-lg);padding:var(--s5);
+  position:relative;overflow:hidden;transition:transform .3s,border-color .3s;
+  display:flex;flex-direction:column;gap:var(--s3);
+}
+.bsc-card:hover{transform:translateY(-3px);border-color:var(--gold-border-strong);}
+/* Perspective colour bar on left */
+.bsc-card::after{content:'';position:absolute;top:0;bottom:0;left:0;width:3px;}
+.bsc-card.finance::after{background:linear-gradient(to bottom,#10b981,#065f46);}
+.bsc-card.stakeholder::after{background:linear-gradient(to bottom,#3b82f6,#1e3a8a);}
+.bsc-card.process::after{background:linear-gradient(to bottom,#f59e0b,#78350f);}
+.bsc-card.learning::after{background:linear-gradient(to bottom,#6ee7b7,#134e4a);}
+
+.bsc-lp-badge{
+  background:var(--gold-grad);color:var(--dark-green);
+  font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  padding:.2rem .6rem;border-radius:2rem;display:inline-flex;align-items:center;gap:.3rem;
+  width:fit-content;
+}
+.bsc-persp-tag{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.4);margin-top:.1rem;}
+.bsc-action{font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:white;line-height:1.35;flex:1;}
+.bsc-kpi{font-size:.75rem;color:var(--light-green);font-style:italic;line-height:1.4;}
+
+/* Progress bar */
+.bsc-prog-wrap{margin-top:auto;}
+.bsc-prog-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem;}
+.bsc-prog-current{font-size:.7rem;color:rgba(255,255,255,.55);}
+.bsc-prog-target{font-size:.7rem;font-weight:700;color:var(--gold);}
+.bsc-prog-bar{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+.bsc-prog-fill{height:100%;border-radius:2px;transition:width 1.6s cubic-bezier(.4,0,.2,1);}
+.bsc-prog-fill.green{background:linear-gradient(90deg,#10b981,#6ee7b7);}
+.bsc-prog-fill.gold{background:var(--gold-grad);}
+.bsc-prog-fill.blue{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
+.bsc-prog-fill.teal{background:linear-gradient(90deg,#0d9488,#6ee7b7);}
+
+/* ============================================================
+   PANEL C: ACTION PLAN — PRIORITY BOARD
+   ============================================================ */
+/* Summary bar */
+.action-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-bottom:var(--s6);}
+@media(min-width:640px){.action-summary{grid-template-columns:repeat(4,1fr);}}
+.a-sum-card{background:rgba(2,44,34,.5);border:1px solid var(--gold-border);border-radius:var(--r-md);padding:var(--s4);text-align:center;position:relative;overflow:hidden;}
+.a-sum-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.a-sum-card.critical::before{background:var(--status-critical);}
+.a-sum-card.high::before{background:var(--status-high);}
+.a-sum-card.track::before{background:var(--status-on-track);}
+.a-sum-card.budget::before{background:var(--gold);}
+.a-sum-num{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;line-height:1;margin-bottom:.25rem;}
+.a-sum-card.critical .a-sum-num{color:var(--status-critical);}
+.a-sum-card.high .a-sum-num{color:var(--status-high);}
+.a-sum-card.track .a-sum-num{color:var(--status-on-track);}
+.a-sum-card.budget .a-sum-num{color:var(--gold);font-size:1.3rem;}
+.a-sum-lbl{font-size:.7rem;color:rgba(167,243,208,.7);text-transform:uppercase;letter-spacing:.06em;}
+
+/* Filter row */
+.action-filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s5);}
+.filter-btn{background:rgba(2,44,34,.6);border:1px solid var(--gold-border);border-radius:2rem;padding:.35rem .9rem;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .2s;color:rgba(167,243,208,.8);min-height:var(--touch-target);}
+.filter-btn:hover{border-color:var(--gold-border-strong);color:var(--gold);}
+.filter-btn.active{background:var(--gold-grad);color:var(--dark-green);border-color:var(--gold);font-weight:700;}
+.filter-btn:focus-visible{box-shadow:var(--focus-ring);}
+
+/* Action table */
+.action-table-wrap{overflow-x:auto;border-radius:var(--r-md);border:1px solid var(--gold-border);}
+.action-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:700px;}
+.action-table thead th{
+  padding:.75rem 1rem;text-align:left;
+  color:var(--gold);font-family:'Cinzel',serif;font-weight:700;font-size:.72rem;letter-spacing:.06em;
+  background:rgba(201,168,76,.1);border-bottom:2px solid var(--gold-border);
+  white-space:nowrap;
+}
+.action-table tbody tr{border-bottom:1px solid rgba(201,168,76,.08);transition:background .2s;}
+.action-table tbody tr:hover{background:rgba(201,168,76,.05);}
+.action-table tbody tr.row-hidden{display:none;}
+.action-table tbody td{padding:.85rem 1rem;vertical-align:top;line-height:1.5;color:rgba(236,253,245,.85);}
+.action-table tbody td:first-child{font-weight:600;color:white;}
+
+/* Priority badges */
+.pri-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:.25rem;white-space:nowrap;}
+.pri-badge.critical{background:var(--status-critical-bg);color:var(--status-critical);border:1px solid rgba(239,68,68,.3);}
+.pri-badge.high{background:var(--status-high-bg);color:var(--status-high);border:1px solid rgba(245,158,11,.3);}
+.pri-badge.medium{background:var(--status-watch-bg);color:#93c5fd;border:1px solid rgba(59,130,246,.3);}
+
+/* Status badges */
+.status-badge{display:inline-flex;align-items:center;gap:.3rem;font-size:.68rem;font-weight:600;padding:.2rem .6rem;border-radius:.25rem;white-space:nowrap;}
+.status-badge.not-started{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1);}
+.status-badge.in-progress{background:var(--status-watch-bg);color:#93c5fd;border:1px solid rgba(59,130,246,.3);}
+.status-badge.on-track{background:var(--status-on-track-bg);color:#6ee7b7;border:1px solid rgba(16,185,129,.3);}
+.status-badge.at-risk{background:var(--status-high-bg);color:#fcd34d;border:1px solid rgba(245,158,11,.3);}
+.status-dot-anim{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.status-badge.in-progress .status-dot-anim{background:#3b82f6;animation:livePulse 1.5s infinite;}
+.status-badge.on-track .status-dot-anim{background:#10b981;animation:livePulse 2s infinite;}
+.status-badge.at-risk .status-dot-anim{background:#f59e0b;animation:livePulse 1.2s infinite;}
+.status-badge.not-started .status-dot-anim{background:rgba(255,255,255,.3);}
+
+/* LP tag inside table */
+.lp-tag{display:inline-block;background:rgba(201,168,76,.12);border:1px solid var(--gold-border);border-radius:.25rem;padding:.12rem .45rem;font-size:.65rem;color:var(--gold);font-weight:700;font-family:'Cinzel',serif;white-space:nowrap;}
+.budget-cell{font-family:'Cinzel',serif;color:var(--gold);font-weight:700;white-space:nowrap;}
+.due-cell{font-size:.75rem;color:var(--light-green);font-weight:600;white-space:nowrap;}
+.agency-cell{font-size:.72rem;color:rgba(167,243,208,.8);}
+.action-desc{font-size:.75rem;color:rgba(209,250,229,.65);margin-top:.3rem;line-height:1.5;}
+
+/* ============================================================
+   PANEL D: SYSTEMS HEALTH MONITOR (mini CLD status)
+   ============================================================ */
+.loops-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:640px){.loops-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1000px){.loops-grid{grid-template-columns:repeat(4,1fr);}}
+
+.loop-card{
+  background:rgba(2,44,34,.55);border:1px solid var(--gold-border);
+  border-radius:var(--r-lg);padding:var(--s5);position:relative;
+  overflow:hidden;transition:transform .3s;
+}
+.loop-card:hover{transform:translateY(-3px);}
+.loop-id{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;line-height:1;margin-bottom:.3rem;}
+.loop-id.reinforcing{color:#10b981;}
+.loop-id.balancing{color:var(--gold);}
+.loop-name{font-size:.75rem;font-weight:700;color:white;margin-bottom:.5rem;line-height:1.3;}
+.loop-type-badge{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:.15rem .5rem;border-radius:.2rem;display:inline-block;margin-bottom:.6rem;}
+.loop-type-badge.reinforcing{background:rgba(16,185,129,.15);color:#10b981;border:1px solid rgba(16,185,129,.3);}
+.loop-type-badge.balancing{background:rgba(201,168,76,.15);color:var(--gold);border:1px solid var(--gold-border);}
+.loop-status-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
+.loop-activation{font-size:.72rem;color:rgba(255,255,255,.55);}
+.loop-health{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:.25rem;}
+.loop-health.active{background:rgba(16,185,129,.15);color:#10b981;border:1px solid rgba(16,185,129,.25);}
+.loop-health.building{background:rgba(245,158,11,.15);color:#f59e0b;border:1px solid rgba(245,158,11,.25);}
+.loop-health.watch{background:rgba(59,130,246,.15);color:#93c5fd;border:1px solid rgba(59,130,246,.25);}
+.loop-mini-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin:.6rem 0;overflow:hidden;}
+.loop-mini-fill{height:100%;border-radius:2px;transition:width 1.6s ease;}
+.loop-mini-fill.green{background:linear-gradient(90deg,#10b981,#6ee7b7);}
+.loop-mini-fill.gold{background:var(--gold-grad);}
+.loop-mini-fill.blue{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
+.loop-desc{font-size:.72rem;color:rgba(209,250,229,.6);line-height:1.5;margin-top:.5rem;}
+
+/* ============================================================
+   PHASE PROGRESS TRACKER
+   ============================================================ */
+.phase-tracker{display:grid;grid-template-columns:1fr;gap:var(--s4);}
+@media(min-width:768px){.phase-tracker{grid-template-columns:repeat(3,1fr);}}
+
+.phase-track-card{
+  background:rgba(2,44,34,.55);border:1px solid var(--gold-border);
+  border-radius:var(--r-lg);padding:var(--s5);position:relative;overflow:hidden;
+}
+.phase-num-badge{font-family:'Cinzel',serif;font-size:2.5rem;font-weight:900;color:var(--gold);line-height:1;opacity:.25;position:absolute;top:var(--s4);right:var(--s5);}
+.phase-track-title{font-family:'Cinzel',serif;font-size:.92rem;font-weight:700;color:white;margin-bottom:.2rem;}
+.phase-track-years{font-size:.75rem;color:var(--light-green);font-weight:500;margin-bottom:var(--s3);}
+.phase-track-budget{font-family:'Cinzel',serif;font-size:1.2rem;font-weight:700;color:var(--gold);margin-bottom:var(--s3);}
+.phase-track-status{font-size:.72rem;margin-bottom:var(--s3);}
+.phase-track-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-bottom:.4rem;}
+.phase-track-fill{height:100%;border-radius:3px;transition:width 1.6s ease;}
+.phase-track-pct{font-size:.68rem;color:rgba(255,255,255,.4);text-align:right;}
+.phase-milestones{margin-top:var(--s4);display:flex;flex-direction:column;gap:.4rem;}
+.phase-milestone{display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:rgba(209,250,229,.75);}
+.phase-milestone-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.phase-milestone.done .phase-milestone-dot{background:#10b981;}
+.phase-milestone.active .phase-milestone-dot{background:var(--gold);animation:livePulse 1.5s infinite;}
+.phase-milestone.pending .phase-milestone-dot{background:rgba(255,255,255,.2);}
+.phase-milestone.done{color:rgba(209,250,229,.5);}
+
+/* ============================================================
+   MEL LEGEND
+   ============================================================ */
+.mel-legend{display:flex;flex-wrap:wrap;gap:var(--s4);padding:var(--s4) var(--s5);background:rgba(2,44,34,.4);border:1px solid var(--gold-border);border-radius:var(--r-md);}
+.mel-leg-item{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:rgba(209,250,229,.7);}
+.mel-leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}
+.reveal.d2{transition-delay:.16s;}
+.reveal.d3{transition-delay:.24s;}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:rgba(2,44,34,.5);}
+::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+
+/* Print */
+@media print{.site-nav,.mel-legend{display:none!important;}body{background:white;color:black;}.dash-title,.section-title{color:black!important;-webkit-text-fill-color:black!important;}}
+
+.mobile-menu-toggle{display:block;background:none;border:none;color:var(--gold);cursor:pointer;padding:.5rem;border-radius:.375rem;min-width:44px;min-height:44px;}
+.nav-links-list{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(2,44,34,.98);flex-direction:column;gap:0;list-style:none;padding:1rem;border-bottom:2px solid var(--gold-border);max-height:80vh;overflow-y:auto;}
+.nav-links-list.active{display:flex;}
+.nav-links-list a{color:var(--light-green);text-decoration:none;font-size:1rem;font-weight:500;padding:1rem;border-radius:.5rem;display:flex;align-items:center;min-height:44px;}
+.nav-links-list a:hover{color:var(--gold);background:rgba(201,168,76,.1);}
+@media(min-width:900px){
+.mobile-menu-toggle{display:none;}
+.nav-links-list{display:flex!important;position:static;flex-direction:row;gap:1.5rem;padding:0;background:transparent;border:none;}
+.nav-links-list a{padding:.25rem 0;font-size:.82rem;white-space:nowrap;position:relative;}
+.nav-links-list a:hover{background:none;}
+.nav-links-list a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s;}
+.nav-links-list a:hover::after{width:100%;}
+}
+.nav-logo{display:flex;align-items:center;}
+.nav-logo img{height:52px;width:52px;border-radius:50%;object-fit:contain;display:block;border:2px solid var(--gold-border);}
+
+</style>
+<style id="mtit-seal">
+/* Shared MTIT seal: one circular treatment on every page (matches the SPA's <MTITLogo/>). */
+img.mtit-seal{width:52px;height:52px;max-width:none;border-radius:50%;object-fit:contain;border:2px solid rgba(201,168,76,.32);background:#022c22;display:block;flex-shrink:0}
+img.mtit-seal.mtit-seal--sm{width:44px;height:44px}
+</style>
+
+
+<!-- bird-chrome:head --><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="icon" type="image/png" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head --><style id="bird-kpi-registry-css">
+.bird-reg{max-width:1200px;margin:2.5rem auto;padding:1.5rem;border:1px solid rgba(201,168,76,.3);border-radius:16px;background:rgba(2,44,34,.72);color:#ecfdf5;font-family:'DM Sans',system-ui,sans-serif;font-size:.86rem;line-height:1.5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bird-reg h2{font-family:'Cinzel',serif;color:#E8C560;font-size:1.35rem;margin:0 0 .35rem}
+.bird-reg .br-sub{color:rgba(209,250,229,.78);margin:0 0 1rem}
+.bird-reg .br-note{border-left:3px solid #C9A84C;background:rgba(201,168,76,.08);padding:.6rem .85rem;margin:0 0 1rem;border-radius:0 8px 8px 0;color:rgba(236,253,245,.9)}
+.bird-reg .br-wrap{overflow-x:auto;border-radius:10px;border:1px solid rgba(201,168,76,.18)}
+.bird-reg table{width:100%;border-collapse:collapse;min-width:860px}
+.bird-reg th{position:sticky;top:0;background:#011a12;color:#E8C560;text-align:left;font-weight:700;padding:.55rem .6rem;border-bottom:1px solid rgba(201,168,76,.35);white-space:nowrap}
+.bird-reg td{padding:.5rem .6rem;border-bottom:1px solid rgba(201,168,76,.1);vertical-align:top}
+.bird-reg tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.bird-reg .br-id{font-family:'Space Mono',ui-monospace,monospace;color:#6ee7b7;white-space:nowrap}
+.bird-reg .br-muted{color:rgba(209,250,229,.65);font-size:.78rem}
+.bird-reg .br-chip{display:inline-block;padding:.05rem .45rem;margin:0 .2rem .2rem 0;border-radius:999px;border:1px solid rgba(201,168,76,.35);font-size:.72rem;color:#E8C560;white-space:nowrap}
+.bird-reg details{margin-top:.25rem}
+.bird-reg summary{cursor:pointer;color:#E8C560;font-weight:700;margin:.25rem 0 .75rem}
+.bird-reg a{color:#E8C560}
+.bird-reg .br-src{margin-top:.85rem;color:rgba(209,250,229,.65);font-size:.76rem}
+html.light .bird-reg,[data-theme="light"] .bird-reg{background:#f8faf9;color:#022c22;border-color:rgba(201,168,76,.5)}
+html.light .bird-reg td,[data-theme="light"] .bird-reg td{color:#022c22}
+html.light .bird-reg th,[data-theme="light"] .bird-reg th{background:#022c22}
+html.light .bird-reg .br-sub,html.light .bird-reg .br-muted,html.light .bird-reg .br-src,[data-theme="light"] .bird-reg .br-sub,[data-theme="light"] .bird-reg .br-muted,[data-theme="light"] .bird-reg .br-src{color:#475569}
+html.light .bird-reg .br-id,[data-theme="light"] .bird-reg .br-id{color:#065f46}
+html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summary,html.light .bird-reg h2,[data-theme="light"] .bird-reg .br-chip,[data-theme="light"] .bird-reg a,[data-theme="light"] .bird-reg summary,[data-theme="light"] .bird-reg h2{color:#7a5c1e}
+@media print{.bird-reg{background:#fff;color:#000;border-color:#999}.bird-reg th{position:static;background:#022c22;color:#fff}}
+</style>
+</head>
+<body class="bc-on">
+
+<a href="#main-content" class="skip-link">Skip to main content</a><!-- bird-chrome:stub --><div hidden aria-hidden="true" data-legacy-stub><div id="siteNav"></div><div id="mobileMenuToggle"></div><div id="navLinks"></div></div><!-- /bird-chrome:stub --><!-- bird-chrome:bar --><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href='/report/executive-summary'>Report</a><a href='/roadmap'>Roadmap</a><a aria-current='page' href='/dashboard'>Dashboard</a><a href='/kpi'>KPIs</a><a href='/ieb'>Ecosystem</a><a href='/resources'>Resources</a></nav><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href='/survey-dashboard'><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href='/user-manual'><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href='/report/executive-summary'><span>Executive Summary</span></a></li><li><a href='/report/chapter1'><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href='/report/integrated-report'><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href='/report/strategic-dashboard'><span>Strategic dashboard</span></a></li><li><a href='/report/indexes'><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href='/roadmap'><span>Investment roadmap</span></a></li><li><a href='/options'><span>Strategy formulation</span></a></li><li><a href='/action-plan'><span>One-year action plan 2026</span></a></li><li><a href='/strategy-map'><span>Strategy map</span></a></li><li><a aria-current='page' href='/dashboard'><span>MEL dashboard</span></a></li><li><a href='/kpi'><span>KPIs and metrics</span></a></li><li><a href='/ieb'><span>BEIE ecosystem framework</span></a></li><li><a href='/actors-value-network'><span>Actors and value network</span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'><span>Basilan</span></a></li><li><a href='/lanao-delsur-outlook'><span>Lanao del Sur</span></a></li><li><a href='/lds-poa'><span>Lanao del Sur · programme of activities</span></a></li><li><a href='/maguindanao-delnorte-outlook'><span>Maguindanao del Norte</span></a></li><li><a href='/maguindanao-delsur-outlook'><span>Maguindanao del Sur</span></a></li><li><a href='/sga-outlook'><span>Special Geographic Area</span></a></li><li><a href='/tawi-tawi-outlook'><span>Tawi-Tawi</span></a></li><li><a href='/tawi-tawi-validation-workshop'><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href='/resources'><span>Resource library</span></a></li><li><a href='/slides'><span>Presentation slides</span></a></li><li><a href='/student-guide'><span>BEIE student&#x27;s guide</span></a></li><li><a href='/contact'><span>Contact us</span></a></li></ul></div></nav></details></div></header><!-- /bird-chrome:bar --><!-- ============================================================
+     NAV
+     ============================================================ -->
+
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="dash-header" role="banner" id="main-content">
+  <div class="dash-eyebrow">Strategic MEL Dashboard · Phase 1: Foundation Building</div>
+  <h1 class="dash-title">The Emerging Bangsamoro</h1>
+  <p class="dash-subtitle">Monitoring, Evaluation &amp; Learning — 2026 Priority Actions &amp; 2035 Investment Targets. A <strong>Pareto-style</strong> shortlist of six headline KPIs (Chapter 5, G.1): a compact management view, not a claim that these indicators account for 80% of impact, aligned with the BIRD 2026–2035 Roadmap.</p>
+  <div class="dash-meta-row">
+    <div class="dash-timestamp">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/></svg>
+      <span id="liveTime">Loading…</span>
+    </div>
+    <div class="pareto-note">
+      <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      Pareto Focus: 6 Headline KPIs · 6 Priority Actions · ₱120–160B Public Catalytic Envelope
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="dash-container" role="main">
+
+  <!-- ========================================================
+       MEL LEGEND
+       ======================================================== -->
+  <div class="mel-legend reveal" role="note" aria-label="Dashboard legend">
+    <div class="mel-leg-item"><div class="mel-leg-dot" style="background:#10b981;"></div>On Track</div>
+    <div class="mel-leg-item"><div class="mel-leg-dot" style="background:var(--gold);"></div>Building / In Progress</div>
+    <div class="mel-leg-item"><div class="mel-leg-dot" style="background:#3b82f6;"></div>Watch / Early Stage</div>
+    <div class="mel-leg-item"><div class="mel-leg-dot" style="background:#f59e0b;"></div>At Risk</div>
+    <div class="mel-leg-item"><div class="mel-leg-dot" style="background:#ef4444;"></div>Critical / Behind</div>
+    <div class="mel-leg-item" style="margin-left:auto;font-size:.7rem;color:rgba(255,255,255,.35);">Baselines: 2024 PSA / BOI-MTIT. Targets: BIRD 2026-2035 Roadmap.</div>
+  </div>
+
+  <!-- ========================================================
+       PANEL A — KEY INVESTMENT TARGETS
+       ======================================================== -->
+  <section class="dash-section reveal" aria-labelledby="kpi-title">
+    <div class="section-head">
+      <div class="section-label-wrap">
+        <span class="section-kicker">Panel A · Pareto Vital Few</span>
+        <h2 class="section-title" id="kpi-title">Key Investment Targets — 2035 Vision</h2>
+        <div class="section-rule"></div>
+      </div>
+      <span class="section-count">6 headline KPIs · Phase 1 progress</span>
+    </div>
+
+    <div class="kpi-grid" role="list">
+
+      <!-- KPI 1 — Investment Inflows -->
+      <div class="kpi-card watch reveal d1" role="listitem" aria-label="Total Investment Inflows KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="128.55"/><!-- 34% filled -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct1">34%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">Annual Investment Approvals</div>
+        <div class="kpi-current">₱5.1B <span style="font-size:.65rem;opacity:.6;">(Jan–Apr 2026)</span></div>
+        <div class="kpi-target">Target: ₱15B p.a. by 2035</div>
+        <span class="kpi-delta up">▲ Structural Shift</span>
+        <div class="kpi-source">BOI-MTIT / BEZA · ⭐ LP1+LP3</div>
+      </div>
+
+      <!-- KPI 2 — Total Export Value -->
+      <div class="kpi-card watch reveal d2" role="listitem" aria-label="Total Export Value KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill blue" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="146.08"/><!-- ~25% -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct2">25%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">Total Export Value</div>
+        <div class="kpi-current">&lt;₱10B <span style="font-size:.65rem;opacity:.6;">(draft; verify)</span></div>
+        <div class="kpi-target">Target: ₱40B+ by 2035 · ₱26B by 2030</div>
+        <span class="kpi-delta flat">~ Baseline Phase</span>
+        <div class="kpi-source">PSA / Customs · ⭐ LP1</div>
+      </div>
+
+      <!-- KPI 3 — Halal-Certified Firms -->
+      <div class="kpi-card watch reveal d3" role="listitem" aria-label="Halal-Certified MSMEs KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="175.30"/><!-- 10% -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct3">10%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">Halal-Certified MSMEs</div>
+        <div class="kpi-current">~500 <span style="font-size:.65rem;opacity:.6;">(draft; verify)</span></div>
+        <div class="kpi-target">Target: 5,000+ by 2035</div>
+        <span class="kpi-delta flat">~ 3,000 by 2030</span>
+        <div class="kpi-source">BHB Registry · ⭐ LP1</div>
+      </div>
+
+      <!-- KPI 4 — BARMM GRDP -->
+      <div class="kpi-card watch reveal d1" role="listitem" aria-label="BARMM GRDP KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="101.29"/><!-- 48% -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct4">48%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">BARMM GRDP</div>
+        <div class="kpi-current">₱266.59B <span style="font-size:.65rem;opacity:.6;">(2025, five provinces)</span></div>
+        <div class="kpi-target">Target: ₱550B+ by 2035 · ₱383B by 2030</div>
+        <span class="kpi-delta flat">~ Needs ≈7.5% a year (5.0% in 2025)</span>
+        <div class="kpi-source">PSA-RSSO BARMM · ⭐ LP1+LP2</div>
+      </div>
+
+      <!-- KPI 5 — Electrification Rate -->
+      <div class="kpi-card watch reveal d2" role="listitem" aria-label="Household Electrification KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill green" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="109.08"/><!-- 44% -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct5">44%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">Household Electrification</div>
+        <div class="kpi-current">39.5% <span style="font-size:.65rem;opacity:.6;">(2023, EC areas, NEA)</span></div>
+        <div class="kpi-target">Target: 90% by 2035 (100% by 2040)</div>
+        <span class="kpi-delta flat">~ One metric to be adopted (Table 7.6)</span>
+        <div class="kpi-source">MENRE / DOE · ⭐ LP2</div>
+      </div>
+
+      <!-- KPI 6 — Broadband Connectivity -->
+      <div class="kpi-card watch reveal d3" role="listitem" aria-label="Broadband Connectivity KPI">
+        <div class="kpi-ring-wrap" aria-hidden="true">
+          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
+            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
+            <circle class="kpi-ring-fill green" cx="38" cy="38" r="31"
+                    stroke-dasharray="194.78"
+                    stroke-dashoffset="194.78"
+                    data-target-offset="126.60"/><!-- 35% -->
+          </svg>
+          <div class="kpi-ring-center">
+            <span class="kpi-ring-pct" id="pct6">35%</span>
+            <span class="kpi-ring-sub">of target</span>
+          </div>
+        </div>
+        <div class="kpi-label">Broadband Connectivity</div>
+        <div class="kpi-current">&lt;30% est. <span style="font-size:.65rem;opacity:.6;">(2024)</span></div>
+        <div class="kpi-target">Target: 85% by 2035</div>
+        <span class="kpi-delta up">▲ 58% by 2028 · 70% by 2030</span>
+        <div class="kpi-source">DICT / MICT · ⭐ LP2</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PANEL B — BSC CRITICAL LEVERAGE POINTS
+       ======================================================== -->
+  <section class="dash-section reveal" aria-labelledby="bsc-title">
+    <div class="section-head">
+      <div class="section-label-wrap">
+        <span class="section-kicker">Panel B · Balanced Scorecard</span>
+        <h2 class="section-title" id="bsc-title">Critical Leverage Points — BSC View</h2>
+        <div class="section-rule"></div>
+      </div>
+      <span class="section-count">5 ⭐ KPIs · All 4 perspectives</span>
+    </div>
+
+    <div class="bsc-grid" role="list">
+
+      <!-- LP1: Investment Inflows — Financial -->
+      <div class="bsc-card finance reveal d1" role="listitem">
+        <span class="bsc-lp-badge">⭐ LP1 + LP3</span>
+        <span class="bsc-persp-tag">Financial Perspective</span>
+        <div class="bsc-action">Increase FDI &amp; domestic investment inflows</div>
+        <div class="bsc-kpi">Annual Investment Approvals</div>
+        <div class="bsc-prog-wrap">
+          <div class="bsc-prog-label">
+            <span class="bsc-prog-current">₱5.1B (Jan–Apr 2026)</span>
+            <span class="bsc-prog-target">₱15B p.a. target</span>
+          </div>
+          <div class="bsc-prog-bar"><div class="bsc-prog-fill gold" style="width:0%" data-w="34"></div></div>
+          <div class="bsc-prog-label" style="margin-top:.3rem;">
+            <span class="status-badge in-progress"><span class="status-dot-anim"></span>In Progress</span>
+            <span style="font-size:.68rem;color:rgba(255,255,255,.35);">34% of 2035 goal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP1: Export Value — Financial -->
+      <div class="bsc-card finance reveal d2" role="listitem">
+        <span class="bsc-lp-badge">⭐ LP1</span>
+        <span class="bsc-persp-tag">Financial Perspective</span>
+        <div class="bsc-action">Expand halal &amp; agro-industrial exports</div>
+        <div class="bsc-kpi">Total Export Value</div>
+        <div class="bsc-prog-wrap">
+          <div class="bsc-prog-label">
+            <span class="bsc-prog-current">&lt;₱10B</span>
+            <span class="bsc-prog-target">₱40B+ target</span>
+          </div>
+          <div class="bsc-prog-bar"><div class="bsc-prog-fill blue" style="width:0%" data-w="25"></div></div>
+          <div class="bsc-prog-label" style="margin-top:.3rem;">
+            <span class="status-badge in-progress"><span class="status-dot-anim"></span>Building Corridors</span>
+            <span style="font-size:.68rem;color:rgba(255,255,255,.35);">UAE/GCC focus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP3: Investor Satisfaction — Stakeholder -->
+      <div class="bsc-card stakeholder reveal d3" role="listitem">
+        <span class="bsc-lp-badge">⭐ LP3</span>
+        <span class="bsc-persp-tag">Stakeholder Perspective</span>
+        <div class="bsc-action">Enhance investor satisfaction &amp; retention</div>
+        <div class="bsc-kpi">Investor Satisfaction Score (1–10)</div>
+        <div class="bsc-prog-wrap">
+          <div class="bsc-prog-label">
+            <span class="bsc-prog-current">Not measured</span>
+            <span class="bsc-prog-target">8.0+ rating</span>
+          </div>
+          <div class="bsc-prog-bar"><div class="bsc-prog-fill blue" style="width:0%" data-w="50"></div></div>
+          <div class="bsc-prog-label" style="margin-top:.3rem;">
+            <span class="status-badge in-progress"><span class="status-dot-anim"></span>Measuring</span>
+            <span style="font-size:.68rem;color:rgba(255,255,255,.35);">BICC activates R2 loop</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LP1: BHB Accreditation — Internal Process -->
+      <div class="bsc-card process reveal d1" role="listitem">
+        <span class="bsc-lp-badge">⭐ LP1 Critical</span>
+        <span class="bsc-persp-tag">Internal Process Perspective</span>
+        <div class="bsc-action">Achieve OIC/SMIIC international accreditation</div>
+        <div class="bsc-kpi">BHB International Accreditation Status</div>
+        <div class="bsc-prog-wrap">
+          <div class="bsc-prog-label">
+            <span class="bsc-prog-current">Pending</span>
+            <span class="bsc-prog-target">Full accreditation + MRA by 2035</span>
+          </div>
+          <div class="bsc-prog-bar"><div class="bsc-prog-fill gold" style="width:0%" data-w="20"></div></div>
+          <div class="bsc-prog-label" style="margin-top:.3rem;">
+            <span class="status-badge in-progress"><span class="status-dot-anim"></span>Q2 2026 operationalisation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning: Halal Officers Trained -->
+      <div class="bsc-card learning reveal d2" role="listitem">
+        <span class="bsc-lp-badge">⭐ LP1 Enabler</span>
+        <span class="bsc-persp-tag">Learning &amp; Growth Perspective</span>
+        <div class="bsc-action">Develop technical halal expertise</div>
+        <div class="bsc-kpi">Halal Certification Officers Trained</div>
+        <div class="bsc-prog-wrap">
+          <div class="bsc-prog-label">
+            <span class="bsc-prog-current">&lt;50 (70 by 2030)</span>
+            <span class="bsc-prog-target">100+ officers by 2035</span>
+          </div>
+          <div class="bsc-prog-bar"><div class="bsc-prog-fill teal" style="width:0%" data-w="10"></div></div>
+          <div class="bsc-prog-label" style="margin-top:.3rem;">
+            <span class="status-badge in-progress"><span class="status-dot-anim"></span>50 target for 2026</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PANEL C — PRIORITY ACTION BOARD
+       ======================================================== -->
+  <section class="dash-section reveal" aria-labelledby="action-title">
+    <div class="section-head">
+      <div class="section-label-wrap">
+        <span class="section-kicker">Panel C · One Year Action Plan 2026</span>
+        <h2 class="section-title" id="action-title">Urgent &amp; Priority Actions — Foundation Phase</h2>
+        <div class="section-rule"></div>
+      </div>
+      <span class="section-count">2 Critical · 3 High · 1 Medium</span>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="action-summary">
+      <div class="a-sum-card critical" role="status">
+        <div class="a-sum-num" id="countCritical">2</div>
+        <div class="a-sum-lbl">Critical Actions</div>
+      </div>
+      <div class="a-sum-card high" role="status">
+        <div class="a-sum-num" id="countHigh">3</div>
+        <div class="a-sum-lbl">High Priority</div>
+      </div>
+      <div class="a-sum-card track" role="status">
+        <div class="a-sum-num" id="countQ2">2</div>
+        <div class="a-sum-lbl">Due Q2 2026</div>
+      </div>
+      <div class="a-sum-card budget">
+        <div class="a-sum-num">₱1.1B</div>
+        <div class="a-sum-lbl">2026 Total Budget</div>
+      </div>
+    </div>
+
+    <!-- Filter row -->
+    <div class="action-filters" role="group" aria-label="Filter actions by priority">
+      <button class="filter-btn active" data-filter="all" onclick="filterActions(this,'all')">All Actions</button>
+      <button class="filter-btn" data-filter="critical" onclick="filterActions(this,'critical')">🔴 Critical</button>
+      <button class="filter-btn" data-filter="high" onclick="filterActions(this,'high')">🟡 High</button>
+      <button class="filter-btn" data-filter="medium" onclick="filterActions(this,'medium')">🔵 Medium</button>
+      <button class="filter-btn" data-filter="q2" onclick="filterActions(this,'q2')">📅 Due Q2</button>
+      <button class="filter-btn" data-filter="q4" onclick="filterActions(this,'q4')">📅 Due Q4</button>
+    </div>
+
+    <!-- Table -->
+    <div class="action-table-wrap">
+      <table class="action-table" aria-label="Priority action plan 2026">
+        <thead>
+          <tr>
+            <th scope="col">Strategic Objective</th>
+            <th scope="col">Programme / Action</th>
+            <th scope="col" style="text-align:center;">Priority</th>
+            <th scope="col" style="text-align:center;">Due</th>
+            <th scope="col">MEL Status</th>
+            <th scope="col" style="text-align:right;">Budget</th>
+            <th scope="col">Lead Unit</th>
+          </tr>
+        </thead>
+        <tbody id="actionTableBody">
+
+          <tr data-priority="critical" data-quarter="q2">
+            <td>
+              <span class="lp-tag">LP1</span>
+              <div class="action-desc" style="margin-top:.4rem;">Halal Certification System Integrity — Breaking "Fixes that Fail" archetype</div>
+            </td>
+            <td>
+              <strong>BHB Operationalisation</strong>
+              <div class="action-desc">Aligning certification with OIC/SMIIC standards; establishing audit protocols; initial certification of 50 enterprises.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge critical">● Critical</span></td>
+            <td class="due-cell" style="text-align:center;">Q2 2026</td>
+            <td><span class="status-badge in-progress"><span class="status-dot-anim"></span>In Progress</span></td>
+            <td class="budget-cell" style="text-align:right;">₱200M</td>
+            <td class="agency-cell"><strong style="color:white;">BHB</strong><br>MTIT (Support)</td>
+          </tr>
+
+          <tr data-priority="critical" data-quarter="q2">
+            <td>
+              <span class="lp-tag">LP5</span>
+              <div class="action-desc" style="margin-top:.4rem;">Green Economy Framework — Monetizing environmental assets</div>
+            </td>
+            <td>
+              <strong>Forestry Code &amp; JMC 2026-01</strong>
+              <div class="action-desc">Enact Bangsamoro Forestry Code; sign MENRE-MILG JMC for Carbon Credits, PES, and Eco-tourism User Fees.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge critical">● Critical</span></td>
+            <td class="due-cell" style="text-align:center;">Q2 2026</td>
+            <td><span class="status-badge in-progress"><span class="status-dot-anim"></span>Drafting</span></td>
+            <td class="budget-cell" style="text-align:right;">₱50M</td>
+            <td class="agency-cell"><strong style="color:white;">MENRE</strong><br>Parliament / MILG</td>
+          </tr>
+
+          <tr data-priority="high" data-quarter="q3">
+            <td>
+              <span class="lp-tag">LP3</span>
+              <div class="action-desc" style="margin-top:.4rem;">Governance–Investor Confidence — Digital transformation for ease of doing business</div>
+            </td>
+            <td>
+              <strong>BEGMP Digital Rollout</strong>
+              <div class="action-desc">Complete deployment of Bangsamoro e-Governance Master Plan; 1-day digital business registration via BOI-MTIT.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge high">● High</span></td>
+            <td class="due-cell" style="text-align:center;">Q3 2026</td>
+            <td><span class="status-badge in-progress"><span class="status-dot-anim"></span>Development</span></td>
+            <td class="budget-cell" style="text-align:right;">₱150M</td>
+            <td class="agency-cell"><strong style="color:white;">BPDA</strong><br>BOI-MTIT, MICT</td>
+          </tr>
+
+          <tr data-priority="high" data-quarter="q4">
+            <td>
+              <span class="lp-tag">LP2</span>
+              <div class="action-desc" style="margin-top:.4rem;">Infrastructure–Energy Nexus — Raising the B1 Growth Ceiling</div>
+            </td>
+            <td>
+              <strong>Bangsamoro Halal Park (Matanog)</strong>
+              <div class="action-desc">Ground-breaking and master-planned site development; anchor tenant pre-qualification; utility infrastructure.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge high">● High</span></td>
+            <td class="due-cell" style="text-align:center;">Q4 2026</td>
+            <td><span class="status-badge in-progress"><span class="status-dot-anim"></span>Pre-Dev</span></td>
+            <td class="budget-cell" style="text-align:right;">₱500M</td>
+            <td class="agency-cell"><strong style="color:white;">BEZA</strong><br>MTIT, Private</td>
+          </tr>
+
+          <tr data-priority="high" data-quarter="q4">
+            <td>
+              <span class="lp-tag">LP4</span>
+              <div class="action-desc" style="margin-top:.4rem;">Islamic Finance Ecosystem — Capital engine for sustainable growth</div>
+            </td>
+            <td>
+              <strong>Islamic Finance Foundation</strong>
+              <div class="action-desc">Regulatory base for Shariah-compliant microfinance; Takaful framework; Al-Amanah expansion to all provincial capitals.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge high">● High</span></td>
+            <td class="due-cell" style="text-align:center;">Q4 2026</td>
+            <td><span class="status-badge in-progress"><span class="status-dot-anim"></span>Scoping</span></td>
+            <td class="budget-cell" style="text-align:right;">₱100M</td>
+            <td class="agency-cell"><strong style="color:white;">Min. Finance</strong><br>BPDA, BSP</td>
+          </tr>
+
+          <tr data-priority="medium" data-quarter="q4">
+            <td>
+              <span class="lp-tag">LP1</span>
+              <div class="action-desc" style="margin-top:.4rem;">Human Capital — Addressing "Limits to Growth" skills constraints</div>
+            </td>
+            <td>
+              <strong>Halal Expert Training Programme</strong>
+              <div class="action-desc">First cadre of 50 halal certification officers; international mentorship; laboratory competency certification.</div>
+            </td>
+            <td style="text-align:center;"><span class="pri-badge medium">● Medium</span></td>
+            <td class="due-cell" style="text-align:center;">Q4 2026</td>
+            <td><span class="status-badge not-started"><span class="status-dot-anim"></span>Planned</span></td>
+            <td class="budget-cell" style="text-align:right;">₱100M</td>
+            <td class="agency-cell"><strong style="color:white;">BHB</strong><br>MOLE, MOST</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PANEL D — SYSTEMS LOOP HEALTH MONITOR
+       ======================================================== -->
+  <section class="dash-section reveal" aria-labelledby="loops-title">
+    <div class="section-head">
+      <div class="section-label-wrap">
+        <span class="section-kicker">Panel D · Systems Thinking MEL</span>
+        <h2 class="section-title" id="loops-title">Feedback Loop Health Monitor</h2>
+        <div class="section-rule"></div>
+      </div>
+      <span class="section-count">2 reinforcing · 2 balancing</span>
+    </div>
+
+    <div class="loops-grid" role="list">
+
+      <div class="loop-card reveal d1" role="listitem" aria-label="R1 Investment Development loop status">
+        <div class="loop-id reinforcing">R1</div>
+        <span class="loop-type-badge reinforcing">Reinforcing</span>
+        <div class="loop-name">Investment–Development Virtuous Cycle</div>
+        <div class="loop-mini-bar"><div class="loop-mini-fill green" style="width:0%" data-w="35"></div></div>
+        <div class="loop-desc">Investment inflows → employment → income → domestic market → business climate → further investment.</div>
+        <div class="loop-status-row">
+          <span class="loop-activation">35% activation</span>
+          <span class="loop-health building">Building</span>
+        </div>
+      </div>
+
+      <div class="loop-card reveal d2" role="listitem" aria-label="R2 Governance Investor Confidence loop status">
+        <div class="loop-id reinforcing">R2</div>
+        <span class="loop-type-badge reinforcing">Reinforcing</span>
+        <div class="loop-name">Governance–Investor Confidence</div>
+        <div class="loop-mini-bar"><div class="loop-mini-fill gold" style="width:0%" data-w="25"></div></div>
+        <div class="loop-desc">Governance capacity → policy clarity → investor confidence → tax revenues → stronger governance.</div>
+        <div class="loop-status-row">
+          <span class="loop-activation">25% activation</span>
+          <span class="loop-health building">Initialising</span>
+        </div>
+      </div>
+
+      <div class="loop-card reveal d3" role="listitem" aria-label="B1 Growth Resource Constraints loop status">
+        <div class="loop-id balancing">B1</div>
+        <span class="loop-type-badge balancing">Balancing</span>
+        <div class="loop-name">Growth–Resource Constraints</div>
+        <div class="loop-mini-bar"><div class="loop-mini-fill gold" style="width:0%" data-w="60"></div></div>
+        <div class="loop-desc">Infrastructure deficits and skills shortages currently constraining growth ceiling. LP2 interventions targeting this loop.</div>
+        <div class="loop-status-row">
+          <span class="loop-activation">Constraint: 60%</span>
+          <span class="loop-health watch">Actively Managed</span>
+        </div>
+      </div>
+
+      <div class="loop-card reveal d1" role="listitem" aria-label="B2 Security Investment Tensions loop status">
+        <div class="loop-id balancing">B2</div>
+        <span class="loop-type-badge balancing">Balancing</span>
+        <div class="loop-name">Security–Investment Tensions</div>
+        <div class="loop-mini-bar"><div class="loop-mini-fill blue" style="width:0%" data-w="40"></div></div>
+        <div class="loop-desc">Security incidents → investor caution → reduced investment → social tensions. Peace consolidation underway.</div>
+        <div class="loop-status-row">
+          <span class="loop-activation">Tension: 40%</span>
+          <span class="loop-health watch">Monitored</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       PANEL E — PHASE PROGRESS TRACKER
+       ======================================================== -->
+  <section class="dash-section reveal" aria-labelledby="phase-title">
+    <div class="section-head">
+      <div class="section-label-wrap">
+        <span class="section-kicker">Panel E · Implementation Roadmap</span>
+        <h2 class="section-title" id="phase-title">Phase Progress Tracker — 2026–2035</h2>
+        <div class="section-rule"></div>
+      </div>
+      <span class="section-count">₱120–160B total · 3 phases</span>
+    </div>
+
+    <div class="phase-tracker" role="list">
+
+      <!-- Phase 1 -->
+      <div class="phase-track-card reveal d1" role="listitem">
+        <div class="phase-num-badge" aria-hidden="true">01</div>
+        <div class="phase-track-title">Foundation Building</div>
+        <div class="phase-track-years">2026 – 2028</div>
+        <div class="phase-track-budget">₱35–45B</div>
+        <span class="status-badge in-progress" style="margin-bottom:.6rem;"><span class="status-dot-anim"></span>Current Phase</span>
+        <div class="phase-track-bar" style="background:rgba(16,185,129,.12);">
+          <div class="phase-track-fill" style="background:linear-gradient(90deg,#10b981,#6ee7b7);width:0%;" data-w="26"></div>
+        </div>
+        <div class="phase-track-pct">26% complete (Year 1 of 3)</div>
+        <div class="phase-milestones" role="list">
+          <div class="phase-milestone active" role="listitem"><span class="phase-milestone-dot"></span>BHB operationalisation — Q2 2026</div>
+          <div class="phase-milestone active" role="listitem"><span class="phase-milestone-dot"></span>Forestry Code &amp; JMC 2026-01 — Q2 2026</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>BEGMP Digital Rollout — Q3 2026</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>Halal Park groundbreaking — Q4 2026</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>ZBIP construction; one electrification metric adopted — 2028</div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="phase-track-card reveal d2" role="listitem">
+        <div class="phase-num-badge" aria-hidden="true">02</div>
+        <div class="phase-track-title">Acceleration</div>
+        <div class="phase-track-years">2029 – 2031</div>
+        <div class="phase-track-budget">₱50–65B</div>
+        <span class="status-badge not-started" style="margin-bottom:.6rem;"><span class="status-dot-anim"></span>Upcoming</span>
+        <div class="phase-track-bar">
+          <div class="phase-track-fill" style="background:linear-gradient(90deg,#3b82f6,#93c5fd);width:0%;" data-w="0"></div>
+        </div>
+        <div class="phase-track-pct">0% — begins 2029</div>
+        <div class="phase-milestones" role="list">
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>Full OIC/SMIIC recognition</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>Halal Park Phase 1 with tenants</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>70% broadband connectivity (2030 checkpoint)</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>Islamic banking in all capitals</div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="phase-track-card reveal d3" role="listitem">
+        <div class="phase-num-badge" aria-hidden="true">03</div>
+        <div class="phase-track-title">Consolidation</div>
+        <div class="phase-track-years">2032 – 2035</div>
+        <div class="phase-track-budget">₱35–50B</div>
+        <span class="status-badge not-started" style="margin-bottom:.6rem;"><span class="status-dot-anim"></span>Future Phase</span>
+        <div class="phase-track-bar">
+          <div class="phase-track-fill" style="background:linear-gradient(90deg,#8b5cf6,#c4b5fd);width:0%;" data-w="0"></div>
+        </div>
+        <div class="phase-track-pct">0% — begins 2033</div>
+        <div class="phase-milestones" role="list">
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>Full BHB mutual recognition</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>90% electrification (100% by 2040) · 85% broadband</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>₱500M/yr carbon &amp; PES revenue</div>
+          <div class="phase-milestone pending" role="listitem"><span class="phase-milestone-dot"></span>₱40B+ annual export value targeted by 2035</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- BIRD-KPI-REGISTRY:START -->
+<section class="bird-reg" id="bird-kpi-registry" aria-labelledby="bird-kpi-registry-h"><h2 id="bird-kpi-registry-h">BIRD KPI registry: targets and indicative locations</h2><p class="br-sub">All 58 indicators in the integrated BIRD Master KPI Registry: 44 retained from the roadmap and 14 proposed investment-economics indicators that still need a verified baseline. Each row lists its BEIE cluster, Balanced Scorecard perspective and leverage point, the baseline, any 2030 checkpoint, the proposed 2035 target and its mapped sites.</p><p class="br-note"><strong>Pre-launch draft.</strong> BIRD has not been launched and these figures are not final. Baselines and 2035 targets are proposed and await custodian verification and formal adoption; a newer official figure is an update to the record, not a claim that a target has been met. Mapped sites are <strong>planning candidates and representative monitoring points, not approved project sites</strong>: project boundaries, land tenure, feasibility and agency approval still need to be verified. Coverage is the five provinces (Basilan excluding Isabela City, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur, Tawi-Tawi) plus the Special Geographic Area and Cotabato City; Sulu is excluded.</p><details><summary>Show the 58 indicators</summary><div class="br-wrap"><table><caption class="br-muted" style="caption-side:bottom;text-align:left;padding:.5rem">Baseline (year) · 2028 gate and 2030 checkpoint where set · proposed 2035 target · primary and other mapped sites</caption><thead><tr><th scope="col">KPI</th><th scope="col">Indicator</th><th scope="col">BEIE cluster · BSC · LP</th><th scope="col">Baseline</th><th scope="col">Milestones</th><th scope="col">2035 target</th><th scope="col">Primary mapped site</th><th scope="col">Other sites</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td class="br-id">BIRD-001</td><td><strong>GRDP, five provinces (₱B, 2018 prices)</strong><br><span class="br-muted">₱B constant 2018 · Lead: PSA-RSSO BARMM / BPDA</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic (F2) · LP2; LP1</span></td><td>₱266.59B (2025)</td><td>2028: ₱331B · 2030: ₱383B</td><td><strong>₱550B+</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">PSA 23 Apr 2026; BIRD Data Register</td></tr>
+<tr><td class="br-id">BIRD-002</td><td><strong>Investment approvals (₱B/yr)</strong><br><span class="br-muted">₱B per year · Lead: BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic (F1) · LP3; LP1</span></td><td>₱5.0B (2025); ₱5.1B Jan–Apr 2026</td><td>2028: ₱6.5B · 2030: ₱10B</td><td><strong>₱15B+ a year</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BBOI; BIRD Data Register</td></tr>
+<tr><td class="br-id">BIRD-003</td><td><strong>Total export value (₱B/yr)</strong><br><span class="br-muted">₱B per year · Lead: BOI-MTIT</span></td><td>Connectors<br><span class="br-muted">Financial &amp; Economic (F3) · LP1; LP2</span></td><td>&lt;10 (2024)</td><td>2030: ₱26B</td><td><strong>40</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Polloc Freeport and Port (Maguindanao del Norte)<br><span class="br-muted">7.3389°N, 124.2276°E · Candidate site / corridor</span></td><td><span class="br-chip">Port of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD MEL dashboard</td></tr>
+<tr><td class="br-id">BIRD-004</td><td><strong>Islamic banking assets (₱B)</strong><br><span class="br-muted">₱B · Lead: Islamic Banks</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic (F5) · LP4</span></td><td>2 (2024)</td><td><span class="br-muted">—</span></td><td><strong>20</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.5; Ch 5 F5</td></tr>
+<tr><td class="br-id">BIRD-005</td><td><strong>Green revenue: carbon credits + PES (₱M/yr)</strong><br><span class="br-muted">₱M per year · Lead: MENRE</span></td><td>Foundations<br><span class="br-muted">Financial &amp; Economic (F4) · LP5; LP3</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>500</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Liguasan Marsh (Maguindanao del Sur)<br><span class="br-muted">6.9667°N, 124.6167°E · Candidate site / corridor</span></td><td><span class="br-chip">Ligawasan (Special Geographic Area)</span> <span class="br-chip">South Upi (Maguindanao del Sur)</span></td><td class="br-muted">Ch 5 F4</td></tr>
+<tr><td class="br-id">BIRD-006</td><td><strong>Poverty incidence among families (% ↓)</strong><br><span class="br-muted">% of families (lower is better) · Lead: BPDA</span></td><td>Operating systems<br><span class="br-muted">Stakeholder (S4) · LP4; LP3</span></td><td>12.8% (2025); 26.0% (2023)</td><td>2028: ≤11% · 2030: ≤10%</td><td><strong>Below 8%</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">PSA official poverty statistics (26 Aug 2026)</td></tr>
+<tr><td class="br-id">BIRD-007</td><td><strong>Jobs reported by investment-approved firms (no.)</strong><br><span class="br-muted">jobs (cumulative) · Lead: BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic · LP3; LP1</span></td><td>2,029 (2025, projected)</td><td><span class="br-muted">—</span></td><td><strong>20,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BBOI 2025; BIRD Ch5 S6</td></tr>
+<tr><td class="br-id">BIRD-008</td><td><strong>Halal-certified MSMEs (no.)</strong><br><span class="br-muted">count · Lead: BHB</span></td><td>Transformers<br><span class="br-muted">Learning &amp; Growth · LP1</span></td><td>~500 (2024)</td><td>2030: 3,000</td><td><strong>5,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD MEL dashboard</td></tr>
+<tr><td class="br-id">BIRD-009</td><td><strong>Adult financial inclusion (%)</strong><br><span class="br-muted">% of adults · Lead: Islamic Banks / BSP</span></td><td>Financiers<br><span class="br-muted">Stakeholder (S5) · LP4</span></td><td>38 (2024)</td><td><span class="br-muted">—</span></td><td><strong>70</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 S5; Ch 4 D.5</td></tr>
+<tr><td class="br-id">BIRD-010</td><td><strong>Provincial growth disparity (pp ↓)</strong><br><span class="br-muted">pp max–min (lower is better) · Lead: BPDA</span></td><td>Operating systems<br><span class="br-muted">Learning &amp; Growth · LP2; LP4</span></td><td>3.9 (2024)</td><td><span class="br-muted">—</span></td><td><strong>1.5</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.3; Ch 5 S7</td></tr>
+<tr><td class="br-id">BIRD-011</td><td><strong>Budget execution rate (%)</strong><br><span class="br-muted">% · Lead: MFBM</span></td><td>Operating systems<br><span class="br-muted">Internal Process (P4) · LP3</span></td><td>80 (2024)</td><td><span class="br-muted">—</span></td><td><strong>90</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.1; Ch 5 P4</td></tr>
+<tr><td class="br-id">BIRD-012</td><td><strong>Inter-agency coordination score (/10)</strong><br><span class="br-muted">score out of 10 · Lead: Bangsamoro Corp / BPDA</span></td><td>Operating systems<br><span class="br-muted">Learning &amp; Growth · LP3</span></td><td>5.5 (2024)</td><td><span class="br-muted">—</span></td><td><strong>8</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.1; Ch 5 P5</td></tr>
+<tr><td class="br-id">BIRD-013</td><td><strong>JMC No. 2026-01 implementation (%)</strong><br><span class="br-muted">% · Lead: MENRE</span></td><td>Foundations<br><span class="br-muted">Learning &amp; Growth · LP5; LP3</span></td><td>0 (2025)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 P6</td></tr>
+<tr><td class="br-id">BIRD-014</td><td><strong>Climate-risk screening of major projects (%)</strong><br><span class="br-muted">% · Lead: MENRE</span></td><td>Operating systems<br><span class="br-muted">Internal Process (P7) · LP5; LP2</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100 (aspirational)</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Liguasan Marsh (Maguindanao del Sur)<br><span class="br-muted">6.9667°N, 124.6167°E · Candidate site / corridor</span></td><td><span class="br-chip">Ligawasan (Special Geographic Area)</span> <span class="br-chip">South Upi (Maguindanao del Sur)</span></td><td class="br-muted">BIRD Ch4</td></tr>
+<tr><td class="br-id">BIRD-015</td><td><strong>Halal certification processing time (days ↓)</strong><br><span class="br-muted">days (lower is better) · Lead: BHB</span></td><td>Transformers<br><span class="br-muted">Internal Process (P3) · LP1; LP3</span></td><td>60 (2024)</td><td><span class="br-muted">—</span></td><td><strong>21</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">Ch 1 Table 1-2; Ch 4</td></tr>
+<tr><td class="br-id">BIRD-016</td><td><strong>Digital procurement and licensing adoption (%)</strong><br><span class="br-muted">% · Lead: MFBM / DICT</span></td><td>Enablers<br><span class="br-muted">Internal Process · LP3</span></td><td>30 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.1</td></tr>
+<tr><td class="br-id">BIRD-017</td><td><strong>Public financial disclosure compliance (%)</strong><br><span class="br-muted">% · Lead: OCM-BARMM</span></td><td>Operating systems<br><span class="br-muted">Internal Process · LP3</span></td><td>65 (2024, estimate)</td><td><span class="br-muted">—</span></td><td><strong>100 (aspirational)</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Ch4</td></tr>
+<tr><td class="br-id">BIRD-018</td><td><strong>Functional literacy (ages 10–64) (%)</strong><br><span class="br-muted">% · Lead: MBHTE</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth (L5) · LP2; LP1</span></td><td>64.7 (2024)</td><td><span class="br-muted">—</span></td><td><strong>75</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">PSA FLEMMS; BIRD Ch4</td></tr>
+<tr><td class="br-id">BIRD-019</td><td><strong>Halal certification officers trained (no.)</strong><br><span class="br-muted">officers · Lead: BHB</span></td><td>Transformers<br><span class="br-muted">Learning &amp; Growth (L1) · LP1</span></td><td>50 (2024)</td><td>2030: 70</td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">Ch 5 L1</td></tr>
+<tr><td class="br-id">BIRD-020</td><td><strong>Islamic finance professionals (no.)</strong><br><span class="br-muted">professionals · Lead: MFBM</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth (L2) · LP4</span></td><td>20 (2024)</td><td><span class="br-muted">—</span></td><td><strong>50</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 L2</td></tr>
+<tr><td class="br-id">BIRD-021</td><td><strong>IPA staff certified or trained (%)</strong><br><span class="br-muted">% · Lead: BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth (L3) · LP3</span></td><td>50 (2024)</td><td><span class="br-muted">—</span></td><td><strong>80</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 L3</td></tr>
+<tr><td class="br-id">BIRD-022</td><td><strong>BEGMP digital services launched (no.)</strong><br><span class="br-muted">services · Lead: BPDA</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth (L4) · LP3</span></td><td>5 (2024)</td><td><span class="br-muted">—</span></td><td><strong>20</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 L4</td></tr>
+<tr><td class="br-id">BIRD-023</td><td><strong>LGU staff trained on carbon/PES (no.)</strong><br><span class="br-muted">staff · Lead: MENRE</span></td><td>Foundations<br><span class="br-muted">Learning &amp; Growth (L6) · LP5</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>200</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Liguasan Marsh (Maguindanao del Sur)<br><span class="br-muted">6.9667°N, 124.6167°E · Candidate site / corridor</span></td><td><span class="br-chip">Ligawasan (Special Geographic Area)</span> <span class="br-chip">South Upi (Maguindanao del Sur)</span></td><td class="br-muted">Ch 5 L6</td></tr>
+<tr><td class="br-id">BIRD-024</td><td><strong>TESDA training regulations for priority sectors (no.)</strong><br><span class="br-muted">TRs · Lead: TESDA/Academe</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth (L7) · LP1; LP3</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>15</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 5 L7</td></tr>
+<tr><td class="br-id">BIRD-025</td><td><strong>Broadband connectivity (%)</strong><br><span class="br-muted">% · Lead: BPDA (BEGMP)</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth · LP2</span></td><td>Below 30% (draft)</td><td>2028: 58% · 2030: 70%</td><td><strong>85%</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4; Ch 5 G.1; BIRD Data Register</td></tr>
+<tr><td class="br-id">BIRD-026</td><td><strong>Household electrification (EC areas) (%)</strong><br><span class="br-muted">% · Lead: MENRE (BSEMP)</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth · LP2</span></td><td>39.5% (2023, EC areas)</td><td><span class="br-muted">—</span></td><td><strong>90% (100% by 2040)</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Agus I Hydroelectric Plant (Lanao del Sur)<br><span class="br-muted">8.0039°N, 124.2863°E · Candidate site / corridor</span></td><td><span class="br-chip">City of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD MEL dashboard; BIRD Data Register</td></tr>
+<tr><td class="br-id">BIRD-027</td><td><strong>Government offices with broadband (%)</strong><br><span class="br-muted">% · Lead: BPDA</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth · LP2; LP3</span></td><td>40 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.3</td></tr>
+<tr><td class="br-id">BIRD-028</td><td><strong>Functional Negosyo Centers (no.)</strong><br><span class="br-muted">centers · Lead: BOI-MTIT</span></td><td>Enablers<br><span class="br-muted">Learning &amp; Growth · LP1; LP3</span></td><td>60 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.3</td></tr>
+<tr><td class="br-id">BIRD-029</td><td><strong>Annual tourist arrivals (M)</strong><br><span class="br-muted">million · Lead: BOI-MTIT (Tourism)</span></td><td>Connectors<br><span class="br-muted">Learning &amp; Growth · LP1; LP2</span></td><td>0.5 (2024)</td><td><span class="br-muted">—</span></td><td><strong>3</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Bongao (Tawi-Tawi)<br><span class="br-muted">5.073°N, 119.784°E · Candidate site / corridor</span></td><td><span class="br-chip">Sitangkai (Tawi-Tawi)</span> <span class="br-chip">Port of Lamitan (Basilan)</span></td><td class="br-muted">Ch 4 D.2</td></tr>
+<tr><td class="br-id">BIRD-030</td><td><strong>Halal export value (₱B)</strong><br><span class="br-muted">₱B · Lead: BHB / BOI-MTIT</span></td><td>Transformers<br><span class="br-muted">Financial &amp; Economic · LP1; LP2</span></td><td>0.5 (2024)</td><td><span class="br-muted">—</span></td><td><strong>5</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Polloc Freeport and Port (Maguindanao del Norte)<br><span class="br-muted">7.3389°N, 124.2276°E · Candidate site / corridor</span></td><td><span class="br-chip">Port of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.2</td></tr>
+<tr><td class="br-id">BIRD-031</td><td><strong>Digitally enabled MSMEs (no.)</strong><br><span class="br-muted">MSMEs · Lead: BOI-MTIT</span></td><td>Transformers<br><span class="br-muted">Learning &amp; Growth · LP1; LP2</span></td><td>1,000 (2024)</td><td><span class="br-muted">—</span></td><td><strong>5,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.2</td></tr>
+<tr><td class="br-id">BIRD-032</td><td><strong>Ecozone investment pipeline (₱B)</strong><br><span class="br-muted">₱B · Lead: BEZA</span></td><td>Transformers<br><span class="br-muted">Financial &amp; Economic · LP1; LP2</span></td><td>1.35 (2024)</td><td><span class="br-muted">—</span></td><td><strong>2</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">Ch 4 D.2</td></tr>
+<tr><td class="br-id">BIRD-033</td><td><strong>Industrial locators operational (no.)</strong><br><span class="br-muted">locators · Lead: BEZA</span></td><td>Transformers<br><span class="br-muted">Learning &amp; Growth · LP1; LP2</span></td><td>40 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">Ch 4 D.2</td></tr>
+<tr><td class="br-id">BIRD-034</td><td><strong>Digital customs clearance adoption (%)</strong><br><span class="br-muted">% · Lead: Bureau of Customs / BPDA</span></td><td>Connectors<br><span class="br-muted">Internal Process · LP2; LP3</span></td><td>15 (2024)</td><td><span class="br-muted">—</span></td><td><strong>85</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Polloc Freeport and Port (Maguindanao del Norte)<br><span class="br-muted">7.3389°N, 124.2276°E · Candidate site / corridor</span></td><td><span class="br-chip">Port of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.4</td></tr>
+<tr><td class="br-id">BIRD-035</td><td><strong>Certified halal hospitality facilities (no.)</strong><br><span class="br-muted">facilities · Lead: BHB</span></td><td>Connectors<br><span class="br-muted">Learning &amp; Growth · LP1</span></td><td>20 (2024)</td><td><span class="br-muted">—</span></td><td><strong>200</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Bongao (Tawi-Tawi)<br><span class="br-muted">5.073°N, 119.784°E · Candidate site / corridor</span></td><td><span class="br-chip">Sitangkai (Tawi-Tawi)</span> <span class="br-chip">Port of Lamitan (Basilan)</span></td><td class="br-muted">Ch 4 D.4</td></tr>
+<tr><td class="br-id">BIRD-036</td><td><strong>Islamic banking branches and outlets (no.)</strong><br><span class="br-muted">outlets · Lead: Islamic Banks</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth · LP4</span></td><td>15 (2024)</td><td><span class="br-muted">—</span></td><td><strong>100</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.5</td></tr>
+<tr><td class="br-id">BIRD-037</td><td><strong>MSME accounts with Shariah-compliant products (no.)</strong><br><span class="br-muted">accounts · Lead: Islamic Banks</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth · LP4</span></td><td>5,000 (2024)</td><td><span class="br-muted">—</span></td><td><strong>50,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.5</td></tr>
+<tr><td class="br-id">BIRD-038</td><td><strong>Waqf-managed community enterprises (no.)</strong><br><span class="br-muted">enterprises · Lead: MTIT-ETD</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth · LP4</span></td><td>12 (2024)</td><td><span class="br-muted">—</span></td><td><strong>60</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 D.5</td></tr>
+<tr><td class="br-id">BIRD-039</td><td><strong>Climate-takaful products deployed (no.)</strong><br><span class="br-muted">products · Lead: MFBM</span></td><td>Financiers<br><span class="br-muted">Learning &amp; Growth · LP5; LP4</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>10</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.2</td></tr>
+<tr><td class="br-id">BIRD-040</td><td><strong>Farmer and fisher cooperatives strengthened (no.)</strong><br><span class="br-muted">cooperatives · Lead: MAFAR</span></td><td>Foundations<br><span class="br-muted">Learning &amp; Growth · LP1; LP4</span></td><td>300 (2024)</td><td><span class="br-muted">—</span></td><td><strong>500</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Buluan (Maguindanao del Sur)<br><span class="br-muted">6.6885°N, 124.7945°E · Candidate site / corridor</span></td><td><span class="br-chip">Datu Paglas (Maguindanao del Sur)</span> <span class="br-chip">Wao (Lanao del Sur)</span></td><td class="br-muted">Ch 4 D.1</td></tr>
+<tr><td class="br-id">BIRD-041</td><td><strong>NTFP enterprise revenue (₱M/yr)</strong><br><span class="br-muted">₱M per year · Lead: MENRE</span></td><td>Foundations<br><span class="br-muted">Financial &amp; Economic · LP5; LP1</span></td><td>0 (2024)</td><td><span class="br-muted">—</span></td><td><strong>150</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Liguasan Marsh (Maguindanao del Sur)<br><span class="br-muted">6.9667°N, 124.6167°E · Candidate site / corridor</span></td><td><span class="br-chip">Ligawasan (Special Geographic Area)</span> <span class="br-chip">South Upi (Maguindanao del Sur)</span></td><td class="br-muted">Ch 4 D.1</td></tr>
+<tr><td class="br-id">BIRD-042</td><td><strong>MSME participation in priority value chains (%)</strong><br><span class="br-muted">% · Lead: BOI-MTIT (ETD)</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP1</span></td><td>35 (2024)</td><td><span class="br-muted">—</span></td><td><strong>75</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">Ch 4 C.3</td></tr>
+<tr><td class="br-id">BIRD-043</td><td><strong>Women in registered-firm employment (%)</strong><br><span class="br-muted">% · Lead: MOLE / BWC</span></td><td>Operating systems<br><span class="br-muted">Stakeholder · LP4; LP3</span></td><td>42 (2024)</td><td><span class="br-muted">—</span></td><td><strong>50</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>City of Marawi (Lanao del Sur)<br><span class="br-muted">8.027°N, 124.3085°E · Regional / multi-site</span></td><td><span class="br-chip">Mamasapano (Maguindanao del Sur)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">Ch 4 C.3</td></tr>
+<tr><td class="br-id">BIRD-044</td><td><strong>Combatant reintegration rate (%)</strong><br><span class="br-muted">% · Lead: OPAPRU-BARMM</span></td><td>Operating systems<br><span class="br-muted">Stakeholder · LP3; LP4</span></td><td>62 (2024, provisional)</td><td><span class="br-muted">—</span></td><td><strong>95 (sustained)</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>City of Marawi (Lanao del Sur)<br><span class="br-muted">8.027°N, 124.3085°E · Regional / multi-site</span></td><td><span class="br-chip">Mamasapano (Maguindanao del Sur)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Ch4 C.4</td></tr>
+<tr><td class="br-id">BIRD-045</td><td><strong>Realized private investment (₱B/yr)</strong><br><span class="br-muted">₱B/year · Lead: BOI-MTIT / BBOI</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic · LP3; LP4</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-046</td><td><strong>Investment realization rate (%)</strong><br><span class="br-muted">% · Lead: BOI-MTIT / BBOI</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-047</td><td><strong>Gross fixed capital formation to GRDP (%)</strong><br><span class="br-muted">% · Lead: PSA / BPDA</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP2; LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-048</td><td><strong>Historical rolling ICOR (gross proxy)</strong><br><span class="br-muted">ratio · Lead: PSA / BPDA</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP2; LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-049</td><td><strong>Scenario ICOR (planning parameter)</strong><br><span class="br-muted">ratio · Lead: BPDA / BOI-MTIT</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP2; LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>Planning parameter: scenarios 3.5 / 4.0</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-050</td><td><strong>Manufacturing real GVA growth (%)</strong><br><span class="br-muted">% · Lead: PSA / BPDA</span></td><td>Transformers<br><span class="br-muted">Financial &amp; Economic · LP1; LP2</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-051</td><td><strong>Agro-processing domestic value added (₱B)</strong><br><span class="br-muted">₱B real · Lead: PSA / MTIT</span></td><td>Transformers<br><span class="br-muted">Financial &amp; Economic · LP1</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-052</td><td><strong>Actual verified jobs created by supported investments (no.)</strong><br><span class="br-muted">jobs · Lead: BOI-MTIT / MOLE</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP3; LP1</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-053</td><td><strong>Investment per verified job created (₱M/job)</strong><br><span class="br-muted">₱M/job · Lead: BOI-MTIT / MOLE</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP3; LP4</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-054</td><td><strong>Export diversification index (HHI)</strong><br><span class="br-muted">index 0–1 · Lead: BOI-MTIT / PSA / Customs</span></td><td>Connectors<br><span class="br-muted">Financial &amp; Economic · LP1; LP2</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Polloc Freeport and Port (Maguindanao del Norte)<br><span class="br-muted">7.3389°N, 124.2276°E · Candidate site / corridor</span></td><td><span class="br-chip">Port of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-055</td><td><strong>Private capital mobilization ratio</strong><br><span class="br-muted">ratio · Lead: MFBM / BPDA / BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic · LP4; LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-056</td><td><strong>Investor satisfaction score (/10)</strong><br><span class="br-muted">score /10 · Lead: BOI-MTIT</span></td><td>Operating systems<br><span class="br-muted">Learning &amp; Growth · LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>≥8.0</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-057</td><td><strong>Halal international accreditation status</strong><br><span class="br-muted">status · Lead: BHB / MTIT</span></td><td>Transformers<br><span class="br-muted">Learning &amp; Growth · LP1</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+<tr><td class="br-id">BIRD-058</td><td><strong>Priority value-chain functional readiness (%)</strong><br><span class="br-muted">% · Lead: BPDA / BOI-MTIT</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic · LP1; LP2</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
+</tbody></table></div></details><p class="br-src">Sources: BIRD Master KPI Registry (integrated), Updated BIRD Targets and Updated BIRD Targets with Locations (BOI-MTIT / ASilva Innovations, December 2026); coordinates WGS84 from the BARMM map atlas and PSGC 2026 Q3 province boundaries. Registry update: 20 December 2026.</p></section>
+<!-- BIRD-KPI-REGISTRY:END -->
+</main>
+
+<!-- Footer -->
+
+
+<script>
+/* ============================================================
+   LIVE TIMESTAMP
+   ============================================================ */
+function updateTime(){
+  const now=new Date();
+  const opt={weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true};
+  document.getElementById('liveTime').textContent=now.toLocaleString('en-PH',opt)+' PHT';
+}
+updateTime();
+setInterval(updateTime,1000);
+
+/* ============================================================
+   NAV SCROLL
+   ============================================================ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('siteNav').classList.toggle('scrolled',window.scrollY>40);
+},{passive:true});
+
+/* ============================================================
+   INTERSECTION OBSERVER — reveal + animate progress
+   ============================================================ */
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:.06,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* Animate progress bars and rings once their section enters view */
+const progressObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      // Animate progress bar fills
+      e.target.querySelectorAll('[data-w]').forEach(el=>{
+        const w=el.getAttribute('data-w');
+        setTimeout(()=>{el.style.width=w+'%';},150);
+      });
+      // Animate SVG rings
+      e.target.querySelectorAll('.kpi-ring-fill[data-target-offset]').forEach(el=>{
+        const target=parseFloat(el.getAttribute('data-target-offset'));
+        setTimeout(()=>{el.style.strokeDashoffset=target;},200);
+      });
+      progressObs.unobserve(e.target);
+    }
+  });
+},{threshold:.15});
+document.querySelectorAll('.dash-section').forEach(s=>progressObs.observe(s));
+
+/* ============================================================
+   ANIMATED COUNTERS — summary cards
+   ============================================================ */
+function animateCount(el,target,suffix=''){
+  let start=0;const dur=1200;const step=dur/target||dur;
+  const t=setInterval(()=>{
+    start++;el.textContent=start+(suffix);
+    if(start>=target)clearInterval(t);
+  },step);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){cObs.unobserve(e.target);/* Already set via HTML */}
+  });
+},{threshold:.5});
+document.querySelectorAll('.a-sum-num').forEach(el=>cObs.observe(el));
+
+/* ============================================================
+   ACTION FILTER
+   ============================================================ */
+function filterActions(btn,filter){
+  // Update active button
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const rows=document.querySelectorAll('#actionTableBody tr');
+  let countCrit=0,countHigh=0,countQ2=0;
+
+  rows.forEach(row=>{
+    const priority=row.getAttribute('data-priority');
+    const quarter=row.getAttribute('data-quarter');
+    let show=false;
+    if(filter==='all') show=true;
+    else if(filter==='critical') show=priority==='critical';
+    else if(filter==='high') show=priority==='high';
+    else if(filter==='medium') show=priority==='medium';
+    else if(filter==='q2') show=quarter==='q2';
+    else if(filter==='q4') show=quarter==='q4';
+
+    row.classList.toggle('row-hidden',!show);
+
+    if(!row.classList.contains('row-hidden')){
+      if(priority==='critical') countCrit++;
+      if(priority==='high') countHigh++;
+      if(quarter==='q2') countQ2++;
+    }
+  });
+
+  document.getElementById('countCritical').textContent=countCrit||'—';
+  document.getElementById('countHigh').textContent=countHigh||'—';
+  document.getElementById('countQ2').textContent=countQ2||'—';
+}
+
+/* ============================================================
+   KEYBOARD: action table rows accessible
+   ============================================================ */
+document.querySelectorAll('.action-table tbody tr').forEach(row=>{
+  row.setAttribute('tabindex','0');
+  row.addEventListener('keydown',e=>{if(e.key==='Enter')row.click();});
+});
+</script>
+
+
+
+
+<!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fnotes"><p>Data sources: PSA, BOI-MTIT, BEZA, MENRE (2024 baselines). Targets per BIRD 2026–2035 Chapters 4–6 &amp; BDP 2023–2028.</p></div><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href='/survey-dashboard'>Validation survey results</a></li><li><a href='/user-manual'>Platform user manual</a></li><li><a href='/resources'>Resource library</a></li><li><a href='/contact'>Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href='/report/executive-summary'>Executive Summary</a></li><li><a href='/report/chapter1'>Read the report</a></li><li><a href='/report/integrated-report'>Integrated report</a></li><li><a href='/report/strategic-dashboard'>Strategic dashboard</a></li><li><a href='/report/indexes'>Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href='/roadmap'>Investment roadmap</a></li><li><a href='/options'>Strategy formulation</a></li><li><a href='/action-plan'>One-year action plan 2026</a></li><li><a href='/strategy-map'>Strategy map</a></li><li><a aria-current='page' href='/dashboard'>MEL dashboard</a></li><li><a href='/kpi'>KPIs and metrics</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'>Basilan</a></li><li><a href='/lanao-delsur-outlook'>Lanao del Sur</a></li><li><a href='/lds-poa'>Lanao del Sur · programme of activities</a></li><li><a href='/maguindanao-delnorte-outlook'>Maguindanao del Norte</a></li><li><a href='/maguindanao-delsur-outlook'>Maguindanao del Sur</a></li><li><a href='/sga-outlook'>Special Geographic Area</a></li><li><a href='/tawi-tawi-outlook'>Tawi-Tawi</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bangsamoro Autonomous Region in Muslim Mindanao · MTIT. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href='/privacy-policy'>Privacy</a><a href='/cookie-policy'>Cookies</a><a href='/terms-of-service'>Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
+</html>

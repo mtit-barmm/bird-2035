@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEDIPO Consultation · BIRD 2026–2035 | BOI-MTIT BARMM</title>
+<meta name="description" content="Live public consultation and roadmap review of the Bangsamoro Investment Roadmap (BIRD 2026–2035) with Local Economic Development and Investment Promotion Officers, Davao City, 14 December 2026.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#022c22">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://asilvainnovations.github.io; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="assets/MTIT-logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto+Condensed:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#011a12; --bg2:#022c22; --panel:rgba(4,47,36,.72); --panel2:rgba(6,64,48,.62);
+  --line:rgba(201,168,76,.28); --line2:rgba(201,168,76,.5);
+  --gold:#C9A84C; --gold2:#E8C560; --cream:#f7f3eb; --ink:#ecfdf5; --muted:#b7c9c1; --dim:#8fa69c;
+  --agree2:#14b8a6; --agree1:#5eead4; --neutral:#94a3b8; --dis1:#fdba74; --dis2:#f97316;
+  --ok:#2dd4bf; --am:#E8C560; --no:#fb923c;
+  --r:18px; --shadow:0 18px 40px -20px rgba(0,0,0,.6);
+  --h:'Poppins',system-ui,sans-serif; --b:'Roboto Condensed','Arial Narrow',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--b);font-weight:500;color:var(--ink);font-size:17px;line-height:1.45;
+  background:radial-gradient(1200px 700px at 85% -10%,rgba(201,168,76,.14),transparent 60%),
+             radial-gradient(900px 600px at -10% 110%,rgba(20,184,166,.12),transparent 60%),
+             linear-gradient(160deg,var(--bg2),var(--bg));background-color:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold2)}
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;
+  background:rgba(1,26,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:#fff}
+.brand b{font-family:var(--h);font-size:.95rem;color:var(--gold2);white-space:nowrap}
+.brand span{display:block;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.net{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+.dot.warn{background:var(--am)} .dot.off{background:var(--no)}
+.pill{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .65rem;border-radius:999px;border:1px solid var(--line2);font-size:.78rem;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.q{background:rgba(232,197,96,.14);color:var(--gold2)}
+
+/* layout */
+main{max-width:760px;margin:0 auto;padding:1.1rem 1rem 6rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.15rem 1.15rem 1.25rem;box-shadow:var(--shadow);margin-bottom:1rem;backdrop-filter:blur(6px)}
+.kicker{font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);margin:0 0 .35rem}
+.lead{color:var(--muted);margin:.5rem 0 0}
+.small{font-size:.88rem;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn{appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:12px;padding:.7rem 1.05rem;font-weight:700;cursor:pointer;min-height:46px;transition:transform .12s,background .15s,border-color .15s}
+.btn:hover{border-color:var(--gold)} .btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#d9b85a,#b8932f);color:#1d1606;border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:38px;padding:.45rem .8rem;font-size:.9rem}
+.btn.danger{border-color:rgba(251,146,60,.6);color:#fed7aa}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.fld{display:block;font-weight:700;margin:.85rem 0 .35rem}
+input[type=text],input[type=url],input[type=password],select,textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line2);border-radius:12px;padding:.7rem .85rem;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:999px;padding:.55rem .95rem;cursor:pointer;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:rgba(232,197,96,.2);border-color:var(--gold2);color:#fff}
+.count{font-size:.8rem;color:var(--dim);text-align:right;margin-top:.2rem}
+
+/* participant */
+.qhead h2{font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem)}
+.stmt{font-family:var(--h);font-weight:600;font-size:1.12rem;line-height:1.4;padding:1rem;border-left:4px solid var(--gold);background:rgba(0,0,0,.18);border-radius:0 12px 12px 0;margin:.9rem 0}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:.45rem;margin-top:.6rem}
+.scale button{appearance:none;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:14px;padding:.75rem .2rem;cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem}
+.scale button b{font-family:var(--h);font-size:1.5rem}
+.scale button span{font-size:.72rem;line-height:1.15;color:var(--muted);text-align:center}
+.scale button[aria-pressed=true]{background:rgba(20,184,166,.25);border-color:var(--agree1)}
+.scale button[aria-pressed=true] span{color:#fff}
+.role{margin:.6rem 0 .2rem;padding:.8rem 1rem;border-radius:12px;background:rgba(232,197,96,.1);border:1px dashed var(--line2)}
+.role b{color:var(--gold2)}
+.done{display:flex;gap:.6rem;align-items:center;margin-top:1rem;padding:.75rem 1rem;border-radius:12px;background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.4)}
+.banner{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:40;background:#0b3b2e;border:1px solid var(--gold2);border-radius:14px;padding:.7rem .9rem;display:flex;gap:.7rem;align-items:center;box-shadow:var(--shadow);max-width:calc(100% - 2rem)}
+.toast{position:fixed;left:50%;top:4.2rem;transform:translate(-50%,-20px);opacity:0;transition:.25s;background:#0b3b2e;border:1px solid var(--line2);padding:.55rem .9rem;border-radius:12px;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.qnav{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.qnav button{appearance:none;border:1px solid var(--line);background:transparent;border-radius:10px;padding:.3rem .55rem;font-size:.82rem;font-weight:700;cursor:pointer}
+.qnav button.cur{border-color:var(--gold2);color:var(--gold2)}
+.qnav button.ans::after{content:" ✓";color:var(--agree1)}
+.mini{margin-top:1rem}
+
+
+/* context cards and option lists */
+.ctx{margin:.9rem 0 .2rem;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.2);padding:.15rem .95rem .75rem}
+.ctx summary{cursor:pointer;font-weight:700;color:var(--gold2);padding:.6rem 0 .3rem;list-style-position:outside}
+.ctx p{margin:.35rem 0;font-size:.95rem;line-height:1.45}
+.ctx-dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem .8rem;margin:.4rem 0;font-size:.95rem}
+.ctx-dl dt{color:var(--muted);font-weight:700}
+.ctx-dl dd{margin:0}
+.ctx-s{color:var(--muted)}
+.ctx-s b{color:var(--ink)}
+.ctx-l{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.55rem!important}
+.ctx-l a{font-weight:700;text-decoration:none;border-bottom:1px solid rgba(232,197,96,.5)}
+.opts{display:grid;gap:.5rem;margin-top:.7rem}
+.opts-scroll{max-height:56vh;overflow:auto;padding-right:.2rem}
+.opt{appearance:none;text-align:left;border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:14px;padding:.7rem .9rem;cursor:pointer;display:flex;flex-direction:column;gap:.15rem;min-height:48px}
+.opt b{font-weight:700;line-height:1.25}
+.opt span{font-size:.84rem;color:var(--muted);line-height:1.3}
+.opt[aria-pressed=true]{background:rgba(232,197,96,.18);border-color:var(--gold2)}
+.opt[aria-pressed=true] span{color:#f1f5e9}
+.notsure{margin-top:.6rem}
+.trow{display:grid;grid-template-columns:3.4em 1fr;gap:.1em .8em;padding:.55em 0;border-bottom:1px solid var(--line)}
+.trow b{font-family:var(--h);color:var(--gold2);grid-row:span 2}
+.tpick{font-family:var(--h);font-weight:700}
+
+/* charts (shared) */
+.bars{display:grid;gap:.55rem}
+.bar{display:grid;grid-template-columns:minmax(120px,32%) 1fr auto;gap:.7rem;align-items:center}
+.bar .lab{font-weight:700;line-height:1.2}
+.bar .trk{height:28px;border-radius:8px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar .val{font-family:var(--h);font-weight:700;min-width:3.6em;text-align:right}
+.stack{display:flex;height:42px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.07)}
+.stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:.85rem;color:#05241b;transition:width .6s cubic-bezier(.2,.8,.2,1);min-width:0;overflow:hidden;white-space:nowrap}
+.s1{background:var(--dis2)} .s2{background:var(--dis1)} .s3{background:var(--neutral)} .s4{background:var(--agree1)} .s5{background:var(--agree2)}
+.legend{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem;color:var(--muted);margin-top:.5rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.verdict{display:inline-block;padding:.25rem .7rem;border-radius:999px;font-weight:700;font-size:.85rem;letter-spacing:.03em}
+.v-ok{background:rgba(45,212,191,.18);color:#99f6e4;border:1px solid rgba(45,212,191,.5)}
+.v-am{background:rgba(232,197,96,.16);color:#fde68a;border:1px solid rgba(232,197,96,.55)}
+.v-no{background:rgba(251,146,60,.16);color:#fed7aa;border:1px solid rgba(251,146,60,.55)}
+.v-na{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.35rem 1rem;padding:.5rem}
+.cloud span{font-family:var(--h);font-weight:700;line-height:1.05;transition:font-size .5s}
+.feed{display:grid;gap:.6rem}
+.note{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:.7rem .85rem}
+.note small{display:block;color:var(--dim);font-size:.76rem;margin-top:.25rem}
+
+/* presenter */
+body.present{font-size:clamp(16px,1.15vw,22px);overflow:hidden}
+body.present main{display:none}
+#view-present{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
+.p-top{display:flex;align-items:center;gap:1rem;padding:1.1vw 2vw;border-bottom:1px solid var(--line);background:rgba(1,26,18,.7)}
+.p-top .join{display:flex;align-items:center;gap:1rem;margin-left:auto}
+.p-top .join .url{font-family:var(--h);font-weight:700;font-size:1.05em;color:var(--cream)}
+.p-top .join .url small{display:block;font-family:var(--b);font-weight:500;color:var(--muted);font-size:.72em}
+.qrbox{background:#fff;border-radius:10px;padding:6px;line-height:0}
+.qrbox svg{display:block}
+.p-stage{display:grid;grid-template-columns:1fr;padding:1.6vw 2.4vw;gap:1.4vw;overflow:hidden;min-height:0}
+.p-head{display:flex;align-items:flex-end;gap:1.4vw;flex-wrap:wrap}
+.p-head h2{font-size:clamp(1.6rem,2.6vw,3.2rem);max-width:68ch}
+.p-head .meta{display:flex;gap:.8rem;align-items:center;margin-left:auto}
+.big{font-family:var(--h);font-weight:800;font-size:clamp(2.4rem,4.6vw,5.4rem);line-height:1;color:var(--gold2)}
+.p-body{min-height:0;overflow:auto;padding-right:.4vw}
+.p-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6vw;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.2vw 1.4vw}
+.panel h3{font-size:1.05em;color:var(--gold2);margin-bottom:.8em}
+.p-foot{display:flex;align-items:center;gap:1rem;padding:.7vw 2vw;border-top:1px solid var(--line);font-size:.86em;color:var(--muted)}
+.p-foot kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padding:0 .35em;font-family:var(--b);font-size:.9em;color:var(--ink)}
+.timer{font-family:var(--h);font-weight:800;font-size:1.4em;color:var(--gold2);min-width:4.2ch;text-align:right}
+.timer.low{color:var(--no)}
+.heat{width:100%;border-collapse:separate;border-spacing:3px;font-size:.88em}
+.heat th{font-weight:700;color:var(--muted);text-align:left;padding:.2em .4em}
+.heat td{text-align:center;border-radius:6px;padding:.35em .2em;font-weight:700}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8vw}
+.qrfull{position:fixed;inset:0;z-index:50;background:rgba(1,26,18,.96);display:grid;place-items:center;text-align:center}
+.qrfull .qrbox{padding:18px;border-radius:20px}
+.qrfull h2{font-size:clamp(1.8rem,3vw,3.4rem);margin-bottom:1.2vw}
+.qrfull p{font-size:clamp(1.1rem,1.6vw,1.8rem);color:var(--cream);margin:1.2vw 0 0}
+.synth{display:grid;grid-template-columns:1.25fr 1fr;gap:1.4vw}
+.prow{display:grid;grid-template-columns:3.2em 1fr 6.2em 9.5em;gap:.8em;align-items:center;margin-bottom:.7em}
+.prow b{font-family:var(--h);color:var(--gold2)}
+.prow .stack{height:30px}
+@media (min-width:901px){body{background-attachment:fixed}}
+@media (max-width:900px){.p-grid,.synth{grid-template-columns:1fr}}
+
+@media (max-width:520px){.scale button span{font-size:.64rem}.bar{grid-template-columns:1fr auto}.bar .trk{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.banner,.toast{display:none}body{background:#fff;color:#000}}
+</style>
+<!-- bird-chrome:head --><link rel="canonical" href="https://bird-boi.mtit-barmm.com/lidepo-consultation.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2CNG7D15Q7');</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head --></head>
+<body class="bc-on"><!-- bird-chrome:bar --><a class="bc-scope bc-skip" href="#bc-main">Skip to main content</a><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href="report/integrated.html">Report</a><a href="roadmap.html">Roadmap</a><a href="dashboard.html">Dashboard</a><a href="kpi.html">KPIs</a><a href="ieb.html">Ecosystem</a><a href="resources.html">Resources</a></nav><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href="survey-dashboard.html"><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href="user-manual.html"><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href="report/integrated.html#executive-summary"><span>Executive Summary</span></a></li><li><a href="report/Chapter1.html"><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href="report/integrated-report.html"><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href="report/strategic-dashboard.html"><span>Strategic dashboard</span></a></li><li><a href="report/Indexes.html"><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href="roadmap.html"><span>Investment roadmap</span></a></li><li><a href="bangsamoro-investment-roadmap.html"><span>Interactive strategy map<small>Explore the roadmap visually</small></span></a></li><li><a href="options.html"><span>Strategy formulation</span></a></li><li><a href="action-plan.html"><span>One-year action plan 2026</span></a></li><li><a href="https://bird-boi.mtit-barmm.com/mel-dashboard" target="_blank" rel="noopener noreferrer" class="bc-ext"><span>Strategy map</span></a></li><li><a href="dashboard.html"><span>MEL dashboard</span></a></li><li><a href="kpi.html"><span>KPIs and metrics</span></a></li><li><a href="ieb.html"><span>BEIE ecosystem framework</span></a></li><li><a href="actors-value-network.html"><span>Actors and value network</span></a></li><li><a href="bird-territorial-orchestration.html"><span>Territorial orchestration map<small>3D map · targets race</small></span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href="basilan-outlook.html"><span>Basilan</span></a></li><li><a href="lanao-delsur-outlook.html"><span>Lanao del Sur</span></a></li><li><a href="lds-poa.html"><span>Lanao del Sur · programme of activities</span></a></li><li><a href="maguindanao-delnorte-outlook.html"><span>Maguindanao del Norte</span></a></li><li><a href="maguindanao-delsur-outlook.html"><span>Maguindanao del Sur</span></a></li><li><a href="sga-outlook.html"><span>Special Geographic Area</span></a></li><li><a href="tawi-tawi-outlook.html"><span>Tawi-Tawi</span></a></li><li><a href="tawi-tawi-validation-workshop.html"><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href="resources.html"><span>Resource library</span></a></li><li><a href="slides.html"><span>Presentation slides</span></a></li><li><a href="student-guide.html"><span>BEIE student&#x27;s guide</span></a></li><li><a href="contact.html"><span>Contact us</span></a></li></ul></div></nav></details></div></header><span id="bc-main" tabindex="-1"></span><!-- /bird-chrome:bar --><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="top" id="topbar">
+  <div class="brand">
+    <img src="assets/MTIT-logo-circle.webp" alt="" width="34" height="34" onerror="this.style.display='none'">
+    <div><b>BIRD 2026–2035</b><span>LEDIPO Consultation · Davao City · 14 Dec 2026</span></div>
+  </div>
+  <div class="spacer"></div>
+  <span class="pill hidden" id="queuePill" title="Answers saved on this phone, waiting for signal"></span>
+  <span class="net"><i class="dot" id="netDot"></i><span id="netTxt">Connecting…</span></span>
+</header>
+
+<main id="app">
+  <!-- JOIN -->
+  <section id="view-join" class="hidden" aria-labelledby="joinH">
+    <div class="card">
+      <p class="kicker">Public consultation · Roadmap review</p>
+      <h1 id="joinH" style="font-size:clamp(1.6rem,1.3rem + 1.4vw,2.2rem)">Shape the Future of Bangsamoro</h1>
+      <p class="lead">You are reviewing the Bangsamoro Investment Roadmap, BIRD 2026–2035. Your answers go straight to the screen and into the validation report to MTIT-BOI.</p>
+      <ul class="small" style="padding-left:1.1rem;margin:.9rem 0 0">
+        <li>It takes about 10 minutes, in three short rounds. Each question shows the roadmap facts you need, with links to the slides, the provincial outlook and the map.</li>
+        <li><b>Anonymous.</b> We never ask for your name, phone number or email. Data Privacy Act of 2012.</li>
+        <li>No signal? Keep answering. Your phone saves the answers and sends them when it reconnects.</li>
+      </ul>
+    </div>
+    <div class="card" aria-labelledby="profH">
+      <h2 id="profH" style="font-size:1.25rem">About you</h2>
+      <p class="small">These four details let us read results by territory. They are never shown with your answers.</p>
+      <span class="fld" id="lt">I am a…</span><div class="chips" role="group" aria-labelledby="lt" id="pType"></div>
+      <span class="fld" id="lr">The territory I work in or know best</span><div class="chips" role="group" aria-labelledby="lr" id="pTerr"></div>
+      <label class="fld" for="pLgu">My LGU or office <span class="small">(optional)</span></label>
+      <select id="pLgu" disabled></select>
+      <span class="fld" id="ls">The sector I work with most</span><div class="chips" role="group" aria-labelledby="ls" id="pSector"></div>
+      <div class="row" style="margin-top:1.2rem"><button class="btn primary" id="joinBtn">Start</button><span class="small" id="joinMsg" role="alert"></span></div>
+    </div>
+  </section>
+
+  <!-- VOTE -->
+  <section id="view-vote" class="hidden" aria-live="polite">
+    <nav class="qnav hidden" id="qnav" aria-label="Questions"></nav>
+    <div id="qcard"></div>
+    <div class="row" style="justify-content:space-between;margin-top:.4rem">
+      <button class="btn ghost sm" id="editProfile">Change my details</button>
+      <span class="small" id="paperInfo"></span>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="view-admin" class="hidden">
+    <div class="card">
+      <p class="kicker">Facilitator</p>
+      <h2>Data connection</h2>
+      <p class="small">Paste the Google Apps Script web-app URL (ends in <code>/exec</code>). Without it the page runs in <b>this-device mode</b> for rehearsal: answers stay in this browser.</p>
+      <label class="fld" for="apiUrl">Web app URL</label>
+      <input type="url" id="apiUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn primary sm" id="saveApi">Save and test</button>
+        <button class="btn ghost sm" id="clearApi">Use this-device mode</button>
+        <button class="btn ghost sm" id="copyJoin">Copy participant link</button>
+      </div>
+      <p class="small" id="apiStatus" style="margin-top:.5rem"></p>
+    </div>
+    <div class="card">
+      <h2>Unlock controls</h2>
+      <label class="fld" for="pin">Facilitator PIN</label>
+      <div class="row"><input type="password" id="pin" inputmode="numeric" autocomplete="off" style="flex:1;min-width:140px"><button class="btn primary sm" id="pinBtn">Unlock</button></div>
+      <p class="small" id="pinStatus" style="margin-top:.4rem"></p>
+    </div>
+    <div class="card" id="ctl" aria-disabled="true">
+      <h2>Session controls</h2>
+      <label class="fld" for="ctlQ">Question on phones and screen</label>
+      <div class="row"><button class="btn sm" id="ctlPrev" aria-label="Previous question">◀</button><select id="ctlQ" style="flex:1;min-width:200px"></select><button class="btn sm" id="ctlNext" aria-label="Next question">▶</button></div>
+      <div class="row" style="margin-top:.8rem">
+        <button class="btn sm" id="ctlMode"></button>
+        <button class="btn sm" id="ctlShow"></button>
+        <button class="btn sm" id="ctlClose"></button>
+      </div>
+      <span class="fld">Countdown on the presenter screen</span>
+      <div class="row" id="ctlTimer"></div>
+      <span class="fld">Paper sheets</span>
+      <p class="small" style="margin:0 0 .4rem">Table hosts type in one paper sheet at a time. Each sheet counts as one anonymous participant.</p>
+      <button class="btn sm" id="paperBtn">Enter a paper sheet</button>
+      <span class="fld">Data</span>
+      <div class="row">
+        <button class="btn sm" id="exportBtn">Download all answers (CSV)</button>
+        <a class="btn ghost sm hidden" id="sheetLink" target="_blank" rel="noopener">Open the Google Sheet</a>
+        <a class="btn ghost sm" href="#present" target="_blank" rel="noopener">Open presenter screen</a>
+      </div>
+      <details style="margin-top:1rem"><summary class="small" style="cursor:pointer">Archive and clear (before participants arrive)</summary>
+        <p class="small">Copies all answers to a hidden archive tab, then empties the live results. Type <code id="resetWord"></code> to confirm.</p>
+        <div class="row"><input type="text" id="resetTxt" autocomplete="off" style="flex:1;min-width:180px"><button class="btn danger sm" id="resetBtn">Archive and clear</button></div>
+      </details>
+      <p class="small" id="ctlStatus" style="margin-top:.8rem" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<!-- PRESENTER -->
+<section id="view-present" class="hidden" aria-live="polite">
+  <div class="p-top">
+    <div class="brand"><img src="assets/MTIT-logo-circle.webp" alt="" width="40" height="40" onerror="this.style.display='none'"><div><b>BIRD 2026–2035 · Roadmap Review</b><span>LEDIPO Training · Davao City</span></div></div>
+    <span class="pill q" id="pRound"></span>
+    <div class="join">
+      <div class="url"><span id="pUrl"></span><small>Scan or open on your phone · Anonymous</small></div>
+      <div class="qrbox" id="pQr" role="img" aria-label="QR code for the participant link"></div>
+      <div style="text-align:right"><div class="big" id="pN" style="font-size:2.2em">0</div><div class="small">joined</div></div>
+      <div class="timer hidden" id="pTimer" aria-label="Time left"></div>
+      <span class="net"><i class="dot" id="pDot"></i></span>
+    </div>
+  </div>
+  <div class="p-stage">
+    <div class="p-head"><h2 id="pTitle"></h2><div class="meta"><span class="small" id="pResp"></span><span id="pVerdict"></span></div></div>
+    <div class="p-body" id="pBody"></div>
+  </div>
+  <div class="p-foot">
+    <span id="pFollow"></span><span class="spacer"></span>
+    <span><kbd>←</kbd> <kbd>→</kbd> browse · <kbd>L</kbd> follow live · <kbd>S</kbd> synthesis · <kbd>Q</kbd> big QR · <kbd>F</kbd> full screen</span>
+  </div>
+</section>
+<div class="qrfull hidden" id="qrFull" role="dialog" aria-label="Join the consultation">
+  <div><h2>Join on your phone</h2><div class="qrbox" id="qrBig" style="display:inline-block"></div><p id="qrBigUrl"></p><p class="small" style="font-size:1.1em">Anonymous · about 10 minutes · press <kbd>Q</kbd> to close</p></div>
+</div>
+<div class="banner hidden" id="moveBanner" role="status"><span>The facilitator moved to the next question.</span><button class="btn primary sm" id="moveGo">Go</button></div>
+
+<script type="application/json" id="ctxData">{"terr":{"Maguindanao del Norte":{"role":"The Administrative & Halal Hub","anchor":"Polloc Freeport","ctx":"Seat of the Bangsamoro Government (Cotabato City), Polloc Freeport and the Matanog halal park; largest provincial economy.","grdp":"₱81.91B","pov":"19.0% (2023: 28.4%)","profile":["Moderate","Strong","Moderate","Strong"],"table":{"raw":"Rice, corn, coconut","gap":"Limited integrated processing","opp":"Bangsamoro Halal Park (Matanog); coconut products","vuln":"Farm share of the economy is falling as services grow; input costs swing"},"chains":[{"k":"Coconut","path":"coconut → oil, desiccated coconut and by-products → halal food and cosmetics buyers","src":"Table 2-13; Matanog Halal Park"},{"k":"Halal meat and poultry","path":"livestock and poultry → certified slaughter and processing → UAE and GCC halal market","src":"Halal Park; Halal Verification Laboratory"},{"k":"Rice and corn","path":"palay and corn → milling, drying and feed → regional buyers","src":"Table 2-13"},{"k":"Coastal fisheries","path":"fish catch → cold storage and processing at Polloc → domestic and export buyers","src":"Table 2-12; Polloc Freeport"}],"sites":[{"n":"Polloc Freeport and Economic Zone","pl":"Parang","st":"Operating (registered with BEZA)","src":"BEZA Investment Roadmap presentation","t":"Economic zones"},{"n":"WOW Matanog Special Economic Zone (Bangsamoro Halal Park)","pl":"Matanog","st":"Proposed; groundbreaking Nov 2025","src":"BEZA Investment Roadmap presentation","t":"Economic zones"},{"n":"Awang Airport passenger lounge","pl":"Datu Odin Sinsuat","st":"Completed (MOTC)","src":"MOTC-BARMM","t":"Infrastructure"},{"n":"Camp Abubakar as-Siddique","pl":"Barira","st":"Transformation under way; 20-year master development plan launched Jan 2024","src":"MindaNews (Nov 2025); Philstar (Jan 2024)","t":"Camps transformation"},{"n":"Polloc Freeport and Ecozone","pl":"Polloc, Parang","st":"Operating; port upgrade and ₱80M warehouse under way · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Jan 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"WOW Matanog Special Economic Zone and Bangsamoro Halal Park","pl":"Matanog","st":"Proposed; groundbreaking and investor MOUs in November 2025 · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Nov 2025)","t":"Forum 2026 · Strategic opportunities"},{"n":"Cotabato Airport upgrades","pl":"Awang, Datu Odin Sinsuat","st":"Operating; upgrades under way · Investment Forum 2026, Plenary I · Strategic connectivity","src":"CAAP; Philstar (Dec 2024)","t":"Forum 2026 · Strategic opportunities"},{"n":"Proposed Bangsamoro international airport","pl":"Tambo, Sultan Mastura","st":"Proposed; feasibility study agreed in June 2024 · Investment Forum 2026, Plenary I · Strategic connectivity","src":"Philstar (June 2024)","t":"Forum 2026 · Strategic opportunities"},{"n":"Parang East Diversion Road","pl":"Parang","st":"Under construction (about 15% in February 2026) · Investment Forum 2026, Plenary I · Strategic connectivity","src":"Manila Bulletin (Feb 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"Lamsan corn wet-milling complex","pl":"Crossing Simuay, Sultan Kudarat","st":"Operating; licence valid to March 2028 · Investment Forum 2026, Plenary I · Private anchor investment","src":"DA-BPI (Mar 2025); MindaNews (Jan 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"Township Project in Parang","pl":"Parang","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 1","src":"Forum programme; PhilAtlas (town centre)","t":"Forum 2026 · Infrastructure and agro-industrial hubs"},{"n":"Upi Agro-Industrial Hub","pl":"Nuro Poblacion, Upi","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 2","src":"Forum programme; PhilAtlas; DA-BSWM Upi farm zoning map (2025)","t":"Forum 2026 · Infrastructure and agro-industrial hubs"}],"lgus":["Barira","Buldon","Datu Blah T. Sinsuat","Datu Odin Sinsuat","Kabuntalan","Matanog","Northern Kabuntalan","Parang","Sultan Kudarat","Sultan Mastura","Talitay","Upi"],"outlook":"maguindanao-delnorte-outlook.html"},"Maguindanao del Sur":{"role":"The Agri-Industrial Breadbasket","anchor":"Inland warehousing","ctx":"Rice and corn basin; agriculture is about 53% of provincial output; Liguasan Marsh.","grdp":"₱39.54B","pov":"17.8% (2023: 32.1%)","profile":["Strong","Weak","Weak","Weak"],"table":{"raw":"Rice and corn (farming is 53% of the economy)","gap":"Little processing; weak roads and storage","opp":"Irrigation, solar drying, drought-tolerant varieties","vuln":"Drought (₱346M crop losses in 2024) and flooding"},"chains":[{"k":"Rice","path":"palay → solar drying, milling and storage → regional buyers","src":"Table 2-12"},{"k":"Corn","path":"corn → drying and feed milling → poultry and livestock farms","src":"Table 2-12"},{"k":"Halal meat","path":"cattle and goats → certified slaughter and meat processing → halal buyers","src":"Datu Salibo and Datu Saudi Ampatuan facilities"},{"k":"Liguasan Marsh fisheries and eco-tourism","path":"freshwater fish and birdlife → processing and guided tourism → visitors and buyers","src":"Liguasan Marsh sites"}],"sites":[{"n":"Liguasan Marsh Birdwatching and Ecotourism Park","pl":"Gen. S.K. Pendatun","st":"Proposed (BTDP priority site)","src":"BTDP presentation (BOI-MTIT)","t":"Tourism"},{"n":"Integrated Halal Slaughterhouse","pl":"Datu Salibo","st":"Operating since Aug 2023","src":"Bangsamoro Information Office","t":"Halal industry"},{"n":"Halal Meat Processing and Training Center","pl":"Datu Saudi Ampatuan","st":"Operating since Aug 2023","src":"Bangsamoro Information Office","t":"Halal industry"},{"n":"Islamic banking in provincial capitals","pl":"Shariff Aguak","st":"Planned (BIRD Phase 2, 2029–2031)","src":"BIRD 2026–2035, Table 10-2","t":"Islamic finance"},{"n":"Digital Bangsamoro Center (LeAPS)","pl":"Shariff Aguak","st":"Operating","src":"UNDP Philippines","t":"Digital governance"},{"n":"Liguasan Marsh","pl":"Datu Piang","st":"Protected in part; management commission bill filed","src":"Mongabay, Apr 2026","t":"Environment and green economy"},{"n":"Camp Omar ibn al-Khattab","pl":"Datu Hoffer Ampatuan","st":"Transformation under way","src":"MindaNews (Nov 2025); Bangsamoro Information Office","t":"Camps transformation"},{"n":"Camp Badre","pl":"Guindulungan","st":"Transformation under way","src":"MindaNews (Nov 2025); Bangsamoro Information Office","t":"Camps transformation"},{"n":"Camp Rajamuda","pl":"Gen. S.K. Pendatun","st":"Transformation under way","src":"Bangsamoro Information Office (2021)","t":"Camps transformation"},{"n":"Rice Mill Processing Plant","pl":"Datu Abdullah Sangki","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 10","src":"Forum programme; PhilAtlas; Wikipedia","t":"Forum 2026 · Utilities, cold chain and post-harvest"}],"lgus":["Ampatuan","Buluan","Datu Abdullah Sangki","Datu Anggal Midtimbang","Datu Hoffer Ampatuan","Datu Paglas","Datu Piang","Datu Salibo","Datu Saudi Ampatuan","Datu Unsay","Gen. S.K. Pendatun","Guindulungan","Mamasapano","Mangudadatu","Pagagawan","Pagalungan","Paglat","Pandag","Rajah Buayan","Shariff Aguak","Shariff Saydona Mustapha","South Upi","Sultan Sa Barongis","Talayan"],"outlook":"maguindanao-delsur-outlook.html"},"Lanao del Sur":{"role":"Tourism & Creative Industries","anchor":"Agus hydropower and eco-tourism","ctx":"Lake Lanao and the Agus hydropower cascade; Marawi rehabilitation; Maranao arts and crafts.","grdp":"₱75.38B","pov":"3.2% (2023: 12.1%)","profile":["Strong","Growing","Moderate","Moderate"],"table":{"raw":"Pineapple, coffee, fish","gap":"Limited cold chain; little canning","opp":"Expansion around the Wao anchor; Lake Lanao fisheries processing","vuln":"Upland erosion, lake-level swings, processing skills gaps"},"chains":[{"k":"Pineapple and fruit","path":"pineapple and fruit → canning and juices around the Wao anchor → domestic and export buyers","src":"Table 2-13; Wao corridor"},{"k":"Coffee","path":"upland coffee → drying, roasting and branding → specialty buyers","src":"Tables 2-12 and 2-13"},{"k":"Lake Lanao and Illana Bay fish","path":"fish → cold chain and processing → markets in Mindanao","src":"Table 2-13; freshwater fisheries site"},{"k":"Halal food for the UAE","path":"local produce → certified halal processing in Marawi → UAE buyers","src":"Marawi halal hub site"},{"k":"Lake Lanao heritage and eco-tourism","path":"lake, crafts and Maranao heritage → tour circuits and hospitality → visitors","src":"Lake Lanao circuit site"}],"sites":[{"n":"Ramba Park and floating cottages","pl":"Marantao","st":"Proposed (BTDP priority site)","src":"BTDP presentation (BOI-MTIT)","t":"Tourism"},{"n":"Picong viewing area and rest stop","pl":"Picong","st":"Proposed (BTDP priority site)","src":"BTDP presentation (BOI-MTIT)","t":"Tourism"},{"n":"Lake Lanao eco-tourism and Maranao heritage circuit","pl":"Marawi City","st":"Planned (BIRD Phase 2)","src":"BIRD 2026–2035, Table 10-2","t":"Tourism"},{"n":"Wao agricultural ecozone","pl":"Wao","st":"Proposed (BEZA, Dec 2025)","src":"MindaNews, Dec 2025","t":"Economic zones"},{"n":"Halal food processing hub","pl":"Marawi City","st":"Planned (BIRD Table 6-1)","src":"BIRD 2026–2035, Table 6-1","t":"Halal industry"},{"n":"Lake Lanao lake ports","pl":"Marawi City","st":"Contracted Dec 2024; towns not yet published","src":"Philstar, Dec 2024","t":"Infrastructure"},{"n":"Agus I Hydroelectric Plant","pl":"Marawi City","st":"Operating; rehabilitation proposed","src":"Global Energy Monitor","t":"Energy"},{"n":"Marawi Agriculture Food Terminal","pl":"Marawi City","st":"Operating since May 2023","src":"Bangsamoro Information Office","t":"Agriculture and fisheries"},{"n":"MAFARLENGKE trading centre","pl":"Masiu","st":"Under construction since Jun 2023","src":"Bangsamoro Information Office","t":"Agriculture and fisheries"},{"n":"Wao–Amai Manabilang agro-industrial corridor","pl":"Amai Manabilang","st":"Under way (SPDA, BIRD Phase 2)","src":"BIRD 2026–2035, Section 6.1","t":"Agriculture and fisheries"},{"n":"Freshwater fisheries value chain","pl":"Balabagan","st":"Planned (BIRD Table 6-1)","src":"BIRD 2026–2035, Table 6-1","t":"Agriculture and fisheries"},{"n":"Lake Lanao rehabilitation","pl":"Marawi City","st":"Proposed authority (BTA Bill 155, 2025)","src":"MindaNews, Jun 2025","t":"Environment and green economy"},{"n":"Camp Bushra Somiorang","pl":"Butig","st":"Transformation under way","src":"MindaNews (Nov 2025); Bangsamoro Information Office","t":"Camps transformation"},{"n":"Wao agricultural ecozone","pl":"Wao","st":"Proposed; on BEZA's 2026 target list · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Dec 2025)","t":"Forum 2026 · Strategic opportunities"},{"n":"Parang–Balabagan Road and Malabang Viaduct","pl":"Malabang","st":"Under construction (February 2026) · Investment Forum 2026, Plenary I · Strategic connectivity","src":"Manila Bulletin (Feb 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"Kapai mini-hydropower project","pl":"Kapai","st":"Planned; agreement signed in June 2024 · Investment Forum 2026, Plenary I · Renewable energy","src":"GMA News (June 2024)","t":"Forum 2026 · Strategic opportunities"},{"n":"Marogong mini-hydropower project","pl":"Marogong","st":"Planned; agreement signed in June 2024 · Investment Forum 2026, Plenary I · Renewable energy","src":"GMA News (June 2024)","t":"Forum 2026 · Strategic opportunities"},{"n":"Foreign-owned agribusiness project","pl":"Amai Manabilang","st":"Approved by the BBOI in 2025 · Investment Forum 2026, Plenary I · BBOI-approved investment","src":"SunStar Davao (2025)","t":"Forum 2026 · Strategic opportunities"},{"n":"Lanao del Sur Halal Agro-Industrial Hub","pl":"Marawi City","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 3","src":"Forum programme; Lanao del Sur Provincial Government (2025); PIA (2022)","t":"Forum 2026 · Infrastructure and agro-industrial hubs"},{"n":"Lanao del Sur Provincial Agri-Trading Center","pl":"Marantao","st":"Under construction since December 2023 · Investment Forum 2026, Related to Presentation 3","src":"Philstar (Dec 2023)","t":"Forum 2026 · Infrastructure and agro-industrial hubs"},{"n":"Halal Free-Range Poultry Production and Processing","pl":"Ganassi","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 4","src":"Forum programme; British Council CSO-SEED profile","t":"Forum 2026 · Halal food ventures"}],"lgus":["Amai Manabilang","Bacolod-Kalawi","Balabagan","Balindong","Bayang","Binidayan","Buadiposo-Buntong","Bubong","Butig","Calanogas","Ditsaan-Ramain","Ganassi","Kapai","Kapatagan","Lumba-Bayabao","Lumbaca-Unayan","Lumbatan","Lumbayanague","Madalum","Madamba","Maguing","Malabang","Marantao","City of Marawi","Marogong","Masiu","Mulondo","Pagayawan","Piagapo","Picong","Poona Bayabao","Pualas","Saguiaran","Sultan Dumalondong","Tagoloan II","Tamparan","Taraka","Tubaran","Tugaya","Wao"],"outlook":"lanao-delsur-outlook.html"},"Basilan":{"role":"The Archipelagic Logistics Gateway","anchor":"ZBIP interconnection","ctx":"Rubber (≈48,366 ha) and coconut; Port of Lamitan; ZBIP links Basilan to the Mindanao grid. Isabela City is excluded (Region IX).","grdp":"₱23.15B","pov":"10.4% (2023: 33.7%)","profile":["Strong","Weak","Improving","Weak"],"table":{"raw":"Rubber (about 48,366 ha), coconut","gap":"Limited local rubber processing","opp":"Integrated rubber processing; biomass energy","vuln":"Pestalotiopsis disease (800+ ha) and ageing trees"},"chains":[{"k":"Rubber","path":"latex and cup lumps → sheets and crumb in an integrated plant → manufacturers","src":"Table 2-13; Maluso rubber plant"},{"k":"Coconut","path":"coconut → copra, oil and by-products → processors","src":"Table 2-12; Lamitan hub"},{"k":"Rubber-wood biomass energy","path":"old rubber trees → biomass fuel → local power and processors","src":"Table 2-13"},{"k":"Seaweed","path":"seaweed → drying and first processing in Lamitan → processors","src":"Lamitan agro-industrial hub"}],"sites":[{"n":"Mahatallang War Memorial","pl":"Sumisip","st":"Proposed (BTDP priority site)","src":"BTDP presentation (BOI-MTIT)","t":"Tourism"},{"n":"Lamitan agro-industrial hub","pl":"Lamitan City","st":"Proposed (BEZA, Dec 2025)","src":"MindaNews, Dec 2025","t":"Economic zones"},{"n":"Islamic banking in provincial capitals","pl":"Lamitan City","st":"Planned (BIRD Phase 2, 2029–2031)","src":"BIRD 2026–2035, Table 10-2","t":"Islamic finance"},{"n":"Port of Lamitan","pl":"Lamitan City","st":"Operating","src":"Logistics Cluster port assessment","t":"Infrastructure"},{"n":"Basilan–Zamboanga bridge and ZBIP interconnection","pl":"Lamitan City","st":"Planned (BIRD Phase 2)","src":"Basilan Economic and Investment Outlook","t":"Infrastructure"},{"n":"Integrated rubber processing plant","pl":"Maluso","st":"Planned (BIRD Table 6-1)","src":"BIRD 2026–2035, Table 6-1","t":"Agriculture and fisheries"},{"n":"Lamitan City agro-industrial hub (proposed ecozone)","pl":"Lamitan City","st":"Proposed; on BEZA's 2026 target list and discussed with PEZA in September 2026 · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Dec 2025); Context.ph (Sept 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"Basilan Sarap Sardines Manufacturing Plant","pl":"Port Holland Zone III Poblacion, Maluso","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 6","src":"Forum programme; DA-BPI registration (2018); BPMA","t":"Forum 2026 · Halal food ventures"}],"lgus":["Akbar","Al-Barka","Hadji Mohammad Ajul","Hadji Muhtamad","City of Lamitan","Lantawan","Maluso","Sumisip","Tabuan-Lasa","Tipo-Tipo","Tuburan","Ungkaya Pukan"],"outlook":"basilan-outlook.html"},"Tawi-Tawi":{"role":"Maritime & Ecotourism Hub","anchor":"Airport and seaport modernisation","ctx":"About 40% of national seaweed output; gateway to Sabah and the BIMP-EAGA corridor.","grdp":"₱25.79B","pov":"11.6% (2023: 32.3%)","profile":["Strong","Weak","Very weak","Moderate"],"table":{"raw":"Seaweed (about 40% of national output)","gap":"Mostly exported raw","opp":"Seaweed processing linked to managed harvest","vuln":"Heat stress on seaweed; costly island power"},"chains":[{"k":"Seaweed","path":"seaweed → dried chips and carrageenan → export buyers","src":"Table 2-13; Sitangkai seaweed facility"},{"k":"Fisheries","path":"fish and fingerlings → hatcheries, cold storage and processing → buyers in Mindanao and Sabah","src":"Fisheries research centre; hatcheries"},{"k":"Halal and heritage tourism","path":"Simunul mosque, Bud Bongao, Sitangkai → tours and hospitality → visitors","src":"Tourism sites"},{"k":"Cross-border trade with Sabah","path":"local goods → consolidation and shipping from Bongao → Sabah buyers","src":"Bongao port; BIMP-EAGA corridor"}],"sites":[{"n":"Sitangkai urban renewal and seaweed facility","pl":"Sitangkai","st":"Proposed (BTDP priority site)","src":"BTDP presentation (BOI-MTIT)","t":"Tourism"},{"n":"Bud Bongao and Bongao tourism hub","pl":"Bongao","st":"Planned (provincial outlook)","src":"Tawi-Tawi Economic and Investment Outlook","t":"Tourism"},{"n":"Sheik Karimul Makhdum Mosque","pl":"Simunul","st":"Operating heritage site","src":"MTIT / MP Maisara","t":"Tourism"},{"n":"Tawi-Tawi maritime and tourism zone","pl":"Bongao","st":"Proposed (BEZA); exact site not yet named","src":"BEZA Investment Roadmap presentation","t":"Economic zones"},{"n":"Islamic banking in provincial capitals","pl":"Bongao","st":"Planned (BIRD Phase 2, 2029–2031)","src":"BIRD 2026–2035, Table 10-2","t":"Islamic finance"},{"n":"Bongao Port expansion","pl":"Bongao","st":"Under way; groundbreaking Jan 2026","src":"PortCalls Asia","t":"Infrastructure"},{"n":"Sanga-Sanga Airport passenger lounge","pl":"Bongao","st":"Completed (MOTC)","src":"MOTC-BARMM","t":"Infrastructure"},{"n":"Sitangkai hybrid solar plant","pl":"Sitangkai","st":"Operating since Mar 2024","src":"BIMP-EAGA / UNIDO","t":"Energy"},{"n":"Sibutu hybrid solar plant","pl":"Sibutu","st":"Operating since Mar 2024","src":"BIMP-EAGA / UNIDO","t":"Energy"},{"n":"Island electrification (NPC-SPUG)","pl":"Languyan","st":"Under way","src":"BSEMP presentation (MENRE)","t":"Energy"},{"n":"Free Wi-Fi roll-out","pl":"Bongao","st":"Agreement signed Jun 2025","src":"Manila Bulletin","t":"Digital governance"},{"n":"MAFAR Regional Fisheries Research Center","pl":"Bongao","st":"Operating since 2021","src":"SunStar Zamboanga","t":"Agriculture and fisheries"},{"n":"Community fish hatcheries","pl":"Panglima Sugala","st":"Operating","src":"MAFAR-BARMM","t":"Agriculture and fisheries"},{"n":"Turtle Islands Wildlife Sanctuary","pl":"Turtle Islands","st":"Protected since 1999; under MENRE since 2021","src":"Wikipedia; MP Maisara","t":"Environment and green economy"},{"n":"Tawi-Tawi maritime, tourism and freeport-logistics zone","pl":"Bongao","st":"Proposed; on BEZA's 2026 target list · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Dec 2025); Manila Bulletin (2019)","t":"Forum 2026 · Strategic opportunities"},{"n":"Bongao Port expansion","pl":"Bongao","st":"Under construction since January 2026 · Investment Forum 2026, Plenary I · Strategic connectivity","src":"PortCalls (Jan 2026)","t":"Forum 2026 · Strategic opportunities"},{"n":"Bongao Water Testing Laboratory and Facility","pl":"Bongao Poblacion","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 8","src":"Forum programme; PhilAtlas (town centre)","t":"Forum 2026 · Utilities, cold chain and post-harvest"},{"n":"Renewable Energy and Water Service Sustainability Project","pl":"Bongao Poblacion","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 9","src":"Forum programme; PhilAtlas (town centre)","t":"Forum 2026 · Utilities, cold chain and post-harvest"}],"lgus":["Bongao","Languyan","Mapun","Panglima Sugala","Sapa-Sapa","Sibutu","Simunul","Sitangkai","South Ubian","Tandubas","Turtle Islands"],"outlook":"tawi-tawi-outlook.html"},"Special Geographic Area":{"role":"Strategic Logistics & Trade Link","anchor":"Inland trade link","ctx":"Eight municipalities created in 2024 from 63 barangays formerly in Cotabato province.","grdp":"not reported separately","pov":"not reported separately","profile":["Strong","Weak","Weak","Moderate"],"table":{"raw":"Rice, corn, banana (Rio Grande basin)","gap":"Little agro-processing","opp":"Agro-industrial corridor; cold-chain hub","vuln":"Unresolved land tenure; new LGUs still building capacity"},"chains":[{"k":"Rice and corn","path":"palay and corn → drying and milling → regional buyers","src":"Table 2-13"},{"k":"Banana","path":"banana → packing and chips → domestic and export buyers","src":"Table 2-13"},{"k":"Cold-chain hub","path":"farm produce → cold storage on the central corridor → city markets","src":"Table 2-13"}],"sites":[{"n":"Kapalawan Water Supply System and Facility","pl":"Kitulaan, Kapalawan","st":"Proposed; to be presented at the forum · Investment Forum 2026, Presentation 7","src":"Forum programme; Bangsamoro Government (Sept 2023)","t":"Forum 2026 · Utilities, cold chain and post-harvest"}],"lgus":["Kadayangan","Kapalawan","Ligawasan","Malidegao","Nabalawag","Old Kaabakan","Pahamuddin","Tugunan"],"outlook":"sga-outlook.html"},"Cotabato City":{"role":"Seat of the Bangsamoro Government; administrative and commercial capital","anchor":"BIF-Net head office; Bangsamoro Government Center","ctx":"Regional seat. PSGC lists the city under Maguindanao del Norte; it has its own role in the roadmap.","grdp":"","pov":"16.7% (2023: 33.3%)","profile":null,"table":{"raw":"Trade, services and government","gap":"Processing sits outside the city","opp":"Proposed agro-industrial hub (BEZA); halal testing and Islamic banking already here","vuln":"Flooding; competition for land"},"chains":[{"k":"Halal food services","path":"regional produce → certified halal food service and catering → institutions and visitors","src":"Halal Verification Laboratory"},{"k":"Trade and logistics services","path":"goods from the provinces → warehousing and distribution → regional markets","src":"Regional seat; Awang Airport"},{"k":"Agro-industrial hub","path":"farm produce from the region → processing in the proposed BEZA hub → buyers","src":"Cotabato City agro-industrial hub"}],"sites":[{"n":"Cotabato City agro-industrial hub","pl":"Cotabato City","st":"Proposed (BEZA)","src":"BEZA Investment Roadmap presentation","t":"Economic zones"},{"n":"Halal Verification Laboratory","pl":"Cotabato City","st":"Operating since 2011; upgraded 2021","src":"MOST-BARMM","t":"Halal industry"},{"n":"CARD Bank Islamic branch","pl":"Cotabato City","st":"Operating since Jan 2024","src":"PIA, Feb 2024","t":"Islamic finance"},{"n":"BARMM connectivity project: first main node","pl":"Cotabato City","st":"Switched on Jun 2025","src":"MindaNews, Aug 2025","t":"Digital governance"},{"n":"Cotabato City agro-industrial hub (proposed ecozone)","pl":"Cotabato City","st":"Proposed; on BEZA's 2026 target list; site not yet identified · Investment Forum 2026, Plenary I · BEZA ecozone pipeline","src":"MindaNews (Dec 2025)","t":"Forum 2026 · Strategic opportunities"}],"lgus":["Cotabato City"],"outlook":"maguindanao-delnorte-outlook.html"}},"built_from":["assets/barmm_3d_map.csv","slides.html#terrData","report/Chapter2.html Tables 2-12, 2-13, 2-17"]}</script>
+<script>/*! qrcode-generator 2.0.4 · (c) 2009 Kazuhiko Arase · MIT License · http://www.d-project.com/ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<script>
+'use strict';
+/* =====================================================================
+   CONFIG — after deploying the Apps Script web app, paste its /exec URL
+   in API_URL so the QR code carries a short link. It can also be set in
+   the facilitator view (#admin) or passed once as ?api=… in the link.
+   ===================================================================== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbykO4DIrnOjblASJODsrNuSwUIObpadeL7JVrwfmJ0OsFTxU_TVXURNe0QA7Yy5cM5A/exec',
+  SHEET_URL: 'https://docs.google.com/spreadsheets/d/1lFi2ayHrOXueCo_Ev4xMkbt4v63smnBFsBeRPv6lLwQ/edit',
+  JOIN_URL: 'https://asilvainnovations.github.io/BIRD-2026-2035/public/lidepo-consultation.html',
+  SESSION: 'LEDIPO14',
+  POLL_STATE_MS: 5000,       // participants: facilitator state
+  POLL_MINE_MS: 7000,        // participants: live results after answering
+  POLL_PRESENT_MS: 3000,     // presenter screen
+  RETRY_MS: 8000,            // offline queue
+  VALIDATED: 0.70, AMEND: 0.50
+};
+
+/* ---------------- Content (mirrors the consultation script) ----------------
+   Territory context is generated from the repo's own data by
+   scripts/lidepo-consultation-data.py and embedded in #ctxData. */
+const CTX = (()=>{ try{ return JSON.parse(document.getElementById('ctxData').textContent).terr || {}; }catch(e){ return {}; } })();
+const TYPES = ['LEDIPO','Other LGU official','MTIT-BOI or BARMM ministry','National agency','Private sector','Academe or civil society','Other'];
+const TERRITORIES = ['Maguindanao del Norte','Maguindanao del Sur','Lanao del Sur','Basilan','Tawi-Tawi','Special Geographic Area','Cotabato City'];
+const SECTORS = ['Agriculture and fishery','Halal industry','Tourism','Energy','Infrastructure and logistics','Finance','Trade and services','General or cross-sector'];
+const SHORT_T = {'Maguindanao del Norte':'MDN','Maguindanao del Sur':'MDS','Lanao del Sur':'LDS','Basilan':'BAS','Tawi-Tawi':'TAW','Special Geographic Area':'SGA','Cotabato City':'COT','Outside BARMM':'Other'};
+const DECK = 'slides.html', MAP3D = 'bird-territorial-orchestration.html';
+const W0_OPTS = ['Peace and order','Power','Roads and ports','Trust','Faster permits','Skills','Finance','Markets'];
+const R1_WHY = ['The role is right but too narrow','A different hub or anchor should lead','Our main value chain is missing','The order or timing is wrong','We should link to a different trade corridor','Other'];
+const CONSTRAINTS = [['Power','Outages, high cost or no connection'],['Roads or ports','Moving goods is slow or costly'],['Permits and processing','Registration, permits and clearances take too long'],['Land tenure','Unclear titles or overlapping claims'],['Finance','No affordable loans or Islamic finance'],['Skills','Workers lack the skills or literacy needed'],['Security','Peace-and-order risks deter investors'],['Other','Something else']];
+const CONSTRAINT_KEYS = CONSTRAINTS.map(c=>c[0]);
+const STAGES = ['Idea only','Site identified','Land status clear','Feasibility study done','Investor talks started','Already operating'];
+const MISSED = ['A value chain or product','A project or site','A constraint we face','A partner or institution','A risk: conflict, climate or prices','A role or capacity of our LGU','Nothing major'];
+const ASKS = [
+  ['A1','Name one investment focal point for BIF-Net','A person in your LGU who answers investor inquiries'],
+  ['A2','Bring one investment-ready project to the pipeline','A site with clear land status and a first estimate'],
+  ['A3','Review our local investment and incentives code','Check it against CREATE MORE and the 2026 SIPP'],
+  ['A4','Track three numbers every quarter','Inquiries, permits processed on time, jobs created'],
+  ['A5','Join the 2027 validation round','Especially the SGA and the island provinces']
+];
+const OTHER_CHAIN='Another value chain', NOT_SURE='Not sure', SITE_OTHER='A project not on this list', SITE_NONE='None is close yet';
+const ANCH = ['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+const CLUSTER_LABELS = ['Resources','Processing','Power, roads and skills','Market links'];
+const Q = [
+  {id:'W0',round:'Opener',kind:'word',title:'In one word: what does Bangsamoro need most to win investment?',hint:'Pick one, or write your own word.'},
+  {id:'R1',round:'Round 1 · Is our role right?',kind:'role',title:'Is the role the roadmap gives your territory right?',hint:'Read the role and the facts first.',short:'Role check'},
+  {id:'R2',round:'Round 1 · Is our role right?',kind:'chain',title:'Which value chain should get investment first in your territory?',hint:'A value chain is the path from raw material to buyer. Pick the one where investment would help most, soonest.',short:'First value chain'},
+  {id:'R3',round:'Round 1 · Is our role right?',kind:'constraint',title:'What most stops that value chain from growing?',hint:'Pick the one problem that, if fixed, would unlock the most.',short:'Binding constraint'},
+  {id:'R4',round:'Round 1 · Is our role right?',kind:'project',title:'Which project in your territory is closest to attracting an investor?',hint:'Pick from the sites the roadmap lists for your territory, or name another.',short:'Projects closest to investment'},
+  {id:'R5',round:'Round 1 · Is our role right?',kind:'missed',title:'What did the roadmap miss about your territory?',hint:'Choose all that apply. You can add one line.',short:'What the roadmap missed'},
+  {id:'P1',round:'Round 2 · Live scoring',kind:'scale',short:'Enablers first',tests:'IEDS sequencing',text:'Fixing power, roads and skills before or alongside processing is the right order for my territory.',
+    ctx:'The roadmap chose the Integrated Ecosystem Development Strategy (IEDS). It scored 8.83 of 10, ahead of three single-sector options, because it fixes power, roads and skills before or together with processing.',links:[['#s24','Slide 24: why IEDS ranks first'],['#s18','Slide 18: Limits to Growth']]},
+  {id:'P2',round:'Round 2 · Live scoring',kind:'scale',short:'Our role is correct',tests:'Territorial orchestration',text:'The role the roadmap gives my territory is correct.',ctxRole:true,links:[['#s34','Slide 34: territory map'],[MAP3D,'3D territorial map']]},
+  {id:'P3',round:'Round 2 · Live scoring',kind:'scale',short:'30% floor for lagging and island areas',tests:'Equity floor proposed in Chapter 6',text:'At least 30 percent of BIRD allocations should go to lagging and island areas.',
+    ctx:'The mainland already has the roads and ports, so it draws more investment and the islands fall further behind ("Success to the Successful"). Chapter 6 proposes a 30% floor for lagging and island areas. It is a proposal, not a decision.',links:[['#s19','Slide 19: Success to the Successful']]},
+  {id:'P4',round:'Round 2 · Live scoring',kind:'scale',short:'Incentives with conditions',tests:'Fixes that Fail (LP3)',text:'Tax incentives should come with conditions, such as halal accreditation or faster digital permits.',
+    ctx:'Incentives without reform bring a quick burst of investment that leaves when the incentive ends ("Fixes that Fail"). The roadmap proposes tying incentives to milestones such as halal accreditation and digital registration.',links:[['#s17','Slide 17: Fixes that Fail'],['#s10','Slide 10: SIPP and CREATE MORE']]},
+  {id:'P5',round:'Round 2 · Live scoring',kind:'scale',short:'One case number, one officer',tests:'BIF-Net design',text:"One BIF-Net case number and lead officer would make my LGU's investors more confident.",
+    ctx:'BIF-Net "No Wrong Door": whichever office an investor walks into, the case enters one registry with one case number and one lead officer. It coordinates; permits stay with the offices that hold them by law.',links:[['#s37','Slide 37: BIF-Net facilitation']]},
+  {id:'P6',round:'Round 2 · Live scoring',kind:'scale',short:'Ready for a BIF-Net node in 2027',tests:'LGU readiness',text:'My LGU is ready to connect a focal point to a BIF-Net territorial node in 2027.',
+    ctx:'BIF-Net plans territorial nodes in Bongao, Lamitan, Marawi, Buluan and the SGA. Connecting means naming a focal point who shares investor cases with the node.',links:[['#s36','Slide 36: BIF-Net roles']]},
+  {id:'C1',round:'Commitment',kind:'asks',title:'Which of the five asks will your LGU act on in 2027?',hint:'Choose all that apply.',short:'LGU commitments',links:[['#s39','Slide 39: the five requests']]}
+];
+const QI = Object.fromEntries(Q.map(q=>[q.id,q]));
+const P_IDS = Q.filter(q=>q.kind==='scale').map(q=>q.id);
+const qTitle = q => q.kind==='scale' ? `${q.id} · ${q.text}` : q.title;
+
+/* ---------------- Helpers ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => Math.round(x*100)+'%';
+const KEY = 'ledipo14_';
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(KEY+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(KEY+k); }catch(e){} }
+};
+const sess = {
+  get(k,d){ try{ const v=sessionStorage.getItem(KEY+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ sessionStorage.setItem(KEY+k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(KEY+k); }catch(e){} }
+};
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);}));
+let toastT; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
+function download(name,text,type){ const b=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+const csvCell = v => { let s=String(v==null?'':v); if(/^[=+\-@]/.test(s)) s="'"+s; return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+const toCSV = rows => '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+const stamp = () => new Date().toLocaleString('sv-SE',{timeZone:'Asia/Manila'}).replace(/[-: ]/g,'').slice(0,12);
+const jitter = ms => ms + Math.round(Math.random()*ms*0.3);
+function chipGroup(box, opts, selected, onPick, multi){
+  box.innerHTML=''; opts.forEach(o=>{ const [val,label]=Array.isArray(o)?o:[o,o];
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=label;
+    const on = multi ? (selected||[]).includes(val) : selected===val; b.setAttribute('aria-pressed', on?'true':'false');
+    b.addEventListener('click',()=>onPick(val)); box.appendChild(b); });
+}
+
+/* ---------------- Connection & data layer ---------------- */
+const params = new URLSearchParams(location.search);
+if (params.get('api') && /^https:\/\/script\.google(usercontent)?\.com\//.test(params.get('api'))) store.set('api', params.get('api'));
+let API = store.get('api', null); if (API===null) API = CONFIG.API_URL;
+const LOCAL = () => !API;
+const HEADERS = ['received_at','session','participant','channel','respondent_type','territory','lgu','sector','question','item','score','text','client_at'];
+let STATE = {session:CONFIG.SESSION,current_q:'W0',mode:'paced',show_results:true,closed:[],timer_end:'',updated_at:''};
+const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('ledipo14') : null;
+
+function setNet(kind, txt){ ['#netDot','#pDot'].forEach(s=>{ const d=$(s); if(d) d.className='dot '+kind; }); $('#netTxt').textContent=txt; }
+async function apiGet(action){
+  const u = `${API}${API.includes('?')?'&':'?'}action=${action}&session=${CONFIG.SESSION}&t=${Date.now()}`;
+  const ctl = new AbortController(); const tm=setTimeout(()=>ctl.abort(),15000);
+  try{ const r = await fetch(u,{method:'GET',redirect:'follow',cache:'no-store',signal:ctl.signal}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(tm); }
+}
+async function apiPost(body){
+  const ctl = new AbortController(); const tm=setTimeout(()=>ctl.abort(),20000);
+  try{ const r = await fetch(API,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({session:CONFIG.SESSION},body)),signal:ctl.signal});
+    if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); }
+  finally{ clearTimeout(tm); }
+}
+
+/* this-device store (rehearsal) — same row shape as the sheet */
+function localRows(){ return store.get('local_rows', []); }
+function localAppend(job){
+  const rows = localRows(); const now = new Date().toISOString(); const p=job.profile||{};
+  job.answers.forEach(a=>rows.push([now,CONFIG.SESSION,job.participant,job.channel,p.respondent_type||'',p.territory||'',p.lgu||'',p.sector||'',a.q,a.item,a.score==null?'':a.score,a.text||'',a.client_at||'']));
+  store.set('local_rows', rows); bc && bc.postMessage('rows');
+}
+function localResults(){
+  const latest={}, people={};
+  localRows().forEach(r=>{ if(r[1]!==CONFIG.SESSION) return; latest[r[2]+'|'+r[8]+'|'+r[9]]=r; people[r[2]]={t:r[5],ty:r[4],ch:r[3]}; });
+  const ids=Object.keys(people), idx=Object.fromEntries(ids.map((p,i)=>[p,i+1]));
+  const by_channel={app:0,paper:0}, by_territory={};
+  ids.forEach(p=>{ by_channel[people[p].ch==='paper'?'paper':'app']++; const t=people[p].t||'Not given'; by_territory[t]=(by_territory[t]||0)+1; });
+  return {ok:true,state:STATE,participants:ids.length,by_channel,by_territory,
+    rows:Object.values(latest).map(r=>[r[8],r[9],r[10]===''?null:Number(r[10]),r[11],idx[r[2]],r[5],r[4]])};
+}
+
+/* identity: one anonymous ID per phone; paper sheets get their own */
+function paperMode(){ return !!sess.get('paper_pid', null); }
+function myPid(){ if(paperMode()) return sess.get('paper_pid'); let p=store.get('pid',null); if(!p){ p=uuid(); store.set('pid',p);} return p; }
+function profileKey(){ return paperMode()? 'paper_profile_'+myPid() : 'profile'; }
+function myProfile(){ return (paperMode()? sess.get(profileKey(),null) : store.get('profile',null)); }
+function saveProfile(p){ paperMode()? sess.set(profileKey(),p) : store.set('profile',p); }
+function answersKey(){ return paperMode()? 'paper_answers_'+myPid() : 'answers'; }
+function myAnswers(){ return paperMode()? sess.get(answersKey(),{}) : store.get('answers',{}); }
+function saveMyAnswers(a){ paperMode()? sess.set(answersKey(),a) : store.set('answers',a); }
+
+/* offline queue */
+function queue(){ return store.get('queue', []); }
+function setQueue(qs){ store.set('queue', qs); const n=qs.length, p=$('#queuePill'); p.classList.toggle('hidden', !n); p.textContent = n? `${n} waiting to send` : ''; }
+async function submit(answers){
+  const pid=myPid(), channel=paperMode()?'paper':'app', profile=myProfile()||{};
+  const stampNow = new Date().toISOString();
+  answers.forEach(a=>a.client_at=stampNow);
+  const mine=myAnswers(); answers.forEach(a=>{ (mine[a.q]=mine[a.q]||{})[a.item]={score:a.score==null?null:a.score,text:a.text||''}; }); saveMyAnswers(mine);
+  const job={participant:pid,channel,profile,answers};
+  if(LOCAL()){ if((STATE.closed||[]).includes(answers[0].q)) return {ok:false,error:'closed'}; localAppend(job); return {ok:true,local:true}; }
+  try{
+    const res=await apiPost(Object.assign({action:'submit'},job));
+    if(res.state) applyState(res.state);
+    if(res.ok){ setNet('on','Live'); return res; }
+    if(res.error==='busy_retry') throw new Error('busy');
+    return res;
+  }catch(e){ const qs=queue(); qs.push(job); setQueue(qs); setNet('warn','Saved on phone'); return {ok:true,queued:true}; }
+}
+let flushing=false;
+async function flushQueue(){
+  if(LOCAL()||flushing) return; let qs=queue(); if(!qs.length) return; flushing=true;
+  try{ while(qs.length){ const res=await apiPost(Object.assign({action:'submit'},qs[0])); if(!res.ok && res.error==='busy_retry') break; qs.shift(); setQueue(qs); }
+    if(!qs.length){ setNet('on','Live'); toast('All saved answers sent'); } }
+  catch(e){ setNet('warn','Saved on phone'); } finally{ flushing=false; }
+}
+setInterval(flushQueue, CONFIG.RETRY_MS); addEventListener('online', flushQueue);
+
+async function refreshState(){
+  if(LOCAL()){ applyState(Object.assign({},STATE,store.get('local_state',{}))); setNet('warn','This device only'); return; }
+  try{ const r=await apiGet('state'); if(r.ok){ applyState(r.state); setNet('on','Live'); } else setNet('off','Error'); }
+  catch(e){ setNet('off','Offline'); }
+}
+async function fetchResults(){
+  if(LOCAL()) return localResults();
+  const r=await apiGet('results'); if(!r.ok) throw new Error(r.error||'error');
+  if(r.state) applyState(r.state);
+  return r;
+}
+async function adminCall(op,args={}){
+  const pin=sess.get('pin','');
+  if(LOCAL()){
+    if(op==='check') return {ok:true,state:STATE};
+    if(op==='set_state'){ const s=Object.assign(store.get('local_state',{}),args); if('closed' in args) s.closed=args.closed; store.set('local_state',s); bc&&bc.postMessage('state'); applyState(Object.assign({},STATE,s)); return {ok:true,state:STATE}; }
+    if(op==='export') return {ok:true,headers:HEADERS,rows:localRows()};
+    if(op==='reset'){ if(args.confirm!=='RESET '+CONFIG.SESSION) return {ok:false,error:'confirm_required'}; store.set('local_archive_'+stamp(),localRows()); store.set('local_rows',[]); bc&&bc.postMessage('rows'); return {ok:true,archived_as:'browser archive'}; }
+  }
+  return apiPost({action:'admin',pin,op,args});
+}
+
+/* ---------------- State ---------------- */
+let stateListeners=[];
+function applyState(s){
+  if(!s) return; const prev=STATE; STATE=Object.assign({},STATE,s);
+  if(!Array.isArray(STATE.closed)) STATE.closed=String(STATE.closed||'').split(',').filter(Boolean);
+  stateListeners.forEach(f=>f(prev,STATE));
+}
+
+/* ---------------- Aggregation ---------------- */
+function rowsToObj(r){ return (r.rows||[]).map(x=>({q:x[0],item:x[1],score:x[2],text:x[3]||'',p:x[4],t:x[5]||'',ty:x[6]||''})); }
+function verdictOf(share,n){ if(!n) return ['No answers yet','v-na']; if(share>=CONFIG.VALIDATED) return ['Validated','v-ok']; if(share>=CONFIG.AMEND) return ['Amend','v-am']; return ['Rethink','v-no']; }
+function scaleStats(rows,q){ const c=[0,0,0,0,0]; let ns=0; rows.forEach(r=>{ if(r.q!==q||r.item!=='score') return; if(r.score>=1&&r.score<=5) c[r.score-1]++; else if(r.text==='Not sure') ns++; });
+  const n=c.reduce((a,b)=>a+b,0), mean=n? c.reduce((a,v,i)=>a+v*(i+1),0)/n:0, agree=n?(c[3]+c[4])/n:0; return {c,n,ns,mean,agree,verdict:verdictOf(agree,n)}; }
+function r5Counts(rows){ // multi-select flags m0..m6; older single-choice rows (item "score") still count
+  const m=Object.fromEntries(MISSED.map(o=>[o,0])), who=new Set(), flagged=new Set(rows.filter(r=>r.q==='R5'&&/^m\d$/.test(r.item)).map(r=>r.p));
+  rows.forEach(r=>{ if(r.q!=='R5') return; if(/^m\d$/.test(r.item)&&r.score===1){ const o=MISSED[+r.item.slice(1)]; if(o){ m[o]++; who.add(r.p); } } else if(r.item==='score'&&r.text in m&&!flagged.has(r.p)){ m[r.text]++; who.add(r.p); } });
+  return {m,n:who.size}; }
+function choiceCounts(rows,q,choices){ const m=Object.fromEntries(choices.map(o=>[o,0])); let n=0; rows.forEach(r=>{ if(r.q===q&&r.item==='score'&&r.text in m){ m[r.text]++; n++; } }); return {m,n}; }
+function byTerritory(rows,q,choices){ const out={}; rows.forEach(r=>{ if(r.q===q&&r.item==='score'&&choices.includes(r.text)){ const t=r.t||'Not given'; (out[t]=out[t]||Object.fromEntries(choices.map(c=>[c,0])))[r.text]++; } }); return out; }
+function texts(rows,q,item='text'){ return rows.filter(r=>r.q===q&&r.item===item&&r.text.trim()).map(r=>({text:r.text.trim(),t:r.t,p:r.p})); }
+function respondents(rows,q){ return new Set(rows.filter(r=>r.q===q).map(r=>r.p)).size; }
+const STOP=new Set('a an the and or of to in on for with by at from is are be it this that as our we they their your you my i not no more need needs most very also into than then so but if all can will should must have has had do does ang ng sa mga at na ay si ni kay para po yung ug og iyang kini sila kami tayo natin'.split(' '));
+function wordFreq(list,whole){ const m={}; list.forEach(({text})=>{ if(whole){ const k=text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,'').trim().slice(0,32); if(k) m[k]=(m[k]||0)+1; return; }
+  text.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').split(/\s+/).forEach(w=>{ if(w.length>2&&!STOP.has(w)) m[w]=(m[w]||0)+1; }); });
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,40); }
+
+/* ---------------- Rendering helpers (charts) ---------------- */
+function barsHTML(entries,total,opts={}){
+  const max=Math.max(1,...entries.map(e=>e[1]));
+  return `<div class="bars">${entries.map(([lab,v])=>`<div class="bar"><div class="lab">${esc(lab)}</div><div class="trk"><div class="fill" style="width:${(v/max*100).toFixed(1)}%"></div></div><div class="val">${v}${total?`<span class="small"> · ${pct(v/total)}</span>`:''}</div></div>`).join('')}</div>`;
+}
+function stackHTML(c,showNums=true){
+  const n=c.reduce((a,b)=>a+b,0)||1;
+  return `<div class="stack" role="img" aria-label="${c.map((v,i)=>`${ANCH[i]} ${v}`).join(', ')}">${c.map((v,i)=>`<i class="s${i+1}" style="width:${(v/n*100).toFixed(2)}%">${showNums&&v&&v/n>.06?v:''}</i>`).join('')}</div>`;
+}
+const LEGEND=`<div class="legend">${ANCH.map((a,i)=>`<span><i class="s${i+1}"></i>${i+1} ${a}</span>`).join('')}</div>`;
+function cloudHTML(freq,big){
+  if(!freq.length) return `<p class="small">Words appear here as answers come in.</p>`;
+  const max=freq[0][1], min=freq[freq.length-1][1];
+  const ordered=freq.map((f,i)=>[f,i]).sort((a,b)=>((a[1]*7)%11)-((b[1]*7)%11)).map(x=>x[0]);
+  const cols=['var(--gold2)','#99f6e4','var(--cream)','#fde68a','#5eead4'];
+  return `<div class="cloud">${ordered.map(([w,v],i)=>{ const k=max===min?1:(v-min)/(max-min); const fs=(big?1.1:.95)+k*(big?3.2:1.9);
+    return `<span style="font-size:${fs.toFixed(2)}em;color:${cols[i%cols.length]}" title="${v}">${esc(w)}</span>`; }).join('')}</div>`;
+}
+function feedHTML(list,limit=12){ return list.length? `<div class="feed">${list.slice(-limit).reverse().map(x=>`<div class="note">${esc(x.text)}<small>${esc(x.t||'Territory not given')}</small></div>`).join('')}</div>` : `<p class="small">No answers yet.</p>`; }
+function heatHTML(map,choices){
+  const terr=TERRITORIES.filter(t=>map[t]); if(!terr.length) return '';
+  const max=Math.max(1,...terr.flatMap(t=>choices.map(c=>map[t][c])));
+  return `<table class="heat"><thead><tr><th></th>${choices.map(c=>`<th title="${esc(c)}">${esc(c.split(' ')[0])}</th>`).join('')}</tr></thead><tbody>${terr.map(t=>`<tr><th>${esc(SHORT_T[t]||t)}</th>${choices.map(c=>{const v=map[t][c];const a=v?(.18+.82*v/max):0;return `<td style="background:rgba(232,197,96,${a.toFixed(2)});color:${a>.55?'#1d1606':'var(--ink)'}">${v||''}</td>`;}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function qrSVG(text,px){
+  try{ const qr=qrcode(0,'M'); qr.addData(text); qr.make(); const n=qr.getModuleCount(), s=px/n; let d='';
+    for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(qr.isDark(r,c)) d+=`M${(c*s).toFixed(2)},${(r*s).toFixed(2)}h${s.toFixed(2)}v${s.toFixed(2)}h-${s.toFixed(2)}z`;
+    return `<svg width="${px}" height="${px}" viewBox="0 0 ${px} ${px}" shape-rendering="crispEdges"><path d="${d}" fill="#022c22"/></svg>`; }
+  catch(e){ return ''; }
+}
+function joinURL(){ const base=CONFIG.JOIN_URL || (location.origin+location.pathname); const fromCfg = API && API!==CONFIG.API_URL; return fromCfg? `${base}?api=${encodeURIComponent(API)}` : base; }
+
+/* ---------------- Router ---------------- */
+function view(){ const h=location.hash.replace('#',''); return ['present','admin','vote','join'].includes(h)?h:'auto'; }
+function show(id){ ['#view-join','#view-vote','#view-admin'].forEach(s=>$(s).classList.toggle('hidden', s!=='#view-'+id)); }
+let pollT=null, mineT=null;
+function stopPolls(){ clearTimeout(pollT); clearTimeout(mineT); }
+function route(){
+  stopPolls(); const v=view();
+  document.body.classList.toggle('present', v==='present');
+  $('#view-present').classList.toggle('hidden', v!=='present'); $('#topbar').classList.toggle('hidden', v==='present');
+  if(v==='present') return startPresent();
+  if(v==='admin'){ show('admin'); renderAdmin(); return statePoll(); }
+  if(!myProfile() || v==='join'){ show('join'); renderJoin(); return statePoll(); }
+  show('vote'); renderVote(); statePoll();
+}
+addEventListener('hashchange', route);
+function statePoll(){ refreshState().finally(()=>{ pollT=setTimeout(statePoll, document.hidden? 15000 : jitter(LOCAL()?1500:CONFIG.POLL_STATE_MS)); }); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && view()!=='present'){ clearTimeout(pollT); statePoll(); } });
+bc && bc.addEventListener('message',()=>{ if(LOCAL()){ applyState(Object.assign({},STATE,store.get('local_state',{}))); if(view()==='present') presentTick(true); } });
+
+/* ---------------- JOIN ---------------- */
+let draft={};
+function renderJoin(){
+  draft=Object.assign({respondent_type:'',territory:'',lgu:'',sector:''}, myProfile()||{});
+  if(!TERRITORIES.includes(draft.territory)) draft.territory='';
+  const draw=()=>{
+    chipGroup($('#pType'),TYPES,draft.respondent_type,v=>{draft.respondent_type=v;draw();});
+    chipGroup($('#pTerr'),TERRITORIES,draft.territory,v=>{ if(v!==draft.territory) draft.lgu=''; draft.territory=v; draw(); });
+    chipGroup($('#pSector'),SECTORS,draft.sector,v=>{draft.sector=v;draw();});
+    const list=(CTX[draft.territory]&&CTX[draft.territory].lgus)||[];
+    const opts=['',...list,'Provincial government','Regional ministry or office','Not with an LGU'];
+    const sel=$('#pLgu'); sel.disabled=!draft.territory;
+    sel.innerHTML=opts.map(o=>`<option value="${esc(o)}"${o===draft.lgu?' selected':''}>${o?esc(o):(draft.territory?'Choose your LGU or office':'Choose your territory first')}</option>`).join('');
+  }; draw();
+  $('#pLgu').onchange=e=>{ draft.lgu=e.target.value; };
+  $('#joinBtn').textContent = paperMode()? 'Start this paper sheet' : (myProfile()? 'Save and continue':'Start');
+}
+$('#joinBtn').addEventListener('click',()=>{
+  draft.lgu=$('#pLgu').value||'';
+  if(!draft.respondent_type||!draft.territory){ $('#joinMsg').textContent='Please choose who you are and your territory.'; return; }
+  $('#joinMsg').textContent=''; saveProfile(draft);
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search+'#vote'); route();
+});
+$('#editProfile').addEventListener('click',()=>{ location.hash='join'; });
+
+/* ---------------- Context cards ---------------- */
+const ext = (href,label) => `<a href="${esc(href.startsWith('#')?DECK+href:href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+function linksHTML(list){ return list&&list.length? `<p class="ctx-l">${list.map(([h,l])=>ext(h,l)).join('')}</p>` : ''; }
+function roleFacts(T){
+  const C=CTX[T]; if(!C) return '';
+  const prof=C.profile? `<p class="ctx-s">How strong each part is today <span class="small">(indicative, Chapter 2 Table 2-17)</span>: ${C.profile.map((v,i)=>`${CLUSTER_LABELS[i]} <b>${esc(v)}</b>`).join(' · ')}</p>`:'';
+  return `<dl class="ctx-dl"><dt>Role</dt><dd>${esc(C.role)}</dd><dt>Anchor</dt><dd>${esc(C.anchor)}</dd><dt>Builds on</dt><dd>${esc(C.ctx)}</dd>${C.grdp||C.pov?`<dt>Economy</dt><dd>${C.grdp?`GRDP ${esc(C.grdp)} · `:''}family poverty ${esc(C.pov)}</dd>`:''}</dl>${prof}`;
+}
+function outlookLabel(T){ return T==='Cotabato City' ? 'Maguindanao del Norte outlook (covers Cotabato City)' : `${T} outlook`; }
+function ctxHTML(q,T){
+  const C=CTX[T]||null; let body='', links=[];
+  if(q.kind==='role'){ body=roleFacts(T); links=[['#s34','Slide 34: territory map'],[MAP3D,'3D territorial map'],...(C?[[C.outlook,outlookLabel(T)]]:[])]; }
+  else if(q.kind==='chain' && C){ body=`<dl class="ctx-dl"><dt>Main raw material</dt><dd>${esc(C.table.raw)}</dd><dt>Processing gap</dt><dd>${esc(C.table.gap)}</dd><dt>Opportunity</dt><dd>${esc(C.table.opp)}</dd></dl><p class="ctx-s">Source: BIRD Chapter 2, Tables 2-12 and 2-13.</p>`; links=[[C.outlook,outlookLabel(T)],['#s35','Slide 35: value chains across the islands']]; }
+  else if(q.kind==='constraint' && C){ body=`<p>Across BARMM, power, roads, ports, internet and skills (the Enablers) are the weakest link: they cap everything else.${C.profile?` In ${esc(T)} they rate <b>${esc(C.profile[2])}</b> (indicative).`:''}</p><p class="ctx-s">Main risk named for ${esc(T)}: ${esc(C.table.vuln)}.</p>`; links=[['#s16','Slide 16: the ₱100 → ₱11.50 pipeline'],['#s18','Slide 18: Limits to Growth']]; }
+  else if(q.kind==='project' && C){ body = C.sites.length? `<p>The BIRD 3D territorial map shows <b>${C.sites.length} site${C.sites.length===1?'':'s'}</b> in ${esc(T)}: projects named in BARMM sector masterplans and proposals on the programme of the 2nd Bangsamoro Investment Forum (16 December 2026). Each shows its status and source.</p>` : `<p>The BIRD 3D territorial map shows <b>no sites</b> in ${esc(T)} yet. Your answer helps fill that gap.</p>`; links=[[MAP3D,'3D territorial map'],[C.outlook,outlookLabel(T)]]; }
+  else if(q.kind==='missed' && C){ body=`<p>BIRD's role for ${esc(T)}: <b>${esc(C.role)}</b>, anchored on ${esc(C.anchor)}.</p>`; links=[[C.outlook,outlookLabel(T)],['#s34','Slide 34: territory map']]; }
+  else if(q.kind==='scale'){ body = q.ctxRole && C? `<p>Your territory's role: <b>${esc(C.role)}</b>, anchored on ${esc(C.anchor)}.</p>` : `<p>${esc(q.ctx||'')}</p>`; links=q.links||[]; }
+  else if(q.kind==='asks'){ body=`<p>A roadmap written in Cotabato City succeeds or fails in the municipal hall. These are the five asks from the presentation.</p>`; links=q.links||[]; }
+  if(!body && !links.length) return '';
+  return `<details class="ctx" open><summary>${q.kind==='scale'?'What this means':'What the Bangsamoro Investment Roadmap (BIRD 2026–2035) says about '+esc(T||'your territory')}</summary>${body}${linksHTML(links)}</details>`;
+}
+function optCards(box,opts,selected,onPick,multi){
+  box.innerHTML=''; opts.forEach(o=>{ const b=document.createElement('button'); b.type='button'; b.className='opt';
+    const on = multi? (selected||[]).includes(o.v) : selected===o.v; b.setAttribute('aria-pressed',on?'true':'false');
+    b.innerHTML=`<b>${esc(o.label||o.v)}</b>${o.sub?`<span>${esc(o.sub)}</span>`:''}`; b.addEventListener('click',()=>onPick(o.v)); box.appendChild(b); });
+}
+
+/* ---------------- VOTE ---------------- */
+let viewQ=null, dirty=false;
+function activeQ(){ if(paperMode()||STATE.mode==='self') return viewQ||Q[0].id; return STATE.current_q; }
+stateListeners.push((prev,s)=>{
+  if(view()==='present') return;
+  if(view()!=='vote'&&view()!=='auto') { if(view()==='admin') renderCtl(); return; }
+  if(!myProfile()) return;
+  const changed = prev.current_q!==s.current_q || prev.mode!==s.mode || String(prev.closed)!==String(s.closed) || prev.show_results!==s.show_results;
+  if(!changed) return;
+  if(s.mode==='paced' && !paperMode() && prev.current_q!==s.current_q && dirty){ $('#moveBanner').classList.remove('hidden'); return; }
+  renderVote();
+});
+$('#moveGo').addEventListener('click',()=>{ dirty=false; $('#moveBanner').classList.add('hidden'); renderVote(); });
+
+function renderVote(){
+  $('#moveBanner').classList.add('hidden'); dirty=false; clearTimeout(mineT);
+  const selfNav = paperMode()||STATE.mode==='self';
+  const qid=activeQ(), q=QI[qid]||Q[0], mine=myAnswers();
+  const nav=$('#qnav'); nav.classList.toggle('hidden',!selfNav);
+  if(selfNav){ nav.innerHTML=''; Q.forEach(x=>{ const b=document.createElement('button'); b.type='button'; b.textContent=x.id; b.className=(x.id===q.id?'cur ':'')+(mine[x.id]?'ans':''); b.setAttribute('aria-label',`${x.id}${mine[x.id]?' answered':''}`); b.addEventListener('click',()=>{viewQ=x.id;renderVote();}); nav.appendChild(b); }); }
+  const prof=myProfile()||{}, T=prof.territory, C=CTX[T];
+  $('#paperInfo').textContent = paperMode()? `Paper sheet · ${T||''}` : (T||'');
+  const closed=(STATE.closed||[]).includes(q.id);
+  const card=$('#qcard'); card.innerHTML='';
+  const wrap=document.createElement('div'); wrap.className='card';
+  wrap.innerHTML=`<div class="qhead"><p class="kicker">${esc(q.round)} · ${esc(q.id)}</p><h2>${esc(q.kind==='scale'?'How far do you agree?':q.title)}</h2>${q.hint?`<p class="small" style="margin:.45rem 0 0">${esc(q.hint)}</p>`:''}</div>${q.kind==='scale'?`<div class="stmt">${esc(q.text)}</div>`:''}${ctxHTML(q,T)}<div id="qbody"></div><div id="qdone"></div>`;
+  card.appendChild(wrap);
+  const body=wrap.querySelector('#qbody');
+  if(closed){ body.innerHTML=`<p class="done">This question is closed. Thank you.</p>`; return afterAnswer(q,false); }
+  const m=mine[q.id]||{};
+  const saved=(ok)=>{ const d=wrap.querySelector('#qdone'); d.innerHTML=`<div class="done"><span aria-hidden="true">✓</span><span>${ok.queued?'Saved on your phone. It will send when the signal returns.':'Saved. You can change your answer until the question closes.'}</span></div>`; dirty=false; afterAnswer(q,true); };
+  const go=async(answers)=>{ const res=await submit(answers); if(res.ok) saved(res); else if(res.error==='closed'){ toast('This question just closed.'); renderVote(); } else toast('Could not save: '+(res.error||'error')); };
+  const nextBtn=()=>{ if(!selfNav) return ''; const i=Q.findIndex(x=>x.id===q.id); return i<Q.length-1?`<button class="btn sm ghost" id="nextQ" type="button">Next question →</button>`:(paperMode()?`<button class="btn sm primary" id="paperDone" type="button">Finish this sheet</button>`:''); };
+  const row=(extra='')=>`<div class="row" style="margin-top:.9rem"><button class="btn primary" id="send" type="button">Send</button>${nextBtn()}${extra}</div>`;
+  const txt=(id,label,max,val,ph='')=>`<label class="fld" for="${id}">${label}</label><input type="text" id="${id}" maxlength="${max}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(val||'')}">`;
+  const val=(item)=>(m[item]&&m[item].text)||'';
+
+  if(q.kind==='scale'){
+    const cur = m.score? (m.score.score||(m.score.text===NOT_SURE?NOT_SURE:null)) : null;
+    body.innerHTML=`<div class="scale" role="group" aria-label="Your score">${ANCH.map((a,i)=>`<button type="button" data-v="${i+1}" aria-pressed="${cur===i+1}"><b>${i+1}</b><span>${a}</span></button>`).join('')}</div><button type="button" class="chip notsure" data-v="ns" aria-pressed="${cur===NOT_SURE}">${NOT_SURE}</button><div class="row" style="margin-top:.8rem">${nextBtn()}</div>`;
+    body.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{ body.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true');
+      go([ b.dataset.v==='ns'? {q:q.id,item:'score',score:null,text:NOT_SURE} : {q:q.id,item:'score',score:+b.dataset.v,text:''} ]); }));
+  }
+  else if(q.kind==='word'){
+    let pick=val('text'); const known=W0_OPTS.includes(pick);
+    body.innerHTML=`<div class="chips" id="wc" role="group" aria-label="Choose a word" style="margin-top:.8rem"></div>${txt('wOwn','Or your own word',32,known?'':pick)}${row()}`;
+    const own=body.querySelector('#wOwn');
+    const draw=()=>chipGroup(body.querySelector('#wc'),W0_OPTS,pick,v=>{pick=v;own.value='';dirty=true;draw();}); draw();
+    own.addEventListener('input',()=>{ if(own.value.trim()){ pick=''; draw(); } dirty=true; });
+    body.querySelector('#send').addEventListener('click',()=>{ const w=own.value.trim()||pick; if(!w){ toast('Pick a word or write one.'); return; } go([{q:'W0',item:'text',score:null,text:w}]); });
+  }
+  else if(q.kind==='role'){
+    let pick=(m.score&&m.score.text)||'', why=val('why');
+    body.innerHTML=`<span class="fld">Is this role right?</span><div class="chips" id="rc" role="group" aria-label="Your answer"></div><div id="whyW" class="hidden"><span class="fld">What should change?</span><div class="opts" id="rw" role="group" aria-label="What should change"></div></div>${txt('rNote','Anything to add? <span class="small">(optional, one line)</span>',160,val('note'))}${row()}`;
+    const draw=()=>{ chipGroup(body.querySelector('#rc'),['Yes','Partly','No'],pick,v=>{pick=v;dirty=true;draw();});
+      body.querySelector('#whyW').classList.toggle('hidden',!(pick==='Partly'||pick==='No'));
+      optCards(body.querySelector('#rw'),R1_WHY.map(v=>({v})),why,v=>{why=v;dirty=true;draw();}); }; draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!pick){ toast('Choose Yes, Partly or No.'); return; }
+      if(pick!=='Yes'&&!why){ toast('Pick what should change.'); return; }
+      const a=[{q:'R1',item:'score',score:null,text:pick}]; if(pick!=='Yes') a.push({q:'R1',item:'why',score:null,text:why});
+      const n=body.querySelector('#rNote').value.trim(); if(n) a.push({q:'R1',item:'note',score:null,text:n}); go(a); });
+  }
+  else if(q.kind==='chain'){
+    const chains=(C&&C.chains)||[]; let pick=(m.score&&m.score.text)||'';
+    body.innerHTML=`<div class="opts" id="ch" role="group" aria-label="Value chains"></div><div id="chOW" class="hidden">${txt('chO','Which value chain?',120,val('other'),'For example: cassava → flour → bakeries')}</div>${row()}`;
+    const opts=[...chains.map(c=>({v:c.k,label:c.k,sub:c.path})),{v:OTHER_CHAIN,sub:'Name it below'},{v:NOT_SURE,sub:'I do not know this well enough'}];
+    const draw=()=>{ optCards(body.querySelector('#ch'),opts,pick,v=>{pick=v;dirty=true;draw();}); body.querySelector('#chOW').classList.toggle('hidden',pick!==OTHER_CHAIN); }; draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!pick){ toast('Pick one value chain.'); return; } const o=body.querySelector('#chO').value.trim();
+      if(pick===OTHER_CHAIN&&!o){ toast('Please name the value chain.'); return; }
+      const a=[{q:'R2',item:'score',score:null,text:pick}]; if(pick===OTHER_CHAIN) a.push({q:'R2',item:'other',score:null,text:o}); go(a); });
+  }
+  else if(q.kind==='constraint'){
+    let pick=(m.score&&m.score.text)||'';
+    const r2=(mine.R2&&mine.R2.score&&mine.R2.score.text)||'';
+    body.innerHTML=`${r2&&r2!==NOT_SURE?`<p class="small" style="margin:.2rem 0 .6rem">Your value chain: <b>${esc(r2===OTHER_CHAIN?((mine.R2.other&&mine.R2.other.text)||r2):r2)}</b></p>`:''}<div class="opts" id="cc" role="group" aria-label="Binding constraint"></div><div id="cOW" class="hidden">${txt('cO','Which constraint?',120,val('other'))}</div>${row()}`;
+    const draw=()=>{ optCards(body.querySelector('#cc'),CONSTRAINTS.map(([v,sub])=>({v,sub})),pick,v=>{pick=v;dirty=true;draw();}); body.querySelector('#cOW').classList.toggle('hidden',pick!=='Other'); }; draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!pick){ toast('Pick one constraint.'); return; } const a=[{q:'R3',item:'score',score:null,text:pick}]; const o=body.querySelector('#cO').value.trim(); if(pick==='Other'&&o) a.push({q:'R3',item:'other',score:null,text:o}); go(a); });
+  }
+  else if(q.kind==='project'){
+    const sites=(C&&C.sites)||[]; let pick=val('site'), stage=val('stage');
+    const opts=[...sites.map(s=>({v:s.n,label:s.n,sub:`${s.pl} · ${s.t} · ${s.st}`})),{v:SITE_OTHER,sub:'Name it below'},{v:SITE_NONE,sub:'No project is near investment yet'}];
+    body.innerHTML=`<div class="opts opts-scroll" id="pj" role="group" aria-label="Projects"></div><div id="pjOW" class="hidden">${txt('pjO','Project name and place',160,val('other'),'For example: Bongao cold storage, Brgy. Lamion')}</div><div id="stW" class="hidden"><span class="fld">How far along is it?</span><div class="chips" id="st" role="group" aria-label="Stage"></div></div>${row()}`;
+    const draw=()=>{ optCards(body.querySelector('#pj'),opts,pick,v=>{pick=v;dirty=true;draw();});
+      body.querySelector('#pjOW').classList.toggle('hidden',pick!==SITE_OTHER);
+      body.querySelector('#stW').classList.toggle('hidden',!pick||pick===SITE_NONE);
+      chipGroup(body.querySelector('#st'),STAGES,stage,v=>{stage=v;dirty=true;draw();}); }; draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!pick){ toast('Pick a project, or say none is close.'); return; } const o=body.querySelector('#pjO').value.trim();
+      if(pick===SITE_OTHER&&!o){ toast('Please name the project.'); return; } if(pick!==SITE_NONE&&!stage){ toast('Pick how far along it is.'); return; }
+      const a=[{q:'R4',item:'site',score:null,text:pick}]; if(pick!==SITE_NONE) a.push({q:'R4',item:'stage',score:null,text:stage}); if(pick===SITE_OTHER) a.push({q:'R4',item:'other',score:null,text:o}); go(a); });
+  }
+  else if(q.kind==='missed'){
+    const NONE=MISSED[MISSED.length-1];
+    let picks=MISSED.filter((v,i)=>m['m'+i]&&m['m'+i].score===1); if(!picks.length&&m.score&&m.score.text) picks=[m.score.text];
+    body.innerHTML=`<div class="opts" id="ms" role="group" aria-label="What was missed: choose all that apply"></div>${txt('msN','Say it in one line <span class="small">(optional)</span>',160,val('text'))}${row()}`;
+    const draw=()=>optCards(body.querySelector('#ms'),MISSED.map(v=>({v})),picks,v=>{ if(v===NONE) picks=picks.includes(NONE)?[]:[NONE]; else { picks=picks.filter(x=>x!==NONE); picks=picks.includes(v)?picks.filter(x=>x!==v):[...picks,v]; } dirty=true; draw(); },true); draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!picks.length){ toast('Choose at least one answer.'); return; } const a=MISSED.map((v,i)=>({q:'R5',item:'m'+i,score:picks.includes(v)?1:0,text:''})); const n=body.querySelector('#msN').value.trim(); if(n) a.push({q:'R5',item:'text',score:null,text:n}); go(a); });
+  }
+  else if(q.kind==='asks'){
+    let picks=ASKS.filter(([k])=>m[k]&&m[k].score===1).map(([k])=>k); if(m.none&&m.none.score===1) picks=['none'];
+    body.innerHTML=`<div class="opts" id="ak" role="group" aria-label="Commitments"></div>${row()}`;
+    const opts=[...ASKS.map(([k,l,s])=>({v:k,label:l,sub:s})),{v:'none',label:'None of these yet',sub:'We need more information first'}];
+    const draw=()=>optCards(body.querySelector('#ak'),opts,picks,v=>{ if(v==='none') picks=picks.includes('none')?[]:['none']; else picks=(picks.includes(v)?picks.filter(x=>x!==v):picks.filter(x=>x!=='none').concat(v)); dirty=true; draw(); },true); draw();
+    body.querySelector('#send').addEventListener('click',()=>{ if(!picks.length){ toast('Choose at least one, or "None of these yet".'); return; }
+      go([...ASKS.map(([k])=>({q:'C1',item:k,score:picks.includes(k)?1:0,text:''})),{q:'C1',item:'none',score:picks.includes('none')?1:0,text:''}]); });
+  }
+  body.querySelectorAll('input[type=text]').forEach(x=>x.addEventListener('input',()=>dirty=true));
+  const nb=body.querySelector('#nextQ'); if(nb) nb.addEventListener('click',()=>{ const i=Q.findIndex(x=>x.id===q.id); viewQ=Q[i+1].id; renderVote(); window.scrollTo({top:0,behavior:'smooth'}); });
+  const pd=body.querySelector('#paperDone'); if(pd) pd.addEventListener('click',endPaper);
+  if(Object.keys(m).length) afterAnswer(q,false);
+}
+
+/* participants see the live result for the question they answered */
+async function afterAnswer(q,fresh){
+  clearTimeout(mineT); if(!STATE.show_results || paperMode()) return;
+  const host=$('#qdone'); if(!host) return;
+  let box=host.querySelector('.mini'); if(!box){ box=document.createElement('div'); box.className='mini'; host.appendChild(box); }
+  try{ const res=await fetchResults(); const rows=rowsToObj(res); box.innerHTML=`<p class="kicker" style="margin-top:.4rem">Live result · ${respondents(rows,q.id)} answers</p>`+miniViz(q,rows); }
+  catch(e){ /* keep last */ }
+  if(view()!=='present' && (activeQ()===q.id)) mineT=setTimeout(()=>afterAnswer(q,false), jitter(LOCAL()?2000:CONFIG.POLL_MINE_MS));
+}
+function r2Rows(rows){ const other={}; rows.forEach(r=>{ if(r.q==='R2'&&r.item==='other') other[r.p]=r.text; }); return rows.map(r=> r.q==='R2'&&r.item==='score'&&r.text===OTHER_CHAIN&&other[r.p]? Object.assign({},r,{text:'Other: '+other[r.p]}) : r); }
+function countBy(rows,q,item,filter){ const m={}; rows.forEach(r=>{ if(r.q===q&&r.item===item&&r.text&&(!filter||filter(r))) m[r.text]=(m[r.text]||0)+1; }); return Object.entries(m).sort((a,b)=>b[1]-a[1]); }
+function miniViz(q,rows){
+  const T=(myProfile()||{}).territory;
+  if(q.kind==='scale'){ const s=scaleStats(rows,q.id); return `${stackHTML(s.c)}<p class="small" style="margin:.4rem 0 0">${pct(s.agree)} agree · <span class="verdict ${s.verdict[1]}">${s.verdict[0]}</span>${s.ns?` · ${s.ns} not sure`:''}</p>`; }
+  if(q.kind==='word') return cloudHTML(wordFreq(texts(rows,'W0'),true).slice(0,20),false);
+  if(q.kind==='role'){ const c=choiceCounts(rows,'R1',['Yes','Partly','No']); return barsHTML(Object.entries(c.m),c.n); }
+  if(q.kind==='chain'){ const e=countBy(r2Rows(rows),'R2','score',r=>r.t===T); const n=e.reduce((a,x)=>a+x[1],0); return `<p class="small">In ${esc(T||'your territory')}</p>`+barsHTML(e.slice(0,6),n); }
+  if(q.kind==='constraint'){ const c=choiceCounts(rows,'R3',CONSTRAINT_KEYS); return barsHTML(Object.entries(c.m).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]).slice(0,5),c.n); }
+  if(q.kind==='project'){ const e=countBy(rows,'R4','site',r=>r.t===T); const n=e.reduce((a,x)=>a+x[1],0); return `<p class="small">In ${esc(T||'your territory')}</p>`+barsHTML(e.slice(0,6),n); }
+  if(q.kind==='missed'){ const c=r5Counts(rows); return barsHTML(Object.entries(c.m).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]),c.n); }
+  if(q.kind==='asks'){ return barsHTML([...ASKS.map(([k,l])=>[l,rows.filter(r=>r.q==='C1'&&r.item===k&&r.score===1).length]),['None of these yet',rows.filter(r=>r.q==='C1'&&r.item==='none'&&r.score===1).length]],respondents(rows,'C1')); }
+  return '';
+}
+
+/* ---------------- Paper sheets ---------------- */
+function startPaper(){ sess.set('paper_pid','paper-'+uuid()); viewQ=Q[0].id; location.hash='join'; route(); toast('New paper sheet started'); }
+function endPaper(){ sess.del('paper_pid'); viewQ=null; toast('Sheet saved. Start the next one from the facilitator view.'); location.hash='admin'; }
+$('#paperBtn').addEventListener('click',startPaper);
+
+/* ---------------- ADMIN ---------------- */
+function renderAdmin(){
+  $('#apiUrl').value=API||''; $('#resetWord').textContent='RESET '+CONFIG.SESSION;
+  $('#apiStatus').textContent = LOCAL()? 'This-device mode: answers stay in this browser. Use it for rehearsal only.' : 'Connected to the web app.';
+  const sl=$('#sheetLink'); sl.href=CONFIG.SHEET_URL; sl.classList.toggle('hidden', LOCAL()||!sess.get('pin',''));
+  const sel=$('#ctlQ'); sel.innerHTML=Q.map(q=>`<option value="${q.id}">${esc(q.id)} · ${esc(q.short||q.title)}</option>`).join('');
+  $('#ctlTimer').innerHTML=[2,6,10,14].map(m=>`<button class="btn sm" data-min="${m}" type="button">${m} min</button>`).join('')+`<button class="btn sm ghost" data-min="0" type="button">Stop</button>`;
+  $('#ctlTimer').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ const m=+b.dataset.min; setCtl({timer_end: m? new Date(Date.now()+m*60000).toISOString() : ''}, m?`Countdown: ${m} minutes`:'Countdown stopped'); }));
+  if(sess.get('pin','') || LOCAL()) $('#pinStatus').textContent = LOCAL()? 'No PIN needed in this-device mode.' : 'Unlocked for this browser tab.';
+  renderCtl();
+}
+function unlocked(){ return LOCAL() || !!sess.get('pin',''); }
+function renderCtl(){
+  const on=unlocked(); $('#ctl').style.opacity=on?1:.5; $('#ctl').setAttribute('aria-disabled',on?'false':'true');
+  $('#ctl').querySelectorAll('button,select,input').forEach(x=>x.disabled=!on);
+  $('#ctlQ').value=STATE.current_q;
+  $('#ctlMode').textContent = STATE.mode==='self'? 'Mode: own pace (switch to paced)' : 'Mode: paced (switch to own pace)';
+  $('#ctlShow').textContent = STATE.show_results? 'Phones show results (hide)' : 'Phones hide results (show)';
+  const closed=(STATE.closed||[]).includes(STATE.current_q);
+  $('#ctlClose').textContent = closed? `Reopen ${STATE.current_q}` : `Close ${STATE.current_q}`;
+}
+async function setCtl(args,msg){
+  if(!unlocked()) return;
+  $('#ctlStatus').textContent='Saving…';
+  try{ const r=await adminCall('set_state',args); if(r.ok){ applyState(r.state); renderCtl(); $('#ctlStatus').textContent=msg||'Saved.'; } else $('#ctlStatus').textContent='Not saved: '+r.error; }
+  catch(e){ $('#ctlStatus').textContent='Not saved: no connection.'; }
+}
+$('#ctlQ').addEventListener('change',e=>setCtl({current_q:e.target.value},`Now showing ${e.target.value}`));
+$('#ctlPrev').addEventListener('click',()=>{ const i=Q.findIndex(q=>q.id===STATE.current_q); if(i>0) setCtl({current_q:Q[i-1].id},`Now showing ${Q[i-1].id}`); });
+$('#ctlNext').addEventListener('click',()=>{ const i=Q.findIndex(q=>q.id===STATE.current_q); if(i<Q.length-1) setCtl({current_q:Q[i+1].id},`Now showing ${Q[i+1].id}`); });
+$('#ctlMode').addEventListener('click',()=>setCtl({mode:STATE.mode==='self'?'paced':'self'}));
+$('#ctlShow').addEventListener('click',()=>setCtl({show_results:!STATE.show_results}));
+$('#ctlClose').addEventListener('click',()=>{ const c=new Set(STATE.closed||[]); const q=STATE.current_q; c.has(q)?c.delete(q):c.add(q); setCtl({closed:[...c]}, c.has(q)?`${q} closed`:`${q} reopened`); });
+$('#pinBtn').addEventListener('click',async()=>{
+  const pin=$('#pin').value.trim(); if(!pin) return; sess.set('pin',pin); $('#pinStatus').textContent='Checking…';
+  try{ const r=await adminCall('check'); if(r.ok){ $('#pinStatus').textContent='Unlocked for this browser tab.'; $('#pin').value=''; applyState(r.state); renderAdmin(); }
+    else { sess.del('pin'); $('#pinStatus').textContent = r.error==='locked_try_later'?'Too many wrong PINs. Try again in 10 minutes.':(r.error==='pin_not_configured'?'Set ADMIN_PIN in the Apps Script project first.':'Wrong PIN.'); renderCtl(); } }
+  catch(e){ sess.del('pin'); $('#pinStatus').textContent='No connection to the web app.'; }
+});
+$('#saveApi').addEventListener('click',async()=>{
+  const u=$('#apiUrl').value.trim();
+  if(u && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){ $('#apiStatus').textContent='That does not look like an Apps Script web-app URL (…/exec).'; return; }
+  API=u; store.set('api',u); $('#apiStatus').textContent='Testing…';
+  if(!u){ renderAdmin(); return; }
+  try{ const r=await apiGet('state'); $('#apiStatus').textContent = r.ok? `Connected. Session ${r.state.session}, showing ${r.state.current_q}.` : 'The web app answered with an error: '+r.error; if(r.ok) applyState(r.state); }
+  catch(e){ $('#apiStatus').textContent='Could not reach the web app. Check that it is deployed with access for Anyone.'; }
+});
+$('#clearApi').addEventListener('click',()=>{ API=''; store.set('api',''); renderAdmin(); });
+$('#copyJoin').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(joinURL()); toast('Participant link copied'); }catch(e){ prompt('Copy this link',joinURL()); } });
+$('#exportBtn').addEventListener('click',async()=>{
+  try{ const r=await adminCall('export'); if(!r.ok){ toast('Export failed: '+r.error); return; }
+    download(`LEDIPO14_responses_${stamp()}.csv`, toCSV([r.headers].concat(r.rows)), 'text/csv;charset=utf-8'); }
+  catch(e){ toast('Export failed: no connection'); }
+});
+$('#resetBtn').addEventListener('click',async()=>{
+  const w=$('#resetTxt').value.trim(); if(w!=='RESET '+CONFIG.SESSION){ toast('Type the confirmation exactly.'); return; }
+  try{ const r=await adminCall('reset',{confirm:w}); $('#ctlStatus').textContent = r.ok? `Archived as ${r.archived_as}. Live results are empty.` : 'Not cleared: '+r.error; $('#resetTxt').value=''; }
+  catch(e){ $('#ctlStatus').textContent='Not cleared: no connection.'; }
+});
+
+/* ---------------- PRESENTER ---------------- */
+let follow=true, pq='W0', synth=false, lastRes=null, presentT=null, timerT=null;
+function startPresent(){
+  const url=joinURL(); $('#pUrl').textContent=url.replace(/^https?:\/\//,'').replace(/\?.*$/,'').replace('asilvainnovations.github.io/','…/');
+  $('#pQr').innerHTML=qrSVG(url,96); $('#qrBig').innerHTML=qrSVG(url,Math.min(520,Math.round(innerHeight*.55))); $('#qrBigUrl').textContent=url.replace(/\?.*$/,'');
+  presentTick(); clearInterval(timerT); timerT=setInterval(drawTimer,500);
+}
+async function presentTick(once){
+  clearTimeout(presentT);
+  try{ if(LOCAL()) applyState(Object.assign({},STATE,store.get('local_state',{}))); lastRes=await fetchResults(); setNet(LOCAL()?'warn':'on', LOCAL()?'This device only':'Live'); drawPresent(); }
+  catch(e){ setNet('off','Offline'); }
+  if(!once && view()==='present') presentT=setTimeout(presentTick, document.hidden?10000:(LOCAL()?1500:CONFIG.POLL_PRESENT_MS));
+}
+function drawTimer(){
+  const el=$('#pTimer'); const end=STATE.timer_end? Date.parse(STATE.timer_end):0; const left=end? Math.max(0,Math.round((end-Date.now())/1000)):0;
+  el.classList.toggle('hidden',!end); if(!end) return; el.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; el.classList.toggle('low',left<=60);
+}
+function drawPresent(){
+  if(!lastRes) return; const rows=rowsToObj(lastRes);
+  $('#pN').textContent=lastRes.participants||0;
+  if(follow) pq=STATE.current_q;
+  $('#pFollow').innerHTML = synth? 'Showing the synthesis · press <kbd>S</kbd> to go back' : (follow? `Following the facilitator · ${esc(pq)}` : `Browsing ${esc(pq)} · press <kbd>L</kbd> to follow live`);
+  if(synth) return drawSynthesis(rows);
+  const q=QI[pq]||Q[0]; const n=respondents(rows,q.id);
+  $('#pRound').textContent=q.round; $('#pTitle').textContent=qTitle(q); $('#pResp').textContent=`${n} ${n===1?'answer':'answers'}${(STATE.closed||[]).includes(q.id)?' · closed':''}`; $('#pVerdict').innerHTML='';
+  const B=$('#pBody'), empty='<p class="small">Appears when answers come in.</p>';
+  const terrRows=(qid,item)=>TERRITORIES.map(t=>[t,countBy(rows,qid,item,r=>r.t===t)]).filter(x=>x[1].length);
+  if(q.kind==='scale'){
+    const s=scaleStats(rows,q.id); $('#pVerdict').innerHTML=`<span class="verdict ${s.verdict[1]}" style="font-size:1.1em">${s.verdict[0]}</span>`;
+    const terr=TERRITORIES.map(t=>[t,scaleStats(rows.filter(r=>r.t===t),q.id)]).filter(x=>x[1].n);
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>All answers · tests ${esc(q.tests)}</h3><div style="display:flex;align-items:baseline;gap:1.2vw;margin-bottom:1.2vw"><div class="big">${pct(s.agree)}</div><div>agree or strongly agree<br><span class="small">mean ${s.n?s.mean.toFixed(2):'–'} of 5 · ${s.n} scores${s.ns?` · ${s.ns} not sure`:''}</span></div></div>${stackHTML(s.c)}${LEGEND}</div>
+      <div class="panel"><h3>By territory</h3>${terr.length?terr.map(([t,x])=>`<div class="prow" style="grid-template-columns:3.4em 1fr 3.6em"><b>${esc(SHORT_T[t]||t)}</b>${stackHTML(x.c,false)}<span>${pct(x.agree)}</span></div>`).join(''):empty}<p class="small">Validated = 70% or more score 4–5 · Amend = 50–69% · Rethink = below 50%. "Not sure" is not counted in the share.</p></div></div>`;
+  }
+  else if(q.kind==='word'){ const f=wordFreq(texts(rows,'W0'),true); B.innerHTML=`<div class="panel" style="min-height:52vh;display:grid;place-items:center">${cloudHTML(f,true)}</div>`; }
+  else if(q.kind==='role'){
+    const c=choiceCounts(rows,'R1',['Yes','Partly','No']); const bt=byTerritory(rows,'R1',['Yes','Partly','No']); const terr=TERRITORIES.filter(t=>bt[t]);
+    const why=countBy(rows,'R1','why'); const nw=why.reduce((a,x)=>a+x[1],0);
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>Is our role right? · by territory</h3>${terr.length?terr.map(t=>{const v=bt[t];const tot=v.Yes+v.Partly+v.No;return `<div class="prow" style="grid-template-columns:3.4em 1fr 4em"><b>${esc(SHORT_T[t])}</b><div class="stack" style="height:30px"><i class="s5" style="width:${v.Yes/tot*100}%">${v.Yes||''}</i><i class="s3" style="width:${v.Partly/tot*100}%">${v.Partly||''}</i><i class="s1" style="width:${v.No/tot*100}%">${v.No||''}</i></div><span>${pct(v.Yes/tot)}</span></div>`;}).join(''):empty}<div class="legend"><span><i class="s5"></i>Yes</span><span><i class="s3"></i>Partly</span><span><i class="s1"></i>No</span></div><div style="margin-top:1.2vw">${barsHTML(Object.entries(c.m),c.n)}</div></div>
+      <div class="panel"><h3>When "Partly" or "No": what should change</h3>${why.length?barsHTML(why,nw):empty}${texts(rows,'R1','note').length?`<h3 style="margin-top:1vw">In their words</h3>${feedHTML(texts(rows,'R1','note'),4)}`:''}</div></div>`;
+  }
+  else if(q.kind==='chain'){
+    const rr=r2Rows(rows); const tr=TERRITORIES.map(t=>[t,countBy(rr,'R2','score',r=>r.t===t)]).filter(x=>x[1].length); const all=countBy(rr,'R2','score',r=>r.text!==NOT_SURE);
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>First value chain, by territory</h3>${tr.length?tr.map(([t,e])=>{const tot=e.reduce((a,x)=>a+x[1],0);return `<div class="trow"><b>${esc(SHORT_T[t])}</b><span class="tpick">${esc(e[0][0])}</span><span class="small">${e[0][1]} of ${tot}${e[1]?` · next: ${esc(e[1][0])} (${e[1][1]})`:''}</span></div>`;}).join(''):empty}</div>
+      <div class="panel"><h3>All picks</h3>${all.length?barsHTML(all.slice(0,8),all.reduce((a,x)=>a+x[1],0)):empty}${texts(rows,'R2','other').length?`<h3 style="margin-top:1vw">Other value chains named</h3>${feedHTML(texts(rows,'R2','other'),4)}`:''}</div></div>`;
+  }
+  else if(q.kind==='constraint'){
+    const c=choiceCounts(rows,'R3',CONSTRAINT_KEYS); const bt=byTerritory(rows,'R3',CONSTRAINT_KEYS);
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>Binding constraints, ranked</h3>${barsHTML(Object.entries(c.m).sort((a,b)=>b[1]-a[1]),c.n)}</div><div class="panel"><h3>By territory</h3>${heatHTML(bt,CONSTRAINT_KEYS)||empty}${texts(rows,'R3','other').length?`<h3 style="margin-top:1vw">“Other” named</h3>${feedHTML(texts(rows,'R3','other'),4)}`:''}</div></div>`;
+  }
+  else if(q.kind==='project'){
+    const picks={}; rows.filter(r=>r.q==='R4').forEach(r=>{ (picks[r.p]=picks[r.p]||{t:r.t})[r.item]=r.text; });
+    const list=Object.values(picks).filter(x=>x.site&&x.site!==SITE_NONE);
+    const agg={}; list.forEach(x=>{ const name=x.site===SITE_OTHER?(x.other||'Not listed'):x.site; const k=name+'|'+x.t; (agg[k]=agg[k]||{name,t:x.t,n:0,st:{}}).n++; if(x.stage) agg[k].st[x.stage]=(agg[k].st[x.stage]||0)+1; });
+    const top=Object.values(agg).sort((a,b)=>b.n-a.n).slice(0,12);
+    const stages=STAGES.map(s=>[s,list.filter(x=>x.stage===s).length]); const none=Object.values(picks).filter(x=>x.site===SITE_NONE).length;
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>Projects named as closest to an investor</h3>${top.length?`<div class="bars">${top.map(x=>{const st=Object.entries(x.st).sort((a,b)=>b[1]-a[1])[0];return `<div class="bar"><div class="lab">${esc(x.name)}<br><span class="small">${esc(SHORT_T[x.t]||x.t)}${st?' · '+esc(st[0]):''}</span></div><div class="trk"><div class="fill" style="width:${(x.n/top[0].n*100).toFixed(1)}%"></div></div><div class="val">${x.n}</div></div>`;}).join('')}</div>`:empty}</div>
+      <div class="panel"><h3>How far along</h3>${barsHTML(stages,list.length)}<p class="small" style="margin-top:.8em">${none} said no project is close yet.</p></div></div>`;
+  }
+  else if(q.kind==='missed'){
+    const c=r5Counts(rows);
+    B.innerHTML=`<div class="p-grid"><div class="panel"><h3>What the roadmap missed <span class="small">· more than one answer allowed; % of respondents</span></h3>${barsHTML(Object.entries(c.m).sort((a,b)=>b[1]-a[1]),c.n)}</div><div class="panel"><h3>In their words</h3>${feedHTML(texts(rows,'R5','text'),7)}</div></div>`;
+  }
+  else if(q.kind==='asks'){
+    const n2=respondents(rows,'C1');
+    B.innerHTML=`<div class="panel"><h3>What LGUs will act on in 2027</h3>${barsHTML([...ASKS.map(([k,l])=>[l,rows.filter(r=>r.q==='C1'&&r.item===k&&r.score===1).length]).sort((a,b)=>b[1]-a[1]),['None of these yet',rows.filter(r=>r.q==='C1'&&r.item==='none'&&r.score===1).length]],n2)}</div>`;
+  }
+}
+function drawSynthesis(rows){
+  $('#pRound').textContent='Synthesis'; $('#pTitle').textContent='What we heard'; $('#pResp').textContent=`${lastRes.participants||0} participants`; $('#pVerdict').innerHTML='';
+  const ps=P_IDS.map(id=>[QI[id],scaleStats(rows,id)]).sort((a,b)=>b[1].agree-a[1].agree);
+  const c3=choiceCounts(rows,'R3',CONSTRAINT_KEYS); const top=Object.entries(c3.m).sort((a,b)=>b[1]-a[1]).filter(e=>e[1]).slice(0,3);
+  const r1=byTerritory(rows,'R1',['Yes','Partly','No']);
+  const rr=r2Rows(rows); const chains=TERRITORIES.map(t=>[t,countBy(rr,'R2','score',r=>r.t===t&&r.text!==NOT_SURE)]).filter(x=>x[1].length);
+  $('#pBody').innerHTML=`<div class="synth"><div class="panel"><h3>Six propositions, strongest agreement first</h3>${ps.map(([q,s])=>`<div class="prow"><b>${q.id}</b><div><div style="font-size:.86em;margin-bottom:.2em">${esc(q.short)}</div>${stackHTML(s.c,false)}</div><span>${s.n?pct(s.agree):'–'}</span><span class="verdict ${s.verdict[1]}">${s.verdict[0]}</span></div>`).join('')}${LEGEND}</div>
+    <div style="display:grid;gap:1.4vw"><div class="panel"><h3>Top binding constraints</h3>${top.length?barsHTML(top,c3.n):'<p class="small">No answers yet.</p>'}</div>
+    <div class="panel"><h3>Role check and first value chain</h3>${TERRITORIES.filter(t=>r1[t]||chains.find(c=>c[0]===t)).map(t=>{ const ch=(chains.find(c=>c[0]===t)||[0,[]])[1]; return `<div class="trow"><b>${esc(SHORT_T[t])}</b><span class="tpick">${ch.length?esc(ch[0][0]):'–'}</span><span class="small">${r1[t]?`Yes ${r1[t].Yes} · Partly ${r1[t].Partly} · No ${r1[t].No}`:''}</span></div>`; }).join('')||'<p class="small">No answers yet.</p>'}</div>
+    <div class="panel"><h3>Who took part</h3><div class="small" style="color:var(--ink)">${Object.entries(lastRes.by_territory||{}).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`${esc(SHORT_T[t]||t)} ${v}`).join(' · ')||'–'}</div><p class="small" style="margin:.4em 0 0">App ${lastRes.by_channel?lastRes.by_channel.app:0} · paper ${lastRes.by_channel?lastRes.by_channel.paper:0}. Validation signals, not population estimates.</p></div></div></div>`;
+}
+document.addEventListener('keydown',e=>{
+  if(view()!=='present' || e.target.matches('input,textarea,select')) return;
+  const i=Q.findIndex(q=>q.id===pq);
+  if(e.key==='ArrowRight'&&i<Q.length-1){ follow=false; synth=false; pq=Q[i+1].id; drawPresent(); }
+  else if(e.key==='ArrowLeft'&&i>0){ follow=false; synth=false; pq=Q[i-1].id; drawPresent(); }
+  else if(e.key==='l'||e.key==='L'){ follow=true; synth=false; drawPresent(); }
+  else if(e.key==='s'||e.key==='S'){ synth=!synth; drawPresent(); }
+  else if(e.key==='q'||e.key==='Q'||(e.key==='Escape'&&!$('#qrFull').classList.contains('hidden'))){ $('#qrFull').classList.toggle('hidden'); }
+  else if(e.key==='f'||e.key==='F'){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{}); }
+});
+stateListeners.push(()=>{ if(view()==='present'){ drawTimer(); } });
+
+route();
+</script>
+<!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird-boi.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href="survey-dashboard.html">Validation survey results</a></li><li><a href="user-manual.html">Platform user manual</a></li><li><a href="resources.html">Resource library</a></li><li><a href="contact.html">Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href="report/integrated.html#executive-summary">Executive Summary</a></li><li><a href="report/Chapter1.html">Read the report</a></li><li><a href="report/integrated-report.html">Integrated report</a></li><li><a href="report/strategic-dashboard.html">Strategic dashboard</a></li><li><a href="report/Indexes.html">Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href="roadmap.html">Investment roadmap</a></li><li><a href="bangsamoro-investment-roadmap.html">Interactive strategy map</a></li><li><a href="options.html">Strategy formulation</a></li><li><a href="action-plan.html">One-year action plan 2026</a></li><li><a href="https://bird-boi.mtit-barmm.com/mel-dashboard" target="_blank" rel="noopener noreferrer" class="bc-ext">Strategy map</a></li><li><a href="dashboard.html">MEL dashboard</a></li><li><a href="kpi.html">KPIs and metrics</a></li><li><a href="ieb.html">BEIE ecosystem framework</a></li><li><a href="actors-value-network.html">Actors and value network</a></li><li><a href="bird-territorial-orchestration.html">Territorial orchestration map</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href="basilan-outlook.html">Basilan</a></li><li><a href="lanao-delsur-outlook.html">Lanao del Sur</a></li><li><a href="lds-poa.html">Lanao del Sur · programme of activities</a></li><li><a href="maguindanao-delnorte-outlook.html">Maguindanao del Norte</a></li><li><a href="maguindanao-delsur-outlook.html">Maguindanao del Sur</a></li><li><a href="sga-outlook.html">Special Geographic Area</a></li><li><a href="tawi-tawi-outlook.html">Tawi-Tawi</a></li><li><a href="tawi-tawi-validation-workshop.html">Tawi-Tawi validation workshop</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bureau of Investments, Ministry of Trade, Investments and Tourism (BOI-MTIT), BARMM. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href="privacy-policy.html">Privacy</a><a href="cookie-policy.html">Cookies</a><a href="terms-of-service.html">Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
+</html>
