@@ -1,4 +1,4 @@
-# BIRD 2026–2035 | Netlify deployment configuration
+# birdd-2035 | Netlify deployment configuration
 # Site domain: bird-boi.mtit-barmm.com
 # Build from the repository root.
 # Package manager: npm ONLY. Do not commit yarn.lock / pnpm-lock.yaml — Netlify
