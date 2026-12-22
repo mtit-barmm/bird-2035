@@ -1,20 +1,26 @@
 -- Convert trigger functions to SECURITY DEFINER to bypass RLS
+--
+-- Every function here runs with search_path = '' (security_fix.sql), so every
+-- table must be schema-qualified (public.<table>). The unqualified version made
+-- handle_new_user fail on each new auth.users row, which blocked ALL sign-ups
+-- (email and Google) with "Database error saving new user".
 
 -- 2a. handle_new_user
-CREATE OR REPLACE FUNCTION handle_new_user()
+CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
 AS $$
 BEGIN
-  INSERT INTO user_profiles (
-    id, email, full_name,
+  INSERT INTO public.user_profiles (
+    id, email, full_name, avatar_url,
     notification_preferences,
     role, is_active, created_at, updated_at
   ) VALUES (
-    NEW.id, NEW.email,
-    COALESCE(NEW.raw_user_meta_data->>'full_name', ''),
+    NEW.id, COALESCE(NEW.email, ''),
+    COALESCE(NEW.raw_user_meta_data->>'full_name', NEW.raw_user_meta_data->>'name', ''),
+    COALESCE(NEW.raw_user_meta_data->>'avatar_url', NEW.raw_user_meta_data->>'picture'),
     '{"welcome_email":true,"kpi_alerts":true,"weekly_digest":true,
       "stale_plan_reminders":true,"team_mentions":true,"product_updates":false}'::jsonb,
     'viewer', true, now(), now()
@@ -25,7 +31,7 @@ END;
 $$;
 
 -- 2b. set_updated_at
-CREATE OR REPLACE FUNCTION set_updated_at()
+CREATE OR REPLACE FUNCTION public.set_updated_at()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -38,7 +44,7 @@ END;
 $$;
 
 -- 2c. log_activity
-CREATE OR REPLACE FUNCTION log_activity()
+CREATE OR REPLACE FUNCTION public.log_activity()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -102,7 +108,7 @@ BEGIN
     RETURN NULL;
   END IF;
 
-  INSERT INTO activity_logs (plan_id, user_id, action_type, entity_type, entity_id, details, created_at)
+  INSERT INTO public.activity_logs (plan_id, user_id, action_type, entity_type, entity_id, details, created_at)
   VALUES (plan_id_val, caller_uid, action_type_val, entity_type_val, row.id, details_val, now());
 
   RETURN NULL;
@@ -110,7 +116,7 @@ END;
 $$;
 
 -- 2d. update_plan_progress
-CREATE OR REPLACE FUNCTION update_plan_progress()
+CREATE OR REPLACE FUNCTION public.update_plan_progress()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -134,17 +140,17 @@ BEGIN
 
   SELECT COUNT(*), COUNT(*) FILTER (WHERE status IN ('on_track', 'achieved'))
   INTO total_kpis, on_track_kpis
-  FROM scorecard_kpis
+  FROM public.scorecard_kpis
   WHERE plan_id = target_plan_id;
 
   SELECT COALESCE(AVG(progress_pct), 0)
   INTO avg_progress
-  FROM paps
+  FROM public.paps
   WHERE plan_id = target_plan_id;
 
-  UPDATE strategic_plans
-  SET progress_pct = LEAST(
-        GREATEST(
+  UPDATE public.strategic_plans
+  SET progress_pct = GREATEST(
+        LEAST(
           ROUND((
             COALESCE(on_track_kpis::numeric / NULLIF(total_kpis, 0), 0) * 50
             + COALESCE(avg_progress, 0) * 0.5

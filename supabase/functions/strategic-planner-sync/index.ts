@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // BIRD 2026–2035 · strategic-planner-sync Edge Function v2.2
-// Supabase Edge Runtime (Deno) — hosted on rgvteytgkugdqdodedxq project
-// Data target: lydsisparsmvextskevw.supabase.co (via ANON key + RLS)
+// Supabase Edge Runtime (Deno) — hosted on vlhhkrzvygabrcyuhoxd project
+// Data target: vlhhkrzvygabrcyuhoxd.supabase.co (via ANON key + RLS)
 //
 // FIXES vs v2.1:
 //   • strategic_planner_state table now exists (created in migration 001)
@@ -46,17 +46,24 @@ Deno.serve(async (req: Request) => {
 
   try {
     // ── Auth ───────────────────────────────────────────────────────────────────
+    const authHeader = req.headers.get('Authorization') ?? '';
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!token)
+      return err('Unauthorized — valid JWT required', 401, 'UNAUTHORIZED');
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_ANON_KEY') ?? '',
-      { global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } } },
+      { global: { headers: { Authorization: authHeader } } },
     );
 
-    const { data: { session }, error: sessionErr } = await supabase.auth.getSession();
-    if (sessionErr || !session?.user)
+    // getSession() only reads local storage, which an Edge Function does not have,
+    // so the caller's token has to be passed to getUser() to be verified.
+    const { data: { user }, error: userErr } = await supabase.auth.getUser(token);
+    if (userErr || !user)
       return err('Unauthorized — valid JWT required', 401, 'UNAUTHORIZED');
 
-    const userId = session.user.id;
+    const userId = user.id;
 
     switch (req.method) {
       case 'GET':    return await handleGet(supabase, userId, req);
@@ -105,7 +112,9 @@ async function handleGet(supabase: ReturnType<typeof createClient>, userId: stri
 
   if (plansErr) throw plansErr;
 
-  return json({ plans: plans ?? [], currentPlanId: plans?.[0]?.id ?? null });
+  // `data` holds the plan exactly as the app sent it (see CASE 2 below)
+  const appPlans = (plans ?? []).map((row) => row.data ?? row);
+  return json({ plans: appPlans, currentPlanId: appPlans[0]?.id ?? null });
 }
 
 // ── POST: save full state OR single plan ───────────────────────────────────────
@@ -166,12 +175,9 @@ async function handlePost(supabase: ReturnType<typeof createClient>, userId: str
         id:                  p.id,
         user_id:             userId,
         name:                p.name,
-        organization:        p.organization,
-        vision:              p.vision,
-        mission:             p.mission,
-        strategic_intent:    p.strategicIntent,
-        planning_period_start: p.planningPeriodStart,
-        planning_period_end:   p.planningPeriodEnd,
+        // organization, vision, mission, strategicIntent and the planning period
+        // have no columns of their own, so the whole plan is kept in `data`
+        data:                p,
         status:              p.status ?? 'draft',
         swot_items:          p.swotItems     ?? [],
         strategic_options:   p.strategicOptions ?? [],

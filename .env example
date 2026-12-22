@@ -7,8 +7,8 @@
 # ANTHROPIC/Moonshot API key, Resend key or any other secret in a VITE_ variable —
 # Edge Functions read those from Supabase secrets.
 
-# Supabase project (auth + data + Edge Functions): lydsisparsmvextskevw
-VITE_SUPABASE_URL=https://lydsisparsmvextskevw.supabase.co
+# Supabase project (auth + data + Edge Functions): vlhhkrzvygabrcyuhoxd
+VITE_SUPABASE_URL=https://vlhhkrzvygabrcyuhoxd.supabase.co
 # Either key works; the publishable key is preferred if both are set.
 VITE_SUPABASE_PUBLISHABLE_KEY=
 # VITE_SUPABASE_ANON_KEY=   # legacy anon JWT
