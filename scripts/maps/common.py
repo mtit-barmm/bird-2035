@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import os
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 W = os.environ.get('BPDA_SRC', os.path.join(ROOT, '.bpda-src')).rstrip('/') + '/'
 GEOJSON = os.path.join(ROOT, 'public', 'assets', 'barmm-provinces-psgc-2026q3.geojson')
 S = 1.529  # chat-preview coordinates -> full-resolution pixels (landscape sheets)
