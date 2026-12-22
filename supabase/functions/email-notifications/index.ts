@@ -22,8 +22,8 @@ const CORS = {
 // ── Config (env-var backed) ───────────────────────────────────────────────────
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM_EMAIL     = Deno.env.get('FROM_EMAIL')     ?? 'noreply@mtit-barmm.com';
-const SITE_URL       = Deno.env.get('SITE_URL')       ?? 'https://bird-boi.mtit-barmm.com';
-const USER_MANUAL    = Deno.env.get('USER_MANUAL_URL') ?? 'https://bird-boi.mtit-barmm.com/user-manual';
+const SITE_URL       = Deno.env.get('SITE_URL')       ?? 'https://bird2026-2035.mtit-barmm.com';
+const USER_MANUAL    = Deno.env.get('USER_MANUAL_URL') ?? 'https://bird2026-2035.mtit-barmm.com/user-manual';
 
 // ── Supabase (primary data project) ──────────────────────────────────────────
 const supabase = createClient(
