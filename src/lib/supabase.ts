@@ -34,7 +34,7 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
 // Origin used to build auth redirect URLs (Google OAuth, email confirmation,
 // password recovery). Defaults to the origin the user is actually on, so local
 // dev and Netlify/Vercel previews round-trip back to themselves. Set
-// VITE_APP_URL (e.g. https://bird-boi.mtit-barmm.com) only to force a canonical
+// VITE_APP_URL (e.g. https://bird2026-2035.mtit-barmm.com) only to force a canonical
 // origin. Every URL produced from this MUST be in Supabase → Authentication →
 // URL Configuration → Redirect URLs.
 export const getAppUrl = (): string => {
