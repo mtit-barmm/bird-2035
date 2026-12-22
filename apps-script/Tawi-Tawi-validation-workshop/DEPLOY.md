@@ -1,0 +1,14 @@
+Deployment ID
+AKfycbxeisNyZiAxNgDSQB53X0e9aZPGnVk-yJP1uCdDnA-1-jT0dwlMj1lC1oCfZpPzWrwj
+
+Webapp URL
+https://script.google.com/macros/s/AKfycbxeisNyZiAxNgDSQB53X0e9aZPGnVk-yJP1uCdDnA-1-jT0dwlMj1lC1oCfZpPzWrwj/exec
+
+Script_ID
+1AzEAdU8KmgV3iNs46FcNRfoTcAsuIjaH_LSBQSooIEKOd5YeXm6yj5r_
+
+Library URL
+https://script.google.com/macros/library/d/1AzEAdU8KmgV3iNs46FcNRfoTcAsuIjaH_LSBQSooIEKOd5YeXm6yj5r_/1
+
+Facilitator_PIN
+102826
