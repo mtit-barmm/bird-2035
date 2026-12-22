@@ -1,4 +1,4 @@
-# birdd-2035 | Netlify deployment configuration
+# bird-2035 | Netlify deployment configuration
 # Site domain: bird-boi.mtit-barmm.com
 # Build from the repository root.
 # Package manager: npm ONLY. Do not commit yarn.lock / pnpm-lock.yaml — Netlify
@@ -14,6 +14,10 @@
   # Keep in sync with .nvmrc and package.json "engines".
   NODE_VERSION = "22"
   NPM_FLAGS = "--no-audit --no-fund"
+  # The Supabase anon key is public by design (public/survey-dashboard.html ships it
+  # to the browser); access is controlled by Row Level Security. Skip only this key
+  # in secrets scanning. Never add a service_role or sb_secret_ key here.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_ANON_KEY"
 
 # Home page: dist/index.html is the Investment Roadmap (scripts/postbuild-home.mjs).
 # The BIRD Strategic Planning Platform (React SPA) is dist/platform.html, served at
