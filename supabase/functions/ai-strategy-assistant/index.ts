@@ -72,7 +72,7 @@ const ANTHROPIC_VERSION = '2023-06-01';
 const DEFAULT_MODEL = 'claude-sonnet-5';
 
 // ─── Platform Constants ───────────────────────────────────────────────────────
-const PLATFORM_NAME = 'BIRD 2026-2035';
+const PLATFORM_NAME = 'bird-2035';
 const PLATFORM_LOGO = 'https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/MTIT%20Logo.png';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
