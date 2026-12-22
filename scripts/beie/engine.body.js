@@ -20,7 +20,8 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ORD = ['F', 'T', 'E', 'C', 'Fi'], ANG = [-126, -54, 18, 90, 162], uid = 0;
 
-  // A page may retell the figure for one place: opts.spots replaces the text of a cluster, opts.emph keeps one cluster highlighted.
+  // A page may retell the figure for one place: opts.spots replaces the text of a cluster, opts.emph keeps one cluster highlighted,
+  // opts.cards names the element on the page for each cluster (the panel links to it) and opts.onShow(k) runs on every selection.
   var spotOf = function (k, o) { return (o.spots && o.spots[k]) || D.beieSpot[k]; };
 
   function svgHTML(p, o) {
@@ -80,7 +81,7 @@
       h += '<div class="bs-route"><b>Ask us about</b>' + ROUTE[k].map(function (r, i) { return '<button type="button" data-route="' + i + '">' + esc(r[0]) + ' →</button>'; }).join('') + '</div>';
       h += '<div class="bs-foot">BIF-Net routes your inquiry to the lead office; permits and incentives stay with the agencies that grant them by law. <a href="' + o.report + L[2] + '">How BIF-Net works →</a></div>';
     } else {
-      h += '<div class="bs-foot">' + (o.spots ? 'Region-wide diagnostic. ' : '') + '<b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a>' + (o.council ? ' · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a>' : '') + '</div>';
+      h += '<div class="bs-foot">' + (o.cards && o.cards[k] ? '<a class="bs-card" href="#' + esc(o.cards[k]) + '" target="_self" data-card="' + k + '">Open the ' + (k === 'OS' ? 'Operating Systems' : esc(CL[k].n)) + ' card <span aria-hidden="true">↓</span></a>' : '') + (o.spots ? 'Region-wide diagnostic. ' : '') + '<b>Trap: ' + esc(c.arch) + '</b>, rated accurate by ' + c.pct + '% of stakeholders. Readiness ' + c.ready.toFixed(2) + ' against urgency ' + c.urg.toFixed(2) + '.<br><a href="' + o.report + 'Chapter2.html' + b.a + '">Read the ' + esc(k === 'OS' ? 'operating systems' : CL[k].n) + ' diagnostic →</a>' + (o.council ? ' · <a href="' + o.report + L[2] + '">Cluster councils (Table 7-5) →</a>' : '') + '</div>';
     }
     return h;
   }
@@ -102,6 +103,7 @@
       spot.style.setProperty('--acc', k === 'OS' ? '#E8C560' : CL[k].c);
       spot.classList.remove('bs-anim'); spot.innerHTML = spotHTML(k, o); void spot.offsetWidth; spot.classList.add('bs-anim');
       spot.setAttribute('data-k', k);
+      if (o.onShow) o.onShow(k);
     }
     root.addEventListener('click', function (e) {
       var r = e.target.closest('[data-k]'); if (r && root.contains(r) && (r.classList.contains('beie-r') || r.closest('.beie-pick'))) { show(r.getAttribute('data-k')); return; }
