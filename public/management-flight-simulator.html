@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-2CNG7D15Q7');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#022c22">
+<title>Management Flight Simulator | BIRD 2026–2035</title>
+<meta name="description" content="Test the four BIRD strategic pathways (HEDS, GEMS, IFES and IEDS) and see how investment pipeline, approvals, delivery and readiness respond over eight quarters.">
+<meta property="og:title" content="Management Flight Simulator | BIRD 2026–2035">
+<meta property="og:description" content="Load a strategic pathway, change the policy levers and compare the results over eight quarters.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bird2026-2035.mtit-barmm.com/management-flight-simulator">
+<link rel="canonical" href="https://bird2026-2035.mtit-barmm.com/management-flight-simulator">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ground:#011a12;--panel:#04281f;--raised:#0a362b;--line:rgba(201,168,76,.26);--hair:rgba(236,253,245,.13);
+--text:#ecfdf5;--soft:#b4cec3;--gold:#C9A84C;--gold-hi:#E8C560;--c1:#1FA97A;--c2:#C98A1E;--c3:#6C8CF0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--text);font:400 1rem/1.55 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px 56px}
+h1,h2{font-family:'Cinzel',Georgia,serif;font-weight:700;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.8rem,4.4vw,2.9rem);color:var(--gold-hi)}
+h2{font-size:1.2rem;color:var(--gold-hi)}
+h3{font-size:.95rem;font-weight:700}
+p,li,dd{text-wrap:pretty}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:#022c22;padding:10px 14px;z-index:2000;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.intro{padding:40px 0 24px;display:grid;gap:14px;max-width:820px}
+.intro p{color:var(--soft);font-size:1.06rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.stack{display:grid;gap:20px}
+.sub{color:var(--soft);font-size:.92rem;margin-top:4px;max-width:80ch}
+.note{border-left:3px solid var(--gold);padding:2px 0 2px 14px;color:var(--soft);font-size:.94rem;max-width:90ch}
+.note strong{color:var(--text)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.path{font:inherit;color:inherit;text-align:left;background:var(--raised);border:1px solid var(--hair);border-radius:12px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.path:hover{border-color:var(--gold)}
+.path[aria-pressed=true]{border-color:var(--gold-hi);box-shadow:inset 0 0 0 1px var(--gold-hi)}
+.path .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.path .code{font:700 1.3rem/1.1 'Cinzel',Georgia,serif;color:var(--gold-hi)}
+.path .st{font-size:.8rem;font-weight:600;color:var(--soft)}
+.path[aria-pressed=true] .st{color:var(--gold-hi)}
+.path .nm{font-weight:600}
+.path .th{font-size:.86rem;color:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hair)}
+.why dt{font-weight:700;font-size:.92rem}.why dd{color:var(--soft);font-size:.92rem;margin-top:2px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.metric{padding:18px 20px;box-shadow:0 0 0 .5px var(--hair)}
+.metric .l{font-size:.88rem;color:var(--soft)}
+.metric .v{font-size:1.75rem;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+.metric .s{font-size:.8rem;color:var(--soft)}
+.cols{display:grid;gap:20px}
+@media(min-width:1080px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(330px,.8fr);align-items:start}.side{position:sticky;top:76px}}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 .88rem/1.2 inherit;font-family:inherit;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:9px;padding:11px 14px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--gold);color:var(--gold-hi)}
+.btn.main{background:var(--gold);color:#022c22;border-color:var(--gold)}.btn.main:hover{background:var(--gold-hi);color:#022c22}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.f{display:block}.f>.l,.lab{font-weight:600;font-size:.92rem;display:flex;justify-content:space-between;gap:10px}
+.f .h{display:block;font-size:.82rem;color:var(--soft);margin-top:4px}
+.lab output{font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--text);background:var(--ground);border:1px solid rgba(180,206,195,.45);border-radius:8px;padding:9px 11px;margin-top:6px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px;margin-top:4px}
+.bar{height:5px;border-radius:3px;background:var(--hair);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c1)}
+.rows{margin-top:12px}.rows>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.rows>div:last-child{border:0}.rows span{color:var(--soft)}.rows strong{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rows small{display:block;color:var(--soft);font-size:.8rem}
+.tw{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--soft);vertical-align:bottom}
+tbody th{font-weight:400}
+td.best{color:var(--gold-hi);font-weight:700}
+.reg{max-height:520px;overflow:auto}.reg thead th{position:sticky;top:0;background:var(--panel)}
+.reg small{display:block;color:var(--soft)}
+.charts{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.chart{position:relative;margin-top:12px}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;color:var(--soft);margin-top:12px}
+.lg span{display:inline-flex;align-items:center;gap:7px}.lg svg{width:22px;height:8px}
+.tip{position:absolute;top:6px;pointer-events:none;background:#011a12;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:.82rem;z-index:5;min-width:150px}
+.tip b{display:block;margin-bottom:3px}.tip div{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--soft)}.tip strong{color:var(--text)}.tip i{width:12px;height:2px}
+details.d{margin-top:16px}details.d>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+details.d>summary::before{content:"+";color:var(--gold-hi);font-weight:700;width:1ch}details.d[open]>summary::before{content:"–"}
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}
+.two p,.two li{color:var(--soft);font-size:.92rem}.two ol,.two ul{padding-left:1.2em;margin-top:6px}.two h3{margin-bottom:3px}
+.msg{font-size:.88rem;color:var(--soft);min-height:1.4em;margin-top:8px}
+a.t{color:var(--gold-hi)}
+@media print{.btns,.side .btn{display:none}}
+</style>
+<!-- bird-chrome:head --><link rel="canonical" href="https://bird2026-2035.mtit-barmm.com/lidepo-consultation.html"><script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2CNG7D15Q7');</script><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head -->
+</head>
+<body class="bc-on"><a href="#main" class="skip">Skip to main content</a>
+<!-- bird-chrome:bar --><a class="bc-scope bc-skip" href="#bc-main">Skip to main content</a><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href="report/integrated.html">Report</a><a href="roadmap.html">Roadmap</a><a href="dashboard.html">Dashboard</a><a href="kpi.html">KPIs</a><a href="ieb.html">Ecosystem</a><a href="resources.html">Resources</a></nav><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href="survey-dashboard.html"><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href="user-manual.html"><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href="report/integrated.html#executive-summary"><span>Executive Summary</span></a></li><li><a href="report/Chapter1.html"><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href="report/integrated-report.html"><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href="report/strategic-dashboard.html"><span>Strategic dashboard</span></a></li><li><a href="report/Indexes.html"><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href="roadmap.html"><span>Investment roadmap</span></a></li><li><a href="bangsamoro-investment-roadmap.html"><span>Interactive strategy map<small>Explore the roadmap visually</small></span></a></li><li><a href="options.html"><span>Strategy formulation</span></a></li><li><a href="action-plan.html"><span>One-year action plan 2026</span></a></li><li><a href="https://bird2026-2035.mtit-barmm.com/mel-dashboard" target="_blank" rel="noopener noreferrer" class="bc-ext"><span>Strategy map</span></a></li><li><a href="dashboard.html"><span>MEL dashboard</span></a></li><li><a href="kpi.html"><span>KPIs and metrics</span></a></li><li><a href="ieb.html"><span>BEIE ecosystem framework</span></a></li><li><a href="actors-value-network.html"><span>Actors and value network</span></a></li><li><a href="bird-territorial-orchestration.html"><span>Territorial orchestration map<small>Layered map · targets race</small></span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href="basilan-outlook.html"><span>Basilan</span></a></li><li><a href="lanao-delsur-outlook.html"><span>Lanao del Sur</span></a></li><li><a href="lds-poa.html"><span>Lanao del Sur · programme of activities</span></a></li><li><a href="maguindanao-delnorte-outlook.html"><span>Maguindanao del Norte</span></a></li><li><a href="maguindanao-delsur-outlook.html"><span>Maguindanao del Sur</span></a></li><li><a href="sga-outlook.html"><span>Special Geographic Area</span></a></li><li><a href="tawi-tawi-outlook.html"><span>Tawi-Tawi</span></a></li><li><a href="tawi-tawi-validation-workshop.html"><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href="resources.html"><span>Resource library</span></a></li><li><a href="slides.html"><span>Presentation slides</span></a></li><li><a href="student-guide.html"><span>BEIE student&#x27;s guide</span></a></li><li><a href="contact.html"><span>Contact us</span></a></li></ul></div></nav></details></div></header><span id="bc-main" tabindex="-1"></span><!-- /bird-chrome:bar -->
+<main id="main" class="wrap stack">
+<header class="intro">
+<h1>Management Flight Simulator</h1>
+<p>Load one of the four strategic pathways, change the policy levers, and see how pipeline, approvals, delivery and readiness respond over eight quarters, from Q1 2026 to Q4 2027.</p>
+<div class="note"><strong>This is a scenario model, not a forecast.</strong> The ₱10B envelope, ₱12B opening pipeline and all model coefficients are illustrative. They are not approved allocations, commitments or observed results.</div>
+</header>
+
+<section class="panel" aria-labelledby="h-path">
+<h2 id="h-path">Choose a strategic pathway</h2>
+<p class="sub">These are the four options from <a class="t" href="report/Chapter3.html">Chapter 3</a>. All four use the same envelope and the same total policy effort, so only the emphasis differs.</p>
+<div class="paths" id="paths"></div>
+<dl class="why" id="why" aria-live="polite"></dl>
+</section>
+
+<section class="metrics" id="metrics" aria-label="Headline results"></section>
+
+<div class="cols">
+<div class="stack">
+<section class="panel" aria-labelledby="h-ctl">
+<div class="head"><div><h2 id="h-ctl">Scenario controls</h2><p class="sub">Every change updates the results straight away.</p></div>
+<div class="btns"><button class="btn" type="button" data-preset="reference">Reset</button><button class="btn" type="button" data-preset="accelerated">Accelerated reforms</button><button class="btn" type="button" data-preset="deliveryConstraint">Implementation bottleneck</button><button class="btn" type="button" data-preset="climateShock">Climate shock</button></div></div>
+<div class="fields">
+<label class="f"><span class="l">Scenario name</span><input type="text" id="scenarioName" maxlength="120"></label>
+<label class="f"><span class="l">Two-year public programme envelope (₱B)</span><input type="number" id="publicInvestmentEnvelopeB" min="0" max="500" step="0.25"><span class="h">Illustrative; replace with an approved envelope.</span></label>
+<label class="f"><span class="l">Opening qualified pipeline (₱B)</span><input type="number" id="openingQualifiedPipelineB" min="0" max="1000" step="0.25"><span class="h">Illustrative; not the 2024 approved investments.</span></label>
+<label class="f"><span class="lab">Initial investor confidence <output id="o-conf"></output></span><input type="range" id="initialInvestorConfidence" min="10" max="95"></label>
+<label class="f"><span class="l">Jobs per commissioned ₱B</span><input type="number" id="jobsPerCommissionedB" min="0" max="100000" step="25"><span class="h">Illustrative sensitivity factor.</span></label>
+</div>
+</section>
+<section class="panel" aria-labelledby="h-lev">
+<h2 id="h-lev">Policy and implementation levers</h2>
+<p class="sub">Strength of intervention or system condition, from 0 to 100. These are not agency performance scores.</p>
+<div class="fields" id="levers"></div>
+</section>
+<section class="panel" aria-labelledby="h-all">
+<div class="head"><div><h2 id="h-all">BEIE capital allocation</h2><p class="sub">Relative emphasis across the six groupings, scaled to 100% for the calculation.</p></div><p>Entered total: <strong id="allocTotal"></strong></p></div>
+<div class="fields" id="allocs"></div>
+</section>
+</div>
+<aside class="stack side">
+<section class="panel" aria-labelledby="h-cmp">
+<h2 id="h-cmp">Compare with</h2>
+<select id="compare" aria-label="Comparison scenario"></select>
+<div class="rows" id="cmpRows"></div>
+</section>
+<section class="panel" aria-labelledby="h-end">
+<h2 id="h-end">System at Q4 2027</h2>
+<div class="rows" id="endRows"></div>
+<div class="btns" style="margin-top:14px"><button class="btn main" type="button" id="csv">Download results (CSV)</button><button class="btn" type="button" id="link">Copy scenario link</button></div>
+<p class="msg" id="msg" role="status"></p>
+</section>
+</aside>
+</div>
+
+<section class="panel" aria-labelledby="h-side">
+<h2 id="h-side">Four pathways side by side</h2>
+<p class="sub">Results at Q4 2027 with each pathway at its preset values; your changes above do not affect this table. The highest value in each row is in bold.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Pathway results table"><table id="pathTable"></table></div>
+<p class="sub" style="margin-top:14px">This is a two-year view and does not replace the ten-year ranking in Chapter 3, where IEDS has the highest overall score across seven criteria. The model adds up cluster contributions; it does not multiply cluster readiness along the chain, which is the main argument for IEDS.</p>
+<details class="d"><summary>Preset settings for each pathway</summary>
+<div class="tw" tabindex="0" role="region" aria-label="Pathway settings table"><table id="setTable"></table></div>
+<p class="sub" style="margin-top:12px">The emphasis follows Chapter 3 (Section A.5, Tables 7 and 12). The percentages and lever values are illustrative and should be reviewed with BOI-MTIT.</p>
+</details>
+</section>
+
+<div class="charts">
+<section class="panel"><h2>Approvals and realised capital</h2><p class="sub">Cumulative, ₱ billions. Dashed lines show the comparison scenario.</p><div id="ch1"></div></section>
+<section class="panel"><h2>Qualified pipeline</h2><p class="sub">Projects ready for approval at the end of each quarter, ₱ billions.</p><div id="ch2"></div></section>
+<section class="panel"><h2>Confidence, delivery and momentum</h2><p class="sub">Model indices from 0 to 100; not official KPI scores.</p><div id="ch3"></div></section>
+</div>
+
+<section class="panel" aria-labelledby="h-led">
+<h2 id="h-led">Quarter-by-quarter results</h2><p class="sub">₱ billions unless stated otherwise.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Quarterly results table"><table id="ledger"></table></div>
+</section>
+
+<section class="panel" aria-labelledby="h-ses">
+<h2 id="h-ses">Run a facilitated session</h2>
+<div class="two">
+<div><h3>1. Brief</h3><p>Agree the decision question, time horizon, decision rights and constraints before changing the controls.</p></div>
+<div><h3>2. First flight</h3><p>Load a pathway, then test one material policy change and note how the results respond.</p></div>
+<div><h3>3. Debrief</h3><p>Identify the binding bottleneck, the delay that mattered and any unintended consequence.</p></div>
+<div><h3>4. Iterate</h3><p>Compare a second pathway, then turn the learning into a trigger, a guardrail and an accountable owner.</p></div>
+</div>
+<label class="f" style="margin-top:18px"><span class="l">Hypothesis, decision rule or debrief note</span><textarea id="facilitatorNote" rows="3" maxlength="2000"></textarea><span class="h">Included in the CSV download. It is not sent anywhere.</span></label>
+</section>
+
+<section class="panel" aria-labelledby="h-kpi">
+<h2 id="h-kpi">KPI targets for context</h2>
+<p class="sub">Baselines, draft planning values and 2035 targets from the BIRD Master KPI Registry. The model does not use them as inputs.</p>
+<div class="tw reg" tabindex="0" role="region" aria-label="KPI registry table"><table id="kpi"><tbody><tr><td>Loading KPI targets…</td></tr></tbody></table></div>
+</section>
+
+<section class="panel" aria-labelledby="h-how">
+<h2 id="h-how">How the model works</h2>
+<div class="two">
+<div><h3>Confidence and investment (R1)</h3><p>Governance, infrastructure and delivery shape investor confidence. Confidence brings new projects into the pipeline, and commissioned capacity reinforces it.</p></div>
+<div><h3>Implementation constraint (B1)</h3><p>Faster approvals add to the backlog. Unless delivery and infrastructure improve, realised capital lags behind approvals.</p></div>
+<div><h3>Shock and resilience (B2)</h3><p>Shocks slow conversion and delivery. Climate resilience softens the effect but does not remove it.</p></div>
+</div>
+<details class="d"><summary>Rules, delays and limits</summary>
+<div class="two">
+<div><h3>Rules</h3><ul><li>Pipeline additions depend on the envelope, allocation, project preparation, promotion, confidence and readiness.</li><li>Approvals depend on governance efficiency and finance access.</li><li>Realisation depends on delivery capacity, infrastructure and governance.</li><li>Commissioning depends on delivery and workforce capability.</li></ul></div>
+<div><h3>Delays</h3><p>Approved projects take two quarters to become eligible for implementation. Realised investment takes two more to be commissioned.</p></div>
+<div><h3>Limits</h3><p>Coefficients are illustrative and have not been calibrated against BOI project records. Modelled jobs are not verified jobs, and the readiness and momentum indices do not forecast exports or GRDP. Do not use the results for budget approval or public reporting.</p></div>
+</div></details>
+<p class="msg" id="ver"></p>
+</section>
+</main>
+<!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href="survey-dashboard.html">Validation survey results</a></li><li><a href="user-manual.html">Platform user manual</a></li><li><a href="resources.html">Resource library</a></li><li><a href="contact.html">Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href="report/integrated.html#executive-summary">Executive Summary</a></li><li><a href="report/Chapter1.html">Read the report</a></li><li><a href="report/integrated-report.html">Integrated report</a></li><li><a href="report/strategic-dashboard.html">Strategic dashboard</a></li><li><a href="report/Indexes.html">Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href="roadmap.html">Investment roadmap</a></li><li><a href="bangsamoro-investment-roadmap.html">Interactive strategy map</a></li><li><a href="options.html">Strategy formulation</a></li><li><a href="action-plan.html">One-year action plan 2026</a></li><li><a href="https://bird2026-2035.mtit-barmm.com/mel-dashboard" target="_blank" rel="noopener noreferrer" class="bc-ext">Strategy map</a></li><li><a href="dashboard.html">MEL dashboard</a></li><li><a href="kpi.html">KPIs and metrics</a></li><li><a href="ieb.html">BEIE ecosystem framework</a></li><li><a href="actors-value-network.html">Actors and value network</a></li><li><a href="bird-territorial-orchestration.html">Territorial orchestration map</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href="basilan-outlook.html">Basilan</a></li><li><a href="lanao-delsur-outlook.html">Lanao del Sur</a></li><li><a href="lds-poa.html">Lanao del Sur · programme of activities</a></li><li><a href="maguindanao-delnorte-outlook.html">Maguindanao del Norte</a></li><li><a href="maguindanao-delsur-outlook.html">Maguindanao del Sur</a></li><li><a href="sga-outlook.html">Special Geographic Area</a></li><li><a href="tawi-tawi-outlook.html">Tawi-Tawi</a></li><li><a href="tawi-tawi-validation-workshop.html">Tawi-Tawi validation workshop</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bureau of Investments, Ministry of Trade, Investments and Tourism (BOI-MTIT), BARMM. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener noreferrer">CC BY-NC-SA 4.0</a>. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href="privacy-policy.html">Privacy</a><a href="cookie-policy.html">Cookies</a><a href="terms-of-service.html">Terms</a></div></div></div></footer><!-- /bird-chrome:footer -->
+<script>
+/* mfs-model:start
+   Compiled from src/features/management-flight-simulator/model/defaults.ts and simulate.ts.
+   Do not edit here: change the TypeScript first. scripts/validate-model.sh fails if the results differ. */
+const MFS = (function () {
+"use strict";
+const MODEL_VERSION = "BIRD-MFS-0.1.0-un calibrated";
+/**
+ * All numeric scenario defaults below are illustrative model settings.
+ * They are NOT approved BIRD budget allocations, annual targets, actuals,
+ * or calibrated elasticity coefficients.
+ */
+const DEFAULT_INPUTS = {
+    scenarioName: "Balanced policy experiment",
+    facilitatorNote: "",
+    startYear: 2026,
+    endYear: 2027,
+    publicInvestmentEnvelopeB: 10,
+    openingQualifiedPipelineB: 12,
+    initialInvestorConfidence: 50,
+    jobsPerCommissionedB: 750,
+    allocations: {
+        Foundations: 18,
+        Transformers: 22,
+        Enablers: 25,
+        Connectors: 12,
+        Financiers: 13,
+        "Operating systems": 10,
+    },
+    levers: {
+        pipelineDevelopment: 55,
+        investorPromotion: 55,
+        governanceEfficiency: 60,
+        infrastructureReadiness: 55,
+        financeAccess: 50,
+        workforceSkills: 50,
+        climateResilience: 55,
+        projectDeliveryCapacity: 55,
+        shockSeverity: 0,
+    },
+};
+const MODEL_ASSUMPTIONS = {
+    quarters: 8,
+    approvalToImplementationDelayQuarters: 2,
+    implementationToCommissioningDelayQuarters: 2,
+    pipelineYieldMultiplier: 2.2,
+    minimumApprovalRatePerQuarter: 0.04,
+    maximumApprovalRatePerQuarter: 0.2,
+    minimumRealisationRatePerQuarter: 0.03,
+    maximumRealisationRatePerQuarter: 0.13,
+    commissioningFloor: 0.55,
+    shockDampeningByResilience: 0.65,
+    shockScale: 140,
+};
+/**
+ * Lever setting for each level of effort. Every pathway spends the same total
+ * effort as the reference case (435 points over the eight policy levers) and
+ * the same envelope, opening pipeline, confidence and jobs factor. Differences
+ * between pathways therefore come only from where effort and capital go.
+ */
+const PATHWAY_EFFORT = {
+    lead: 75,
+    supporting: 60,
+    maintained: 45,
+    deferred: 30,
+};
+/** Shock severity used when the four pathways are stress-tested side by side. */
+const PATHWAY_STRESS_SHOCK = 45;
+/**
+ * The four pathways of Chapter 3 (Section A.5, Tables 7 and 12). Emphasis
+ * follows the report; the numbers are illustrative model settings, not
+ * approved allocations or agency performance scores.
+ */
+const MFS_PATHWAYS = [
+    {
+        id: "heds",
+        code: "HEDS",
+        name: "Halal Economy Dominance Strategy",
+        thesis: "Build certified, processed and exported halal products, anchored on the Bangsamoro Halal Park, Polloc Freeport and provincial agro-industrial corridors.",
+        tows: "SO-1, WO-3, ST-1",
+        bindingConstraint: "Market access and certification",
+        watchFor: "Processing and export capacity can outrun power, logistics and skills, so growth stalls at the Enablers ceiling.",
+        settingsBasis: "Capital leads with Transformers, then Connectors for export markets. Pipeline development and investor promotion lead; certification rules, finance and delivery support them. Infrastructure and resilience are deferred.",
+        allocations: {
+            Foundations: 15,
+            Transformers: 35,
+            Enablers: 10,
+            Connectors: 20,
+            Financiers: 10,
+            "Operating systems": 10,
+        },
+        effort: {
+            pipelineDevelopment: "lead",
+            investorPromotion: "lead",
+            governanceEfficiency: "supporting",
+            infrastructureReadiness: "deferred",
+            financeAccess: "supporting",
+            workforceSkills: "maintained",
+            climateResilience: "deferred",
+            projectDeliveryCapacity: "supporting",
+        },
+    },
+    {
+        id: "gems",
+        code: "GEMS",
+        name: "Green Economy Monetization Strategy",
+        thesis: "Turn forests, watersheds, marine ecosystems and renewable resources into revenue through renewable energy, payment for ecosystem services, eco-tourism and eligible carbon instruments.",
+        tows: "SO-2, ST-2, WT-3",
+        bindingConstraint: "Unpriced natural capital",
+        watchFor: "Revenue depends on legal instruments, measurement systems and buyers that are not yet in place.",
+        settingsBasis: "Capital leads with Foundations, which hold energy, forestry and fisheries, then Financiers. Climate resilience and finance access lead; renewable infrastructure, project preparation and tenure governance support them. Promotion and delivery are deferred because buyers and institutions are still forming.",
+        allocations: {
+            Foundations: 35,
+            Transformers: 10,
+            Enablers: 15,
+            Connectors: 10,
+            Financiers: 20,
+            "Operating systems": 10,
+        },
+        effort: {
+            pipelineDevelopment: "supporting",
+            investorPromotion: "deferred",
+            governanceEfficiency: "supporting",
+            infrastructureReadiness: "supporting",
+            financeAccess: "lead",
+            workforceSkills: "maintained",
+            climateResilience: "lead",
+            projectDeliveryCapacity: "deferred",
+        },
+    },
+    {
+        id: "ifes",
+        code: "IFES",
+        name: "Infrastructure-First Enabling Strategy",
+        thesis: "Remove the binding infrastructure, energy and human-capital constraints first, then scale production.",
+        tows: "WO-1, WO-2, WT-2",
+        bindingConstraint: "Infrastructure and human capital",
+        watchFor: "Capacity is built ahead of conversion, so value accumulates upstream and political support can erode before returns appear.",
+        settingsBasis: "Capital leads with Enablers, then Foundations and the operating systems. Infrastructure and workforce lead; governance, delivery assurance and climate-proofing support them. Project preparation and investor promotion are deferred until capacity is in place.",
+        allocations: {
+            Foundations: 20,
+            Transformers: 10,
+            Enablers: 35,
+            Connectors: 10,
+            Financiers: 10,
+            "Operating systems": 15,
+        },
+        effort: {
+            pipelineDevelopment: "deferred",
+            investorPromotion: "deferred",
+            governanceEfficiency: "supporting",
+            infrastructureReadiness: "lead",
+            financeAccess: "maintained",
+            workforceSkills: "lead",
+            climateResilience: "supporting",
+            projectDeliveryCapacity: "supporting",
+        },
+    },
+    {
+        id: "ieds",
+        code: "IEDS",
+        name: "Integrated Ecosystem Development Strategy",
+        thesis: "Synchronise the strongest elements of the other three by dependency: Enablers and Foundations first, Transformers as prerequisites are verified, Connectors and Financiers as flows grow.",
+        tows: "All fourteen, in three phases",
+        bindingConstraint: "The weakest link in the chain, wherever it lies",
+        watchFor: "Coordination overload: too many fronts for the available capacity unless one orchestration function and readiness gates are in place.",
+        settingsBasis: "The simulated years fall in Phase 1 (2026–2028), so capital leads with Enablers, Foundations and the operating systems. No lever leads and none is deferred: five are supporting, while promotion, finance and resilience are maintained until later phases.",
+        allocations: {
+            Foundations: 20,
+            Transformers: 15,
+            Enablers: 25,
+            Connectors: 10,
+            Financiers: 10,
+            "Operating systems": 20,
+        },
+        effort: {
+            pipelineDevelopment: "supporting",
+            investorPromotion: "maintained",
+            governanceEfficiency: "supporting",
+            infrastructureReadiness: "supporting",
+            financeAccess: "maintained",
+            workforceSkills: "supporting",
+            climateResilience: "maintained",
+            projectDeliveryCapacity: "supporting",
+        },
+    },
+];
+const PATHWAY_BY_ID = Object.fromEntries(MFS_PATHWAYS.map((pathway) => [pathway.id, pathway]));
+const clone = (value) => ({
+    ...value,
+    allocations: { ...value.allocations },
+    levers: { ...value.levers },
+});
+function getPresetInputs(preset) {
+    const next = clone(DEFAULT_INPUTS);
+    switch (preset) {
+        case "accelerated":
+            next.scenarioName = "Accelerated delivery and market access";
+            next.publicInvestmentEnvelopeB = 12;
+            next.allocations = {
+                Foundations: 17,
+                Transformers: 25,
+                Enablers: 25,
+                Connectors: 14,
+                Financiers: 11,
+                "Operating systems": 8,
+            };
+            next.levers = {
+                pipelineDevelopment: 78,
+                investorPromotion: 75,
+                governanceEfficiency: 78,
+                infrastructureReadiness: 68,
+                financeAccess: 70,
+                workforceSkills: 65,
+                climateResilience: 58,
+                projectDeliveryCapacity: 74,
+                shockSeverity: 0,
+            };
+            break;
+        case "deliveryConstraint":
+            next.scenarioName = "Implementation bottleneck";
+            next.publicInvestmentEnvelopeB = 10;
+            next.levers = {
+                pipelineDevelopment: 65,
+                investorPromotion: 60,
+                governanceEfficiency: 45,
+                infrastructureReadiness: 38,
+                financeAccess: 42,
+                workforceSkills: 45,
+                climateResilience: 45,
+                projectDeliveryCapacity: 35,
+                shockSeverity: 5,
+            };
+            break;
+        case "climateShock":
+            next.scenarioName = "Climate and logistics disruption";
+            next.levers = {
+                ...next.levers,
+                infrastructureReadiness: 45,
+                climateResilience: 35,
+                projectDeliveryCapacity: 48,
+                shockSeverity: 45,
+            };
+            break;
+        case "heds":
+        case "gems":
+        case "ifes":
+        case "ieds": {
+            const pathway = PATHWAY_BY_ID[preset];
+            next.scenarioName = `${pathway.code}: ${pathway.name}`;
+            next.allocations = { ...pathway.allocations };
+            for (const lever of Object.keys(pathway.effort)) {
+                next.levers[lever] = PATHWAY_EFFORT[pathway.effort[lever]];
+            }
+            break;
+        }
+        case "reference":
+        default:
+            next.scenarioName = "Reference policy settings";
+            break;
+    }
+    return next;
+}
+/** The pathway whose settings are currently loaded unchanged, if any. */
+function findMatchingPathway(inputs) {
+    return MFS_PATHWAYS.find((pathway) => {
+        const preset = getPresetInputs(pathway.id);
+        return (inputs.publicInvestmentEnvelopeB === preset.publicInvestmentEnvelopeB &&
+            inputs.openingQualifiedPipelineB === preset.openingQualifiedPipelineB &&
+            inputs.initialInvestorConfidence === preset.initialInvestorConfidence &&
+            inputs.jobsPerCommissionedB === preset.jobsPerCommissionedB &&
+            Object.keys(preset.allocations).every((key) => inputs.allocations[key] === preset.allocations[key]) &&
+            Object.keys(preset.levers).every((key) => inputs.levers[key] === preset.levers[key]));
+    });
+}
+function normalizeAllocations(input) {
+    const entries = Object.entries(input);
+    const safe = entries.map(([key, value]) => [key, Math.max(0, Number(value) || 0)]);
+    const total = safe.reduce((sum, [, value]) => sum + value, 0);
+    if (total <= 0) {
+        return { ...DEFAULT_INPUTS.allocations };
+    }
+    return safe.reduce((output, [key, value]) => {
+        output[key] = (value / total) * 100;
+        return output;
+    }, {});
+}
+const clamp = (value, min = 0, max = 100) => Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
+const round = (value, digits = 2) => {
+    const factor = 10 ** digits;
+    return Math.round((value + Number.EPSILON) * factor) / factor;
+};
+const periodLabel = (quarterIndex) => {
+    const year = 2026 + Math.floor(quarterIndex / 4);
+    const quarter = (quarterIndex % 4) + 1;
+    return `Q${quarter} ${year}`;
+};
+function simulateBIRD(inputs) {
+    const allocations = normalizeAllocations(inputs.allocations);
+    const levers = {
+        pipelineDevelopment: clamp(inputs.levers.pipelineDevelopment),
+        investorPromotion: clamp(inputs.levers.investorPromotion),
+        governanceEfficiency: clamp(inputs.levers.governanceEfficiency),
+        infrastructureReadiness: clamp(inputs.levers.infrastructureReadiness),
+        financeAccess: clamp(inputs.levers.financeAccess),
+        workforceSkills: clamp(inputs.levers.workforceSkills),
+        climateResilience: clamp(inputs.levers.climateResilience),
+        projectDeliveryCapacity: clamp(inputs.levers.projectDeliveryCapacity),
+        shockSeverity: clamp(inputs.levers.shockSeverity, 0, 80),
+    };
+    const envelope = Math.max(0, Number(inputs.publicInvestmentEnvelopeB) || 0);
+    const openingPipeline = Math.max(0, Number(inputs.openingQualifiedPipelineB) || 0);
+    const jobsPerB = Math.max(0, Number(inputs.jobsPerCommissionedB) || 0);
+    const quarterlyBudget = envelope / MODEL_ASSUMPTIONS.quarters;
+    let pipelineStock = openingPipeline;
+    let approvalsAwaitingImplementation = 0;
+    let cumulativeApprovals = 0;
+    let cumulativeRealised = 0;
+    let cumulativeCommissioned = 0;
+    let exportReadiness = 28;
+    let investorConfidence = clamp(inputs.initialInvestorConfidence, 10, 95);
+    const approvalDelayQueue = [];
+    const commissioningDelayQueue = [];
+    const quarters = [];
+    const allocationProductivity = (allocations.Foundations * 0.65 +
+        allocations.Transformers * 1.0 +
+        allocations.Enablers * 0.7 +
+        allocations.Connectors * 0.6 +
+        allocations.Financiers * 0.75 +
+        allocations["Operating systems"] * 0.9) /
+        100;
+    const productionAndTradeShare = (allocations.Foundations + allocations.Transformers + allocations.Connectors) / 100;
+    for (let i = 0; i < MODEL_ASSUMPTIONS.quarters; i += 1) {
+        // Climate and logistics stress is partly, but not fully, dampened by resilience.
+        const effectiveShock = levers.shockSeverity *
+            (1 - (levers.climateResilience / 100) * MODEL_ASSUMPTIONS.shockDampeningByResilience);
+        const shockFactor = clamp(1 - effectiveShock / MODEL_ASSUMPTIONS.shockScale, 0.45, 1);
+        const confidenceFactor = 0.7 + investorConfidence / 200;
+        const pipelineDevelopmentFactor = 0.9 + (levers.pipelineDevelopment / 100) * 0.9;
+        const promotionFactor = 0.75 + (levers.investorPromotion / 100) * 0.5;
+        const institutionalReadinessFactor = 0.8 +
+            (levers.governanceEfficiency / 100) * 0.12 +
+            (levers.infrastructureReadiness / 100) * 0.08;
+        const newQualifiedPipeline = quarterlyBudget *
+            allocationProductivity *
+            pipelineDevelopmentFactor *
+            promotionFactor *
+            institutionalReadinessFactor *
+            confidenceFactor *
+            shockFactor *
+            MODEL_ASSUMPTIONS.pipelineYieldMultiplier;
+        const approvalRate = clamp(0.045 +
+            levers.governanceEfficiency * 0.00065 +
+            levers.financeAccess * 0.00035, MODEL_ASSUMPTIONS.minimumApprovalRatePerQuarter, MODEL_ASSUMPTIONS.maximumApprovalRatePerQuarter);
+        const approvalsThisQuarter = Math.min(pipelineStock + newQualifiedPipeline, (pipelineStock + newQualifiedPipeline) * approvalRate * shockFactor);
+        pipelineStock = Math.max(0, pipelineStock + newQualifiedPipeline - approvalsThisQuarter);
+        cumulativeApprovals += approvalsThisQuarter;
+        // Explicit two-quarter lag from approval to implementation eligibility.
+        approvalDelayQueue.push(approvalsThisQuarter);
+        const implementationEligible = approvalDelayQueue.length > MODEL_ASSUMPTIONS.approvalToImplementationDelayQuarters
+            ? approvalDelayQueue.shift() ?? 0
+            : 0;
+        approvalsAwaitingImplementation += implementationEligible;
+        const realisationRate = clamp(0.025 +
+            levers.projectDeliveryCapacity * 0.0005 +
+            levers.infrastructureReadiness * 0.00022 +
+            levers.governanceEfficiency * 0.0001, MODEL_ASSUMPTIONS.minimumRealisationRatePerQuarter, MODEL_ASSUMPTIONS.maximumRealisationRatePerQuarter);
+        const realisedThisQuarter = Math.min(approvalsAwaitingImplementation, approvalsAwaitingImplementation * realisationRate * shockFactor);
+        approvalsAwaitingImplementation = Math.max(0, approvalsAwaitingImplementation - realisedThisQuarter);
+        cumulativeRealised += realisedThisQuarter;
+        // Explicit two-quarter lag from realised investment to commissioned capacity.
+        commissioningDelayQueue.push(realisedThisQuarter);
+        const commissioningEligible = commissioningDelayQueue.length >
+            MODEL_ASSUMPTIONS.implementationToCommissioningDelayQuarters
+            ? commissioningDelayQueue.shift() ?? 0
+            : 0;
+        const commissioningFactor = clamp(MODEL_ASSUMPTIONS.commissioningFloor +
+            levers.projectDeliveryCapacity * 0.003 +
+            levers.workforceSkills * 0.001, 0.55, 0.98);
+        const commissionedThisQuarter = commissioningEligible * commissioningFactor;
+        cumulativeCommissioned += commissionedThisQuarter;
+        // These are simulated jobs supported, not verified jobs created or BIRD-052 actuals.
+        const jobsFactor = 0.5 + levers.workforceSkills * 0.005;
+        const modelledJobsSupported = cumulativeCommissioned * jobsPerB * jobsFactor;
+        exportReadiness = clamp(exportReadiness +
+            commissionedThisQuarter * productionAndTradeShare * 1.4 +
+            (levers.infrastructureReadiness - 50) * 0.004 +
+            (levers.governanceEfficiency - 50) * 0.002, 0, 100);
+        const implementationHealth = clamp(levers.projectDeliveryCapacity * 0.3 +
+            levers.governanceEfficiency * 0.25 +
+            levers.infrastructureReadiness * 0.2 +
+            levers.workforceSkills * 0.15 +
+            levers.financeAccess * 0.1 -
+            effectiveShock * 0.18, 0, 100);
+        investorConfidence = clamp(investorConfidence +
+            (levers.governanceEfficiency - 50) * 0.025 +
+            (levers.infrastructureReadiness - 50) * 0.015 +
+            (levers.projectDeliveryCapacity - 50) * 0.018 +
+            (levers.financeAccess - 50) * 0.012 +
+            (exportReadiness - 40) * 0.003 -
+            effectiveShock * 0.03, 10, 95);
+        const investmentRealisationRate = cumulativeApprovals > 0 ? (cumulativeRealised / cumulativeApprovals) * 100 : 0;
+        const approvalsToEnvelopeRatio = envelope > 0 ? cumulativeApprovals / envelope : 0;
+        const economicMomentumIndex = clamp(investorConfidence * 0.2 +
+            implementationHealth * 0.2 +
+            exportReadiness * 0.3 +
+            investmentRealisationRate * 0.3, 0, 100);
+        quarters.push({
+            quarter: i + 1,
+            period: periodLabel(i),
+            publicSpendB: round(quarterlyBudget),
+            newQualifiedPipelineB: round(newQualifiedPipeline),
+            pipelineStockB: round(pipelineStock),
+            approvalsThisQuarterB: round(approvalsThisQuarter),
+            cumulativeApprovalsB: round(cumulativeApprovals),
+            approvalsAwaitingImplementationB: round(approvalsAwaitingImplementation),
+            realisedThisQuarterB: round(realisedThisQuarter),
+            cumulativeRealisedB: round(cumulativeRealised),
+            commissionedThisQuarterB: round(commissionedThisQuarter),
+            cumulativeCommissionedB: round(cumulativeCommissioned),
+            modelledJobsSupported: Math.round(modelledJobsSupported),
+            exportReadinessIndex: round(exportReadiness, 1),
+            investorConfidenceIndex: round(investorConfidence, 1),
+            implementationHealthIndex: round(implementationHealth, 1),
+            investmentRealisationRate: round(investmentRealisationRate, 1),
+            approvalsToPublicEnvelopeRatio: round(approvalsToEnvelopeRatio, 2),
+            economicMomentumIndex: round(economicMomentumIndex, 1),
+            effectiveShockSeverity: round(effectiveShock, 1),
+        });
+    }
+    const final = quarters[quarters.length - 1];
+    const totals = {
+        cumulativeApprovalsB: round(cumulativeApprovals),
+        cumulativeRealisedB: round(cumulativeRealised),
+        cumulativeCommissionedB: round(cumulativeCommissioned),
+        modelledJobsSupported: final?.modelledJobsSupported ?? 0,
+        finalPipelineStockB: round(pipelineStock),
+        finalApprovalsAwaitingImplementationB: round(approvalsAwaitingImplementation),
+        finalExportReadinessIndex: final?.exportReadinessIndex ?? 0,
+        finalInvestorConfidenceIndex: final?.investorConfidenceIndex ?? 0,
+        finalImplementationHealthIndex: final?.implementationHealthIndex ?? 0,
+        finalInvestmentRealisationRate: final?.investmentRealisationRate ?? 0,
+        approvalsToPublicEnvelopeRatio: final?.approvalsToPublicEnvelopeRatio ?? 0,
+        finalEconomicMomentumIndex: final?.economicMomentumIndex ?? 0,
+    };
+    return {
+        modelVersion: MODEL_VERSION,
+        scenarioName: inputs.scenarioName,
+        horizon: "Q1 2026 – Q4 2027",
+        assumptionsNotice: "Illustrative system-dynamics experiment. Outputs are not official forecasts, approved commitments, recorded actuals, or verified BIRD KPI results.",
+        normalizedAllocations: allocations,
+        quarters,
+        totals,
+        modelNotes: [
+            "The model uses eight quarterly steps for Q1 2026–Q4 2027.",
+            "A two-quarter delay is applied between investment approval and implementation eligibility.",
+            "A further two-quarter delay is applied between realised investment and commissioning.",
+            "Budget envelope, opening qualified pipeline, jobs-per-commissioned-capital factor, allocations, and all decision levers are scenario inputs.",
+            "Pipeline yield, conversion rates, commissioning factor, starting indices, and feedback coefficients are illustrative placeholders pending calibration with BOI-MTIT evidence.",
+            "Modelled jobs supported are not verified jobs created and must not be reported as BIRD-052 actuals.",
+            "Export readiness and economic momentum are synthetic indices; neither is a forecast of BIRD-003 export value or BIRD-001 GRDP.",
+            "Poverty, electrification, functional literacy, and other social indicators are not forecast by this first model.",
+        ],
+    };
+}
+/** Runs the four pathways at their preset values, then again under the stress shock. */
+function comparePathways() {
+    return MFS_PATHWAYS.map((pathway) => {
+        const inputs = getPresetInputs(pathway.id);
+        const { totals } = simulateBIRD(inputs);
+        const stressed = simulateBIRD({
+            ...inputs,
+            levers: { ...inputs.levers, shockSeverity: PATHWAY_STRESS_SHOCK },
+        });
+        return {
+            pathway,
+            totals,
+            stressRealisedChangePct: totals.cumulativeRealisedB > 0
+                ? round((stressed.totals.cumulativeRealisedB / totals.cumulativeRealisedB - 1) * 100, 1)
+                : 0,
+        };
+    });
+}
+return { DEFAULT_INPUTS, PATHWAY_EFFORT, PATHWAY_STRESS_SHOCK, MFS_PATHWAYS, getPresetInputs, findMatchingPathway, normalizeAllocations, simulateBIRD, comparePathways };
+}());
+/* mfs-model:end */
+</script>
+<script>
+(function () {
+  'use strict';
+  var CLUSTERS = Object.keys(MFS.DEFAULT_INPUTS.allocations);
+  var LEVERS = [
+    {"key": "pipelineDevelopment", "label": "Pipeline development capability", "hint": "Project preparation, feasibility work, investor-ready proposals and transaction support."},
+    {"key": "investorPromotion", "label": "Investor promotion and aftercare", "hint": "Investor outreach, facilitation, aftercare and conversion of qualified leads."},
+    {"key": "governanceEfficiency", "label": "Governance and regulatory efficiency", "hint": "Licensing, coordination, transparency, decision turnaround and institutional confidence."},
+    {"key": "infrastructureReadiness", "label": "Infrastructure, energy and connectivity readiness", "hint": "Reliability of power, logistics, broadband and productive infrastructure."},
+    {"key": "financeAccess", "label": "Access to finance", "hint": "Conventional and Shariah-compliant capital access for investable projects and enterprises."},
+    {"key": "workforceSkills", "label": "Workforce and enterprise capability", "hint": "Skills supply, certification capacity, enterprise readiness and absorptive capability."},
+    {"key": "climateResilience", "label": "Climate and disaster resilience", "hint": "Ability to absorb, adapt to and recover from climate, hazard and logistics disruption."},
+    {"key": "projectDeliveryCapacity", "label": "Project implementation capacity", "hint": "Readiness to procure, execute, supervise and commission approved projects."},
+    {"key": "shockSeverity", "label": "External shock severity", "hint": "Stress-test exposure to climate, conflict, energy, logistics or market disruption."}
+  ];
+  var EFFORT = { lead: 'Lead', supporting: 'Supporting', maintained: 'Maintained', deferred: 'Deferred' };
+  var TESTS = [['reference', 'Reference policy settings'], ['accelerated', 'Accelerated reforms'], ['deliveryConstraint', 'Implementation bottleneck'], ['climateShock', 'Climate and logistics shock']];
+  var NUMS = { publicInvestmentEnvelopeB: [0, 500], openingQualifiedPipelineB: [0, 1000], initialInvestorConfidence: [10, 95], jobsPerCommissionedB: [0, 100000] };
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (v) { return '₱' + Number(v || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + 'B'; };
+  var signed = function (v) { return (v < 0 ? '−' : '+') + money(Math.abs(v)); };
+  var whole = function (v) { return Number(v || 0).toLocaleString('en-PH', { maximumFractionDigits: 0 }); };
+  var one = function (v) { return Number(v).toFixed(1); };
+  var pct = function (v) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%'; };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === 'text') n.textContent = attrs[k]; else if (attrs[k] !== false) n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { n.append(c); });
+    return n;
+  }
+  function fill(node, kids) { node.replaceChildren.apply(node, kids); }
+  function table(id, head, rows) {
+    fill($(id), [
+      el('thead', {}, [el('tr', {}, head.map(function (h) { return el('th', typeof h === 'string' ? { scope: 'col', text: h } : { scope: 'col', title: h.title, text: h.text }); }))]),
+      el('tbody', {}, rows.map(function (r) { return el('tr', {}, r.map(function (c, i) { return c.nodeType ? c : el(i ? 'td' : 'th', i ? { text: c } : { scope: 'row', text: c }); })); }))
+    ]);
+  }
+
+  var state = MFS.getPresetInputs('reference');
+  var comparePreset = 'deliveryConstraint';
+
+  /* ── Scenario links: only known keys, only numbers inside the control limits ── */
+  function readLink() {
+    if (!/^#s=/.test(location.hash)) return;
+    try {
+      var d = JSON.parse(decodeURIComponent(location.hash.slice(3)));
+      var next = MFS.getPresetInputs('reference');
+      var num = function (v, lo, hi, or) { return typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : or; };
+      next.scenarioName = String(d.n || '').slice(0, 120) || 'Shared scenario';
+      Object.keys(NUMS).forEach(function (k, i) { next[k] = num(d.v[i], NUMS[k][0], NUMS[k][1], next[k]); });
+      CLUSTERS.forEach(function (c, i) { next.allocations[c] = num(d.a[i], 0, 100, next.allocations[c]); });
+      LEVERS.forEach(function (l, i) { next.levers[l.key] = num(d.l[i], 0, l.key === 'shockSeverity' ? 80 : 100, next.levers[l.key]); });
+      state = next;
+    } catch (e) { $('msg').textContent = 'That scenario link could not be read, so the reference settings are loaded instead.'; }
+  }
+  function link() {
+    var d = { n: state.scenarioName, v: Object.keys(NUMS).map(function (k) { return state[k]; }), a: CLUSTERS.map(function (c) { return state.allocations[c]; }), l: LEVERS.map(function (l) { return state.levers[l.key]; }) };
+    return location.href.split('#')[0] + '#s=' + encodeURIComponent(JSON.stringify(d));
+  }
+
+  /* ── Controls ── */
+  function buildControls() {
+    fill($('paths'), MFS.MFS_PATHWAYS.map(function (p) {
+      var b = el('button', { type: 'button', class: 'path', 'data-preset': p.id, 'aria-pressed': 'false' }, [
+        el('span', { class: 'top' }, [el('span', { class: 'code', text: p.code }), el('span', { class: 'st', text: 'Load' })]),
+        el('span', { class: 'nm', text: p.name }), el('span', { class: 'th', text: p.thesis })]);
+      return b;
+    }));
+    fill($('levers'), LEVERS.map(function (l) {
+      return el('label', { class: 'f' }, [
+        el('span', { class: 'lab' }, [l.label, el('output', { id: 'o-' + l.key })]),
+        el('input', { type: 'range', min: 0, max: l.key === 'shockSeverity' ? 80 : 100, step: 1, id: 'l-' + l.key }),
+        el('span', { class: 'h', text: l.hint })]);
+    }));
+    LEVERS.forEach(function (l) { $('l-' + l.key).addEventListener('input', function (e) { state.levers[l.key] = Number(e.target.value); render(); }); });
+    fill($('allocs'), CLUSTERS.map(function (c, i) {
+      return el('label', { class: 'f' }, [el('span', { class: 'l', text: c + ' (%)' }),
+        el('input', { type: 'number', min: 0, max: 100, step: 1, id: 'a-' + i }),
+        el('div', { class: 'bar' }, [el('i', { id: 'b-' + i })]), el('span', { class: 'h', id: 's-' + i })]);
+    }));
+    CLUSTERS.forEach(function (c, i) { $('a-' + i).addEventListener('input', function (e) { state.allocations[c] = Math.max(0, Number(e.target.value)); render(); }); });
+    Object.keys(NUMS).forEach(function (k) { $(k).addEventListener('input', function (e) { state[k] = Math.max(0, Number(e.target.value)); render(); }); });
+    ['scenarioName', 'facilitatorNote'].forEach(function (k) { $(k).addEventListener('input', function (e) { state[k] = e.target.value; }); });
+    document.querySelectorAll('[data-preset]').forEach(function (b) { b.addEventListener('click', function () { load(b.getAttribute('data-preset')); }); });
+    var opt = function (v, t) { return el('option', { value: v, text: t }); };
+    fill($('compare'), [
+      el('optgroup', { label: 'Strategic pathways' }, MFS.MFS_PATHWAYS.map(function (p) { return opt(p.id, p.code + ': ' + p.name); })),
+      el('optgroup', { label: 'Test conditions' }, TESTS.map(function (t) { return opt(t[0], t[1]); }))]);
+    $('compare').value = comparePreset;
+    $('compare').addEventListener('change', function (e) { comparePreset = e.target.value; render(); });
+  }
+  function load(id) {
+    var note = id === 'reference' ? '' : state.facilitatorNote;   // only Reset clears the workshop note
+    state = MFS.getPresetInputs(id); state.facilitatorNote = note;
+    $('msg').textContent = ''; sync(); render();
+  }
+  function sync() {
+    Object.keys(NUMS).concat(['scenarioName', 'facilitatorNote']).forEach(function (k) { $(k).value = state[k]; });
+    LEVERS.forEach(function (l) { $('l-' + l.key).value = state.levers[l.key]; });
+    CLUSTERS.forEach(function (c, i) { $('a-' + i).value = state.allocations[c]; });
+  }
+
+  /* ── Results ── */
+  function rows(id, list) { fill($(id), list.map(function (r) { return el('div', {}, [el('span', {}, [r[0]].concat(r[2] ? [el('small', { text: r[2] })] : [])), el('strong', { text: r[1] })]); })); }
+
+  function render() {
+    var res = MFS.simulateBIRD(state), t = res.totals;
+    var cmp = MFS.simulateBIRD(MFS.getPresetInputs(comparePreset)), u = cmp.totals;
+    var active = MFS.findMatchingPathway(state);
+
+    document.querySelectorAll('.path').forEach(function (b) {
+      var on = !!active && active.id === b.getAttribute('data-preset');
+      b.setAttribute('aria-pressed', on); b.querySelector('.st').textContent = on ? 'Loaded' : 'Load';
+    });
+    $('why').hidden = !active; $('why').style.display = active ? '' : 'none';
+    if (active) fill($('why'), [
+      ['Constraint it treats as binding', active.bindingConstraint + '. TOWS strategies: ' + active.tows + '.'],
+      ['What to watch for', active.watchFor], ['How it is set here', active.settingsBasis]
+    ].map(function (d) { return el('div', {}, [el('dt', { text: d[0] }), el('dd', { text: d[1] })]); }));
+
+    fill($('metrics'), [
+      ['Investment approvals', money(t.cumulativeApprovalsB), 'Cumulative, modelled'],
+      ['Realised capital', money(t.cumulativeRealisedB), 'Cumulative, modelled'],
+      ['Jobs supported', whole(t.modelledJobsSupported), 'Scenario estimate, not verified jobs'],
+      ['Export readiness', one(t.finalExportReadinessIndex) + '/100', 'Model index, not export value']
+    ].map(function (m) { return el('div', { class: 'metric' }, [el('div', { class: 'l', text: m[0] }), el('div', { class: 'v', text: m[1] }), el('div', { class: 's', text: m[2] })]); }));
+
+    $('o-conf').textContent = state.initialInvestorConfidence;
+    LEVERS.forEach(function (l) { $('o-' + l.key).textContent = state.levers[l.key]; });
+    var total = CLUSTERS.reduce(function (s, c) { return s + (Number(state.allocations[c]) || 0); }, 0);
+    $('allocTotal').textContent = total.toFixed(1) + '%';
+    CLUSTERS.forEach(function (c, i) { var s = res.normalizedAllocations[c]; $('b-' + i).style.width = s + '%'; $('s-' + i).textContent = 'Modelled share: ' + one(s) + '%'; });
+
+    rows('cmpRows', [['Approvals', 'cumulativeApprovalsB'], ['Realised capital', 'cumulativeRealisedB'], ['Commissioned capital', 'cumulativeCommissionedB']].map(function (r) {
+      return [r[0], signed(t[r[1]] - u[r[1]]), 'Yours ' + money(t[r[1]]) + ', comparison ' + money(u[r[1]])];
+    }));
+    rows('endRows', [
+      ['Qualified pipeline remaining', money(t.finalPipelineStockB)],
+      ['Approved, awaiting implementation', money(t.finalApprovalsAwaitingImplementationB)],
+      ['Investment realisation rate', one(t.finalInvestmentRealisationRate) + '%'],
+      ['Approvals per ₱1 of public envelope', '₱' + t.approvalsToPublicEnvelopeRatio.toFixed(2)],
+      ['Investor confidence', one(t.finalInvestorConfidenceIndex) + '/100'],
+      ['Implementation health', one(t.finalImplementationHealthIndex) + '/100'],
+      ['Economic momentum', one(t.finalEconomicMomentumIndex) + '/100']]);
+
+    var x = res.quarters.map(function (q) { return q.period; });
+    var get = function (r, k) { return r.quarters.map(function (q) { return q[k]; }); };
+    chart('ch1', 'Cumulative approvals and realised capital by quarter', x, [
+      { n: 'Approvals', c: 'var(--c1)', v: get(res, 'cumulativeApprovalsB') }, { n: 'Approvals, comparison', c: 'var(--c1)', d: 1, v: get(cmp, 'cumulativeApprovalsB') },
+      { n: 'Realised', c: 'var(--c2)', v: get(res, 'cumulativeRealisedB') }, { n: 'Realised, comparison', c: 'var(--c2)', d: 1, v: get(cmp, 'cumulativeRealisedB') }], money);
+    chart('ch2', 'Qualified pipeline by quarter', x, [{ n: 'Qualified pipeline', c: 'var(--c1)', area: 1, v: get(res, 'pipelineStockB') }], money);
+    chart('ch3', 'Investor confidence, implementation health and economic momentum by quarter', x, [
+      { n: 'Investor confidence', c: 'var(--c1)', v: get(res, 'investorConfidenceIndex') }, { n: 'Implementation health', c: 'var(--c2)', v: get(res, 'implementationHealthIndex') },
+      { n: 'Economic momentum', c: 'var(--c3)', v: get(res, 'economicMomentumIndex') }], one, 100);
+
+    table('ledger', ['Quarter', 'Pipeline additions', 'Pipeline stock', 'Approvals', 'Cumulative approvals', 'Realised', 'Cumulative realised', 'Commissioned', 'Jobs supported', 'Export readiness'],
+      res.quarters.map(function (q) { return [q.period, q.newQualifiedPipelineB.toFixed(2), q.pipelineStockB.toFixed(2), q.approvalsThisQuarterB.toFixed(2), q.cumulativeApprovalsB.toFixed(2), q.realisedThisQuarterB.toFixed(2), q.cumulativeRealisedB.toFixed(2), q.commissionedThisQuarterB.toFixed(2), whole(q.modelledJobsSupported), one(q.exportReadinessIndex)]; }));
+    $('ver').textContent = 'Model ' + res.modelVersion;
+    return res;
+  }
+
+  function pathwayTables() {
+    var R = MFS.comparePathways(), head = function (f) { return [f].concat(MFS.MFS_PATHWAYS.map(function (p) { return { text: p.code, title: p.name }; })); };
+    var T = function (k) { return function (r) { return r.totals[k]; }; };
+    table('pathTable', head('Result'), [
+      ['Approvals', T('cumulativeApprovalsB'), money], ['Realised capital', T('cumulativeRealisedB'), money], ['Commissioned capital', T('cumulativeCommissionedB'), money],
+      ['Modelled jobs supported', T('modelledJobsSupported'), whole], ['Investor confidence index', T('finalInvestorConfidenceIndex'), one], ['Implementation health index', T('finalImplementationHealthIndex'), one],
+      ['Realised capital under a shock of ' + MFS.PATHWAY_STRESS_SHOCK, function (r) { return r.stressRealisedChangePct; }, pct]
+    ].map(function (m) {
+      var best = Math.max.apply(null, R.map(m[1]));
+      return [m[0]].concat(R.map(function (r) { return el('td', { class: m[1](r) === best ? 'best' : '', text: m[2](m[1](r)) }); }));
+    }));
+    table('setTable', head('Setting'), CLUSTERS.map(function (c) { return ['Capital: ' + c].concat(MFS.MFS_PATHWAYS.map(function (p) { return p.allocations[c] + '%'; })); })
+      .concat(LEVERS.filter(function (l) { return l.key !== 'shockSeverity'; }).map(function (l) {
+        return [l.label].concat(MFS.MFS_PATHWAYS.map(function (p) { var e = p.effort[l.key]; return MFS.PATHWAY_EFFORT[e] + ' · ' + EFFORT[e]; }));
+      })));
+  }
+
+  /* ── Charts: plain SVG, one axis, crosshair with every series ── */
+  function s(tag, a) { var n = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in a) n.setAttribute(k, a[k]); return n; }
+  function chart(id, title, xs, series, fmt, fixedMax) {
+    var box = $(id), W = Math.max(300, Math.round(box.clientWidth || 560)), H = 270, L = 38, Rr = 14, Tp = 12, B = 30;
+    var hi = fixedMax || Math.max.apply(null, [1].concat.apply([1], series.map(function (q) { return q.v; })));
+    var raw = hi / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).find(function (m) { return m >= raw; });
+    if (fixedMax) step = fixedMax / 4;
+    var top = fixedMax || Math.ceil(hi / step - 1e-9) * step;
+    var X = function (i) { return L + (W - L - Rr) * i / (xs.length - 1); }, Y = function (v) { return Tp + (H - Tp - B) * (1 - v / top); };
+    var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': title + '. Values are in the quarter-by-quarter table.' });
+    var txt = function (x, y, t, a) { var n = s('text', { x: x, y: y, 'text-anchor': a, fill: '#b4cec3', 'font-size': 11.5 }); n.textContent = t; svg.append(n); };
+    for (var g = 0; g <= top + 1e-9; g += step) { svg.append(s('line', { x1: L, x2: W - Rr, y1: Y(g), y2: Y(g), stroke: 'rgba(236,253,245,.12)' })); txt(L - 7, Y(g) + 4, String(+g.toFixed(2)), 'end'); }
+    var every = W < 480 ? 2 : 1;
+    xs.forEach(function (p, i) { if (i % every === 0) txt(X(i), H - 8, p.replace(' 20', ' ’'), i === 0 ? 'start' : i === xs.length - 1 ? 'end' : 'middle'); });
+    series.forEach(function (q) {
+      var d = q.v.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
+      if (q.area) svg.append(s('path', { d: d + 'L' + X(xs.length - 1) + ' ' + Y(0) + 'L' + X(0) + ' ' + Y(0) + 'Z', style: 'fill:' + q.c, opacity: .16 }));
+      svg.append(s('path', { d: d, fill: 'none', style: 'stroke:' + q.c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': q.d ? '5 4' : 'none' }));
+    });
+    var hair = s('line', { y1: Tp, y2: H - B, stroke: '#ecfdf5', 'stroke-opacity': .5, visibility: 'hidden' }); svg.append(hair);
+    var tip = el('div', { class: 'tip' }); tip.hidden = true;
+    var wrap = el('div', { class: 'chart' }, [svg, tip]);
+    svg.addEventListener('pointermove', function (e) {
+      var r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(xs.length - 1, Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - Rr) * (xs.length - 1))));
+      hair.setAttribute('x1', X(i)); hair.setAttribute('x2', X(i)); hair.setAttribute('visibility', 'visible');
+      fill(tip, [el('b', { text: xs[i] })].concat(series.map(function (q) { return el('div', {}, [el('i', { style: 'background:' + q.c + (q.d ? ';opacity:.55' : '') }), el('strong', { text: fmt(q.v[i]) }), q.n]); })));
+      tip.hidden = false;
+      var px = X(i) / W * r.width; tip.style.left = (px > r.width / 2 ? Math.max(0, px - tip.offsetWidth - 12) : Math.max(0, Math.min(px + 12, r.width - tip.offsetWidth))) + 'px';
+    });
+    svg.addEventListener('pointerleave', function () { tip.hidden = true; hair.setAttribute('visibility', 'hidden'); });
+    var kids = [wrap];
+    if (series.length > 1) kids.push(el('div', { class: 'lg' }, series.map(function (q) {
+      var k = s('svg', { viewBox: '0 0 22 8', 'aria-hidden': 'true' }); k.append(s('line', { x1: 0, x2: 22, y1: 4, y2: 4, style: 'stroke:' + q.c, 'stroke-width': 2.5, 'stroke-dasharray': q.d ? '5 4' : 'none' }));
+      return el('span', {}, [k, q.n]);
+    })));
+    fill(box, kids);
+  }
+
+  /* ── Export ── */
+  function csv() {
+    var res = MFS.simulateBIRD(state);
+    var q = function (v) { v = String(v); if (/^[=+\-@\t\r]/.test(v) && isNaN(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var out = [['Scenario', state.scenarioName], ['Model', res.modelVersion], ['Notice', res.assumptionsNotice], ['Note', state.facilitatorNote], []];
+    Object.keys(NUMS).forEach(function (k) { out.push([k, state[k]]); });
+    CLUSTERS.forEach(function (c) { out.push(['Allocation: ' + c, state.allocations[c]]); });
+    LEVERS.forEach(function (l) { out.push(['Lever: ' + l.label, state.levers[l.key]]); });
+    var keys = Object.keys(res.quarters[0]); out.push([], keys);
+    res.quarters.forEach(function (r) { out.push(keys.map(function (k) { return r[k]; })); });
+    var a = el('a', { href: URL.createObjectURL(new Blob(['\ufeff' + out.map(function (r) { return r.map(q).join(','); }).join('\r\n')], { type: 'text/csv;charset=utf-8' })), download: 'bird-flight-simulator.csv' });
+    document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  $('csv').addEventListener('click', csv);
+  $('link').addEventListener('click', function () {
+    var url = link(), ok = function () { $('msg').textContent = 'Link copied. It holds the settings, not your note.'; };
+    var no = function () { history.replaceState(null, '', url); $('msg').textContent = 'The link is now in the address bar. Copy it from there.'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, no); else no();
+  });
+
+  /* ── KPI context: the same registry file the dashboards read ── */
+  fetch('data/bird-kpi-registry.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    var f = function (v) { return v == null ? '–' : Number(v).toLocaleString('en-US', { maximumFractionDigits: 1 }); };
+    table('kpi', ['Indicator', 'Baseline', '2026 plan', '2027 plan', '2035 target'], d.kpis.filter(function (k) { return k.baseline != null || k.target != null; }).map(function (k) {
+      var y = k.years || {};
+      return [el('th', { scope: 'row' }, [k.name, el('small', { text: k.id + ' · ' + k.objective + ': ' + k.objectiveName })]), k.baselineText || '–', f(y[2026]), f(y[2027]), k.targetText || '–'];
+    }));
+  }).catch(function () { fill($('kpi'), [el('tbody', {}, [el('tr', {}, [el('td', { text: 'The KPI targets could not be loaded. The simulator still works without them.' })])])]); });
+
+  buildControls(); readLink(); pathwayTables(); sync(); render();
+  window.addEventListener('hashchange', function () { readLink(); sync(); render(); });
+  var w = innerWidth; window.addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; render(); } });
+}());
+</script>
+</body>
+</html>
