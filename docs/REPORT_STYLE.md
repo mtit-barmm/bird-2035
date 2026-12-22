@@ -1,6 +1,6 @@
 # BIRD 2026–2035 · Report Style Guide
 
-**Applies to:** `public/report/integrated.html` (preliminary pages and Executive Summary), `Chapter1.html`–`Chapter7.html`, `Indexes.html` and `strategic-dashboard.html`.
+**Applies to:** `public/report/executive-summary.html`, `Chapter1.html`–`Chapter7.html`, `Indexes.html` and `strategic-dashboard.html`.
 **Companion:** `docs/DATA_REGISTER.md` decides every figure. This guide decides how the report says it.
 
 ## 1. Voice
@@ -149,7 +149,7 @@ Slides live in `public/assets/slides/` (1834 × 1024 px). Use the relative path 
 - Content lives inside `<main id="reader">` as `<section class="sheet" data-group="…" data-title="…" id="…">` pages, each ending with `<div class="folio"><span>BIRD 2026–2035 · Chapter N</span><span>Page X</span></div>`. Page numbers run 1, 2, 3 … in document order.
 - Keep every existing `id`; other pages, the index and the compiler link to them. New ids are lower-case and hyphenated.
 - Never edit anything between `<!-- bird-chrome:… -->` markers, and do not change scripts.
-- Edit `integrated.html` and the chapters, never `integrated-report.html` (it is compiled by `scripts/report/compile.py`).
+- Edit `executive-summary.html` and the chapters, never `integrated-report.html` (it is compiled by `scripts/report/compile.py`).
 - Cross-references to other chapters use links: `<a href="Chapter3.html#ch3-a-6">Chapter 3, Section A.6</a>`.
 
 ## 7. Checks before publishing
