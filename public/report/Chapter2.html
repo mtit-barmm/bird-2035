@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 2: Context, BEIE Framework and Integrated Strategic Diagnostics | BIRD 2026–2035</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Roboto+Condensed:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
+
+:root{
+  --green-900:#0a3d2e; --green-700:#1B5E20; --green-500:#2E7D32; --mint:#a8e6cf;
+  --gold:#C9A84C; --gold-light:#E8C560; --gold-dark:#8B6C28;
+  --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#5f5f5f;
+  --mist:#f0f7f4; --mist-line:#c8e6d5; --warm:#f5f3f0; --line:#dfe5e1; --desk:#e6ebe7;
+  --bar-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:'Montserrat',Arial,sans-serif;font-size:10pt;line-height:1.66;color:var(--ink);background:var(--desk);
+  padding:76px 0 calc(var(--bar-h) + 28px)}
+a{color:var(--green-700)}
+p,li,td,figcaption,.term span{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+p{margin:0 0 3mm}
+strong{color:var(--green-900);font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:20;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px;
+  background:var(--green-900);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.topbar .brand{font-family:'Poppins',sans-serif;font-weight:600;font-size:13px;color:var(--gold-light);white-space:nowrap}
+.topbar .where{font-family:'Roboto Condensed',sans-serif;font-size:13px;color:#d6efe3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.progress{position:fixed;top:60px;left:0;height:3px;background:var(--gold);z-index:21;transition:width .25s ease}
+.btn{font-family:'Montserrat',sans-serif;font-weight:600;font-size:12.5px;line-height:1;border-radius:6px;border:1px solid transparent;
+  padding:9px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-gold{background:var(--gold);color:#1a1a1a}
+.btn-gold:hover{background:var(--gold-light)}
+.btn-green{background:var(--green-900);color:#fff}
+.btn-green:hover{background:var(--green-700)}
+.btn-line{background:#fff;color:var(--green-900);border-color:var(--green-900)}
+.btn-line:hover{background:var(--mist)}
+.btn[disabled]{opacity:.38;cursor:not-allowed}
+.navbar{position:fixed;bottom:0;left:0;right:0;z-index:20;height:var(--bar-h);display:flex;align-items:center;justify-content:center;gap:14px;
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.06);padding:0 12px}
+.navbar .count{font-family:'Roboto Condensed',sans-serif;font-size:13.5px;color:var(--ink-2);min-width:220px;text-align:center}
+.navbar .count b{color:var(--green-900)}
+.hint{font-family:'Roboto Condensed',sans-serif;font-size:11.5px;color:var(--ink-3);text-align:center;margin:10px auto 0;max-width:210mm}
+
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(420px,92vw);border:none;padding:0;background:#fff;box-shadow:-6px 0 24px rgba(0,0,0,.2)}
+dialog.drawer::backdrop{background:rgba(6,40,30,.45)}
+.drawer-head{position:sticky;top:0;background:var(--green-900);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.drawer-head h2{font-family:'Poppins',sans-serif;font-size:15px;color:var(--gold-light);margin:0;border:0;padding:0}
+.drawer-body{padding:12px 16px 30px}
+.drawer-body h3{font-family:'Roboto Condensed',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold-dark);margin:14px 0 6px}
+.drawer-body button.pg,.drawer-body a.ch{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;
+  padding:7px 10px;font:500 13px/1.35 'Montserrat',sans-serif;color:var(--ink);cursor:pointer;text-decoration:none;border-radius:0 4px 4px 0}
+.drawer-body button.pg:hover,.drawer-body a.ch:hover{background:var(--mist)}
+.drawer-body button.pg[aria-current="page"]{border-left-color:var(--gold);background:var(--mist);font-weight:700;color:var(--green-900)}
+.drawer-body a.ch small{display:block;color:var(--ink-3);font-size:11.5px;font-weight:400}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--bar-h) + 14px);transform:translateX(-50%);background:var(--green-900);color:#fff;padding:9px 15px;border-radius:6px;
+  font-size:12.5px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+.sheet{width:210mm;min-height:297mm;margin:0 auto;background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.12);padding:18mm 18mm 22mm;position:relative}
+.sheet[hidden]{display:none}
+.sheet:focus{outline:none}
+.folio{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-family:'Roboto Condensed',sans-serif;
+  font-size:8.5pt;color:#888;border-top:1px solid var(--line);padding-top:2mm}
+.prelim-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:18pt;color:var(--green-900);text-align:center;
+  border-bottom:2px solid var(--gold);padding-bottom:3mm;margin-bottom:5mm}
+.kicker{font-family:'Roboto Condensed',sans-serif;font-size:10pt;color:var(--gold-dark);text-align:center;margin-bottom:2mm}
+h2{font-family:'Poppins',sans-serif;font-weight:700;font-size:12.5pt;color:var(--green-900);margin:5mm 0 2.5mm;padding-left:3.5mm;border-left:4px solid var(--gold);text-align:left}
+h3{font-family:'Poppins',sans-serif;font-weight:600;font-size:11pt;color:var(--green-700);margin:4mm 0 2mm;text-align:left}
+h4{font-family:'Poppins',sans-serif;font-weight:600;font-size:10.5pt;color:#333;margin:3mm 0 1.5mm}
+ul.plain,ol.plain{margin:0 0 3mm 6mm}
+ul.plain li,ol.plain li{margin-bottom:1.4mm}
+.center{text-align:center!important;text-align-last:center!important}
+
+.sheet.cover{padding:0;overflow:hidden;background:linear-gradient(135deg,#0a3d2e,#0f5c3e 45%,#1a7a4e 75%,#2d9d6e);color:#fff}
+.sheet.cover::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,61,46,.82),rgba(10,61,46,.96))}
+.cover-content{position:relative;z-index:1;min-height:297mm;padding:28mm 22mm;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.cover-badge{align-self:center;display:inline-block;padding:.32rem 1.2rem;border:1.5px solid rgba(201,168,76,.7);border-radius:2rem;color:var(--gold);
+  font-size:9pt;letter-spacing:.18em;text-transform:uppercase;font-weight:600;background:rgba(201,168,76,.08)}
+.cover-chapter{font-family:'Poppins',sans-serif;font-size:28pt;font-weight:800;color:var(--gold);line-height:1.1;margin:.6rem 0 .3rem}
+.cover-title{font-family:'Poppins',sans-serif;font-size:18pt;font-weight:700;color:#fff;line-height:1.25;margin:.4rem 0}
+.cover-subtitle{font-family:'Montserrat',sans-serif;font-size:11pt;font-weight:500;color:var(--mint);line-height:1.45;margin:0.6rem 0 1rem}
+.cover-divider{width:80px;height:3px;background:var(--gold);margin:1rem auto}
+.cover-meta{color:rgba(255,255,255,.86);font-size:9.5pt;line-height:1.85}
+.cover-meta strong{color:var(--gold)}
+
+table{width:100%;border-collapse:collapse;font-size:8.4pt;line-height:1.4;margin:2mm 0 3.5mm}
+caption{caption-side:top;text-align:left;font-family:'Roboto Condensed',sans-serif;font-size:9pt;color:var(--green-900);font-weight:700;margin-bottom:1.2mm}
+th{background:var(--green-900);color:#fff;font-family:'Roboto Condensed',sans-serif;font-weight:700;padding:4px 5px;text-align:left;vertical-align:bottom}
+td{padding:3.5px 5px;border-bottom:1px solid #e3e0d8;vertical-align:top;text-align:left}
+tbody tr:nth-child(even){background:var(--warm)}
+tbody tr:last-child td{border-bottom:2px solid var(--green-900)}
+.src{font-family:'Roboto Condensed',sans-serif;font-size:8pt;color:var(--ink-3);margin:-1.5mm 0 3mm}
+
+figure{margin:3mm 0;text-align:center}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto}
+figcaption{font-size:8.5pt;color:#555;margin-top:1.5mm;font-style:italic;text-align:left;line-height:1.4}
+
+.principle-box,.resource-box,.evidence-box,.cluster-box,.pedset-box,.data-callout,.strategy-box,.lp-box,.note,.callout,.message,.phase{
+  background:var(--mist);border:1px solid var(--mist-line);border-left:4px solid var(--green-900);padding:3mm 4mm;margin:2.5mm 0 3mm;font-size:9.2pt}
+.principle-box,.cluster-box{border-left-color:var(--gold)}
+.data-callout,.pedset-box{background:#fbf6e8;border-color:#ecdcae;border-left-color:var(--gold)}
+.video-box{background:#e8f4fd;border:1px solid #b8d8f0;border-left:4px solid #2980b9;padding:3mm 4mm;margin:2.5mm 0;font-size:9pt}
+.formula-block{background:#f8f9f5;padding:3mm 4mm;margin:2.5mm 0;border-left:3px solid var(--green-900);font-family:'Courier New',monospace;font-size:9pt}
+.quote{font-style:italic;color:var(--green-900);background:var(--warm);border-left:4px solid var(--gold);padding:3.5mm 4.5mm;margin:3mm 0;font-size:10pt}
+.tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm;margin:3mm 0}
+.tool-card{background:#f5f8f6;border:1px solid #d8e5de;border-top:3px solid var(--green-900);padding:2.5mm;text-align:center;font-size:8pt}
+.tool-card strong{display:block;font-family:'Poppins',sans-serif;color:var(--green-900);font-size:9pt;margin-bottom:1mm}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin:3mm 0}
+.option-card{background:#f8f9f5;border:1px solid #d8e5de;border-left:4px solid var(--gold);padding:3mm;font-size:9pt}
+.option-card strong{display:block;font-family:'Poppins',sans-serif;color:var(--green-900);margin-bottom:1mm}
+.continue{margin-top:6mm;padding:4mm 5mm;border:1px solid var(--mist-line);background:var(--mist);display:flex;align-items:center;justify-content:space-between;gap:4mm}
+.continue p{margin:0}
+.beie-diagnostic{margin:3mm 0;border:1px solid #d7e5de;border-radius:6px;overflow:hidden;background:#fff}
+.beie-diagnostic-header{background:linear-gradient(135deg,#0a3d2e,#0f5c3e);color:#fff;padding:3mm 4mm;border-bottom:2px solid var(--gold)}
+.beie-diagnostic-header .eyebrow{font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-light);font-weight:700}
+.beie-diagnostic-header h3{color:#fff;margin:.5mm 0 0;font-size:11pt;border:0;padding:0}
+.beie-diagnostic-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;padding:3mm;background:#f7faf8}
+.swot-card{border:1px solid #dbe5df;border-radius:4px;padding:2.5mm;background:#fff}
+.swot-card h4,.swot-card .swot-label{margin:0 0 1mm;color:var(--green-900);font-size:9.5pt;font-weight:700}
+.swot-card .metric{font-family:'Poppins',sans-serif;font-size:16pt;font-weight:800;color:var(--green-900)}
+.swot-card .formula,.swot-card .note{font-size:7.5pt;color:#66736d;margin-top:1mm}
+.swot-s{border-top:3px solid #2f7d57}.swot-o{border-top:3px solid #C9A84C}.swot-w{border-top:3px solid #b36b3d}.swot-t{border-top:3px solid #8b3d3d}
+.swot-register{padding:3mm;background:#fff}
+.systems-map{padding:3mm;background:#fff;border-top:1px solid #e1e9e4}
+.loop-box,.leverage-box{background:#f8f9f5;border-left:4px solid var(--gold);padding:2.5mm 3.5mm;margin:2mm 0;font-size:9pt}
+.leverage-box{border-left-color:var(--green-900);background:var(--mist)}
+.data-note{margin:2mm 0;padding:2.5mm 3mm;background:#fff8e1;border:1px solid #ead9a4;border-left:4px solid var(--gold);font-size:8.5pt;color:#5e522f}
+.province-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:7.5pt;font-weight:600;margin-right:2px}
+.tag-mdn{background:#e0f2e9;color:#064e3b}.tag-lds{background:#dbeafe;color:#1e40af}.tag-bas{background:#fef3c7;color:#92400e}
+.tag-tt{background:#fce7f3;color:#9d174d}.tag-mds{background:#f3e8ff;color:#6b21a8}.tag-sga{background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7}
+
+@media screen and (max-width:860px){
+  body{padding-top:68px}
+  .sheet{width:100%;min-height:auto;padding:9mm 6mm 18mm;box-shadow:none}
+  .sheet.cover .cover-content{min-height:88vh;padding:14mm 8mm}
+  .cover-chapter{font-size:22pt}.cover-title{font-size:14pt}
+  .beie-diagnostic-grid,.tool-grid,.option-grid{grid-template-columns:1fr}
+  .topbar .where{display:none}
+  .btn .lbl-long{display:none}
+  .topbar .btn>span{display:none}
+  .topbar .btn{padding:9px 10px}
+  .navbar .count{min-width:0}
+  table{display:block;overflow-x:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  @page{size:A4;margin:16mm 18mm 18mm}
+  @page cover{size:A4;margin:0}
+  body{background:#fff;padding:0;font-size:10pt}
+  .topbar,.navbar,.progress,.hint,.toast,dialog,.no-print{display:none!important}
+  .sheet,.sheet[hidden]{display:block!important;width:auto;min-height:0;margin:0;padding:0;box-shadow:none;
+    break-after:page;page-break-after:always}
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  .sheet.cover{page:cover;width:210mm;height:297mm;overflow:hidden}
+  .sheet.cover .cover-content{min-height:297mm}
+  tr,figure,.principle-box,.resource-box,.beie-diagnostic{break-inside:avoid;page-break-inside:avoid}
+  .sheet:not(.cover){height:263mm;position:relative;overflow:hidden}
+  .folio{left:0;right:0;bottom:0}
+  h2,h3{break-after:avoid;page-break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
+
+
+/* ===== Chapter components (aligned with Prelims and Chapter 7) ===== */
+h1{font-family:'Poppins',sans-serif;font-weight:700;font-size:15pt;color:var(--green-900);margin:0 0 3mm;text-align:left}
+.chapter-header{margin:0 0 4mm}
+.chapter-number{font-family:'Roboto Condensed',sans-serif;font-size:10pt;letter-spacing:.08em;color:var(--gold-dark);text-transform:uppercase}
+.chapter-title{font-size:17pt;border-bottom:2px solid var(--gold);padding-bottom:2mm}
+.principle-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:10pt;color:var(--green-900);margin-bottom:1mm}
+.video-box-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:10pt;color:#1f5f8b;margin-bottom:1mm}
+.data-note strong{color:#5e522f}
+.references-list p{font-size:8.8pt;padding-left:6mm;text-indent:-6mm;text-align:left;margin-bottom:2mm}
+.tool-card span,.option-card span{display:block}
+.stage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:3mm 0 1.5mm;text-align:left}
+.stage-card{background:var(--mist);border:1px solid var(--mist-line);border-top:3px solid var(--green-900);padding:2.5mm;font-size:8pt;line-height:1.4}
+.stage-card .stage-no{display:inline-block;font-family:'Roboto Condensed',sans-serif;font-weight:700;font-size:7.5pt;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--green-900);border-radius:2px;padding:.4mm 1.6mm;margin-bottom:1.2mm}
+.stage-card strong{display:block;font-family:'Poppins',sans-serif;font-size:9pt;color:var(--green-900);margin-bottom:.8mm}
+.stage-card .stage-when{display:block;font-family:'Roboto Condensed',sans-serif;color:var(--gold-dark);font-weight:700;margin-bottom:.8mm}
+.stage-card span{display:block}
+.stage-pending{background:#fbf6e8;border:1px dashed var(--gold);padding:1.8mm 3mm;font-size:8.2pt;text-align:left;color:#5e522f}
+@media screen and (max-width:860px){.stage-grid{grid-template-columns:1fr 1fr}}
+@media print{.stage-grid,.stage-card,.video-box,.evidence-box,.data-note,table{break-inside:avoid;page-break-inside:avoid}}
+
+/* ===== Chapter 2 components ===== */
+.cluster-box-title,.pedset-box-title,.resource-box-title{font-family:'Poppins',sans-serif;font-weight:600;font-size:10pt;color:var(--green-900);margin-bottom:1mm}
+.pedset-box{background:#fbf6e8;border-color:#ecdcae;border-left-color:var(--gold)}
+.pedset-box-title{color:var(--gold-dark)}
+.callout{border-left-color:var(--gold);background:#f8f9f5}
+.callout em{color:var(--green-700);font-style:normal;font-weight:600}
+table.pedset-matrix td{font-size:8.6pt}
+.beie-diagnostic .systems-map figure img{max-width:78%}
+.beie-diagnostic figcaption{font-size:8.2pt}
+td strong{color:var(--green-900)}
+@media print{.pedset-box,.cluster-box,.callout,.loop-box,.leverage-box,.swot-card{break-inside:avoid;page-break-inside:avoid}}
+
+/* Editorial standard: APA caption hierarchy and mandatory single-line Title Case titles. */
+caption .apa-num,figcaption .apa-num{display:block;font-style:normal;font-weight:700;white-space:nowrap}
+caption .apa-title,figcaption .apa-title{display:block;font-style:italic;font-weight:400;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;line-height:1.25;margin-top:.15em}
+caption,figcaption{break-inside:avoid}
+</style>
+<style id="apa-style">
+caption .apa-num,figcaption .apa-num{display:block;font-weight:700;font-style:normal}
+caption .apa-title,figcaption .apa-title{display:block;font-style:italic;font-weight:400;margin-top:.15em}
+table.apa caption,figure.apa-figure figcaption{caption-side:top;text-align:left;margin:0 0 .4em}
+figure.apa-figure{margin:5mm 0;text-align:left}
+figure.apa-figure img{max-width:100%;height:auto;display:block;margin:0;border:1px solid #d7e3dd;border-radius:4px}
+.apa-note{font-size:.86em;line-height:1.45;margin:.35em 0 1em;text-align:left}
+.references-list p{padding-left:1.27cm;text-indent:-1.27cm}
+</style>
+<meta content="#022c22" name="theme-color"/>
+<style id="report-polish">
+.sheet .kicker{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;font-family:'Montserrat',sans-serif;font-size:7.4pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#3f4d47;text-align:left;border-bottom:.6pt solid #c9a84c;padding:0 0 1.6mm;margin:0 0 7mm}
+.sheet .kicker span:last-child{color:#6f5a1c;font-weight:600;text-align:right}
+.folio{color:#4b5651!important}
+.copyright.licence p{font-size:8.6pt;line-height:1.42;margin:0 0 1.8mm}
+.copyright.licence h3{margin:3.2mm 0 1.2mm}
+.exec-box a,.exec-summary a,.dark a,.callout-dark a,.hero a,.chapter-summary a{color:#f4dc93!important;text-decoration-color:rgba(244,220,147,.65)!important}
+.exec-box a:hover,.exec-summary a:hover{color:#fff!important}
+.sheet.cover a,.cover-licence a{color:#f4dc93!important}
+.cover-licence{font-size:.92em;opacity:.95}
+figure.apa-figure img[src*="/slides/"],figure.apa-figure img[src*="Capital_Sequencing"]{width:100%!important;max-width:100%!important;height:auto!important}
+</style>
+<!-- bird-chrome:head --><link href="https://bird-boi.mtit-barmm.com/report/Chapter2.html" rel="canonical"/><script async="" src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2CNG7D15Q7');</script><link href="../manifest.json" rel="manifest"/><link href="../assets/MTIT-logo-192.png" rel="apple-touch-icon"/><link href="../assets/MTIT-logo-192.png" rel="icon" type="image/png"/><link href="../assets/site-chrome.css" rel="stylesheet"/><script defer="" src="../assets/site-chrome.js"></script><!-- /bird-chrome:head --></head>
+<body class="bc-on">
+<header class="topbar no-print" role="banner">
+<!-- bird-chrome:embed --><span class="bc-scope bc-embedded"><a aria-label="BIRD 2026–2035 Investment Roadmap — home" class="bc-brand" href="https://bird-boi.mtit-barmm.com/"><img alt="" class="bc-seal" decoding="async" height="32" onerror="this.onerror=null;this.src='../assets/MTIT-logo-circle.png'" src="../assets/MTIT-logo-circle.webp" width="32"/><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><details class="bc-menu"><summary aria-expanded="false" aria-label="Open site menu"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg><span>Site</span></summary><nav aria-label="Site menu" class="bc-panel"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href="../survey-dashboard.html"><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href="../user-manual.html"><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href="../report/integrated.html#executive-summary"><span>Executive Summary</span></a></li><li><a href="../report/Chapter1.html"><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href="../report/integrated-report.html"><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href="../report/strategic-dashboard.html"><span>Strategic dashboard</span></a></li><li><a href="../report/Indexes.html"><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href="../roadmap.html"><span>Investment roadmap</span></a></li><li><a href="../bangsamoro-investment-roadmap.html"><span>Interactive strategy map<small>Explore the roadmap visually</small></span></a></li><li><a href="../options.html"><span>Strategy formulation</span></a></li><li><a href="../action-plan.html"><span>One-year action plan 2026</span></a></li><li><a class="bc-ext" href="https://bird-boi.mtit-barmm.com/mel-dashboard" rel="noopener noreferrer" target="_blank"><span>Strategy map</span></a></li><li><a href="../dashboard.html"><span>MEL dashboard</span></a></li><li><a href="../kpi.html"><span>KPIs and metrics</span></a></li><li><a href="../ieb.html"><span>BEIE ecosystem framework</span></a></li><li><a href="../actors-value-network.html"><span>Actors and value network</span></a></li><li><a href="../bird-territorial-orchestration.html"><span>Territorial orchestration map<small>3D map · targets race</small></span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href="../basilan-outlook.html"><span>Basilan</span></a></li><li><a href="../lanao-delsur-outlook.html"><span>Lanao del Sur</span></a></li><li><a href="../lds-poa.html"><span>Lanao del Sur · programme of activities</span></a></li><li><a href="../maguindanao-delnorte-outlook.html"><span>Maguindanao del Norte</span></a></li><li><a href="../maguindanao-delsur-outlook.html"><span>Maguindanao del Sur</span></a></li><li><a href="../sga-outlook.html"><span>Special Geographic Area</span></a></li><li><a href="../tawi-tawi-outlook.html"><span>Tawi-Tawi</span></a></li><li><a href="../tawi-tawi-validation-workshop.html"><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href="../resources.html"><span>Resource library</span></a></li><li><a href="../slides.html"><span>Presentation slides</span></a></li><li><a href="../student-guide.html"><span>BEIE student's guide</span></a></li><li><a href="../contact.html"><span>Contact us</span></a></li></ul></div></nav></details></span><!-- /bird-chrome:embed -->
+<span aria-hidden="true" class="where" id="where"></span>
+<button aria-controls="contents-dialog" aria-haspopup="dialog" aria-label="Open contents" class="btn btn-ghost" id="btn-contents" type="button">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg><span>Contents</span></button>
+<button aria-label="Download as Word, A4" class="btn btn-ghost" id="btn-word" title="Download all pages as an A4 Word document" type="button">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"></path></svg><span>Word<span class="lbl-long"> (.doc)</span></span></button>
+<button aria-label="Save as PDF, A4" class="btn btn-gold" id="btn-pdf" title="Open the print dialog; choose Save as PDF and A4 paper" type="button">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"></path></svg><span>Save as PDF</span></button>
+</header>
+<div aria-hidden="true" class="progress no-print" id="progress"></div>
+<main id="reader">
+<section class="sheet cover" data-group="Front matter" data-title="Cover" id="cover">
+<div class="cover-content">
+<div class="cover-badge">BIRD 2026–2035</div>
+<div class="cover-chapter">Chapter 2</div>
+<div class="cover-title">Context, BEIE Framework and Integrated Strategic Diagnostics</div>
+<div class="cover-divider"></div>
+<div class="cover-subtitle">Deep presencing within and across contexts: from environmental scanning to systems sensing</div>
+<div class="cover-meta">
+<strong>Bangsamoro Investment Roadmap Development (BIRD) 2026–2035</strong><br/><br/>
+Bureau of Investments, Ministry of Trade, Investments and Tourism (BOI-MTIT), BARMM<br/>
+December 2026<br/><span class="cover-licence">© 2026 BOI-MTIT, BARMM · Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a></span>
+</div>
+</div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="Context, BEIE Framework and Integrated Strategic Diagnostics" id="p1">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="chapter-header" id="ch2-intro">
+<div class="chapter-number">Chapter 2</div>
+<h1 class="chapter-title">Context, BEIE Framework and Integrated Strategic Diagnostics</h1>
+</div>
+<h2 id="ch2-introduction">Introduction: From Environmental Scanning to Systems Sensing</h2>
+<p>A conventional environmental scan lists political, economic, social, environmental and technological factors one after another. That is useful but incomplete, because in the Bangsamoro Autonomous Region in Muslim Mindanao (BARMM) these factors do not act separately. A drought in Maguindanao del Sur is an environmental event, yet within one season it becomes an economic shock to processors, a fiscal pressure on local governments and a strain on farming households. This chapter therefore reads the region through the Bangsamoro Economic and Investment Ecosystem (BEIE) Framework (Figure 1). For each force it asks what is happening, where in the economy the force acts and how it travels between clusters (Silva, 2026a).</p>
+<p>Deep presencing means sensing the emergent as well as the visible: the data and trends, and also the relationships, feedback loops, institutional habits and cultural currents that produce them (Meadows, 2008; Senge, 1990). The chapter moves from context (Sections A and B), through a quantified diagnosis of the cross-cutting operating systems and the five clusters (Sections C to I), to a synthesis of how the clusters behave as one system (Section J) and what it means for each territory (Section K).</p>
+<figure class="apa-figure" id="fig-2-1">
+<figcaption data-label="Figure 1" data-title="The BEIE Framework"><span class="apa-num">Figure 1</span><span class="apa-title">The BEIE Framework</span></figcaption>
+<img alt="Diagram of the BEIE Framework: five functional clusters (Foundations, Transformers, Enablers, Connectors and Financiers) arranged around moral governance and the cross-cutting operating systems." height="910" loading="lazy" src="../assets/BEIE_Framework-3.png" style="max-width:86%" width="1652"/>
+<p class="apa-note"><em>Note.</em> The five functional clusters are anchored by moral governance and by the cross-cutting operating systems of resilience, inclusivity and peace. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 2</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="The PEDSET–BEIE Lens" id="p2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="data-note"><strong>How evidence is used in this chapter.</strong> Three kinds of evidence are kept distinct: official statistics (PSA and other data owners), stakeholder evidence (the workshops and the BIRD Validation Survey, n = 76 consented responses, 3–20 August 2026) and analytical synthesis. Survey scores show how stakeholders judge conditions; they are not official baselines. Where a figure is an estimate from the BIRD KPI register, it is labelled as such.</div>
+<h3 id="ch2-lens">The PEDSET–BEIE Lens</h3>
+<p>The six PEDSET domains (political, economic, demographic, social, environmental and technological) are mapped to the clusters where they actually operate. Table 1 is the reading key for the rest of the chapter: each cluster section begins with the PEDSET signals that matter most for that cluster, and Section J traces how those signals cross cluster boundaries.</p>
+<table class="pedset-matrix apa">
+<caption data-label="Table 1" data-title="Where PEDSET Forces Act Within the BEIE Clusters"><span class="apa-num">Table 1</span><span class="apa-title">Where PEDSET Forces Act Within the BEIE Clusters</span></caption>
+<thead><tr><th style="width:15%">PEDSET domain</th><th style="width:24%">Primary point of action</th><th>How the force travels across clusters</th></tr></thead>
+<tbody>
+<tr><td><strong>Political</strong></td><td>Cross-cutting operating systems (moral governance, peace)</td><td>Governance credibility and security set the risk premium for every cluster; policy continuity decides whether incentives in Transformers and Financiers are believed.</td></tr>
+<tr><td><strong>Economic</strong></td><td>All five clusters</td><td>Prices, demand and capital flow from Foundations through Transformers to Connectors; Financiers determine how fast the cycle turns.</td></tr>
+<tr><td><strong>Demographic</strong></td><td>Enablers (human capital)</td><td>A young, fast-growing population is a labour supply for Transformers and a consumer market for Connectors only if Enablers convert it into skills.</td></tr>
+<tr><td><strong>Social</strong></td><td>Enablers; Connectors; operating systems (inclusivity)</td><td>Poverty, literacy and trust shape productivity, market depth and the social licence for investment.</td></tr>
+<tr><td><strong>Environmental</strong></td><td>Foundations; operating systems (resilience)</td><td>Climate shocks and resource degradation start in Foundations and pass into processing, logistics and credit risk.</td></tr>
+<tr><td><strong>Technological</strong></td><td>Enablers (digital, infrastructure); Connectors</td><td>Connectivity and digital public services lower transaction costs everywhere; their absence caps the scale of every other cluster.</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>The systems question.</strong> For each force, the chapter asks three things: where it lands first, which cluster it reaches next, and whether the resulting loop reinforces investment or holds it back. The answers, taken together, identify the binding constraint on the whole system (Section J).</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 3</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="A. Global Economic Trends: Implications for BARMM" id="p3">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-1">A. Global Economic Trends: Implications for BARMM</h2>
+<p>The global outlook is steady but fragile. The International Monetary Fund projects world growth of 3.1% in 2026 and 3.4% in 2027 (International Monetary Fund [IMF], 2026). For BARMM, the external environment matters less through headline growth than through specific channels: the price of food, fuel and fertiliser; the direction of regional supply chains; the availability of climate and Islamic finance; and the pace of digital change. Table 2 sets out each trend and the cluster through which it enters the regional economy.</p>
+<table class="apa">
+<caption data-label="Table 2" data-title="Global Trends and BEIE Cluster Entry Points"><span class="apa-num">Table 2</span><span class="apa-title">Global Trends and BEIE Cluster Entry Points</span></caption>
+<thead><tr><th style="width:19%">Trend</th><th style="width:33%">Global context</th><th>Implication for BARMM (entry cluster)</th></tr></thead>
+<tbody>
+<tr><td><strong>Moderate global growth</strong></td><td>World growth of about 3%, with downside risks from trade tensions and geopolitical uncertainty (IMF, 2026).</td><td>Export demand for agricultural, fisheries and halal products may soften; domestic consumption and public investment must carry more of the growth (Connectors).</td></tr>
+<tr><td><strong>Supply-chain realignment</strong></td><td>Trade is shifting towards regional supply chains, including within ASEAN.</td><td>Corridors of the Brunei Darussalam–Indonesia–Malaysia–Philippines East ASEAN Growth Area (BIMP-EAGA) and ecozones become more valuable as alternative routes and production sites (Connectors, Transformers).</td></tr>
+<tr><td><strong>Commodity price volatility</strong></td><td>Food, fuel and fertiliser prices remain exposed to climate and geopolitical shocks.</td><td>Higher input costs hit farm margins and diesel-dependent island power (Foundations, Enablers).</td></tr>
+<tr><td><strong>Digital transformation and AI</strong></td><td>Investment in digital infrastructure, e-government and AI-driven productivity is accelerating.</td><td>Without broadband and digital skills, BARMM risks a widening productivity gap; the Bangsamoro e-Governance Master Plan is the main response (Enablers).</td></tr>
+<tr><td><strong>Climate adaptation finance</strong></td><td>Multilateral and climate funds are expanding finance for resilience and green infrastructure.</td><td>Renewable energy, coastal protection and climate-smart agriculture can attract concessional finance if projects are prepared (Foundations, Financiers).</td></tr>
+<tr><td><strong>Islamic finance growth</strong></td><td>Islamic banking, sukuk and takaful continue to grow globally.</td><td>A culturally aligned source of capital for infrastructure and MSMEs, if domestic institutions and pipelines are ready (Financiers).</td></tr>
+<tr><td><strong>Changing labour markets</strong></td><td>Automation and AI are changing the skills that employers need.</td><td>Skills systems must move faster to match investor demand (Enablers).</td></tr>
+</tbody>
+</table>
+<p>These trends reinforce one message. BARMM's exposure to the global economy runs mostly through its Foundations and Connectors clusters, while its capacity to respond sits in Enablers and Financiers. Resilience to external shocks is therefore an outcome of cluster coordination, not of any single sector policy.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 4</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="B. Regional Economic Trajectory: Indicators and Inflection Points" id="p4">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-2">B. Regional Economic Trajectory: Indicators and Inflection Points</h2>
+<p>BARMM's trajectory shows real progress on three fronts: output, investment and poverty (Figure 2). Growth slowed to 2.7% in 2024 (as first released in April 2025; about 3.4% in the 2026 five-province restatement), after 4.3% in 2023 and 6.6% in 2022 (Philippine Statistics Authority Regional Statistical Services Office BARMM [PSA-RSSO BARMM], 2024, 2025a). It recovered to 5.0% in 2025, the sixth fastest of the country's 18 regions (MindaNews, 2026). Investment approvals have accelerated, and poverty incidence among families fell from 26.0% in 2023 to 12.8% in 2025, both full-year estimates for the five-province region (Philippine Statistics Authority [PSA], 2026).</p>
+<figure class="apa-figure" id="fig-2-2">
+<figcaption data-label="Figure 2" data-title="BARMM Output, Investment and Poverty Trajectories"><span class="apa-num">Figure 2</span><span class="apa-title">BARMM Output, Investment and Poverty Trajectories</span></figcaption>
+<img alt="Three-panel chart of BARMM's gross regional domestic product, investment approvals and poverty incidence over time." height="1102" loading="lazy" src="../assets/trajectories_2026.webp?v=20261218" width="2466"/>
+<p class="apa-note"><em>Note.</em> Panel (a) shows the five-province GRDP baseline of ₱266.59 billion in 2025, after 5.0% growth, at constant 2018 prices (Table 3); the earlier ₱299.5 billion for 2024 described the region before Sulu’s exclusion. Panel (b) shows the ₱5.1 billion approved in January–April 2026, which already exceeds the ₱5.0 billion approved in the whole of 2025. Panel (c) shows full-year poverty incidence among families on PSA's five-province series (Sulu excluded): 26.1% in 2021, 26.0% in 2023 and 12.8% in 2025, with the 2035 target of below 8%. Earlier releases that included Sulu (52.9% in 2018; 23.5% in 2023) and first-semester estimates (55.9% in 2018 and 34.8% in 2023) are not comparable with this series. Data from BBOI (2026), MTIT (2026b), PSA (2023, 2024, 2026) and PSA-RSSO BARMM (2025a).</p>
+</figure>
+<p>Approvals are a signal of intent, not of capital on the ground. They have also been volatile: ₱6.97 billion was approved in 2021, followed by lower totals before the recent rise (Ministry of Trade, Investments and Tourism [MTIT], 2026a). The roadmap therefore tracks realised investment, jobs and retention alongside approvals (Chapter 4).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 5</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="B.1 Economic Structure" id="p5">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-2-1">B.1 Economic Structure</h3>
+<p>The structure of the economy explains why value is lost between clusters. Agriculture, forestry and fishing (AFF) generate about a third of regional output, roughly four times their share nationally (about 8%), yet most of that output leaves the region unprocessed (Figure 3). The gap between a large Foundations cluster and a small Transformers cluster is the clearest structural signal in the regional accounts. Table 3 sets out the verified baselines that the rest of the roadmap tracks, each with its year, territory and source.</p>
+<figure class="apa-figure" id="fig-2-3">
+<figcaption data-label="Figure 3" data-title="Sectoral Composition of the BARMM Economy, 2024"><span class="apa-num">Figure 3</span><span class="apa-title">Sectoral Composition of the BARMM Economy, 2024</span></figcaption>
+<img alt="Chart of BARMM's 2024 output by sector: services 42.0%, agriculture, forestry and fishing 32.4% and industry 25.6%." height="1024" loading="lazy" src="../assets/regional_economic_structure.png" style="max-width:86%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Services lead at 42.0%, followed by agriculture, forestry and fishing (AFF) at 32.4%, nearly four times the national AFF share, and industry at 25.6%. The structure shows both the region's agricultural potential and how far industrialisation still has to go. Shares are from the 2024 regional accounts as first released, before Sulu's exclusion. Data from PSA-RSSO BARMM (2025a) and the PSA national accounts.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 6</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="B.1 Key Regional Indicators" id="p5-indicators">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<table class="apa">
+<caption data-label="Table 3" data-title="Verified Regional Indicators and 2035 Targets"><span class="apa-num">Table 3</span><span class="apa-title">Verified Regional Indicators and 2035 Targets</span></caption>
+<thead><tr><th style="width:24%">Indicator</th><th>Latest verified values</th><th style="width:17%">2035 target</th><th style="width:20%">Source</th></tr></thead>
+<tbody>
+<tr><td><strong>GRDP growth</strong></td><td>6.6% (2022); 4.3% (2023); 2.7% (2024, April 2025 release; about 3.4% in the 2026 five-province restatement); 5.0% (2025)</td><td>—</td><td>PSA-RSSO BARMM (2024, 2025a); MindaNews (2026)</td></tr>
+<tr><td><strong>GRDP level</strong></td><td>₱299.5B (2024, region before Sulu's exclusion); ₱266.59B (2025, five-province region)</td><td>₱550B or more (milestones ₱331B in 2028, ₱383B in 2030)</td><td>PSA-RSSO BARMM (2025a); MTIT (2026a)</td></tr>
+<tr><td><strong>Poverty incidence, families</strong></td><td>12.8% (full-year 2025); 26.0% (2023) and 26.1% (2021), five-province series; population 18.4% (2025). Earlier releases including Sulu: 23.5% (2023), 52.9% (2018); 34.8% was first semester 2023</td><td>Below 8% (milestones 11% or below in 2028, 10% or below in 2030)<sup>a</sup></td><td>PSA (2023, 2024, 2026)</td></tr>
+<tr><td><strong>Investment approvals</strong></td><td>₱5.0B (2025, against a ₱3B target); ₱5.1B (January–April 2026)</td><td>₱15B or more a year</td><td>Bangsamoro Board of Investments (BBOI, 2026); MTIT (2026b)</td></tr>
+<tr><td><strong>Household electrification</strong></td><td>About 39–40% of potential connections in BARMM electric cooperative areas (2023); 67.52% of households region-wide (end-2025, DOE–MENRE basis)</td><td>90% (100% by 2040)</td><td>NEA (2023); Context.ph (2026)</td></tr>
+<tr><td><strong>Literacy</strong></td><td>Basic 81.0% (lowest region; national 90.0%); functional 64.7% (national 70.8%), 2024</td><td>—</td><td>PSA (2025); PSA-RSSO BARMM (2025b)</td></tr>
+<tr><td><strong>Population</strong></td><td>About 4.54 million (2024, excluding Sulu); 3.43% a year growth (2020–2024)</td><td>—</td><td>MTIT (2026a)</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> GRDP = gross regional domestic product, at constant 2018 prices. Sulu was about 16% of regional GDP in 2022. Series published before or shortly after the Supreme Court decision of 9 September 2024 may still include it; Chapter 4 sets out how baselines are rebased to the five-province region. The two electrification figures use different denominators and are not directly comparable; Chapter 7 (Table 6) asks for one metric to be adopted. <sup>a</sup> Measured on the full-year family series from PSA's Family Income and Expenditure Survey, read every two years (2027, 2029, 2031, 2033, 2035); the 2028 gate and 2030 checkpoint use the 2027 and 2029 readings (Chapter 7, Table 6).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 7</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="B.2 Within and Across Contexts: The Provincial Snapshot" id="p6">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-2-2">B.2 Within and Across Contexts: The Provincial Snapshot</h3>
+<p>The regional average hides very different economies. Maguindanao del Norte is the largest and most services-led; Lanao del Sur grew fastest in 2023; Maguindanao del Sur and Basilan depend most on agriculture; and Tawi-Tawi, the smallest by output, holds the region's maritime gateway and most of the country's seaweed production (Table 4).</p>
+<table class="apa">
+<caption data-label="Table 4" data-title="Provincial Economic Snapshot, 2023"><span class="apa-num">Table 4</span><span class="apa-title">Provincial Economic Snapshot, 2023</span></caption>
+<thead><tr><th>Province</th><th>GDP</th><th>Structure (share of GDP)</th><th>Distinctive endowment</th><th>Family poverty, 2023 → 2025</th></tr></thead>
+<tbody>
+<tr><td><strong>Maguindanao del Norte</strong></td><td>₱81.91B</td><td>Services 53%; industry 29%; AFF 18%</td><td>Polloc port; Bangsamoro Halal Park (Matanog); manufacturing up 27% since 2018</td><td>28.4% → 19.0%</td></tr>
+<tr><td><strong>Lanao del Sur</strong></td><td>₱75.38B (+5.02%)</td><td>Services 38%; industry 33%; AFF 29%</td><td>Lake Lanao and Agus hydropower; Southern Philippines Development Authority (SPDA) agro-industrial zones</td><td>12.1% → 3.2%<sup>b</sup></td></tr>
+<tr><td><strong>Maguindanao del Sur</strong></td><td>₱39.54B</td><td>AFF 53%; services 36%; industry 11%</td><td>Rice and corn basin</td><td>32.1% → 17.8%</td></tr>
+<tr><td><strong>Tawi-Tawi</strong></td><td>₱25.79B (+3.8%)</td><td>Services 35%; AFF and industry the balance</td><td>About 40% of national seaweed output; about 20 km from Sabah</td><td>32.3% → 11.6%</td></tr>
+<tr><td><strong>Basilan</strong> (excluding Isabela City)</td><td>₱23.15B</td><td>AFF 41%; services 36%; industry about 23%</td><td>About 48,366 ha of rubber; aquaculture</td><td>33.7% → 10.4%</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from MTIT (2026b), the provincial economic and investment outlooks, drawing on PSA-RSSO BARMM and Ministry of Finance, and Budget and Management (MFBM) data. Family poverty incidence is from PSA (2026), full-year estimates; Basilan excludes Isabela City, which PSA counts in Region IX. Cotabato City recorded 33.3% in 2023 and 16.7% in 2025; PSA does not publish a separate estimate for the Special Geographic Area (SGA), and the outlooks used here do not cover the SGA or Cotabato City. <sup>b</sup> PSA flags the Lanao del Sur estimates for caution (coefficient of variation above 10%).</p>
+<h3 id="ch2-2-3">B.3 Inflection Points</h3>
+<p><strong>Governance transition.</strong> The first regular Bangsamoro Parliament was elected on 14 September 2026, with turnout of about 80%. No party won a majority (Reuters, 2026), and on 30 October 2026 Parliament elected Abdulraof Macacua as Chief Minister by 51 votes to 27. A peaceful election and an orderly choice of Chief Minister strengthen governance credibility; keeping policy continuous under the new government is the next test. The campaign also saw an ambush on the interim Chief Minister on 15 August 2026, who survived the attack (Daily Tribune, 2026), a reminder that political stability still needs active protection.</p>
+<p><strong>Security normalisation.</strong> Basilan was declared free of the Abu Sayyaf Group on 9 June 2025 (Philippine Information Agency [PIA], 2025). For investors, this lowers the risk premium in a province with large rubber and aquaculture endowments and a ₱6.67 billion power interconnection project under way (MTIT, 2026b).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 8</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="C. Quantified SWOT and Systems Mapping Within the BEIE Clusters" id="p7">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-diagnostics">C. Quantified SWOT and Systems Mapping Within the BEIE Clusters</h2>
+<p>Sections D to I diagnose the cross-cutting operating systems and the five clusters in the same way: (1) the PEDSET signals that act on the cluster; (2) stakeholder-scored SWOT evidence from the BIRD Validation Survey; (3) the systems archetype that best describes the cluster's behaviour; and (4) the investment and institutional response. Figure 4 summarises the scale of the exercise (Silva, 2026b), and Table 5 brings the quantified evidence together on one page.</p>
+<div class="data-note"><strong>Scoring method.</strong> Each SWOT item was rated for Impact (1–5) and Likelihood (1–5) and scored with the canonical BIRD formulas: Strength RI = (I × L) / 5; Opportunity RI = √(I × L); Weakness Risk = I × L (scale 1–25); Threat VI = (I² × L) / 25. Cluster values are the means across all valid item ratings. Where the survey asked no questions for a SWOT family in a cluster, the value is shown as n/a and is not treated as zero. Readiness and urgency are separate 1–5 ratings of each cluster as a whole.</div>
+<figure class="apa-figure" id="fig-2-4">
+<figcaption data-label="Figure 4" data-title="Quantified Regional SWOT and Systems Assessment"><span class="apa-num">Figure 4</span><span class="apa-title">Quantified Regional SWOT and Systems Assessment</span></figcaption>
+<img alt="Slide summarising the diagnostic: 55 factors scored, 76 stakeholders and three strategic findings (high opportunities, readiness deficits and enabler bottlenecks)." height="1024" loading="lazy" src="../assets/slides/report/10-Quantified_SWOT.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> The three findings are developed in Figures 5, 6 and 17. The 76 stakeholders are the consented responses to the BIRD Validation Survey, 3–20 August 2026 (62–76 valid answers per item); the slide's reference to provincial workshops describes the wider evidence base, not this count. The count of 55 scored factors is the slide deck's own and is not tabulated in this chapter. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 9</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="C. Quantified SWOT and Systems Mapping (continued)" id="p7-dashboard">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<table class="apa">
+<caption data-label="Table 5" data-title="Integrated SWOT, Readiness and Archetype Dashboard"><span class="apa-num">Table 5</span><span class="apa-title">Integrated SWOT, Readiness and Archetype Dashboard</span></caption>
+<thead><tr><th>Cluster</th><th>Strength RI</th><th>Opportunity RI</th><th>Weakness Risk</th><th>Threat VI</th><th>Readiness</th><th>Urgency</th><th>Dominant archetype (rated accurate<sup>a</sup>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Operating systems</strong></td><td>3.48</td><td>3.97</td><td>16.16</td><td>2.95</td><td>3.58</td><td>3.93</td><td>Fixes that Fail (96%)</td></tr>
+<tr><td><strong>C1 Foundations</strong></td><td>3.45</td><td>3.93</td><td>15.92</td><td>2.69</td><td>3.45</td><td>3.70</td><td>Tragedy of the Commons (99%)</td></tr>
+<tr><td><strong>C2 Transformers</strong></td><td>3.41</td><td>n/a</td><td>16.15</td><td>2.77</td><td>3.40</td><td>3.69</td><td>Growth and Underinvestment (95%)</td></tr>
+<tr><td><strong>C3 Enablers</strong></td><td>3.26</td><td>4.01</td><td><strong>17.13</strong></td><td>2.94</td><td><strong>3.33</strong></td><td><strong>4.04</strong></td><td>Limits to Growth (99%)</td></tr>
+<tr><td><strong>C4 Connectors</strong></td><td>3.50</td><td><strong>4.04</strong></td><td>n/a</td><td><strong>2.97</strong></td><td>3.61</td><td>3.94</td><td>Success to the Successful (99%)</td></tr>
+<tr><td><strong>C5 Financiers</strong></td><td>3.29</td><td>3.99</td><td>15.66</td><td>n/a</td><td>3.55</td><td>3.88</td><td>Shifting the Burden (96%)</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from the BIRD Validation Survey (2026), n = 76 consented responses; 62–76 valid answers per item. RI = relevance index; VI = vulnerability index. n/a = the survey asked no items for that SWOT family in the cluster; it is not a zero score. <sup>a</sup> Share of respondents rating the archetype "very" or "somewhat" accurate for the cluster.</p>
+<p>Three readings stand out. First, <strong>opportunity scores are consistently high</strong> (3.93–4.04 out of 5): stakeholders do not doubt that opportunities exist (Figure 5). Second, <strong>readiness trails urgency in every cluster</strong>: the constraint is institutional throughput, not a shortage of assets (Figure 6). Third, <strong>Enablers carries the heaviest internal risk and the widest gap between urgency and readiness</strong> (0.71 points), which marks it as the binding cluster (Section G). Section J shows how these readings combine.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 10</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="C. Quantified SWOT and Systems Mapping: Opportunity and Readiness" id="p7-findings">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-5">
+<figcaption data-label="Figure 5" data-title="Opportunity Ratings Across the BEIE Clusters"><span class="apa-num">Figure 5</span><span class="apa-title">Opportunity Ratings Across the BEIE Clusters</span></figcaption>
+<img alt="Bar chart of stakeholder opportunity ratings out of 5: Foundations 4.1, Transformers 4.2, Connectors 4.0 and Financiers 3.9." height="1024" loading="lazy" src="../assets/slides/report/11-Opportunity-Alignment.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> Mean opportunity ratings by cluster on a 1–5 scale (Table 5). The survey asked no opportunity items for the Transformers cluster, so it is not shown. Data from the BIRD Validation Survey (2026). From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<figure class="apa-figure" id="fig-2-6">
+<figcaption data-label="Figure 6" data-title="The Capacity Gap: Readiness Versus Opportunity"><span class="apa-num">Figure 6</span><span class="apa-title">The Capacity Gap: Readiness Versus Opportunity</span></figcaption>
+<img alt="Slide contrasting an external opportunity level of about 80% with organisational and institutional readiness, the lowest-rated category in all five clusters." height="1024" loading="lazy" src="../assets/slides/report/12-Readdiness-vs-Opportunity.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> The opportunity level of about 80% is the mean opportunity rating (3.93–4.04 out of 5) expressed as a share of the maximum. Readiness ranges from 3.33 (Enablers) to 3.61 (Connectors) out of 5, or 67–72% (Table 5), and is below urgency in every cluster. The binding constraint is execution and absorptive capacity, not a shortage of assets. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 11</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D. Cross-Cutting Operating Systems: Moral Governance, Resilience, Inclusivity and Peace" id="p8">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-os">D. Cross-Cutting Operating Systems: Moral Governance, Resilience, Inclusivity and Peace</h2>
+<h3 id="ch2-os-1">D.1 Functional Descriptions and Deep Presencing Indicators</h3>
+<p>The BEIE Framework treats moral governance, resilience, inclusivity and peace as the operating systems of the economy, not as aspirations. As an operating system manages how hardware and software interact, these four systems govern the trust, incentives and accountability through which value is created in every cluster (Silva, 2026a). The political domain of PEDSET acts mainly here, together with the social and environmental domains through inclusivity and resilience.</p>
+<p>The workshops repeatedly identified three bottlenecks: fragmented programme delivery across Bangsamoro ministries, offices and agencies (BMOAs); weak inter-agency coordination that produces duplication and gaps; and investor hesitation rooted in perceptions of governance and security risk. These are not sectoral failures. They are operating-system failures, and they call for changes in rules, information flows and institutional design rather than more sector programmes (Bureau of Investments, Ministry of Trade, Investments and Tourism [BOI-MTIT], 2026; Meadows, 1999). Table 6 sets out what each operating system does, the indicators that reveal its condition and the response it calls for.</p>
+<table class="apa">
+<caption data-label="Table 6" data-title="Cross-Cutting Systems: Functions and Indicators"><span class="apa-num">Table 6</span><span class="apa-title">Cross-Cutting Systems: Functions and Indicators</span></caption>
+<thead><tr><th style="width:15%">Operating system</th><th style="width:26%">Function</th><th style="width:30%">Deep presencing indicators</th><th>Investment and policy imperative</th></tr></thead>
+<tbody>
+<tr><td><strong>Moral governance</strong></td><td>Transparency, accountability, stability, Islamic ethics and the rule of law as the basis of investment facilitation</td><td>Budget execution; public disclosure of incentives; investor-protection mechanisms; integrity of halal certification</td><td>Institutionalise an investor ombudsman; publish procurement data; pair incentives with institutional milestones</td></tr>
+<tr><td><strong>Resilience</strong></td><td>Absorbing climate and economic shocks; food, water and infrastructure security</td><td>Drought and flood losses; pest and disease early warning; value-chain diversification; contingency finance</td><td>Screen all infrastructure and agro-investments for climate risk; adopt continuity and adaptive-management protocols</td></tr>
+<tr><td><strong>Inclusivity</strong></td><td>Fair sharing of benefits; MSME integration; opportunity for women, youth and internally displaced persons</td><td>MSME participation in value chains; sex-disaggregated employment; financial inclusion by municipality</td><td>Link anchor investments to local sourcing; scale Islamic microfinance and waqf; target skills programmes at excluded groups</td></tr>
+<tr><td><strong>Peace</strong></td><td>Security, conflict prevention, normalisation and narrative management</td><td>Security incidents; investor perception; reconciliation coverage; return of displaced persons</td><td>Sustain normalisation; publish security and investment data; fund community-led peacebuilding</td></tr>
+</tbody>
+</table>
+<h3 id="ch2-os-2">D.2 Policy Architecture Supporting the Operating Systems</h3>
+<p>A set of regional plans and instruments in the BIRD evidence base gives the operating systems an institutional backbone. Several are still drafts or pending, which is itself a governance signal: the rules that would let the operating systems work are not yet all in place (Table 7).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 12</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.2 Policy Architecture Supporting the Operating Systems" id="p9">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<table class="apa">
+<caption data-label="Table 7" data-title="Instruments for Cross-Cutting Operating Systems"><span class="apa-num">Table 7</span><span class="apa-title">Instruments for Cross-Cutting Operating Systems</span></caption>
+<thead><tr><th style="width:28%">Instrument</th><th style="width:14%">Lead</th><th style="width:15%">Status</th><th>Operating system served</th></tr></thead>
+<tbody>
+<tr><td>2nd Bangsamoro Development Plan 2023–2028</td><td>BPDA</td><td>Approved</td><td>All four; medium-term priorities and targets (Bangsamoro Planning and Development Authority [BPDA], 2023)</td></tr>
+<tr><td>Bangsamoro e-Governance Master Plan (BEGMP)</td><td>MICT</td><td>Master plan</td><td>Moral governance: digital, transparent public services and investor facilitation (Ministry of Information and Communications Technology [MICT], 2025)</td></tr>
+<tr><td>Draft Bangsamoro Investment Code</td><td>MTIT</td><td>Draft (22 April 2026)</td><td>Moral governance: predictable incentive rules and facilitation (MTIT, 2026c)</td></tr>
+<tr><td>Proposed Executive Order on BIF-Net</td><td>MTIT (BOI-MTIT as secretariat)</td><td>Draft (2026)</td><td>Moral governance: inter-agency facilitation and a Regional Green Lane</td></tr>
+<tr><td>Bangsamoro Sustainable Energy Master Plan</td><td>MENRE</td><td>Approved</td><td>Resilience: energy security and renewable pathways (Ministry of Environment, Natural Resources and Energy [MENRE], 2024)</td></tr>
+<tr><td>Bangsamoro Forestry Code; MENRE–MILG JMC No. 2026–01</td><td>MENRE; MILG</td><td>Pending; draft</td><td>Resilience and inclusivity: forest stewardship, carbon and PES revenue for communities</td></tr>
+<tr><td>Bangsamoro MSME Development Plan 2026–2032</td><td>MTIT</td><td>Plan (salient features)</td><td>Inclusivity: MSME integration into value chains (MTIT, 2026d)</td></tr>
+<tr><td>Bangsamoro Halal Industry Development Plan 2025–2030</td><td>MTIT</td><td>Approved</td><td>Moral governance and inclusivity: halal integrity and producer participation (MTIT, 2025)</td></tr>
+<tr><td>Islamic Finance Roadmap 2024–2028</td><td>BARMM</td><td>Roadmap</td><td>Inclusivity: Shariah-compliant financial inclusion</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Status reflects the documents in the BIRD evidence base as at October 2026. BIF-Net = Bangsamoro Investment Facilitation Network; JMC = joint memorandum circular; PES = payment for ecosystem services.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 13</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.3 Political Domain: Governance Credibility and Security Stability" id="p9-political">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-os-3">D.3 Political Domain: Governance Credibility and Security Stability</h3>
+<p>The political domain shapes the investment climate through three channels: governance credibility, policy continuity and security. The BIRD Validation Survey shows that stakeholders see these channels as the region's most serious external threats (Table 8). Security incidents carry the highest vulnerability index of any threat in the survey, ahead of climate change.</p>
+<table class="apa">
+<caption data-label="Table 8" data-title="Stakeholder Ratings of Political and Governance Threats"><span class="apa-num">Table 8</span><span class="apa-title">Stakeholder Ratings of Political and Governance Threats</span></caption>
+<thead><tr><th>Threat</th><th>Threat VI (0–5)</th><th>Clusters most exposed</th><th>What it signals</th></tr></thead>
+<tbody>
+<tr><td><strong>Security incidents</strong></td><td>3.20</td><td>All; especially Connectors and Transformers</td><td>Peace gains need active maintenance; risk premium remains</td></tr>
+<tr><td><strong>Drifting goals</strong></td><td>3.03</td><td>Operating systems</td><td>Targets may be quietly lowered unless they are governed</td></tr>
+<tr><td><strong>Weak national–regional coordination</strong></td><td>2.91</td><td>Enablers; Financiers</td><td>National permits and regulators sit outside regional control</td></tr>
+<tr><td><strong>Political transition</strong></td><td>2.85</td><td>All</td><td>Continuity of policy through the change of government</td></tr>
+<tr><td><strong>Fragmented mandates</strong></td><td>2.57</td><td>Operating systems</td><td>Overlapping agency roles slow facilitation</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from the BIRD Validation Survey (2026); 70–73 valid ratings per item. Threat VI = (Impact² × Likelihood) / 25.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 14</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.3 Political Domain (continued)" id="p10">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<p>Security risk is uneven across the region. Clan feuds (<em>rido</em>), residual armed groups and disputes over land and resources are the main drivers on the mainland; maritime insecurity and smuggling are concerns in the island provinces. These patterns are monitored by the security sector and independent conflict monitors, and the roadmap uses them as risk signals rather than as fixed ratings. The most effective response is to keep normalisation programmes funded, invest in community-led peacebuilding and publish security and investment data together, so that improvements reach investors as evidence rather than as assertion. Beneath these risks sits a governance pattern known in systems practice as "the Big Man" archetype; the name describes a pattern of patronage, not a gender (Section D.7).</p>
+<p>Basilan illustrates the peace–investment link. Its declaration as free of the Abu Sayyaf Group on 9 June 2025 came as the ₱6.67 billion Zamboanga–Basilan Interconnection Project and major public works were advancing in the province (PIA, 2025; MTIT, 2026b). Security, power and logistics improvements reinforce one another; none of them alone would attract processing investment.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 15</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.4 Environmental and Geophysical Hazards" id="p10-hazards">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-os-4">D.4 Environmental and Geophysical Hazards</h3>
+<p>The provinces, the Special Geographic Area and Cotabato City face earthquakes, flooding, landslides, storm surges and drought. Climate change is the second-highest-rated threat in the survey (VI 3.14), and the evidence shows it is already a present cost: El Niño-induced drought led Maguindanao del Sur to declare a state of calamity in 2024, with ₱346 million in crop losses across 1,370 hectares, and Pestalotiopsis leaf disease has infested at least 800 hectares of Basilan's rubber (MTIT, 2026b). Table 9 lists the principal hazards in each area and why they matter to investors.</p>
+<table class="apa">
+<caption data-label="Table 9" data-title="Principal Hazards by Province and City"><span class="apa-num">Table 9</span><span class="apa-title">Principal Hazards by Province and City</span></caption>
+<thead><tr><th style="width:22%">Area</th><th style="width:32%">Major hazards</th><th>Investment relevance</th></tr></thead>
+<tbody>
+<tr><td>Maguindanao del Norte and Maguindanao del Sur</td><td>Flooding, drought, landslides, earthquakes</td><td>Flood-prone river basins put rice and corn production, roads and storage at risk</td></tr>
+<tr><td>Lanao del Sur</td><td>Landslides, earthquakes, flooding</td><td>Upland erosion affects the Lake Lanao watershed and hydropower</td></tr>
+<tr><td>Basilan</td><td>Flooding, storm surge, drought, crop disease</td><td>Coastal exposure for fisheries; disease risk for rubber</td></tr>
+<tr><td>Tawi-Tawi</td><td>Storm surge, tsunami, sea-level rise, marine heatwaves</td><td>Heat stress on seaweed farms; vulnerable island infrastructure</td></tr>
+<tr><td>Special Geographic Area</td><td>Flooding, drought</td><td>Low-lying agricultural land; new LGUs with limited response capacity</td></tr>
+<tr><td>Cotabato City</td><td>Flooding, earthquakes</td><td>Regional administrative and commercial hub; port and urban services at risk</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Roadmap synthesis of the provincial outlooks (MTIT, 2026b) and workshop records (BOI-MTIT, 2026); an indicative profile, not a hazard rating. LGU = local government unit.</p>
+<p>The policy implication runs across clusters. Climate-resilient agriculture (drought-tolerant varieties, water management and diversified cropping) belongs in Foundations; climate-risk screening and resilient design belong in Enablers; and takaful and contingency finance belong in Financiers. Treating these as separate programmes would leave the shock free to pass between them.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 16</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.5 Deep Presencing Insight: Applying the Iceberg Model" id="p11">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-os-5">D.5 Deep Presencing Insight: Applying the Iceberg Model</h3>
+<p>The operating systems must be strengthened first. Incentives offered without parallel governance reform can produce short-term approvals but not lasting transformation. The Iceberg Model explains why (Figure 7): visible events are produced by deeper patterns, structures and mental models (Meadows, 1999; Senge, 1990). Stakeholders strongly endorsed this reading: 85% agreed that the Iceberg Model describes BARMM's investment system, with a mean rating of 4.26 out of 5 (BIRD Validation Survey, 2026).</p>
+<figure class="apa-figure" id="fig-2-7">
+<figcaption data-label="Figure 7" data-title="The Iceberg Model of the Bangsamoro Investment System"><span class="apa-num">Figure 7</span><span class="apa-title">The Iceberg Model of the Bangsamoro Investment System</span></figcaption>
+<img alt="Iceberg diagram with visible events above the waterline and patterns, structures and mental models below it, applied to BARMM's investment system." height="892" loading="lazy" src="../assets/Iceberg_Model_2026.webp" width="1644"/>
+<p class="apa-note"><em>Note.</em> Visible events, such as approvals rising while budget execution lags, are produced by structures (isolated plans, fragmented delivery, short-term fixes) and, at the deepest level, by mental models. Because value passes through the clusters in sequence, readiness gaps compound: the clusters average about 69% ready, but system throughput falls to about 11.5% once the chain and the operating systems are taken into account (Section J.2). From Strat Planner Pro (Silva, 2026a); ratings from the BIRD Validation Survey (2026).</p>
+</figure>
+<div class="pedset-box"><div class="pedset-box-title">Level 1: Events (what is happening?)</div>Visible outcomes that trigger immediate responses: approvals rising to ₱5.1 billion in January–April 2026; capital that arrives with incentive announcements and leaves when incentive periods end; budget execution below 80%. Reacting only to events treats symptoms.</div>
+<div class="pedset-box"><div class="pedset-box-title">Level 2: Patterns (what keeps recurring?)</div>Investment surges followed by slowdowns; persistent gaps between policy announcement and implementation; recurring delays in procurement, certification and aftercare. Isolated interventions produce temporary gains without changing the trajectory.</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 17</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.5 Deep Presencing Insight: Applying the Iceberg Model (continued)" id="p12">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="pedset-box"><div class="pedset-box-title">Level 3: Structures (what produces the patterns?)</div>Incentives decoupled from institutional capacity; programme delivery fragmented across BMOAs; no real-time system linking governance performance to investment outcomes; weak feedback from investor experience to policy. Structures decide whether incentives compound into growth or dissipate through friction.</div>
+<div class="pedset-box"><div class="pedset-box-title">Level 4: Mental models (what beliefs hold the system in place?)</div>The belief that fiscal incentives alone attract quality investment; the assumption that governance reform can follow production rather than precede it; the view that sectors work independently; and the habit of measuring success by approvals rather than retention, impact and inclusion. Shifting from "incentives first" to "governance first" changes the whole strategy.</div>
+<p>Table 10 turns the four levels into indicators that can be monitored.</p>
+<table class="apa">
+<caption data-label="Table 10" data-title="Iceberg Monitoring Framework for the Operating Systems"><span class="apa-num">Table 10</span><span class="apa-title">Iceberg Monitoring Framework for the Operating Systems</span></caption>
+<thead><tr><th>Iceberg level</th><th>Indicator</th><th>Target</th><th>What it reveals</th></tr></thead>
+<tbody>
+<tr><td>Events</td><td>Investment approvals (quarterly)</td><td>₱15B a year by 2035</td><td>Short-term momentum</td></tr>
+<tr><td>Patterns</td><td>Investment retention rate</td><td>85%+</td><td>Whether capital stays after incentive periods end</td></tr>
+<tr><td>Structures</td><td>Budget execution rate</td><td>&gt;90%</td><td>Administrative capacity and fiscal discipline</td></tr>
+<tr><td>Structures</td><td>Procurement disclosure</td><td>100% public disclosure</td><td>Accountability in practice</td></tr>
+<tr><td>Structures</td><td>Inter-agency coordination score</td><td>8/10</td><td>Whether silos are being dismantled</td></tr>
+<tr><td>Mental models</td><td>Investor aftercare satisfaction</td><td>8.0/10</td><td>Whether facilitation matches promotion</td></tr>
+<tr><td>Mental models</td><td>Community reconciliation coverage</td><td>80%+</td><td>Whether peacebuilding is built into economic planning</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Targets are BIRD planning targets; Chapter 4 gives definitions and baselines.</p>
+<p>The lesson is that strengthening the operating systems first is an investment imperative, not a governance preference. Working only on events (approvals and incentives) without changing structures and mental models will keep reproducing the boom-and-bust cycle. Stakeholders were divided on how realistic this is: 36% rated moral governance "very realistic" as an operating system, but the largest group (39%) said it "needs stronger institutional support" (BIRD Validation Survey, 2026).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 18</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.6 Quantified SWOT and Systems Diagnostic: Governance, Peace, Resilience and Inclusion" id="p13">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic" id="ch2-os-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cross-cutting operating systems</div><h3 id="ch2-os-6">D.6 Quantified SWOT and Systems Diagnostic: Governance, Peace, Resilience and Inclusion</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.48</div><div class="formula">mean of (I × L) / 5</div><div class="note">Policy recognition and the peace dividend.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">3.97</div><div class="formula">mean of √(I × L)</div><div class="note">Post-conflict and climate-adaptation finance.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">16.16</div><div class="formula">mean of I × L</div><div class="note">Fragmented policy (15.46) and underspending (16.85).</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">2.95</div><div class="formula">mean of (I² × L) / 25</div><div class="note">Six threats; security incidents highest (3.20).</div></div>
+</div>
+</div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cross-cutting operating systems</div><h3 id="ch2-os-7">D.7 Systems Archetypes and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>Archetype: Fixes that Fail.</strong> Quick fixes such as incentives without capacity milestones relieve pressure briefly, then produce side-effects (dependency, capital flight, eroded trust) that recreate the original problem (Figure 8). Of respondents, 96% judged this an accurate description of the operating systems (37% "very accurately").</div>
+<div class="leverage-box"><strong>Leverage response.</strong> Change the rules and information flows: tie incentives to performance, publish delivery data and protect institutional reforms from in-year budget cuts (Chapter 7).</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 19</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.7 Systems Archetypes: Fixes that Fail" id="p13-fixes">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-8">
+<figcaption data-label="Figure 8" data-title="Fixes That Fail: Incentives Without Reform"><span class="apa-num">Figure 8</span><span class="apa-title">Fixes That Fail: Incentives Without Reform</span></figcaption>
+<img alt="Causal loop diagram in which short-term relief from incentives eases the symptom of unsustained investor attraction while delaying systemic reform, so institutional weakness persists and the symptom returns." height="1024" loading="lazy" src="../assets/slides/16-fixes_that_fail_archetype.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> The balancing loop (B1) shows the quick fix easing the symptom; the reinforcing loop (R2) shows the delayed side-effect, as postponed reforms such as global halal accreditation and fast digital registration leave institutional weakness in place. The diagram is a qualitative causal map, not a measured model. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 20</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="D.7 Systems Archetypes: The Big Man" id="p13-big-man">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued" id="ch2-os-big-man">
+<div class="systems-map"><div class="loop-box"><strong>Archetype: "the Big Man".</strong> The survey also tested three governance archetypes for the operating systems: Drifting Goals, Escalation and "the Big Man". The last received the strongest endorsement of any archetype in the survey: 99% of respondents rated it accurate and 62% "very accurately" (BIRD Validation Survey, 2026; <a href="Chapter3.html">Chapter 3</a>). In this pattern, resources and decisions flow through one powerful figure instead of through institutions, so delivery becomes fragile whenever leaders change. Figure 9 maps its three reinforcing loops: patronage traded against good governance; exclusion and resentment that feed clan conflict (<em>rido</em>); and the drain of resources away from local development.</div>
+<figure class="apa-figure" id="fig-2-9">
+<figcaption data-label="Figure 9" data-title="The Big Man Archetype: Patronage and Exclusion"><span class="apa-num">Figure 9</span><span class="apa-title">The Big Man Archetype: Patronage and Exclusion</span></figcaption>
+<img alt="Causal loop diagram with three reinforcing loops: patronage traded against governance; a cycle of exclusion, resentment and conflict; and resource depletion leading to development failure." height="1024" loading="lazy" src="../assets/slides/19-big_man_archetype.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> The name follows established systems practice and refers to a pattern of patronage, not to a gender or to any person, family or province. The loops are qualitative: they show how concentrated, personalised authority can make delivery fragile, not a finding about any individual. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Institutionalise decisions so that delivery does not depend on individuals: merit-based appointments, transparent procurement and open budget data, and a shift from authority exercised over others to authority exercised with them ("power over" to "power with"). Chapter 3 sets out these leverage points.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 21</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E. Cluster 1: Foundations — Agriculture, Fisheries, Forestry, Energy and Environment" id="p14">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-c1">E. Cluster 1: Foundations — Agriculture, Fisheries, Forestry, Energy and Environment</h2>
+<p>The Foundations cluster is the resource base on which the rest of the economy depends. It feeds raw materials to Transformers and commodities to Connectors, so it sits upstream of almost all value creation. AFF accounts for 32.4% of regional output, and the region's energy mix is predominantly renewable, led by the Agus hydropower cascade in Lanao del Sur (MENRE, 2024; PSA-RSSO BARMM, 2025a). Figure 10 shows the cluster's components.</p>
+<div class="callout"><strong>PEDSET signals in this cluster.</strong> <em>Environmental:</em> drought, floods and crop disease. <em>Economic:</em> volatile commodity and input prices. <em>Political:</em> land tenure and resource governance. <em>Technological:</em> low farm mechanisation and post-harvest technology.</div>
+<figure class="apa-figure" id="fig-2-10">
+<figcaption data-label="Figure 10" data-title="Cluster 1: Foundations"><span class="apa-num">Figure 10</span><span class="apa-title">Cluster 1: Foundations</span></figcaption>
+<img alt="Diagram of the Foundations cluster: agriculture and fisheries, energy, forestry and environment as the resource base that supplies the other clusters." height="1024" loading="lazy" src="../assets/BEIE_Cluster%201_%20Foundations.webp" style="max-width:86%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Agriculture and fisheries, energy, forestry and the environment form the resource base on which the other four clusters draw. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 22</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E.1 Policy and Master Plan Alignment and E.2 the Living Resource Base" id="p15">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-c1-1">E.1 Policy and Master Plan Alignment</h3>
+<p>Table 11 shows how the plans that govern the resource base line up with BIRD targets.</p>
+<table class="apa">
+<caption data-label="Table 11" data-title="Foundations Cluster: Plan Alignment"><span class="apa-num">Table 11</span><span class="apa-title">Foundations Cluster: Plan Alignment</span></caption>
+<thead><tr><th style="width:26%">Plan or instrument</th><th style="width:12%">Lead</th><th>Strategic focus</th><th style="width:26%">BIRD-linked targets</th></tr></thead>
+<tbody>
+<tr><td>2nd Bangsamoro Development Plan 2023–2028</td><td>BPDA</td><td>AFF productivity, natural resource management and energy access</td><td>Poverty incidence below 8% of families by 2035 (12.8% in 2025)</td></tr>
+<tr><td>Agro-industrial development programmes</td><td>MAFAR; SPDA</td><td>Value chains for rice, corn, coconut, rubber and seaweed; lower post-harvest losses</td><td>Post-harvest loss reduction (Chapter 4)</td></tr>
+<tr><td>Bangsamoro Sustainable Energy Master Plan</td><td>MENRE</td><td>Energy security, renewable expansion, grid reliability and last-mile distribution</td><td>90% household electrification by 2035; 100% by 2040</td></tr>
+<tr><td>Ecozone development</td><td>BEZA</td><td>Industrial and agro-processing land with environmental safeguards</td><td>Polloc Freeport operational (Chapter 6)</td></tr>
+<tr><td>Bangsamoro Forestry Code (pending)</td><td>MENRE</td><td>Sustainable forest management, carbon markets, PES and non-timber forest products</td><td>₱500M+ annual green revenue by 2035</td></tr>
+</tbody>
+</table>
+<h3 id="ch2-c1-2">E.2 Agriculture, Fisheries and Forestry: The Living Resource Base</h3>
+<p>Agro-industry is the region's most strategic and most under-performing sector. Production remains concentrated in low-value primary goods, with limited processing, weak market links and high post-harvest losses. Anchor investments show what is possible: DoleFil's ₱306 million pineapple packing plant in Wao began commercial operation in 2022 and employs more than 1,200 people, and Green Arrow Agri-Ventures' foreign-owned project in Amai Manabilang, under the SPDA programme, is projected to create 499 jobs (MTIT, 2026b).</p>
+<p>Climate and disease are already testing the base. AFF output contracted 4.2% in 2024 (PSA-RSSO BARMM, 2025a), as El Niño drought hit Maguindanao del Sur and Pestalotiopsis spread through Basilan's rubber. The provinces' endowments differ sharply (Table 12), so a single regional programme would fit none of them well. Figure 11 maps the endowments of the mainland provinces and Figure 12 those of the island provinces.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 23</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E.2 Provincial Endowments" id="p16-endowments">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-11">
+<figcaption data-label="Figure 11" data-title="Provincial Endowments Matrix: Mainland Provinces"><span class="apa-num">Figure 11</span><span class="apa-title">Provincial Endowments Matrix: Mainland Provinces</span></figcaption>
+<img alt="Matrix of the resource endowments of Lanao del Sur, Maguindanao del Norte and Maguindanao del Sur." height="1024" loading="lazy" src="../assets/Provincial_Endowments-Mainlands.png" style="max-width:74%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Covers Lanao del Sur, Maguindanao del Norte and Maguindanao del Sur. Adapted from the provincial outlooks (MTIT, 2026b).</p>
+</figure>
+<figure class="apa-figure" id="fig-2-12">
+<figcaption data-label="Figure 12" data-title="Strategic Leverages in the Island Provinces"><span class="apa-num">Figure 12</span><span class="apa-title">Strategic Leverages in the Island Provinces</span></figcaption>
+<img alt="Matrix of the resource endowments and strategic leverages of Basilan and Tawi-Tawi." height="768" loading="lazy" src="../assets/Provincial_Endowments_Basilan_Tawi-Tawi.png" style="max-width:66%" width="1376"/>
+<p class="apa-note"><em>Note.</em> Covers Basilan and Tawi-Tawi. Adapted from the provincial outlooks (MTIT, 2026b).</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 24</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E.2 Resource Sensing and E.3 Energy and Environmental Systems" id="p16">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<table class="apa">
+<caption data-label="Table 12" data-title="Foundations Cluster: Provincial Resource Sensing Matrix"><span class="apa-num">Table 12</span><span class="apa-title">Foundations Cluster: Provincial Resource Sensing Matrix</span></caption>
+<thead><tr><th style="width:15%">Province</th><th style="width:9%">AFF share</th><th>Key endowment</th><th>Vulnerability signal</th><th>Emerging opportunity</th></tr></thead>
+<tbody>
+<tr><td><strong>Lanao del Sur</strong></td><td>29%</td><td>Lake Lanao watershed; SPDA agro-ecological zones; upland coffee</td><td>Upland erosion; lake-level fluctuation; processing skills gaps</td><td>Climate-smart crops; lake aquaculture; halal-certified high-value crops</td></tr>
+<tr><td><strong>Maguindanao del Sur</strong></td><td>53%</td><td>Rice and corn basin</td><td>Drought (₱346M crop losses, 2024); flooding</td><td>Irrigation modernisation; drought-tolerant varieties; solar drying</td></tr>
+<tr><td><strong>Maguindanao del Norte</strong></td><td>18%</td><td>Fertile plains near Cotabato City; coastal fisheries</td><td>AFF share falling as services grow; input-cost volatility</td><td>Agro-industrial corridors linked to the Halal Park and Polloc</td></tr>
+<tr><td><strong>Basilan</strong></td><td>41%</td><td>About 48,366 ha of rubber; coconut</td><td>Pestalotiopsis (≥800 ha infested); ageing trees</td><td>Rubber rehabilitation; rubber-wood biomass; processing</td></tr>
+<tr><td><strong>Tawi-Tawi</strong></td><td>n.s.</td><td>About 40% of national seaweed output; marine biodiversity</td><td>Heat stress on seaweed; island power costs</td><td>Resilient seaweed varieties; marine protected areas; hybrid mini-grids</td></tr>
+<tr><td><strong>Special Geographic Area</strong></td><td>n.s.</td><td>Agricultural land in the Rio Grande basin</td><td>Unresolved land tenure; new LGU capacity</td><td>Tenure-secure agro-processing</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from MTIT (2026b), the provincial economic and investment outlooks, 2023 data. AFF = agriculture, forestry and fishing; PES = payment for ecosystem services; n.s. = not stated in the available outlooks.</p>
+<h3 id="ch2-c1-3">E.3 Energy and Environmental Systems: Powering and Protecting the Base</h3>
+<p>Reliable, affordable power is the single most important enabling condition for industrial investment. The generation mix is predominantly renewable, but access is not: about 39–40% of potential household connections in BARMM electric cooperative areas were energised in 2023 (National Electrification Administration [NEA], 2023), and region-wide household electrification stood at 67.52% at the end of 2025, on a different denominator (Context.ph, 2026). Island provinces rely heavily on diesel, which raises costs for processors. Workshop 1 identified three core energy problems: an unreliable power industry with ailing electric cooperatives; insufficient electrification in island and remote barangays; and unused renewable and non-renewable potential (BOI-MTIT, 2026). The devolution of power-sector functions from the Department of Energy (DOE) to MENRE, agreed in 2026, gives the region new tools and new responsibilities (Context.ph, 2026).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 25</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E.4 Quantified SWOT and Systems Diagnostic: Resource Base, Land, Energy and Ecological Resilience" id="p17">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic" id="ch2-c1-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 1 · Foundations</div><h3 id="ch2-c1-4">E.4 Quantified SWOT and Systems Diagnostic: Resource Base, Land, Energy and Ecological Resilience</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.45</div><div class="formula">mean of (I × L) / 5</div><div class="note">Four strengths; 654 valid ratings across the cluster.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">3.93</div><div class="formula">mean of √(I × L)</div><div class="note">Renewables, carbon markets, PES and the Forestry Code.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">15.92</div><div class="formula">mean of I × L</div><div class="note">Land-tenure friction is the registered internal constraint.</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">2.69</div><div class="formula">mean of (I² × L) / 25</div><div class="note">Pestalotiopsis rubber disease is the registered threat.</div></div>
+</div>
+<p>Table 13 summarises the validated resource-base, land, energy and ecological-resilience diagnostic.</p><div class="swot-register"><table><caption data-label="Table 13" data-title="Foundations Cluster SWOT and Systems Diagnostic"><span class="apa-num">Table 13</span><span class="apa-title">Foundations Cluster SWOT and Systems Diagnostic</span></caption><thead><tr><th>Diagnostic</th><th>Validated reading</th><th>Investment implication</th></tr></thead><tbody>
+<tr><td>Strengths</td><td>AFF base; renewable endowments; Lake Lanao; Tawi-Tawi seaweed</td><td>Move from raw extraction to processing, resilient infrastructure and ecosystem-service revenue</td></tr>
+<tr><td>Weakness</td><td>Complex land tenure, notably in the SGA</td><td>Land due diligence and tenure formalisation before large agro-industrial commitments</td></tr>
+<tr><td>Opportunities</td><td>Renewables, carbon and REDD+, PES, the Forestry Code</td><td>Bankable green projects with community benefit-sharing and safeguards</td></tr>
+<tr><td>Threat</td><td>Rubber Pestalotiopsis disease</td><td>Pair plantation investment with biosecurity, surveillance and diversification</td></tr>
+</tbody></table></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 26</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="E.5 Systems Archetype and Leverage Response: Foundations" id="p18">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 1 · Foundations</div><h3 id="ch2-c1-5">E.5 Systems Archetype and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>System structure.</strong> Resource gains attract more users; rising extraction meets ecological limits; delayed environmental feedback lets degradation build up before output falls (Figure 13).</div>
+<figure class="apa-figure" id="fig-2-13">
+<figcaption data-label="Figure 13" data-title="Tragedy of the Commons: The Foundations Cluster"><span class="apa-num">Figure 13</span><span class="apa-title">Tragedy of the Commons: The Foundations Cluster</span></figcaption>
+<img alt="Causal loop diagram in which individual gains from a shared resource attract more users until total extraction depletes the resource." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/Tragedy%20of%20the%20Commons%20Archetype.png"/>
+<p class="apa-note"><em>Note.</em> Individual gains from a shared resource attract more users until the resource itself is depleted. Of respondents, 99% rated this archetype accurate for Foundations (55% "very accurately"). Data from the BIRD Validation Survey (2026).</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Co-manage watersheds and fisheries, adopt sustainable rubber standards, use carbon and PES revenue, and price ecological risk into project screening. The shift is from managing projects to managing the resource system that many projects share.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 27</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="F. Cluster 2: Transformers — Industry, Manufacturing, Logistics and Halal Processing" id="p19">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-c2">F. Cluster 2: Transformers — Industry, Manufacturing, Logistics and Halal Processing</h2>
+<p>The Transformers cluster is the value-adding engine: the processing and manufacturing capacity that turns Foundation materials into market-ready products. It decides whether BARMM captures value within its borders or exports it as unprocessed commodities. Industry accounts for 25.6% of regional output (PSA-RSSO BARMM, 2025a), and manufacturing in Maguindanao del Norte grew 27% between 2018 and 2023 (MTIT, 2026b). Figure 14 traces the cluster from raw materials to halal exports.</p>
+<div class="callout"><strong>PEDSET signals in this cluster.</strong> <em>Economic:</em> scale, input costs and access to buyers. <em>Political:</em> halal certification governance and standards recognition. <em>Technological:</em> cold chain, quality laboratories and traceability. <em>Social:</em> cultural legitimacy of Bangsamoro halal products.</div>
+<figure class="apa-figure" id="fig-2-14">
+<figcaption data-label="Figure 14" data-title="Cluster 2: Transformers"><span class="apa-num">Figure 14</span><span class="apa-title">Cluster 2: Transformers</span></figcaption>
+<img alt="Diagram of the Transformers cluster, tracing raw materials through high-value processing to premium halal exports." height="1024" loading="lazy" src="../assets/BEIE_Cluster2%20_%20Transformers.webp" style="max-width:80%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Raw materials pass through high-value processing to premium halal exports. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<div class="cluster-box"><div class="cluster-box-title">Transformers cluster: key evidence</div>
+• Industry share of GRDP: 25.6% (2024)<br/>
+• Manufacturing growth, Maguindanao del Norte: +27% (2018–2023)<br/>
+• Halal-certified MSMEs: about 500 (target 5,000+ by 2035; BIRD KPI register)<br/>
+• Halal certification processing time: 45–60 days (target ≤21 days by 2035; BIRD KPI register)<br/>
+• Anchor investment: DoleFil ₱306M pineapple plant, Wao (1,200+ jobs)</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 28</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="F.1 Priority Corridors and Processing Gaps" id="p20">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-c2-1">F.1 Priority Corridors and Processing Gaps</h3>
+<p><strong>Priority investment corridors.</strong> (1) Halal food processing: the Bangsamoro Halal Park in Matanog, Maguindanao del Norte, and Lake Lanao fisheries processing; (2) agro-industrial corridors: the SPDA Wao–Amai Manabilang zone and the SGA's Rio Grande basin; (3) marine products: seaweed processing in Tawi-Tawi; and (4) rubber and coconut processing: rubber processing in Basilan and coconut products in Maguindanao del Norte. Table 14 matches each province's main raw material with its processing gap.</p>
+<table class="apa">
+<caption data-label="Table 14" data-title="Transformers: Processing Gaps and Opportunities"><span class="apa-num">Table 14</span><span class="apa-title">Transformers: Processing Gaps and Opportunities</span></caption>
+<thead><tr><th>Province</th><th>Primary raw material</th><th>Processing gap</th><th>Investment opportunity</th></tr></thead>
+<tbody>
+<tr><td><strong>Maguindanao del Norte</strong></td><td>Rice, corn, coconut</td><td>Limited integrated processing</td><td>Bangsamoro Halal Park (Matanog); coconut products</td></tr>
+<tr><td><strong>Lanao del Sur</strong></td><td>Pineapple, coffee, fish</td><td>Limited cold chain; little canning</td><td>Expansion around the Wao anchor; Lake Lanao fisheries processing</td></tr>
+<tr><td><strong>Basilan</strong></td><td>Rubber, coconut</td><td>Limited local rubber processing</td><td>Integrated rubber processing; biomass energy</td></tr>
+<tr><td><strong>Tawi-Tawi</strong></td><td>Seaweed</td><td>Mostly raw export</td><td>Seaweed processing linked to managed harvest</td></tr>
+<tr><td><strong>Special Geographic Area</strong></td><td>Rice, corn, banana</td><td>Little agro-processing</td><td>Agro-industrial corridor; cold-chain hub</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Roadmap synthesis of the provincial outlooks (MTIT, 2026b).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 29</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="F.2 Quantified SWOT and Systems Diagnostic: Halal, Manufacturing, Processing and Value Addition" id="p20-diagnostic">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic" id="ch2-c2-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 2 · Transformers</div><h3 id="ch2-c2-2">F.2 Quantified SWOT and Systems Diagnostic: Halal, Manufacturing, Processing and Value Addition</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.41</div><div class="formula">mean of (I × L) / 5</div><div class="note">Four strengths; 539 valid ratings across the cluster.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">n/a</div><div class="formula">no opportunity items in this section</div><div class="note">Not zero: opportunities were captured in Workshop 2.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">16.15</div><div class="formula">mean of I × L</div><div class="note">Cold chain (16.42), market links (16.41), certification (15.65).</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">2.77</div><div class="formula">mean of (I² × L) / 25</div><div class="note">Standards recognition is the registered threat.</div></div>
+</div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 30</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="F.3 Systems Archetype and Leverage Response: Transformers" id="p21">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 2 · Transformers</div><h3 id="ch2-c2-3">F.3 Systems Archetype and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>System structure.</strong> Demand for certified halal and processed products grows, but certification, laboratory, processing and facilitation capacity lag behind; performance then falls, and the case for investing in capacity weakens with it (Figure 15).</div>
+<figure class="apa-figure" id="fig-2-15">
+<figcaption data-label="Figure 15" data-title="Growth and Underinvestment: The Transformers Cluster"><span class="apa-num">Figure 15</span><span class="apa-title">Growth and Underinvestment: The Transformers Cluster</span></figcaption>
+<img alt="Causal loop diagram in which growing demand meets capacity that is not expanded in time, so performance falls and investment in capacity is cut back." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/Growth%20and%20Underinvestment%20(1).png"/>
+<p class="apa-note"><em>Note.</em> Growth stalls when certification, processing and facilitation capacity do not keep pace with demand. Of respondents, 95% rated this archetype accurate for Transformers (51% "very accurately"). Data from the BIRD Validation Survey (2026).</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Invest ahead of demand in certification capacity, quality laboratories, shared processing and cold-chain nodes, and digital facilitation, so that a successful pipeline does not become its own bottleneck.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 31</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="G. Cluster 3: Enablers — Infrastructure, Social Services and Protection, Health and Human Capital" id="p22">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-c3">G. Cluster 3: Enablers — Infrastructure, Social Services and Protection, Health and Human Capital</h2>
+<p>The Enablers cluster is the physical, digital and human infrastructure that makes value creation possible. Without reliable power, transport, connectivity and skills, Foundations cannot reach Transformers and Transformers cannot reach Connectors. The quantified evidence identifies Enablers as the <strong>binding constraint</strong>: it has the highest weakness risk (17.13 out of 25), the lowest readiness (3.33) and the highest urgency (4.04) of all clusters (Table 5). Figure 16 shows its four components.</p>
+<div class="callout"><strong>PEDSET signals in this cluster.</strong> <em>Demographic:</em> a young, fast-growing population. <em>Social:</em> poverty, literacy and malnutrition. <em>Technological:</em> broadband gaps and digital public services. <em>Economic:</em> infrastructure cost overruns and budget execution.</div>
+<figure class="apa-figure" id="fig-2-16">
+<figcaption data-label="Figure 16" data-title="Cluster 3: Enablers"><span class="apa-num">Figure 16</span><span class="apa-title">Cluster 3: Enablers</span></figcaption>
+<img alt="Diagram of the Enablers cluster: digital connectivity, physical infrastructure, education and skills, and health and social protection." height="1024" loading="lazy" src="../assets/BEIE_Cluster_3_Enablers.webp" style="max-width:80%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Digital connectivity, physical infrastructure, education and skills, and health and social protection form the support architecture for value creation. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<p>The human-capital gap is acute. In 2024, 81.0% of residents had basic literacy, the lowest of any region (national: 90.0%), and 64.7% were functionally literate (national: 70.8%) (PSA, 2025; PSA-RSSO BARMM, 2025b). The population of about 4.54 million (2024, excluding Sulu) is growing about 3.43% a year (MTIT, 2026a). That growth becomes a demographic dividend only if education and skills keep pace with what employers need. Workshop 1 identified the skills mismatch, with technical and vocational programmes concentrated in a few oversubscribed qualifications, as a direct barrier to investment (BOI-MTIT, 2026).</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 32</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="G.1 The Weakest Link: Enablers" id="p23">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-c3-1">G.1 The Weakest Link</h3>
+<p>Table 15 lists the five weaknesses that stakeholders rated highest in this cluster. Low literacy scores 18.19 out of 25, the highest weakness rating in the whole survey, while security incidents remain the top-rated threat, ahead of climate change (Figure 17).</p>
+<table class="apa">
+<caption data-label="Table 15" data-title="Enablers Cluster: The Five Highest-Rated Weaknesses"><span class="apa-num">Table 15</span><span class="apa-title">Enablers Cluster: The Five Highest-Rated Weaknesses</span></caption>
+<thead><tr><th>Weakness</th><th>Risk (I × L, 1–25)</th><th>Supporting evidence</th></tr></thead>
+<tbody>
+<tr><td><strong>Low literacy</strong></td><td>18.19</td><td>Basic literacy 81.0%, lowest region; functional literacy 64.7% (2024)</td></tr>
+<tr><td><strong>Infrastructure deficits</strong></td><td>17.41</td><td>Household electrification 67.52% (end-2025, DOE–MENRE basis); broadband below 30% (KPI register estimate)</td></tr>
+<tr><td><strong>Poverty</strong></td><td>17.15</td><td>12.8% of families poor (full-year 2025), against 6.4% nationally; 26.0% in 2023 on the same five-province basis</td></tr>
+<tr><td><strong>Skills mismatch</strong></td><td>16.96</td><td>Workshop 1: vocational supply concentrated in a few qualifications</td></tr>
+<tr><td><strong>Fragmented data</strong></td><td>15.75</td><td>Inconsistent baselines across sources (Table 3)</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from the BIRD Validation Survey (2026), 73–74 valid ratings per item; supporting evidence from PSA (2024, 2025, 2026) and Context.ph (2026). Risk = Impact × Likelihood, on a 1–25 scale.</p>
+<figure class="apa-figure" id="fig-2-17">
+<figcaption data-label="Figure 17" data-title="Enablers as the Primary Systemic Risk"><span class="apa-num">Figure 17</span><span class="apa-title">Enablers as the Primary Systemic Risk</span></figcaption>
+<img alt="Slide naming Enablers as the weakest link, with literacy as the highest-rated weakness at 18.19 out of 25 and security incidents as the top-rated threat." height="1024" loading="lazy" src="../assets/slides/report/13-Enablers_Primary_Risk.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> Low literacy carries the highest weakness rating in the survey (18.19 of 25; Table 15); the official 2024 rates are 81.0% basic and 64.7% functional literacy (PSA, 2025). Security incidents (VI 3.20) outrank climate change (VI 3.14) as the leading threat (Table 8). From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 33</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="G.2 Quantified SWOT and Systems Diagnostic: Infrastructure, Digital Systems, Health and Human Capital" id="p23-diagnostic">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic" id="ch2-c3-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 3 · Enablers</div><h3 id="ch2-c3-2">G.2 Quantified SWOT and Systems Diagnostic: Infrastructure, Digital Systems, Health and Human Capital</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.26</div><div class="formula">mean of (I × L) / 5</div><div class="note">Young population; Lanao del Sur growth. 952 valid ratings.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">4.01</div><div class="formula">mean of √(I × L)</div><div class="note">Tourism recovery and digital leapfrogging.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">17.13</div><div class="formula">mean of I × L</div><div class="note">Highest of any cluster; seven weaknesses.</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">2.94</div><div class="formula">mean of (I² × L) / 25</div><div class="note">Infrastructure cost overruns (3.07) and cyber insecurity.</div></div>
+</div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 34</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="G.3 Systems Archetype and Leverage Response: Enablers" id="p24">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 3 · Enablers</div><h3 id="ch2-c3-3">G.3 Systems Archetype and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>System structure.</strong> A reinforcing investment cycle runs into ceilings set by unreliable power, poor roads, skills shortages and environmental limits, and growth levels off (Figure 18). Of respondents, 99% rated this archetype accurate for Enablers (46% "very accurately").</div>
+<figure class="apa-figure" id="fig-2-18">
+<figcaption data-label="Figure 18" data-title="Limits to Growth: Infrastructure and Skills Ceilings"><span class="apa-num">Figure 18</span><span class="apa-title">Limits to Growth: Infrastructure and Skills Ceilings</span></figcaption>
+<img alt="Causal loop diagram and growth curve showing investment growth levelling off against a structural ceiling of infrastructure bottlenecks, skills shortages and environmental limits." height="1024" loading="lazy" src="../assets/slides/17-limits_to_growth_archetype.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> An initially reinforcing investment cycle (R1) levels off as infrastructure, skills and environmental ceilings bind through a balancing loop (B2). The survey rating applies to the Enablers cluster (BIRD Validation Survey, 2026). From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Sequence infrastructure, connectivity and workforce capability ahead of productive scale-up. The test for any project is not only whether it is bankable, but whether the enabling system can absorb and sustain the extra load.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 35</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="H. Cluster 4: Connectors — Tourism, Digital Connectivity, Trade, Exports and BIMP-EAGA Integration" id="p25">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-c4">H. Cluster 4: Connectors — Tourism, Digital Connectivity, Trade, Exports and BIMP-EAGA Integration</h2>
+<p>The Connectors cluster is how BARMM's products, services and cultural assets reach markets beyond the region. It determines whether value creation stays local or earns external revenue and multiplier effects. BARMM has a dual gateway: BIMP-EAGA to the south and west, through Tawi-Tawi, about 20 km from Sabah, and the Philippine domestic market to the north, through the mainland and the central Mindanao corridor (MTIT, 2026b). Ports, customs facilitation and digital trade platforms remain underdeveloped. Figure 19 sets out the cluster; Figure 20 shows the BIMP-EAGA corridor and Figure 21 the corridor to the Gulf.</p>
+<div class="callout"><strong>PEDSET signals in this cluster.</strong> <em>Economic:</em> halal market growth and competition from established hubs. <em>Political:</em> cross-border trade rules and security. <em>Technological:</em> logistics and digital trade. <em>Social:</em> cultural heritage as a tourism asset.</div>
+<figure class="apa-figure" id="fig-2-19">
+<figcaption data-label="Figure 19" data-title="Cluster 4: Connectors"><span class="apa-num">Figure 19</span><span class="apa-title">Cluster 4: Connectors</span></figcaption>
+<img alt="Diagram of the Connectors cluster linking local value to the BIMP-EAGA corridor, UAE and GCC markets and cultural tourism." height="1024" loading="lazy" src="../assets/BEIE_Cluster%204_%20Connectors.webp" style="max-width:80%" width="1834"/>
+<p class="apa-note"><em>Note.</em> The cluster links local value to the BIMP-EAGA corridor, to markets in the United Arab Emirates (UAE) and the Gulf Cooperation Council (GCC), and to cultural tourism. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 36</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="H. Cluster 4: Connectors (continued)" id="p26">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-20">
+<figcaption data-label="Figure 20" data-title="Strategic Connectivity With BIMP-EAGA"><span class="apa-num">Figure 20</span><span class="apa-title">Strategic Connectivity With BIMP-EAGA</span></figcaption>
+<img alt="Map of BARMM's position between the BIMP-EAGA subregion and the Philippine domestic market." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/BARMM%20Connectivity-BIMP-EAGA.png" style="max-width:76%"/>
+<p class="apa-note"><em>Note.</em> BARMM sits where ASEAN and the Philippine domestic market meet. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<figure class="apa-figure" id="fig-2-21">
+<figcaption data-label="Figure 21" data-title="Strategic Connectivity With the UAE and GCC"><span class="apa-num">Figure 21</span><span class="apa-title">Strategic Connectivity With the UAE and GCC</span></figcaption>
+<img alt="Map of BARMM's connections to markets in the United Arab Emirates and the Gulf Cooperation Council." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/UAE%20%26%20GCC.png" style="max-width:68%"/>
+<p class="apa-note"><em>Note.</em> This is the highest-value halal export corridor, open to BARMM producers only with recognised certification. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<div class="cluster-box"><div class="cluster-box-title">Connectors cluster: key evidence (survey items from the BIRD Validation Survey, 2026)</div>
+• Exports: below ₱10B a year (target ₱40B+ by 2035; BIRD KPI register)<br/>
+• Tourism receipts: about ₱22.3B (2024); Lanao del Sur leads foreign arrivals (MTIT, 2026a)<br/>
+• Market vectors: 52% of respondents favour BIMP-EAGA and UAE/GCC together; 36% BIMP-EAGA first; 12% UAE/GCC first<br/>
+• Priority node: 53% name Maguindanao del Norte (Polloc and the Halal Park); 61% (44 of 72) say Tawi-Tawi holds the most trapped value, although no respondents were from Tawi-Tawi</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 37</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="H.1 Quantified SWOT and Systems Diagnostic: Trade Corridors, Logistics and Regional Integration" id="p27">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic" id="ch2-c4-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 4 · Connectors</div><h3 id="ch2-c4-1">H.1 Quantified SWOT and Systems Diagnostic: Trade Corridors, Logistics and Regional Integration</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.50</div><div class="formula">mean of (I × L) / 5</div><div class="note">BIMP-EAGA location. 642 valid ratings.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">4.04</div><div class="formula">mean of √(I × L)</div><div class="note">Highest of any cluster; BIMP-EAGA integration 4.08.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">n/a</div><div class="formula">no weakness items in this section</div><div class="note">Not zero; logistics gaps are recorded qualitatively.</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">2.97</div><div class="formula">mean of (I² × L) / 25</div><div class="note">Halal competition, downturn, price volatility.</div></div>
+</div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 38</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="H.2 Systems Archetype and Leverage Response: Connectors" id="p28">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 4 · Connectors</div><h3 id="ch2-c4-2">H.2 Systems Archetype and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>System structure.</strong> Early advantages in geography and infrastructure draw further resources to already-connected mainland locations, while island provinces such as Tawi-Tawi and Basilan fall further behind (Figure 22). Of respondents, 99% rated this archetype accurate for Connectors (39% "very accurately").</div>
+<figure class="apa-figure" id="fig-2-22">
+<figcaption data-label="Figure 22" data-title="Success to the Successful: Mainland–Island Disparity"><span class="apa-num">Figure 22</span><span class="apa-title">Success to the Successful: Mainland–Island Disparity</span></figcaption>
+<img alt="Causal loop diagram of two reinforcing loops, mainland advantage attracting more investment and island isolation attracting less, with a widening gap between them." height="1024" loading="lazy" src="../assets/slides/18-success_successful_archetype.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> Two reinforcing loops, mainland advantage (R1) and island disadvantage (R2), widen the gap between them. The pattern matches the survey finding that 61% of respondents named Tawi-Tawi as the province with most trapped value, while 53% named Maguindanao del Norte as the priority node (BIRD Validation Survey, 2026). From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Design corridors as an inclusion mechanism: prioritise missing links, island logistics and trade facilitation where they bring stranded assets into use, and track corridor performance by province.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 39</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="I. Cluster 5: Financiers — Islamic Banking, Waqf, Takaful and Microfinance" id="p29">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-c5">I. Cluster 5: Financiers — Islamic Banking, Waqf, Takaful and Microfinance</h2>
+<p>The Financiers cluster is the capital circulation system for all other clusters. In BARMM it has a distinctive dimension: Shariah-compliant finance fits the values of a predominantly Muslim population of about 4.54 million people (2024, excluding Sulu), and offers a recognised route to global Islamic capital. Yet formal financial penetration is low, and Islamic banking assets in the region are estimated at below ₱2 billion (BIRD KPI register). Figure 23 shows how the cluster links capital supply with cultural trust.</p>
+<div class="callout"><strong>PEDSET signals in this cluster.</strong> <em>Economic:</em> MSME credit demand and project bankability. <em>Political:</em> national regulation and regional coordination. <em>Social:</em> religious values and financial literacy. <em>Technological:</em> digital financial services for island and rural users.</div>
+<figure class="apa-figure" id="fig-2-23">
+<figcaption data-label="Figure 23" data-title="Cluster 5: Financiers"><span class="apa-num">Figure 23</span><span class="apa-title">Cluster 5: Financiers</span></figcaption>
+<img alt="Diagram of the Financiers cluster, showing ethical capital supply and cultural trust reinforcing financial inclusion." height="1024" loading="lazy" src="../assets/BEIE_Cluster%205_%20Financiers.webp" style="max-width:78%" width="1834"/>
+<p class="apa-note"><em>Note.</em> Ethical capital supply and cultural trust reinforce financial inclusion. From Strat Planner Pro (Silva, 2026a).</p>
+</figure>
+<p>Republic Act No. 11439 (2019) provides the national framework for Islamic banking. The Bangko Sentral ng Pilipinas licenses and supervises Islamic banks; the region's role is to build demand, project pipelines, Shariah-governance capacity and public-sector use of Islamic instruments. The government-owned Al-Amanah Islamic Investment Bank of the Philippines operates in the region, and CARD Islamic Bank has established operations in Marawi City under RA 11439 (MTIT, 2026b). Stakeholders favour macro-capital instruments such as sukuk and infrastructure finance as the first priority (56%), and 72% consider a coordinating Islamic finance authority essential (BIRD Validation Survey, 2026). Table 16 aligns the development pathway with the three BIRD phases.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 40</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="I.1 Quantified SWOT and Systems Diagnostic: Islamic Finance, MSME Capital and Investment Mobilisation" id="p30">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<table class="apa">
+<caption data-label="Table 16" data-title="Financiers: Islamic Finance Pathways by BIRD Phase"><span class="apa-num">Table 16</span><span class="apa-title">Financiers: Islamic Finance Pathways by BIRD Phase</span></caption>
+<thead><tr><th>Phase</th><th>Focus</th><th>Key actions</th><th>2035-linked target</th></tr></thead>
+<tbody>
+<tr><td><strong>Phase 1</strong> (2026–2028)</td><td>Institutions and capacity</td><td>Islamic finance coordination council; financial literacy; Shariah-governance talent; sukuk-ready pipeline</td><td rowspan="3">Islamic banking assets ₱20B+ by 2035 (BIRD KPI register)</td></tr>
+<tr><td><strong>Phase 2</strong> (2029–2031)</td><td>Products and depth</td><td>Islamic banking in all provincial capitals; takaful for climate and farm risk; waqf development; digital Islamic finance</td></tr>
+<tr><td><strong>Phase 3</strong> (2032–2035)</td><td>Regional integration</td><td>Cross-border Shariah-compliant trade finance within BIMP-EAGA</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Phases follow the roadmap schedule (Chapters 3 and 6). The 2035 target is from the BIRD KPI register.</p>
+<div class="beie-diagnostic" id="ch2-c5-diagnostic">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 5 · Financiers</div><h3 id="ch2-c5-1">I.1 Quantified SWOT and Systems Diagnostic: Islamic Finance, MSME Capital and Investment Mobilisation</h3></div>
+<div class="beie-diagnostic-grid">
+<div class="swot-card swot-s"><div class="swot-label">Strength RI</div><div class="metric">3.29</div><div class="formula">mean of (I × L) / 5</div><div class="note">RA 11439 legal framework. 199 valid ratings.</div></div>
+<div class="swot-card swot-o"><div class="swot-label">Opportunity RI</div><div class="metric">3.99</div><div class="formula">mean of √(I × L)</div><div class="note">A growing Islamic finance ecosystem.</div></div>
+<div class="swot-card swot-w"><div class="swot-label">Weakness Risk</div><div class="metric">15.66</div><div class="formula">mean of I × L</div><div class="note">Minimal formal financial penetration.</div></div>
+<div class="swot-card swot-t"><div class="swot-label">Threat VI</div><div class="metric">n/a</div><div class="formula">no threat items in this section</div><div class="note">A coverage gap, not a low-threat finding.</div></div>
+</div>
+<p>Table 17 summarises the validated Islamic-finance, MSME-capital and investment-mobilisation diagnostic.</p><div class="swot-register"><table><caption data-label="Table 17" data-title="Financiers Cluster SWOT and Systems Diagnostic"><span class="apa-num">Table 17</span><span class="apa-title">Financiers Cluster SWOT and Systems Diagnostic</span></caption><thead><tr><th>Diagnostic</th><th>Validated reading</th><th>Investment implication</th></tr></thead><tbody>
+<tr><td>Strength</td><td>Islamic finance legal framework under RA 11439</td><td>Turn enabling law into products, institutions, talent and transaction infrastructure</td></tr>
+<tr><td>Weakness</td><td>Minimal formal financial penetration</td><td>Expand MSME and island access through Islamic microfinance, cooperatives and digital channels</td></tr>
+<tr><td>Opportunity</td><td>Growing Islamic finance ecosystem</td><td>Position projects for Shariah-compliant capital with commercial discipline</td></tr>
+<tr><td>Threat</td><td>Not surveyed in this section</td><td>Treat as a data-coverage gap for the next validation wave</td></tr>
+</tbody></table></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 41</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="I.2 Systems Archetype and Leverage Response: Financiers" id="p31">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<div class="beie-diagnostic beie-continued">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cluster 5 · Financiers</div><h3 id="ch2-c5-2">I.2 Systems Archetype and Leverage Response</h3></div>
+<div class="systems-map"><div class="loop-box"><strong>System structure.</strong> Conventional or ad hoc capital meets immediate liquidity needs, but weak institutional development keeps the region dependent on symptomatic fixes, which in turn reduces demand for purpose-built Islamic products (Figure 24).</div>
+<figure class="apa-figure" id="fig-2-24">
+<figcaption data-label="Figure 24" data-title="Shifting the Burden: The Financiers Cluster"><span class="apa-num">Figure 24</span><span class="apa-title">Shifting the Burden: The Financiers Cluster</span></figcaption>
+<img alt="Causal loop diagram in which a symptomatic fix relieves a problem while weakening the fundamental solution." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/validation-survey-images/Shifting%20the%20Burden.png"/>
+<p class="apa-note"><em>Note.</em> Short-term financing fixes relieve immediate capital needs while delaying durable Islamic finance capacity. Of respondents, 96% rated this archetype accurate for Financiers, but only 28% "very accurately", the weakest endorsement of any cluster archetype. Data from the BIRD Validation Survey (2026).</p>
+</figure>
+<div class="leverage-box"><strong>Leverage response.</strong> Build the fundamental solution: Islamic finance institutions, products, literacy, MSME readiness, Shariah governance and investable pipelines. Use blended finance to build market capacity, not permanent subsidy.</div></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 42</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="J. Cross-Cluster Systems Synthesis: From Five Diagnostics to One Investment System" id="p32">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-synthesis">J. Cross-Cluster Systems Synthesis: From Five Diagnostics to One Investment System</h2>
+<p>The BEIE Framework's value lies less in describing each cluster than in showing how the clusters interact through reinforcing and balancing loops. These interactions decide whether the ecosystem compounds value or loses it through fragmentation and bottlenecks (Senge, 1990; Silva, 2026a). Figure 25 shows the two reinforcing loops that drive the system.</p>
+<div class="beie-diagnostic" id="ch2-cross-cluster-systems">
+<div class="beie-diagnostic-header"><div class="eyebrow">Cross-cluster systems synthesis</div><h3 id="ch2-synthesis-1">J.1 Two Engines of Ecosystem Growth</h3></div>
+<div class="systems-map">
+<figure class="apa-figure" id="fig-2-25">
+<figcaption data-label="Figure 25" data-title="The Twin Flywheels of Ecosystem Growth"><span class="apa-num">Figure 25</span><span class="apa-title">The Twin Flywheels of Ecosystem Growth</span></figcaption>
+<img alt="Causal loop diagram of two reinforcing loops: investment, jobs, income and demand; and governance, investor confidence, investment and the tax base." height="906" loading="lazy" src="../assets/Catalyst_Loops.png" width="1656"/>
+<p class="apa-note"><em>Note.</em> Loop 1 (investment–development): investment creates jobs and income, which expand local demand and attract further investment. Loop 2 (governance–investor confidence): better governance raises confidence, which raises investment, growth and the tax base that funds further governance improvement. Stakeholders rated the two loops accurate at 97% and 91% respectively. From Strat Planner Pro (Silva, 2026a); ratings from the BIRD Validation Survey (2026).</p>
+</figure>
+<div class="loop-box"><strong>System sequencing.</strong> Foundations supply the productive and ecological base; Enablers lift capacity ceilings; Transformers convert resources into higher-value products; Connectors move them into domestic, ASEAN and global markets; Financiers mobilise capital across the system. The operating systems decide whether these flows are trusted, inclusive, resilient and peaceful.</div>
+<div class="leverage-box"><strong>Integrated investment logic.</strong> The evidence supports a sequencing principle rather than five separate sector programmes: <strong>secure the resource base → build enabling capacity → scale transformation → connect markets → deepen finance</strong>, with governance, resilience, inclusion and peace working at every step.</div>
+</div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 43</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="J.2 The Throughput Reality" id="p33">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h3 id="ch2-throughput">J.2 The Throughput Reality</h3>
+<p>Because value passes through the clusters in sequence, readiness gaps multiply rather than average. Table 18 makes the arithmetic explicit, and Figure 26 pictures it as a leaking pipeline. Averaged, the clusters look about 69% ready; multiplied through the chain, the system converts only about 16% of its potential, and about 11.5% once the operating systems are applied. The weakest link, Enablers, caps the whole chain.</p>
+<table class="apa">
+<caption data-label="Table 18" data-title="From Cluster Readiness to System Throughput"><span class="apa-num">Table 18</span><span class="apa-title">From Cluster Readiness to System Throughput</span></caption>
+<thead><tr><th>Stage in the value chain</th><th>Readiness (1–5)</th><th>As share of 5</th><th>Cumulative throughput</th></tr></thead>
+<tbody>
+<tr><td>C1 Foundations</td><td>3.45</td><td>69.0%</td><td>69.0%</td></tr>
+<tr><td>C3 Enablers</td><td>3.33</td><td>66.6%</td><td>46.0%</td></tr>
+<tr><td>C2 Transformers</td><td>3.40</td><td>68.0%</td><td>31.2%</td></tr>
+<tr><td>C4 Connectors</td><td>3.61</td><td>72.2%</td><td>22.6%</td></tr>
+<tr><td>C5 Financiers</td><td>3.55</td><td>71.0%</td><td>16.0%</td></tr>
+<tr><td>Operating systems (applied to the chain)</td><td>3.58</td><td>71.6%</td><td><strong>11.5%</strong></td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Data from the BIRD Validation Survey (2026), cluster readiness ratings (63–73 valid answers each). The multiplicative model is an illustrative systems heuristic: it assumes each stage passes on only the share of value it is ready to handle. It is not an econometric estimate.</p>
+<div class="resource-box"><div class="resource-box-title">The master reinforcing loop (R6)</div>
+Foundations (AFF at 32.4% of GRDP) → Enablers (the ₱6.67B Zamboanga–Basilan Interconnection Project) → Transformers (manufacturing up 27% in Maguindanao del Norte, 2018–2023) → Connectors (BIMP-EAGA and GCC corridors) → Financiers (approvals of ₱5.1B in January–April 2026) → back to Foundations (anchor investors such as DoleFil in Wao sourcing from local farms).<br/><br/>
+<strong>Implication:</strong> synchronisation is essential, because weakness at any one point constrains the whole loop. This is the structural case for the Integrated Ecosystem Development Strategy recommended in Chapter 3.</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 44</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="J.2 The Throughput Reality: The Pipeline Leak" id="p33-pipeline">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-26">
+<figcaption data-label="Figure 26" data-title="Why Fragmented Efforts Fail: The Pipeline Leak"><span class="apa-num">Figure 26</span><span class="apa-title">Why Fragmented Efforts Fail: The Pipeline Leak</span></figcaption>
+<img alt="Pipeline illustration in which initial potential narrows through the five clusters to a system throughput of 11.5%." height="1024" loading="lazy" src="../assets/slides/14-why_fragmented_efforts_fail.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> Readiness ratings multiply along the value chain rather than average out. Foundations (69.0%), Transformers (68.0%), Enablers (66.6%), Connectors (72.2%) and Financiers (71.0%) together leave 16.0% of initial potential, and the operating systems (71.6%) reduce it to 11.5% (Table 18). The result does not depend on the order of the stages. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 45</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="K. Provincial Diagnostics and Island–Mainland Dynamics" id="p34">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-provincial">K. Provincial Diagnostics and Island–Mainland Dynamics</h2>
+<p>The six territories start from different places and are positioned for different roles. Figure 27 summarises the provincial evidence, and Figure 28 the role the roadmap assigns to each territory.</p>
+<figure class="apa-figure" id="fig-2-27">
+<figcaption data-label="Figure 27" data-title="Provincial Diagnostics Overview"><span class="apa-num">Figure 27</span><span class="apa-title">Provincial Diagnostics Overview</span></figcaption>
+<img alt="Overview comparing the economies, growth and enabling needs of BARMM's provinces." loading="lazy" src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/BEIE-images/Provincial%20Diagnostics.png" style="max-width:78%"/>
+<p class="apa-note"><em>Note.</em> The provinces differ widely: Maguindanao del Norte is the largest economy (₱81.91B in 2023), Lanao del Sur grew fastest in 2023 and Tawi-Tawi needs the most intensive enabling investment. Data from MTIT (2026b).</p>
+</figure>
+<p>The cluster analysis shows an island–mainland divergence. In the island provinces, Basilan and Tawi-Tawi, strong Foundation endowments (rubber, seaweed and fisheries) hit hard Enabler ceilings in power, shipping, connectivity and skills, the <em>Limits to Growth</em> pattern. On the mainland, the main constraint is institutional: interventions produce uneven results because of coordination and capacity gaps, the <em>Fixes that Fail</em> and <em>Shifting the Burden</em> patterns. The Special Geographic Area, with new local governments and unresolved land tenure, needs institutional and infrastructure investment at the same time. Table 19 summarises the cluster profile of each territory.</p>
+<table class="apa">
+<caption data-label="Table 19" data-title="BEIE Cluster Profile by Province (Indicative Synthesis)"><span class="apa-num">Table 19</span><span class="apa-title">BEIE Cluster Profile by Province (Indicative Synthesis)</span></caption>
+<thead><tr><th>Province</th><th>Foundations</th><th>Transformers</th><th>Enablers</th><th>Connectors</th><th>Priority archetype</th></tr></thead>
+<tbody>
+<tr><td><strong>Lanao del Sur</strong></td><td>Strong (Lake Lanao, SPDA)</td><td>Growing (Wao anchor)</td><td>Moderate</td><td>Moderate</td><td>Growth and Underinvestment</td></tr>
+<tr><td><strong>Maguindanao del Norte</strong></td><td>Moderate (AFF 18%)</td><td>Strong (Halal Park; manufacturing +27%)</td><td>Moderate</td><td>Strong (Polloc)</td><td>Fixes that Fail</td></tr>
+<tr><td><strong>Maguindanao del Sur</strong></td><td>Strong (AFF 53%)</td><td>Weak</td><td>Weak</td><td>Weak</td><td>Limits to Growth</td></tr>
+<tr><td><strong>Basilan</strong></td><td>Strong (rubber)</td><td>Weak</td><td>Improving (interconnection)</td><td>Weak (cross-boundary)</td><td>Limits to Growth</td></tr>
+<tr><td><strong>Tawi-Tawi</strong></td><td>Strong (seaweed)</td><td>Weak (raw export)</td><td>Very weak</td><td>Moderate (Sabah)</td><td>Limits to Growth</td></tr>
+<tr><td><strong>Special Geographic Area</strong></td><td>Strong (Rio Grande basin)</td><td>Weak</td><td>Weak (new LGUs)</td><td>Moderate (central corridor)</td><td>Shifting the Burden</td></tr>
+</tbody>
+</table>
+<p class="apa-note"><em>Note.</em> Ratings are an indicative BIRD synthesis of the provincial outlooks, workshops and survey, not measured scores. Financiers is weak in all provinces and is omitted for clarity.</p>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 46</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="K. Provincial Diagnostics: Six Territories, Six Stories" id="p34-territories">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<figure class="apa-figure" id="fig-2-28">
+<figcaption data-label="Figure 28" data-title="Provincial Roles Across Six Territories"><span class="apa-num">Figure 28</span><span class="apa-title">Provincial Roles Across Six Territories</span></figcaption>
+<img alt="Map of BARMM's six territories, each labelled with its role: Maguindanao del Norte as administrative and halal hub, Lanao del Sur for tourism and creative industries, Maguindanao del Sur as agri-industrial breadbasket, Basilan as archipelagic logistics gateway, Tawi-Tawi as maritime and ecotourism hub and the SGA as a logistics and trade link, with corridors to BIMP-EAGA and the UAE and GCC." height="1024" loading="lazy" src="../assets/slides/4-6Territories_6Stories.webp?v=20261213" width="1834"/>
+<p class="apa-note"><em>Note.</em> The roles are the roadmap’s positioning, not measured specialisations. Tables 4 and 19 give the provincial evidence, including Lanao del Sur’s agro-industrial base around Lake Lanao and the SPDA zones. From <em>BIRD 2026–2035: The Emerging Bangsamoro</em> [Slide deck], by A. M. Silva, 2026b (https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html). CC BY-NC-SA 4.0.</p>
+</figure>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 47</span></div>
+</section>
+<section class="sheet" data-group="Chapter 2" data-title="Multimedia Resources" id="p35">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · Context and Strategic Diagnostics</span></div>
+<h2 id="ch2-media">Multimedia Resources</h2>
+<div class="video-box"><div class="video-box-title">Context analysis and the BEIE Framework</div>
+<strong>URL:</strong> <a href="https://youtu.be/Li7lpyWWMcE">https://youtu.be/Li7lpyWWMcE</a> · about 12 minutes<br/>
+A closer look at the BEIE context-analysis method: how the five clusters interact and how the operating systems shape ecosystem performance.</div>
+<div class="video-box"><div class="video-box-title">Systems thinking for Bangsamoro governance</div>
+<strong>URL:</strong> <a href="https://www.youtube.com/watch?v=0QDYNxKCaU8">https://www.youtube.com/watch?v=0QDYNxKCaU8</a> · about 10 minutes<br/>
+A practical introduction to causal loop diagrams applied to governance challenges and to finding leverage points in post-conflict settings.</div>
+<div class="video-box"><div class="video-box-title">Leverage points: places to intervene in a system</div>
+<strong>URL:</strong> <a href="https://www.youtube.com/watch?v=4a2UsaM2Mks">https://www.youtube.com/watch?v=4a2UsaM2Mks</a> · about 10 minutes<br/>
+Donella Meadows' hierarchy of leverage points, the basis for the intervention priorities used throughout BIRD: changing rules, information flows and paradigms has more effect than adjusting parameters.</div>
+<div class="continue no-print"><p><strong>Continue reading</strong><br/>Chapter 3: Strategic Options, Leverage Points and the Roadmap Strategy</p><a class="btn btn-green" href="Chapter3.html">Open Chapter 3</a></div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 48</span></div>
+</section>
+<section class="sheet" data-group="Back matter" data-title="References" id="references">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · References</span></div>
+<div class="references-page">
+<h2>References</h2>
+<div class="references-list">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p>Bangsamoro Board of Investments. (2026, April 30). [Investment approvals for January–April 2026 and full-year 2025, reported at the 3rd regular board meeting]. MindaNews. https://mindanews.com/business/2026/05/investments-in-barmm-reach-p5-1-b-as-of-april-exceeds-2025-overall-record/</p><p>Bangsamoro Planning and Development Authority. (2023). <em>2nd Bangsamoro development plan 2023–2028</em>. Bangsamoro Government. https://knowledge.bpda.bangsamoro.gov.ph</p><p>BIRD Validation Survey. (2026). <em>Consented responses, 3–20 August 2026 (n = 76)</em> [Unpublished raw data]. BOI-MTIT.</p><p>Bureau of Investments, Ministry of Trade, Investments and Tourism. (2026). <em>BIRD 2026–2035 workshop records: Regional and provincial workshops, January–June 2026</em> [Unpublished raw data]. BOI-MTIT.</p><p>Context.ph. (2026, June 3). <em>DOE transfers power sector function to BARMM-MENRE under new transition deal</em>. https://context.ph/2026/06/03/doe-transfers-power-sector-function-to-barmm-menre-under-new-transition-deal/</p><p>Daily Tribune. (2026, September 6). <em>BARMM parties race for 41 seats to secure chief minister</em>. https://tribune.net.ph/2026/09/06/barmm-race-for-41-seats-heats-up</p><p>International Monetary Fund. (2026). <em>World economic outlook, October 2026</em>. IMF.</p><p>Meadows, D. H. (1999). <em>Leverage points: Places to intervene in a system</em>. Sustainability Institute.</p><p>Meadows, D. H. (2008). <em>Thinking in systems: A primer</em>. Chelsea Green Publishing.</p><p>MindaNews. (2026, April 24). <em>Mindanao average economic growth rate in 2025 above national rate</em>. https://mindanews.com/business/2026/04/mindanao-average-economic-growth-rate-in-2025-above-national-rate/</p><p>Ministry of Environment, Natural Resources and Energy. (2024). <em>Bangsamoro sustainable energy master plan</em>. MENRE.</p><p>Ministry of Information and Communications Technology. (2025). <em>Bangsamoro e-governance master plan (BEGMP): Salient points and strategic milestones</em>. MICT.</p><p>Ministry of Trade, Investments and Tourism. (2025). <em>Bangsamoro halal industry development plan 2025–2030</em>. MTIT.</p><p>Ministry of Trade, Investments and Tourism. (2026a). <em>Investors' guidebook in BARMM</em>. BOI-MTIT.</p></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 49</span></div>
+</section>
+<section class="sheet" data-group="Back matter" data-title="References (continued)" id="references-2">
+<div class="kicker"><span>BIRD 2026–2035</span><span>Chapter 2 · References</span></div>
+<div class="references-page">
+<div class="references-list">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p>Ministry of Trade, Investments and Tourism. (2026b). <em>Provincial economic and investment outlooks: Basilan, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur and Tawi-Tawi</em>. BOI-MTIT.</p><p>Ministry of Trade, Investments and Tourism. (2026c). <em>Draft Bangsamoro investment code (BIC), as of 22 April 2026</em>. BOI-MTIT.</p><p>Ministry of Trade, Investments and Tourism. (2026d). <em>Bangsamoro MSME development plan 2026–2032: Salient features</em>. MTIT Enterprise and Trade Development.</p><p>National Electrification Administration. (2023). <em>NEA hopes I-PURE projects will boost Mindanao electrification rate</em>. https://nea.gov.ph</p><p>Philippine Information Agency. (2025, June 10). <em>Basilan declared ASG-free; Pillar of Peace marker unveiled</em>. https://pia.gov.ph</p><p>Philippine Statistics Authority Regional Statistical Services Office BARMM. (2024). <em>BARMM's economy grew 4.3 percent in 2023</em> (Reference No. 2024-04). https://rssobarmm.psa.gov.ph</p><p>Philippine Statistics Authority Regional Statistical Services Office BARMM. (2025a). <em>BARMM's economy expands by 2.7 percent in 2024</em> (Reference No. 2025-033). https://rssobarmm.psa.gov.ph</p><p>Philippine Statistics Authority Regional Statistical Services Office BARMM. (2025b). <em>Moro Pulse: The official newsletter of PSA-RSSO BARMM</em> (May 2025 ed.). https://rssobarmm.psa.gov.ph</p><p>Philippine Statistics Authority. (2023). <em>Preliminary 2023 first semester official poverty statistics of the Philippines</em>. https://psa.gov.ph</p><p>Philippine Statistics Authority. (2024, August 15). <em>2023 full-year official poverty statistics of the Philippines</em> [Press release]. https://psa.gov.ph</p><p>Philippine Statistics Authority. (2025, June 30). <em>2024 Functional Literacy, Education and Mass Media Survey (FLEMMS): Final results</em> [Press release]. https://psa.gov.ph</p><p>Philippine Statistics Authority. (2026, August). <em>2025 full-year official poverty statistics of the Philippines</em> [Press release]. https://psa.gov.ph</p><p>Republic Act No. 11439. (2019). <em>An act providing for the regulation and organization of Islamic banks</em>. Congress of the Philippines.</p><p>Reuters. (2026, September 15). <em>Coalition likely in Philippines' Muslim south with no clear winner in election</em>.</p><p>Senge, P. M. (1990). <em>The fifth discipline: The art and practice of the learning organization</em>. Doubleday.</p><p>Silva, A. M. (2026a). <em>Bangsamoro Investment Roadmap Development (BIRD) 2026–2035: Analytical architecture and strategic planning materials</em>. AS Strategic Insights.</p><p>Silva, A. M. (2026b). <em>BIRD 2026–2035: The emerging Bangsamoro</em> [Slide deck]. BOI-MTIT. https://asilvainnovations.github.io/BIRD-2026-2035/public/slides.html</p></div>
+</div>
+<div class="folio"><span>BIRD 2026–2035 · Chapter 2</span><span>Page 50</span></div>
+</section>
+</main>
+<p class="hint no-print" id="hint">Use the arrow keys or swipe to turn pages. Press C for contents.</p>
+<nav aria-label="Page navigation" class="navbar no-print">
+<button aria-label="Previous page" class="btn btn-line" id="btn-back" type="button">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg><span>Back</span></button>
+<div aria-live="polite" class="count" id="count"></div>
+<button aria-label="Next page" class="btn btn-green" id="btn-next" type="button">
+<span id="next-label">Next</span><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+</nav>
+<dialog aria-labelledby="drawer-title" class="drawer" id="contents-dialog">
+<div class="drawer-head"><h2 id="drawer-title">Contents</h2>
+<button aria-label="Close contents" class="btn btn-ghost" id="btn-close" type="button">Close</button></div>
+<div class="drawer-body">
+<h3>In this document</h3><div id="drawer-pages"></div>
+<h3>Chapters</h3>
+<a class="ch" href="integrated.html">Prelims &amp; Executive Summary<small>Front matter and executive summary</small></a>
+<a class="ch" href="Chapter1.html">Chapter 1<small>Introduction, background, anchors and methodology</small></a>
+<a class="ch" href="Chapter2.html">Chapter 2<small>Context, BEIE Framework and strategic diagnostics</small></a>
+<a class="ch" href="Chapter3.html">Chapter 3<small>Strategic options, leverage points and the roadmap strategy</small></a>
+<a class="ch" href="Chapter4.html">Chapter 4<small>Metrics, KPI benchmarking and calibration</small></a>
+<a class="ch" href="Chapter5.html">Chapter 5<small>Balanced Scorecard, causal architecture and execution</small></a>
+<a class="ch" href="Chapter6.html">Chapter 6<small>Implementation, action and annual investment plan</small></a>
+<a class="ch" href="Chapter7.html">Chapter 7<small>Policy recommendations and the way forward</small></a>
+<a class="ch" href="Indexes.html">Subject Index<small>Navigational index to all chapters</small></a>
+</div>
+</dialog>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<script>
+
+(function () {
+  'use strict';
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.sheet'));
+  var total = pages.length;
+  var byId = {};
+  pages.forEach(function (p, i) { byId[p.id] = i; });
+  var NEXT_DOC = { href: 'Chapter3.html', label: 'Chapter 3' };
+  var PREV_DOC = { href: 'Chapter1.html', label: 'Chapter 1' };
+  var current = -1;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var btnBack = $('btn-back'), btnNext = $('btn-next'), nextLabel = $('next-label');
+  var count = $('count'), where = $('where'), progress = $('progress');
+  var dialog = $('contents-dialog');
+
+  function indexFromHash() {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    if (!h) return 0;
+    if (byId.hasOwnProperty(h)) return byId[h];
+    var el = document.getElementById(h);
+    if (el) { var s = el.closest('.sheet'); if (s && byId.hasOwnProperty(s.id)) return byId[s.id]; }
+    return 0;
+  }
+
+  function show(i, opts) {
+    opts = opts || {};
+    i = Math.max(0, Math.min(total - 1, i));
+    if (i === current && !opts.force) return;
+    pages.forEach(function (p, k) { p.hidden = k !== i; });
+    current = i;
+    var p = pages[i];
+    var title = p.getAttribute('data-title') || ('Page ' + (i + 1));
+    count.innerHTML = 'Page <b>' + (i + 1) + '</b> of ' + total + ': ' + title;
+    where.textContent = (p.getAttribute('data-group') || '') + (title ? ', ' + title : '');
+    document.title = title + ' | BIRD 2026–2035';
+    progress.style.width = ((i + 1) / total * 100) + '%';
+    btnBack.disabled = false;
+    var last = i === total - 1;
+    var first = i === 0;
+    if (first && PREV_DOC.href) {
+      nextLabel.textContent = 'Next';
+      btnBack.setAttribute('aria-label', 'Go to ' + PREV_DOC.label);
+    } else {
+      btnBack.setAttribute('aria-label', 'Previous page');
+    }
+    if (last && NEXT_DOC.href) {
+      nextLabel.textContent = NEXT_DOC.label;
+      btnNext.setAttribute('aria-label', 'Go to ' + NEXT_DOC.label);
+    } else {
+      nextLabel.textContent = 'Next';
+      btnNext.setAttribute('aria-label', 'Next page');
+      if (last && !NEXT_DOC.href) btnNext.disabled = true; else btnNext.disabled = false;
+    }
+    var items = document.querySelectorAll('#drawer-pages .pg');
+    for (var k = 0; k < items.length; k++) {
+      if (k === i) items[k].setAttribute('aria-current', 'page'); else items[k].removeAttribute('aria-current');
+    }
+    if (opts.updateHash !== false) {
+      var target = '#' + p.id;
+      if (location.hash !== target) {
+        if (opts.replace) history.replaceState(null, '', target); else history.pushState(null, '', target);
+      }
+    }
+    window.scrollTo(0, 0);
+    if (opts.focus !== false) {
+      var h = p.querySelector('[tabindex="-1"]') || p;
+      if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1');
+      try { h.focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+
+  function next() {
+    if (current < total - 1) show(current + 1);
+    else if (NEXT_DOC.href) location.href = NEXT_DOC.href;
+  }
+  function back() {
+    if (current > 0) show(current - 1);
+    else if (PREV_DOC.href) location.href = PREV_DOC.href;
+  }
+
+  var drawerPages = $('drawer-pages');
+  pages.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pg';
+    b.textContent = (i + 1) + '. ' + (p.getAttribute('data-title') || ('Page ' + (i + 1)));
+    b.addEventListener('click', function () { dialog.close(); show(i); });
+    drawerPages.appendChild(b);
+  });
+
+  btnNext.addEventListener('click', next);
+  btnBack.addEventListener('click', back);
+  window.addEventListener('popstate', function () { show(indexFromHash(), { updateHash: false }); });
+  window.addEventListener('hashchange', function () { show(indexFromHash(), { updateHash: false }); });
+
+  function openContents() {
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+  }
+  $('btn-contents').addEventListener('click', openContents);
+  $('btn-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); back(); break;
+      case 'Home': e.preventDefault(); show(0); break;
+      case 'End': e.preventDefault(); show(total - 1); break;
+      case 'c': case 'C': e.preventDefault(); openContents(); break;
+    }
+  });
+
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { dx < 0 ? next() : back(); }
+    x0 = y0 = null;
+  }, { passive: true });
+
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 4200);
+  }
+
+  $('btn-pdf').addEventListener('click', function () {
+    toast('In the print dialog, choose "Save as PDF" and A4 paper. Turn on background graphics for the cover.');
+    setTimeout(function () { window.print(); }, 350);
+  });
+
+  $('btn-word').addEventListener('click', function () {
+    try {
+      var base = location.href.replace(/[#?].*$/, '').replace(/[^\/]*$/, '');
+      var css = [
+        '@page WordSection1{size:21.0cm 29.7cm;margin:2.0cm 2.0cm 2.2cm 2.0cm;mso-page-orientation:portrait;}',
+        'div.WordSection1{page:WordSection1;}',
+        'body{font-family:Montserrat,Arial,sans-serif;font-size:10pt;line-height:1.5;color:#1a1a1a;}',
+        'p,li{text-align:justify;margin:0 0 6pt 0;}',
+        'h1{font-family:Poppins,Arial,sans-serif;font-size:18pt;color:#0a3d2e;text-align:center;border-bottom:2pt solid #C9A84C;padding-bottom:4pt;margin:0 0 12pt 0;}',
+        'h2{font-family:Poppins,Arial,sans-serif;font-size:13pt;color:#0a3d2e;border-left:4pt solid #C9A84C;padding-left:6pt;margin:12pt 0 6pt 0;}',
+        'h3{font-family:Poppins,Arial,sans-serif;font-size:11pt;color:#1B5E20;margin:10pt 0 4pt 0;}',
+        'table{border-collapse:collapse;width:100%;font-size:8.5pt;}',
+        'th{background:#0a3d2e;color:#ffffff;padding:3pt 4pt;text-align:left;border:0.5pt solid #0a3d2e;}',
+        'td{padding:3pt 4pt;border:0.5pt solid #d9d4c7;vertical-align:top;}',
+        'caption{font-weight:bold;color:#0a3d2e;text-align:left;}',
+        'strong,b{color:#0a3d2e;}',
+        '.box{background:#f0f7f4;border-left:4pt solid #0a3d2e;padding:6pt;}'
+      ].join('\\n');
+      var parts = [];
+      pages.forEach(function (p, i) {
+        var html;
+        if (p.classList.contains('cover')) {
+          html = '<table style="width:100%;height:24cm;background:#0a3d2e;border:none"><tr><td style="background:#0a3d2e;border:none;padding:50pt 36pt;text-align:center;vertical-align:middle">' +
+            '<p style="text-align:center;color:#C9A84C;font-size:9pt;letter-spacing:2pt">BIRD 2026–2035</p>' +
+            '<p style="text-align:center;font-family:Poppins,Arial;font-size:28pt;font-weight:bold;color:#C9A84C;line-height:1.15">' + (p.getAttribute('data-title') || 'Chapter') + '</p>' +
+            '<p style="text-align:center;color:#a8e6cf;font-size:12pt">Bangsamoro Investment Roadmap Development 2026–2035</p>' +
+            '<p style="text-align:center;color:#ffffff;font-size:9.5pt;margin-top:24pt"><b style="color:#C9A84C">Bureau of Investments (BOI-MTIT), BARMM</b><br>December 2026</p>' +
+            '</td></tr></table>';
+        } else {
+          var c = p.cloneNode(true);
+          Array.prototype.forEach.call(c.querySelectorAll('.no-print,script,button,.folio'), function (n) { n.remove(); });
+          Array.prototype.forEach.call(c.querySelectorAll('.principle-box,.resource-box,.evidence-box,.cluster-box,.data-callout,.strategy-box,.lp-box,.note,.callout,.message,.phase,.video-box,.formula-block,.quote,.loop-box,.leverage-box'), function (n) { n.setAttribute('class', 'box'); });
+          Array.prototype.forEach.call(c.querySelectorAll('a[href]'), function (a) {
+            var href = a.getAttribute('href');
+            if (href && !/^(https?:|mailto:|#)/.test(href)) a.setAttribute('href', base + href);
+          });
+          html = c.innerHTML;
+        }
+        if (i > 0) parts.push('<br clear="all" style="mso-special-character:line-break;page-break-before:always">');
+        parts.push(html);
+      });
+      var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+        '<head><meta charset="utf-8"><title>BIRD 2026–2035 Chapter 2</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+        '<style>' + css + '</style></head><body><div class="WordSection1">' + parts.join('\\n') + '</div></body></html>';
+      var blob = new Blob(['\\ufeff', doc], { type: 'application/msword' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'BIRD-2026-2035_Chapter2_A4.doc';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('Word file downloaded (A4). In Word, use File > Save As to keep it as .docx.');
+    } catch (err) {
+      toast('Word export failed in this browser. Use "Save as PDF" instead.');
+      if (window.console) console.error(err);
+    }
+  });
+
+  show(indexFromHash(), { replace: true, focus: false });
+})();
+
+</script>
+<!-- bird-chrome:footer --><footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a aria-label="BIRD 2026–2035 Investment Roadmap — home" class="bc-brand" href="https://bird-boi.mtit-barmm.com/"><img alt="" class="bc-seal" decoding="async" height="38" onerror="this.onerror=null;this.src='../assets/MTIT-logo-circle.png'" src="../assets/MTIT-logo-circle.webp" width="38"/><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird-boi.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird-boi.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href="../survey-dashboard.html">Validation survey results</a></li><li><a href="../user-manual.html">Platform user manual</a></li><li><a href="../resources.html">Resource library</a></li><li><a href="../contact.html">Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href="../report/integrated.html#executive-summary">Executive Summary</a></li><li><a href="../report/Chapter1.html">Read the report</a></li><li><a href="../report/integrated-report.html">Integrated report</a></li><li><a href="../report/strategic-dashboard.html">Strategic dashboard</a></li><li><a href="../report/Indexes.html">Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href="../roadmap.html">Investment roadmap</a></li><li><a href="../bangsamoro-investment-roadmap.html">Interactive strategy map</a></li><li><a href="../options.html">Strategy formulation</a></li><li><a href="../action-plan.html">One-year action plan 2026</a></li><li><a class="bc-ext" href="https://bird-boi.mtit-barmm.com/mel-dashboard" rel="noopener noreferrer" target="_blank">Strategy map</a></li><li><a href="../dashboard.html">MEL dashboard</a></li><li><a href="../kpi.html">KPIs and metrics</a></li><li><a href="../ieb.html">BEIE ecosystem framework</a></li><li><a href="../actors-value-network.html">Actors and value network</a></li><li><a href="../bird-territorial-orchestration.html">Territorial orchestration map</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href="../basilan-outlook.html">Basilan</a></li><li><a href="../lanao-delsur-outlook.html">Lanao del Sur</a></li><li><a href="../lds-poa.html">Lanao del Sur · programme of activities</a></li><li><a href="../maguindanao-delnorte-outlook.html">Maguindanao del Norte</a></li><li><a href="../maguindanao-delsur-outlook.html">Maguindanao del Sur</a></li><li><a href="../sga-outlook.html">Special Geographic Area</a></li><li><a href="../tawi-tawi-outlook.html">Tawi-Tawi</a></li><li><a href="../tawi-tawi-validation-workshop.html">Tawi-Tawi validation workshop</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bureau of Investments, Ministry of Trade, Investments and Tourism (BOI-MTIT), BARMM. Content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-NC-SA 4.0</a>. Developed by <a href="https://asilvainnovations.com" rel="noopener noreferrer" target="_blank">ASilva Innovations</a>.</p><div class="bc-flegal"><a href="../privacy-policy.html">Privacy</a><a href="../cookie-policy.html">Cookies</a><a href="../terms-of-service.html">Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
+</html>
