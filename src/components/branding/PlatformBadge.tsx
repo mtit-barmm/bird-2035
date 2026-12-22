@@ -21,7 +21,7 @@ interface PlatformBadgeProps {
 
 export const PlatformBadge: React.FC<PlatformBadgeProps> = ({
   logoUrl = "https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/ASilva%20Innovations%20Logo.png",
-  href = "https://asilvainnovations.github.io/BIRD-2026-2035",
+  href = "https://bird2026-2035.mtit-barmm.com",
   size = 48,
   vPosition = "bottom",
   hPosition = "right",
