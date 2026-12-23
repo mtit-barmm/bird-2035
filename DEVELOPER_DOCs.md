@@ -228,6 +228,16 @@ To add an exact answer or a how-to, add a rule in `localKnowledgeEngine.ts`. Eve
 
 It stays off `slides.html`, which fills the screen, and off `user-manual.html`, which has its own chat window.
 
+### Light and dark on the public pages
+
+`public/assets/theme.js` gives every public page and report page both themes from the one palette it was written in. It reads the page's CSS in the browser and adds the other theme's colors after it. The choice is the platform's own (`bird-theme`). `site-chrome.js` draws the button in the menu bar.
+
+- A new page needs `<script src="assets/theme.js"></script>` at the end of `<head>`, without `defer`. Add `data-native="light"` if the page is designed in light.
+- `data-native="own"` is for a page with its own theme CSS and button, such as `bird-territorial-orchestration.html`.
+- `data-theme-keep` on an element keeps it as designed in both themes.
+- Nothing applies to print, so PDF output does not change. `slides.html` does not load the file.
+- Do not add this through `scripts/site-chrome/apply.py`, which would bring back older menus.
+
 ### Use it in your own page code
 
 ```js
