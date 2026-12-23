@@ -6,14 +6,14 @@
 
 Sources (edit these, never the outputs):
     docs/data/BIRD-Master-KPI-Registry-Integrated.xlsx   (save it in Excel first, so formulas hold values)
-    docs/data/bird-kpi-notes.json                        (tooltip wording, published PSA readings and province readings)
+    docs/data/bird-kpi-notes.json                        (plain explanations, the key-indicator text, published PSA readings and province readings)
 
 Outputs:
     public/data/bird-kpi-registry.json                                   web dashboards
     src/features/management-flight-simulator/model/kpiRegistry.ts        flight simulator
     scripts/report/dashboards.html                                       dashboard sheets for the integrated report
 
-After a change, also run scripts/report/compile.py and scripts/site-chrome/apply.py.
+After a change, also run scripts/report/kpi_rows.py and scripts/kb/build.py.
 Requires: openpyxl.
 """
 from __future__ import annotations
@@ -178,6 +178,28 @@ def provinces(notes: dict) -> dict:
     return out
 
 
+def key_indicators(kpis: list[dict], text: dict) -> dict:
+    """The eight indicators of the Executive Dashboard, for every page that shows a headline set. The workbook's
+    Dashboard View(s) column decides which they are; those with figures come first."""
+    rank = lambda k: 0 if k["years"] else 1 if "actual" in k or "proxy" in k else 2
+    items = []
+    for k in sorted((k for k in kpis if "Executive" in k["views"]), key=rank):
+        assert k.get("plain"), f"{k['id']}: a key indicator needs a plain explanation in {NOTES.name}"
+        item = {"id": k["id"], "name": re.sub(r"\s*\([^()]*\)$", "", k["name"])}
+        if k["years"]:
+            m = re.match(r"(.*) \((.*)\)$", k["baselineText"])
+            item.update(reading=m[1], when=m[2] + (", provisional baseline" if k["provisional"] else " baseline"))
+        elif rank(k) == 1:
+            r = k.get("actual") or k["proxy"]
+            at = list(r["values"])[-1]
+            item.update(reading=fmt(r["values"][at], k["unit"]), when=f"{at}, published by PSA" if "actual" in k else at)
+            if "actual" not in k:
+                item["proxy"] = k["proxyLabel"]
+        items.append(item)
+    assert len(items) == 8, f"{len(items)} key indicators; the pages say eight"
+    return {**text, "items": items}
+
+
 def data_json(d: dict) -> str:
     notes = json.loads(NOTES.read_text(encoding="utf-8"))
     actual = readings(notes["psa"])
@@ -200,6 +222,7 @@ def data_json(d: dict) -> str:
         "note": "Yearly figures are draft planning values, not actuals or approved targets.",
         "years": list(YEARS), "views": [{"id": i, "label": l, "title": t} for i, l, t in VIEWS],
         "leveragePoints": notes["leveragePoints"], "scenarioIcor": notes["scenarioIcor"],
+        "keyIndicators": key_indicators(kpis, notes["keyIndicators"]),
         "kpis": kpis, "sites": d["sites"], "boundaries": d["boundaries"],
         "provinces": provinces(notes),
     }

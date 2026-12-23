@@ -2,6 +2,8 @@
  *
  *   <bird-dashboard></bird-dashboard>                      all three views, with tabs
  *   <bird-dashboard view="economics" single></bird-dashboard>   one view, no tabs
+ *   <bird-dashboard brief></bird-dashboard>                 the eight key indicators with their explanations, for any page
+ *                                          that shows a headline set; add nosites to leave the site names out
  *   <bird-dashboard province="Basilan"></bird-dashboard>   the three views for one province: only its own
  *                                          readings (docs/data/bird-kpi-notes.json, "provinces"), never regional figures
  *
@@ -42,7 +44,7 @@
     ['Jobs', ['BIRD-007', 'BIRD-052']]
   ];
   var INTRO = {
-    executive: 'The eight indicators leaders review first, with the capital-efficiency diagnostic.',
+    executive: '', // keyIndicators.intro in the data file, the same text as everywhere else
     beie: 'All 58 registry indicators by ecosystem cluster, with their mapped sites.',
     economics: 'Sixteen indicators that follow investment from approval to output, trade and jobs.'
   };
@@ -186,6 +188,8 @@
     '@container (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}',
     '.card{background:#043a2d;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}',
     '.big{font-size:28px;line-height:1.1;font-weight:600;color:#ecfdf5}.big small{font-size:13px;font-weight:400;color:#a3bfb3;margin-left:6px}',
+    '.plain{color:#cfe5db;font-size:14px;line-height:1.45}.keys{margin-top:16px}.keys .card{gap:10px}.keys .muted{margin-top:auto}.goal{font-size:14px;color:#a3bfb3;border-top:1px solid rgba(201,168,76,.25);padding-top:8px}.goal b{color:#E8C560}',
+    '@container (min-width:980px){.grid.keys{grid-template-columns:repeat(4,minmax(0,1fr))}}',
     '.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:0}.facts dt{color:#a3bfb3}.facts dd{margin:0;color:#ecfdf5;font-weight:600}',
     '.tags{display:flex;flex-wrap:wrap;gap:5px}.tags i{font-style:normal;font-size:12px;line-height:1.3;padding:2px 7px;border-radius:5px;background:rgba(110,231,183,.12);color:#c6f0dd}.tags .prov{background:rgba(232,197,96,.14);color:#f3dc94}',
     '.chart{display:block;width:100%;height:auto;touch-action:pan-y;border-radius:6px}.spark{display:block;width:96px;height:26px}',
@@ -212,7 +216,7 @@
     '.prv{fill:#0b5a45;stroke:#022c22;stroke-width:1}.site{cursor:pointer}.site .hit{fill:transparent}.site .pt{fill:#C9A84C;stroke:#011a12;stroke-width:2}.site[aria-pressed=true] .pt{fill:#ecfdf5}.site:focus-visible{outline:none}.site:focus-visible .hit{stroke:#E8C560;stroke-width:2}',
     '.map text{font-size:13px;fill:#d5eae0;pointer-events:none;paint-order:stroke;stroke:#011a12;stroke-width:3px;stroke-linejoin:round}',
     '.sites{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:430px;overflow:auto}.sites button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:10px;background:none;border-color:transparent;padding:6px 10px}.sites button:hover{background:#064e3b}.sites button[aria-pressed=true]{background:#064e3b;border-color:#E8C560}.sites small{display:block;color:#a3bfb3;font-size:12px}',
-    'details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#E8C560;font-weight:600}.foot{margin-top:18px;color:#a3bfb3;font-size:13px;max-width:90ch}',
+    'details{margin-top:22px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#E8C560;font-weight:600}.foot{margin-top:18px;color:#a3bfb3;font-size:13px;max-width:90ch}.foot a{color:#E8C560}',
     '.wide{grid-column:1/-1}.wide .fig{max-width:820px}.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:#d5eae0}.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:12px;height:12px;border-radius:3px}text.in{fill:#fff;font-weight:700;paint-order:stroke;stroke:rgba(1,26,18,.55);stroke-width:3px}.mark:hover .seg,.mark:focus-visible .seg{stroke:#ecfdf5;stroke-width:2}',
     '.here{font-size:13px;font-weight:600;color:#f3dc94}td small.src{display:block;font-size:12px}td small.src a{color:#b9d3c8}.filters[hidden]{display:none}.kpiv{font-size:20px;font-weight:600;color:#ecfdf5;line-height:1.2}',
     '@media print{.filters,.tabs,.tip,.q{display:none}.scroll{max-height:none;overflow:visible}.root{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card{break-inside:avoid}}'
@@ -239,8 +243,9 @@
         var v = this.getAttribute('view');
         var hash = /^#dashboard-(\w+)$/.exec(location.hash);
         if (hash && !this.hasAttribute('single')) v = hash[1];
-        this.s = { view: INTRO[v] ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '' };
+        this.s = { view: INTRO[v] !== undefined ? v : 'executive', year: Math.max(FIRST, Math.min(LAST, new Date().getFullYear())), cluster: '', site: '', lp: '', q: '' };
         for (var l in d.leveragePoints) LPS[l] = d.leveragePoints[l];
+        INTRO.executive = d.keyIndicators.intro + ' ' + d.keyIndicators.note;
         var root = this.attachShadow({ mode: 'open' }), self = this;
         root.innerHTML = '<style>' + CSS + '</style><div class="root"></div><div class="tip" id="tip" role="tooltip" hidden></div>';
         this.tip = root.getElementById('tip');
@@ -272,6 +277,7 @@
       here(k) { return this.own.filter(function (i) { return k.sites.indexOf(i) >= 0; }); } // this province's sites for a KPI
       draw() {
         var s = this.s, d = this.d, single = this.hasAttribute('single');
+        if (this.hasAttribute('brief')) { this.box.innerHTML = this.brief(); return; }
         var tabs = single ? '' : '<div class="tabs" role="tablist" aria-label="Dashboards">' + d.views.map(function (v) {
           var on = v.id === s.view;
           return '<button role="tab" id="t-' + v.id + '" aria-controls="panel" aria-selected="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-view="' + v.id + '">' + esc(v.label) + '</button>';
@@ -285,6 +291,17 @@
             esc(d.note) + ' A provisional baseline is an estimate or an upper bound that the data owner has yet to confirm. Coverage: five provinces and the Special Geographic Area; Sulu and Isabela City are excluded. Source: ' + esc(d.source) + '.') + '</p></div>';
         this.body = this.box.querySelector('.body');
         this.fill();
+      }
+      // The eight key indicators: what each one tells, its latest figure and its 2035 target.
+      brief() {
+        var d = this.d, self = this, sites = !this.hasAttribute('nosites');
+        return '<p class="intro">' + esc(d.keyIndicators.intro) + '</p><div class="grid keys">' + d.keyIndicators.items.map(function (i) {
+          var k = self.k[i.id];
+          return '<article class="card"><h4>' + esc(i.name) + '</h4><p class="plain">' + esc(k.plain) + '</p>' +
+            (i.reading ? '<div class="big">' + esc(i.reading) + '<small>' + esc(i.when) + '</small>' + (i.proxy ? '<span class="proxy">' + esc(i.proxy) + '</span>' : '') + '</div>' : '<div class="big none">No verified reading yet</div>') +
+            '<p class="goal"><span>2035 target</span> <b>' + esc(k.targetText || 'To be established') + '</b></p>' +
+            (sites ? '<span class="muted">Observed at ' + esc(k.sites.map(function (x) { return self.site[x].name; }).join(', ')) + '</span>' : '') + '</article>';
+        }).join('') + '</div><p class="foot">' + esc(d.keyIndicators.note) + ' Source: ' + esc(d.source) + '. <a href="' + new URL('../dashboard.html#dashboard-executive', DATA_URL).href + '">Open the Executive Dashboard</a></p>';
       }
       about(k) { // tooltip content for one KPI
         var row = function (a, b) { return b ? '<dt>' + a + '</dt><dd>' + esc(b) + '</dd>' : ''; };
@@ -316,7 +333,7 @@
 
       card(k) {
         var y = this.s.year, u = k.unit;
-        return '<article class="card">' + this.name(k) + '<div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
+        return '<article class="card">' + this.name(k) + '<p class="plain">' + esc(k.plain || '') + '</p><div class="big" data-big="' + k.id + '">' + esc(fmt(k.years[y], u)) + '<small>planned, ' + y + '</small></div>' + chart(k, y) +
           '<dl class="facts"><div><dt>Baseline</dt><dd>' + esc(k.baselineText) + '</dd></div><div><dt>2035 target</dt><dd>' + esc(k.targetText) + '</dd></div></dl>' + tags(k) +
           '<span class="muted">' + esc(k.cluster) + ' · ' + esc(this.site[k.primary].name) + '</span></article>';
       }
@@ -347,7 +364,7 @@
             fig = '<div class="how">' + this.part(v.parts[0]) + '<span class="op">divided by</span>' + this.part(v.parts[1]) + '</div>';
           }
         }
-        return '<article class="card">' + this.name(k) + (big ? '<div class="big">' + big + '</div>' : '<div class="big none">No verified reading yet</div>') + fig +
+        return '<article class="card">' + this.name(k) + '<p class="plain">' + esc(k.plain || '') + '</p>' + (big ? '<div class="big">' + big + '</div>' : '<div class="big none">No verified reading yet</div>') + fig +
           '<span class="status">' + this.status(k) + '</span>' + tags(k) + '<span class="muted">' + (foot || esc(k.cluster) + ' · ' + esc(this.site[k.primary].name)) + '</span></article>';
       }
       status(k) {
@@ -411,7 +428,7 @@
           this.fact('Enterprises trained', String(t.total), 'places in MSME training, ' + t.year, bars('Enterprises trained', t.rows), this.source(t.source)) +
           this.fact('Investment named for ' + this.area, peso(p.pipeline.rows[0][1]), 'largest single project', this.pipeline(), esc(p.pipeline.source.name) + '. Planned and budgeted amounts.') +
           this.fact('Peace and reintegration', p.clusters['Operating systems'][0], p.clusters['Operating systems'][1], bars('Former combatants reached', c.rows), this.source(c.source) + '; ' + this.source(c.source2)) + '</div>' +
-          '<h3>Headline indicators observed in ' + esc(this.area) + '</h3>' + this.readings(this.mine('executive'));
+          '<h3>Key indicators observed in ' + esc(this.area) + '</h3>' + this.readings(this.mine('executive'));
       }
       pipeline() { return rowBars('Investment named for ' + this.area, this.p.pipeline.rows.map(function (r) { return [r[0], r[1], peso(r[1])]; }), 0); }
       p_economics() {

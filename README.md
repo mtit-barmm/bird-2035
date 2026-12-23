@@ -100,7 +100,7 @@ SWOT ──► Systems Thinking ──► Strategic Options ──► Balanced S
 
 | Module | What it does |
 |--------|--------------|
-| **MEL Dashboard** | Pareto KPIs, strategy map, 2026 priority actions, stakeholder validation, implementation roadmap and evidence |
+| **MEL Dashboard** | Eight key indicators, strategy map, 2026 priority actions, stakeholder validation, implementation roadmap and evidence |
 | **SWOT Analysis** | 4-quadrant diagnostic with computed Relevance / Risk / Vulnerability indices and bulk factor import |
 | **Systems Thinking** | Causal Loop Diagram editor: node/link canvas, reinforcing and balancing loop detection, systems archetypes, CLP linkage |
 | **Strategic Options** | TOWS-derived strategic options (SO / WO / ST / WT) scored on the 7-criteria matrix |

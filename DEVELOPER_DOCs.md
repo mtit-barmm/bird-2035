@@ -138,6 +138,12 @@ When two sources differ, the higher one in this list wins:
 | `src/data/bird/corpus.json` | `scripts/kb/build.py` | yes |
 | The generated block in `ai-strategy-assistant/index.ts` | `scripts/kb/build.py` | yes |
 
+**The eight key indicators.** Every page that needs headline figures shows the eight indicators of the Executive Dashboard, never its own list. Their explanations are the `plain` texts, and the shared introduction and note are `keyIndicators`, both in `docs/data/bird-kpi-notes.json`. After a change, run `scripts/kpi-registry/build.py`, `scripts/report/kpi_rows.py` and `scripts/kb/build.py`, in that order.
+
+- Public pages and slides: `<bird-dashboard brief></bird-dashboard>` with `assets/bird-dashboards.js`. Add `nosites` to leave out the mapped sites.
+- Report pages: the blocks between `<!-- key-indicators:cards -->` or `<!-- key-indicators:rows -->` and `<!-- /key-indicators -->`, written by `kpi_rows.py`.
+- BIRD Assistant: `keyIndicators` in `corpus.json`.
+
 Hand-kept data in `src/data/bird/`: `actions.ts` (the ten 2026 actions), `clds.ts` (causal loops), `archetypeExplorer.ts`, `phases.ts`, `kpis.ts` and `roadmapMath.ts`. The knowledge build reads these too.
 
 Validation survey results (August 2026, closed) are typed once, in `public/assets/bird-survey-results.js`. That element draws them on `survey-dashboard.html` and in Panel D of the MEL Dashboard. It makes no database call. If the report's survey figures change, change them there, and in the short fallback text on `survey-dashboard.html`.

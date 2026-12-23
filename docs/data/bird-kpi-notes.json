@@ -1,5 +1,10 @@
 {
   "about": "Plain-language notes and official readings for the KPI dashboards. scripts/kpi-registry/build.py merges this file into public/data/bird-kpi-registry.json. Baselines, targets and definitions stay in the Master KPI Registry workbook. The readings here are published statistics, not approved BIRD baselines. A proxy is a related published figure, shown under its own name until the KPI itself is measured.",
+  "keyIndicators": {
+    "title": "Eight key indicators",
+    "intro": "These eight indicators show whether investment is turning into output, exports, jobs and less poverty. Leaders review them first.",
+    "note": "Where no baseline has been approved yet, the figure shown is a published reading or a related figure marked as a proxy, and the 2035 target is still to be established."
+  },
   "leveragePoints": {
     "LP1": "Halal certification system integrity",
     "LP2": "Infrastructure, energy and connectivity",

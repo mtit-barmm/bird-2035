@@ -6,7 +6,6 @@
 
 import { useMemo } from 'react';
 import {
-  PARETO_KPIS,
   ALL_BSC_KPIS,
   BSC_LEVERAGE_POINTS,
   type KPI,
@@ -36,7 +35,6 @@ import {
 // ─── Public interface ─────────────────────────────────────────────────────────
 export interface BIRDDataState {
   // ── KPIs & Scorecard ──────────────────────────────────────────────────────
-  kpis: KPI[];
   allKpis: KPI[];
   bscLeveragePoints: BSCLeveragePoint[];
   kpisByPerspective: Record<BSCPerspective, KPI[]>;
@@ -110,7 +108,6 @@ const BARMM_REGIONAL_CONTEXT: BARMMContext = {
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 export function useBIRDData(): BIRDDataState {
   // Raw data (stable references)
-  const kpis     = useMemo(() => PARETO_KPIS, []);
   const allKpis  = useMemo(() => ALL_BSC_KPIS, []);
   const bscLeveragePoints = useMemo(() => BSC_LEVERAGE_POINTS, []);
   const actions  = useMemo(() => ACTION_PLAN_2026, []);
@@ -194,7 +191,6 @@ export function useBIRDData(): BIRDDataState {
 
   return {
     // KPIs
-    kpis,
     allKpis,
     bscLeveragePoints,
     ...kpiMetrics,

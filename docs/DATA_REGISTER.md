@@ -12,7 +12,7 @@ When a value has two legitimate readings (different period or territory), quote 
 
 **Data custody.** BIRD platform data is held by Alvin Silva (developer and systems architect) and co-owned by Alvin Silva and BOI-MTIT. `owner` fields in the platform that name the data holder use "A. Silva / BOI-MTIT"; `source` fields name the statistical source of each figure.
 
-**Scorecard codes.** Objective codes follow Chapter 5 exactly: F1–F6, S1–S7, P1–P7, L1–L7 (27 objectives). The six headline KPIs are Table 5-6. Gender-balanced employment, renewable energy share, MSME share of GDP and halal processing time are Chapter 4 supporting indicators (`SUPPORTING_INDICATORS` in `src/data/bird/kpis.ts`), not scorecard objectives.
+**Scorecard codes.** Objective codes follow Chapter 5 exactly: F1–F6, S1–S7, P1–P7, L1–L7 (27 objectives). The eight key indicators are those of the Executive Dashboard (`keyIndicators` in `public/data/bird-kpi-registry.json`; Chapter 4 Table 2 and Chapter 5 Table 6). Gender-balanced employment, renewable energy share, MSME share of GDP and halal processing time are Chapter 4 supporting indicators (`SUPPORTING_INDICATORS` in `src/data/bird/kpis.ts`), not scorecard objectives.
 
 ## 1. Macro and social baselines
 

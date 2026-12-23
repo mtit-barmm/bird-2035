@@ -147,47 +147,6 @@ border: 2px solid var(--gold-border);
 @media(min-width:768px){.dash-section{padding:var(--s8);}}
 
 /* ============================================================
-   PANEL A: KEY INVESTMENT TARGETS — Circular Progress + KPI grid
-   ============================================================ */
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4);}
-@media(min-width:480px){.kpi-grid{grid-template-columns:repeat(2,1fr);}}
-@media(min-width:768px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
-@media(min-width:1100px){.kpi-grid{grid-template-columns:repeat(6,1fr);}}
-
-.kpi-card{
-  background:rgba(2,44,34,.6);border:1px solid var(--gold-border);
-  border-radius:var(--r-lg);padding:var(--s5) var(--s4);
-  text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s;
-  position:relative;overflow:hidden;cursor:default;
-}
-.kpi-card:hover{transform:translateY(-4px);border-color:var(--gold-border-strong);box-shadow:0 8px 30px rgba(0,0,0,.4);}
-.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:opacity .3s;}
-.kpi-card.on-track::before{background:linear-gradient(90deg,#10b981,#6ee7b7);}
-.kpi-card.watch::before{background:linear-gradient(90deg,#3b82f6,#93c5fd);}
-.kpi-card.behind::before{background:linear-gradient(90deg,#f59e0b,#fcd34d);}
-
-/* Circular progress ring */
-.kpi-ring-wrap{position:relative;width:76px;height:76px;margin:0 auto var(--s3);}
-.kpi-ring{transform:rotate(-90deg);}
-.kpi-ring-track{fill:none;stroke:rgba(255,255,255,.08);stroke-width:5;}
-.kpi-ring-fill{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);}
-.kpi-ring-fill.green{stroke:#10b981;}
-.kpi-ring-fill.gold{stroke:var(--gold);}
-.kpi-ring-fill.blue{stroke:#3b82f6;}
-.kpi-ring-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;}
-.kpi-ring-pct{font-family:'Cinzel',serif;font-size:.85rem;font-weight:700;color:var(--gold);line-height:1;}
-.kpi-ring-sub{font-size:.6rem;color:rgba(167,243,208,.6);margin-top:.1rem;}
-
-.kpi-label{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;color:white;letter-spacing:.03em;margin-bottom:.35rem;line-height:1.3;}
-.kpi-current{font-size:.78rem;color:var(--light-green);margin-bottom:.2rem;font-weight:600;}
-.kpi-target{font-size:.68rem;color:rgba(255,255,255,.4);line-height:1.4;}
-.kpi-delta{display:inline-flex;align-items:center;gap:.25rem;font-size:.65rem;font-weight:700;padding:.15rem .5rem;border-radius:2rem;margin-top:.4rem;}
-.kpi-delta.up{background:rgba(16,185,129,.15);color:#10b981;}
-.kpi-delta.flat{background:rgba(245,158,11,.15);color:#f59e0b;}
-.kpi-delta.down{background:rgba(239,68,68,.15);color:#ef4444;}
-.kpi-source{font-size:.6rem;color:rgba(255,255,255,.28);margin-top:.4rem;}
-
-/* ============================================================
    PANEL B: BSC CRITICAL LEVERAGE POINTS
    ============================================================ */
 .bsc-grid{display:grid;grid-template-columns:1fr;gap:var(--s4);}
@@ -445,7 +404,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 <header class="dash-header" role="banner" id="main-content">
   <div class="dash-eyebrow">Strategic MEL Dashboard · Phase 1: Foundation Building</div>
   <h1 class="dash-title">The Emerging Bangsamoro</h1>
-  <p class="dash-subtitle">Monitoring, Evaluation &amp; Learning — 2026 Priority Actions &amp; 2035 Investment Targets. A <strong>Pareto-style</strong> shortlist of six headline KPIs (Chapter 5, G.1): a compact management view, not a claim that these indicators account for 80% of impact, aligned with the BIRD 2026–2035 Roadmap.</p>
+  <p class="dash-subtitle">Monitoring, Evaluation &amp; Learning — 2026 Priority Actions &amp; 2035 Investment Targets. The page opens with the eight key indicators of the Executive Dashboard, then the scorecard, the action plan and the roadmap behind them.</p>
   <div class="dash-meta-row">
     <div class="dash-timestamp">
       <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/></svg>
@@ -453,7 +412,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
     </div>
     <div class="pareto-note">
       <svg width="13" height="13" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-      Pareto Focus: 6 Headline KPIs · 6 Priority Actions · ₱120–160B Public Catalytic Envelope
+      8 Key Indicators · 6 Priority Actions · ₱120–160B Public Catalytic Envelope
     </div>
   </div>
 </header>
@@ -478,158 +437,18 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
   <!-- ========================================================
        KPI DASHBOARDS — Executive, BEIE, Investment Economics
        ======================================================== -->
-  <section style="margin-bottom:2.5rem" aria-label="KPI dashboards"><bird-dashboard></bird-dashboard></section>
-  <script src="assets/bird-dashboards.js" charset="utf-8" defer></script>
-
-  <!-- ========================================================
-       PANEL A — KEY INVESTMENT TARGETS
-       ======================================================== -->
-  <section class="dash-section reveal" aria-labelledby="kpi-title">
+  <section class="dash-section" aria-labelledby="kpi-title">
     <div class="section-head">
       <div class="section-label-wrap">
-        <span class="section-kicker">Panel A · Pareto Vital Few</span>
-        <h2 class="section-title" id="kpi-title">Key Investment Targets — 2035 Vision</h2>
+        <span class="section-kicker">Panel A · Key Indicators</span>
+        <h2 class="section-title" id="kpi-title">Eight Key Indicators and the KPI Dashboards</h2>
         <div class="section-rule"></div>
       </div>
-      <span class="section-count">6 headline KPIs · Phase 1 progress</span>
+      <span class="section-count">8 key indicators · 58 KPIs in all</span>
     </div>
-
-    <div class="kpi-grid" role="list">
-
-      <!-- KPI 1 — Investment Inflows -->
-      <div class="kpi-card watch reveal d1" role="listitem" aria-label="Total Investment Inflows KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="128.55"/><!-- 34% filled -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct1">34%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">Annual Investment Approvals</div>
-        <div class="kpi-current">₱5.1B <span style="font-size:.65rem;opacity:.6;">(Jan–Apr 2026)</span></div>
-        <div class="kpi-target">Target: ₱15B p.a. by 2035</div>
-        <span class="kpi-delta up">▲ Structural Shift</span>
-        <div class="kpi-source">BOI-MTIT / BEZA · ⭐ LP1+LP3</div>
-      </div>
-
-      <!-- KPI 2 — Total Export Value -->
-      <div class="kpi-card watch reveal d2" role="listitem" aria-label="Total Export Value KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill blue" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="146.08"/><!-- ~25% -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct2">25%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">Total Export Value</div>
-        <div class="kpi-current">&lt;₱10B <span style="font-size:.65rem;opacity:.6;">(provisional)</span></div>
-        <div class="kpi-target">Target: ₱40B+ by 2035 · ₱26B by 2030</div>
-        <span class="kpi-delta flat">~ Baseline Phase</span>
-        <div class="kpi-source">PSA / Customs · ⭐ LP1</div>
-      </div>
-
-      <!-- KPI 3 — Halal-Certified Firms -->
-      <div class="kpi-card watch reveal d3" role="listitem" aria-label="Halal-Certified MSMEs KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="175.30"/><!-- 10% -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct3">10%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">Halal-Certified MSMEs</div>
-        <div class="kpi-current">~500 <span style="font-size:.65rem;opacity:.6;">(provisional)</span></div>
-        <div class="kpi-target">Target: 5,000+ by 2035</div>
-        <span class="kpi-delta flat">~ 3,000 by 2030</span>
-        <div class="kpi-source">BHB Registry · ⭐ LP1</div>
-      </div>
-
-      <!-- KPI 4 — BARMM GRDP -->
-      <div class="kpi-card watch reveal d1" role="listitem" aria-label="BARMM GRDP KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill gold" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="101.29"/><!-- 48% -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct4">48%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">BARMM GRDP</div>
-        <div class="kpi-current">₱266.59B <span style="font-size:.65rem;opacity:.6;">(2025, five provinces)</span></div>
-        <div class="kpi-target">Target: ₱550B+ by 2035 · ₱383B by 2030</div>
-        <span class="kpi-delta flat">~ Needs ≈7.5% a year (5.0% in 2025)</span>
-        <div class="kpi-source">PSA-RSSO BARMM · ⭐ LP1+LP2</div>
-      </div>
-
-      <!-- KPI 5 — Electrification Rate -->
-      <div class="kpi-card watch reveal d2" role="listitem" aria-label="Household Electrification KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill green" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="109.08"/><!-- 44% -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct5">44%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">Household Electrification</div>
-        <div class="kpi-current">39.5% <span style="font-size:.65rem;opacity:.6;">(2023, EC areas, NEA)</span></div>
-        <div class="kpi-target">Target: 90% by 2035 (100% by 2040)</div>
-        <span class="kpi-delta flat">~ One metric to be adopted (Table 7.6)</span>
-        <div class="kpi-source">MENRE / DOE · ⭐ LP2</div>
-      </div>
-
-      <!-- KPI 6 — Broadband Connectivity -->
-      <div class="kpi-card watch reveal d3" role="listitem" aria-label="Broadband Connectivity KPI">
-        <div class="kpi-ring-wrap" aria-hidden="true">
-          <svg class="kpi-ring" width="76" height="76" viewBox="0 0 76 76">
-            <circle class="kpi-ring-track" cx="38" cy="38" r="31"/>
-            <circle class="kpi-ring-fill green" cx="38" cy="38" r="31"
-                    stroke-dasharray="194.78"
-                    stroke-dashoffset="194.78"
-                    data-target-offset="126.60"/><!-- 35% -->
-          </svg>
-          <div class="kpi-ring-center">
-            <span class="kpi-ring-pct" id="pct6">35%</span>
-            <span class="kpi-ring-sub">of target</span>
-          </div>
-        </div>
-        <div class="kpi-label">Broadband Connectivity</div>
-        <div class="kpi-current">&lt;30% est. <span style="font-size:.65rem;opacity:.6;">(2024)</span></div>
-        <div class="kpi-target">Target: 85% by 2035</div>
-        <span class="kpi-delta up">▲ 58% by 2028 · 70% by 2030</span>
-        <div class="kpi-source">DICT / MICT · ⭐ LP2</div>
-      </div>
-
-    </div>
+    <bird-dashboard></bird-dashboard>
   </section>
+  <script src="assets/bird-dashboards.js" charset="utf-8" defer></script>
 
   <!-- ========================================================
        PANEL B — BSC CRITICAL LEVERAGE POINTS
@@ -1172,11 +991,6 @@ const progressObs=new IntersectionObserver(entries=>{
       e.target.querySelectorAll('[data-w]').forEach(el=>{
         const w=el.getAttribute('data-w');
         setTimeout(()=>{el.style.width=w+'%';},150);
-      });
-      // Animate SVG rings
-      e.target.querySelectorAll('.kpi-ring-fill[data-target-offset]').forEach(el=>{
-        const target=parseFloat(el.getAttribute('data-target-offset'));
-        setTimeout(()=>{el.style.strokeDashoffset=target;},200);
       });
       progressObs.unobserve(e.target);
     }
