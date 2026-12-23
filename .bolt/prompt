@@ -283,7 +283,7 @@ bird-2026-2035/
 └── LICENSE
 └── README.md
 └── SURVEYGUIDE.md
-└── USER_MANUAL.md
+└── DEVELOPER_DOCs.md
 └── components.json
 └── eslint.config.js
 └── index.html

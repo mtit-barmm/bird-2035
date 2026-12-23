@@ -5,8 +5,8 @@
  * Nothing here invents content. Each module's "generate" button proposes the
  * BIRD report's own evidence (survey-scored SWOT, TOWS options, BSC template
  * objectives and KPIs, Phase 1 PAPs) that the plan does not yet contain, matched
- * to what the user is working on. Chat questions go to the Local Intelligence
- * Engine (localKnowledgeEngine.generateAnswer).
+ * to what the user is working on. Chat questions go to the BIRD Assistant
+ * (localKnowledgeEngine.askAssistant).
  *
  * CLP: LP1–LP5 (inherits the mapping carried by each baseline item).
  */

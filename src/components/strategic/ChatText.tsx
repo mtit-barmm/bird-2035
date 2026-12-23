@@ -1,4 +1,4 @@
-// Renders the Local Intelligence Engine's lightweight markdown as real elements,
+// Renders the BIRD Assistant's lightweight markdown as real elements,
 // so readers never see raw `**`, `*` or `|` characters. Safe by construction:
 // builds React nodes from text, never injects HTML.
 import React from 'react';
@@ -79,12 +79,12 @@ export function ChatText({ text }: { text: string }) {
           <table className="w-full text-xs border-collapse">
             {head && (
               <thead>
-                <tr>{head.map((c, j) => <th key={j} className="text-left font-semibold px-2 py-1 border-b border-border">{inline(c, `th${k}-${j}`)}</th>)}</tr>
+                <tr>{head.map((c, j) => <th key={j} className="text-left font-semibold px-2 py-1 border-b border-current/40">{inline(c, `th${k}-${j}`)}</th>)}</tr>
               </thead>
             )}
             <tbody>
               {body.map((r, ri) => (
-                <tr key={ri}>{r.map((c, j) => <td key={j} className="px-2 py-1 border-b border-border/40 align-top">{inline(c, `td${k}-${ri}-${j}`)}</td>)}</tr>
+                <tr key={ri}>{r.map((c, j) => <td key={j} className="px-2 py-1 border-b border-current/20 align-top">{inline(c, `td${k}-${ri}-${j}`)}</td>)}</tr>
               ))}
             </tbody>
           </table>
@@ -96,7 +96,7 @@ export function ChatText({ text }: { text: string }) {
     // A line that is entirely bold reads as a small heading.
     const solo = /^\s*\*\*([^*]+)\*\*:?\s*$/.exec(line);
     if (solo) {
-      blocks.push(<p key={`h${k++}`} className="font-semibold text-foreground pt-1">{solo[1].replace(/:$/, '')}</p>);
+      blocks.push(<p key={`h${k++}`} className="font-semibold pt-1">{solo[1].replace(/:$/, '')}</p>);
       i++;
       continue;
     }

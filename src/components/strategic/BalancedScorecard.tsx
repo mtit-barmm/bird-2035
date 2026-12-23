@@ -23,15 +23,11 @@ import {
   Link2,
   AlertCircle,
   Cloud,
-  Send,
-  MessageSquare,
 } from 'lucide-react';
 import { BSCObjective, KPI, StrategicPlan, StrategicOption } from '@/lib/strategicPlanStore';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
-import { generateAnswer } from '@/lib/localKnowledgeEngine';
 import { missingFrom, similarity, bestMatch, NOTHING_NEW } from '@/lib/localStrategist';
-import ChatText from './ChatText';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '@/components/ui/tooltip';
 import { ROADMAP_MATH } from '@/data/bird/roadmapMath';
@@ -735,39 +731,6 @@ const BalancedScorecard: React.FC<BalancedScorecardProps> = ({
   }>({ perspective: null, objective: '', description: '' });
   const [isGeneratingObjectives, setIsGeneratingObjectives] = useState(false);
 
-  // ─── NEW: AI WIDGET STATE & LOGIC ────────────────────────────────────────────
-  const [showAIChat, setShowAIChat] = useState(false);
-  const [aiMessages, setAiMessages] = useState<{role: string, content: string}[]>([
-    {
-      role: 'assistant',
-      content: 'Ask me about BSC objectives, KPIs and targets, or anything in the BIRD 2026–2035 report.'
-    }
-  ]);
-  const [aiInput, setAiInput] = useState('');
-  const [isAiLoading, setIsAiLoading] = useState(false);
-
-  const handleSendAiMessage = async () => {
-    if (!aiInput.trim() || isAiLoading) return;
-    const userMsg = { role: 'user', content: aiInput };
-    const newMessages = [...aiMessages, userMsg];
-    setAiMessages(newMessages);
-    setAiInput('');
-    setIsAiLoading(true);
-
-    try {
-      const reply = await generateAnswer({
-        query: userMsg.content,
-        activeView: 'scorecard',
-        plan,
-        history: newMessages.slice(0, -1),
-      });
-      setAiMessages(prev => [...prev, { role: 'assistant', content: reply }]);
-    } finally {
-      setIsAiLoading(false);
-    }
-  };
-  // ─── END NEW AI WIDGET LOGIC ─────────────────────────────────────────────────
-
   const isPlanEmpty = !plan.objectives || plan.objectives.length === 0;
   const displayObjectives = isPlanEmpty ? BIRD_BSC_TEMPLATE_OBJECTS : (plan.objectives || []);
 
@@ -1206,115 +1169,6 @@ const BalancedScorecard: React.FC<BalancedScorecardProps> = ({
           )}
         </div>
       </div>
-
-      {/* ─── NEW: FLOATING AI STRATEGIST WIDGET ────────────────────────────────── */}
-      <AnimatePresence>
-        {!showAIChat && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setShowAIChat(true)}
-            className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-emerald-500 to-[#C9A84C] text-white shadow-xl shadow-[#059669]/30 flex items-center justify-center border border-emerald-400/50"
-          >
-            <Sparkles className="w-6 h-6" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {showAIChat && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
-              onClick={() => setShowAIChat(false)}
-            />
-            <motion.div
-              initial={{ opacity: 0, x: 320 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 320 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed right-0 top-0 h-full w-full max-w-md z-50 bg-[#0B1426] border-l border-[#059669]/30 shadow-2xl flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-4 border-b border-[#059669]/20 flex items-center justify-between bg-[#0B1426]/90 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#059669] to-[#C9A84C] flex items-center justify-center shadow-lg shadow-[#059669]/20">
-                    <Sparkles className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="text-white font-bold text-sm tracking-wide">BIRD Local Intelligence</h3>
-                    <p className="text-[#6ee7b7] text-xs font-medium">KPI & BSC Expert (Ch. 5 & 6)</p>
-                  </div>
-                </div>
-                <button onClick={() => setShowAIChat(false)} className="text-[#a3bfb3] hover:text-white p-2 rounded-lg hover:bg-white/10 transition">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Messages */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-emerald-800">
-                {aiMessages.map((msg, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div className={`max-w-[85%] rounded-2xl px-4 py-3 ${
-                      msg.role === 'user'
-                        ? 'bg-gradient-to-br from-emerald-600 to-cyan-700 text-white rounded-br-sm shadow-lg'
-                        : 'bg-[#131F38] text-[#ecfdf5]/90 border border-[#059669]/20 rounded-bl-sm'
-                    }`}>
-                      <div className="text-sm leading-relaxed">
-                        {msg.role === 'assistant' ? <ChatText text={msg.content} /> : <span className="whitespace-pre-wrap">{msg.content}</span>}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-                {isAiLoading && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
-                    <div className="bg-[#131F38] border border-[#059669]/20 rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 text-[#6ee7b7] animate-spin" />
-                      <span className="text-xs text-[#a3bfb3]">Analyzing BSC framework...</span>
-                    </div>
-                  </motion.div>
-                )}
-              </div>
-
-              {/* Input */}
-              <div className="p-4 border-t border-[#059669]/20 bg-[#0B1426]/90 backdrop-blur-md">
-                <div className="flex gap-2 items-end bg-[#131F38] border border-[#059669]/30 rounded-2xl px-4 py-3 focus-within:border-emerald-400 transition">
-                  <textarea
-                    value={aiInput}
-                    onChange={(e) => setAiInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        handleSendAiMessage();
-                      }
-                    }}
-                    placeholder="Ask about BSC perspectives, KPI benchmarks..."
-                    rows={1}
-                    className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 resize-none focus:outline-none leading-relaxed"
-                    style={{ maxHeight: '100px' }}
-                  />
-                  <button
-                    onClick={handleSendAiMessage}
-                    disabled={!aiInput.trim() || isAiLoading}
-                    className="p-2 rounded-xl bg-gradient-to-br from-emerald-500 to-[#C9A84C] text-white disabled:opacity-40 hover:shadow-lg hover:shadow-[#059669]/30 transition flex-shrink-0"
-                  >
-                    <Send className="w-4 h-4" />
-                  </button>
-                </div>
-                <p className="text-[10px] text-[#a3bfb3] mt-2 text-center">BIRD Local Intelligence • Aligned with MTIT-BARMM Strategic Plan</p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-      {/* ─── END FLOATING AI WIDGET ────────────────────────────────────────────── */}
     </TooltipProvider>
   );
 };

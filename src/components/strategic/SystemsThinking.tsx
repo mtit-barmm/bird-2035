@@ -61,7 +61,6 @@ import { StrategicPlan, SWOTItem, CLDNode, CLDLink, CLDSnapshot, CLDNodeCategory
 import { cn } from '@/lib/utils';
 import { BIRD_VIDEOS, BIRD_IMAGES, getImagesForSection, getVideosForSection } from '@/lib/bird-urls';
 import { AIStrategistAvatar } from '@/components/branding/Logo';
-import FloatingAIAssistant from './FloatingAIAssistant';
 import ArchetypeExplorer, { type ValidationStat } from './systems/ArchetypeExplorer';
 import BehaviorOverTime from './systems/BehaviorOverTime';
 import IcebergView from './systems/IcebergView';
@@ -2448,9 +2447,6 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({ plan, onUpdateItem, p
         selectedStrategies={[]}
         onExecute={executeAIAnalysis}
       />
-
-      {/* Floating AI Assistant — Systems Thinking Context */}
-      <FloatingAIAssistant plan={plan} activeView="systems" />
 
       {/* Loop analysis quick action — Systems Thinking */}
       <div className="fixed bottom-6 left-6 z-40 flex flex-col gap-2">

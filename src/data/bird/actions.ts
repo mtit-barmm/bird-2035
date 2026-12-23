@@ -147,7 +147,7 @@ export const ACTION_PLAN_2026: ActionPlan[] = [
     cluster: 'Foundations: Energy',
     action: 'ZBIP Construction Commencement & Solar Mini-Grid Deployment',
     actionDesc:
-      'Commence ₱6.67B Zamboanga-Basilan Interconnection Project (ZBIP) to expand Mindanao grid to Basilan. Simultaneously deploy solar mini-grid systems for remote island communities in Tawi-Tawi and Sulu (25–30% without access). Target: 80% electrification across BARMM by 2028.',
+      'Commence ₱6.67B Zamboanga-Basilan Interconnection Project (ZBIP) to expand Mindanao grid to Basilan. Simultaneously deploy solar mini-grid systems for remote island communities in Tawi-Tawi. Target: about 61% household electrification by 2028, on the way to 90% by 2035.',
     priority: 'critical',
     due: 'Q2 2026 (commence)',
     status: 'In Progress',
@@ -166,7 +166,7 @@ export const ACTION_PLAN_2026: ActionPlan[] = [
     cluster: 'Financiers: Islamic Banking',
     action: 'Al-Amanah Islamic Bank Expansion & Islamic Finance Literacy Program',
     actionDesc:
-      'Expand Al-Amanah Islamic Investment Bank presence to all 7 BARMM provincial capitals. Launch Islamic finance literacy program for 10,000 MSMEs. Pilot Islamic fintech platform for MSME financing. Partner with IsDB and BSP to operationalise takaful (Islamic insurance) products.',
+      'Expand Al-Amanah Islamic Investment Bank presence to all five provincial capitals. Launch Islamic finance literacy program for 10,000 MSMEs. Pilot Islamic fintech platform for MSME financing. Partner with IsDB and BSP to operationalise takaful (Islamic insurance) products.',
     priority: 'high',
     due: 'Q4 2026',
     status: 'Not Started',

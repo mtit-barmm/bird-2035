@@ -79,8 +79,8 @@ export const BRAND_ASSETS = {
 // ── External URLs ──────────────────────────────────────────────────────────────
 export const EXTERNAL_URLS = {
   PWA:          import.meta.env.VITE_PWA_EXTERNAL_URL      || 'https://bangsamoro-investment-roadmap.asilvainnovations.com',
-  USER_MANUAL:  import.meta.env.VITE_USER_MANUAL_URL       || 'https://bird-user-manual.asilvainnovations.com',
-  DEV_DOCS:     import.meta.env.VITE_DEVELOPER_DOCS_URL    || 'https://asilvainnovations.github.io/strat-planner-pwa/developer-doc.html',
+  USER_MANUAL:  import.meta.env.VITE_USER_MANUAL_URL       || '/user-manual',
+  DEV_DOCS:     import.meta.env.VITE_DEVELOPER_DOCS_URL    || 'https://github.com/mtit-barmm/bird-2035/blob/main/DEVELOPER_DOCs.md',
 } as const;
 
 // ── Typed Headers Helper ──────────────────────────────────────────────────────

@@ -111,7 +111,7 @@ interface AvatarProps {
   withGlow?: boolean;
 }
 
-/** BIRD AI Strategist avatar — circular, same gold hairline as the seal. */
+/** BIRD Assistant avatar — circular, same gold hairline as the seal. */
 export const AIStrategistAvatar: React.FC<AvatarProps> = ({ size = 'md', className = '', withGlow = false }) => {
   const [failed, setFailed] = useState(false);
   const sizeMap = { sm: 'w-8 h-8', md: 'w-10 h-10', lg: 'w-14 h-14' };
@@ -126,7 +126,7 @@ export const AIStrategistAvatar: React.FC<AvatarProps> = ({ size = 'md', classNa
       ) : (
         <img
           src="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/ASilva%20Innovations%20Logo.png"
-          alt="BIRD AI Strategist"
+          alt="BIRD Assistant"
           className="w-full h-full object-cover"
           onError={() => setFailed(true)}
         />

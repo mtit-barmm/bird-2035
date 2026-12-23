@@ -7,7 +7,7 @@ import {
   Trash2,
   Edit2,
   Calendar,
-  DollarSign,
+  Wallet,
   User,
   Target,
   Check,
@@ -222,7 +222,7 @@ const PAPCard = ({ pap, objectives, onUpdate, onRemove }: {
           <div className="space-y-1.5">
             <div className="flex justify-between items-end">
               <div className="flex items-center gap-1">
-                <DollarSign className="w-3 h-3 text-[#a3bfb3]" />
+                <Wallet className="w-3 h-3 text-[#a3bfb3]" />
                 <span className="text-[10px] font-bold text-[#a3bfb3] uppercase tracking-tight">Budget Utilization</span>
               </div>
               <span className="text-xs font-bold text-[#ecfdf5]/90">
@@ -555,7 +555,7 @@ const PAPsManagement: React.FC<PAPsManagementProps> = ({ plan, onAddPAP, onUpdat
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="bg-[#022c22]/60 p-5 rounded-2xl border border-[#C9A84C]/20 shadow-sm">
           <div className="flex justify-between items-start mb-4">
-            <div className="p-2 bg-[#C9A84C]/10 rounded-lg text-[#C9A84C]"><DollarSign className="w-5 h-5" /></div>
+            <div className="p-2 bg-[#C9A84C]/10 rounded-lg text-[#C9A84C]"><Wallet className="w-5 h-5" /></div>
             <span className="text-[10px] font-bold text-[#a3bfb3] uppercase">Financial Scope</span>
           </div>
           <h3 className="text-2xl font-black text-[#ecfdf5]">${(stats.totalBudget / 1000).toFixed(1)}k</h3>
@@ -798,9 +798,9 @@ const PAPsManagement: React.FC<PAPsManagementProps> = ({ plan, onAddPAP, onUpdat
                   <input type="date" className="w-full px-4 py-3 bg-[#022c22] border border-[#C9A84C]/20 rounded-xl outline-none" value={newPAP.endDate} onChange={(e) => setNewPAP(p => ({ ...p, endDate: e.target.value }))} />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs font-bold text-[#a3bfb3] uppercase mb-2">Initial Budget ($)</label>
+                  <label className="block text-xs font-bold text-[#a3bfb3] uppercase mb-2">Initial Budget (₱)</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a3bfb3]" />
+                    <span aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#a3bfb3]">₱</span>
                     <input type="number" placeholder="0.00" className="w-full pl-10 pr-4 py-3 bg-[#022c22] border border-[#C9A84C]/20 rounded-xl focus:ring-2 focus:ring-[#C9A84C] outline-none" value={newPAP.budget} onChange={(e) => setNewPAP(p => ({ ...p, budget: parseFloat(e.target.value) || 0 }))} />
                   </div>
                 </div>
