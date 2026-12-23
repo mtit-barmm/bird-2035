@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion-shim';
-import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Info, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf, ClipboardCheck } from 'lucide-react';
+import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf, ClipboardCheck } from 'lucide-react';
 import { StrategicPlan } from '@/lib/strategicPlanStore';
 
 // ─── Import HeroSection from external file ────────────────────────────────────
@@ -20,94 +20,14 @@ import { CAUSAL_LOOPS as FEEDBACK_LOOPS }                  from '@/data/bird/cld
 import { PHASES, TOTAL_BUDGET }                            from '@/data/bird/phases';
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// VALIDATION SURVEY & SECONDARY DATA — inlined, no external module required
+// VALIDATION SURVEY & WORKSHOP EVIDENCE
 // ═══════════════════════════════════════════════════════════════════════════════
-// Source: Supabase `survey_responses`, BIRD_2026-2035 project.
-//   76 consented responses, fielded 3–20 August 2026, mean 228.7 of ~245 fields
-//   answered. Aggregates computed server-side and frozen here so this component
-//   has no runtime data dependency.
-//
-// SAMPLING CAVEAT: non-probability convenience sample, no weighting frame.
-// These are stakeholder validation signals, NOT population estimates. The online
-// sample is mainland-weighted (Cotabato City / Maguindanao del Norte) and drew no
-// respondents from Basilan or Tawi-Tawi. Both island provinces were validated in
-// person instead: Basilan at a consultative workshop (20 June 2026, Isabela City)
-// and Tawi-Tawi at its provincial validation (28 October 2026, Bongao).
+// The survey results themselves live in public/assets/bird-survey-results.js, the
+// element that Panel D shares with /survey-dashboard. Keep them only there. This
+// file holds the sample size and the scorecard scores that Panel B needs.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const RESPONDENTS = {
-  totalResponses: 76,
-  /** VERIFIED 2026-08-28 against survey_responses: consent_final = true on all 76
-   *  rows, consent_quarantined = 0. A prior build of this file asserted 58; that
-   *  figure is not reproducible from the table and has been retired. */
-  consentedToAnonymisedUse: 76,
-  fieldedFrom: '3 Aug 2026',
-  fieldedTo: '20 Aug 2026',
-  meanFieldsAnswered: 228.7,
-  byProvince: [
-    { label: 'Cotabato City',                 n: 27 },
-    { label: 'Maguindanao del Norte',         n: 22 },
-    { label: 'Regional / BARMM-wide',         n: 11 },
-    { label: 'Special Geographic Area (SGA)', n:  7 },
-    { label: 'Lanao del Sur',                 n:  3 },
-    { label: 'Maguindanao del Sur',           n:  3 },
-    { label: 'Unattributed (no province)',    n:  3 },
-    { label: 'Basilan',                       n:  0 },
-    { label: 'Tawi-Tawi',                     n:  0 },
-  ],
-  coverageGap:
-    'Roughly 64% of the online sample sits in the Cotabato City / Maguindanao del Norte mainland corridor, ' +
-    'and the survey drew no respondents from Basilan or Tawi-Tawi. Both provinces were consulted directly: ' +
-    'Basilan at a consultative workshop organised by the MTIT Basilan Provincial Office (20 June 2026, Isabela City), ' +
-    'where participants accepted all data and insights in the Basilan outlook, and ' +
-    'Tawi-Tawi at its provincial validation (28 October 2026, Bongao), which validated the Tawi-Tawi outlook.',
-} as const;
-
-/** In-person consultation — every BARMM province and the SGA (Report Ch 1, Stages 2–3; Tawi-Tawi validation). */
-const PROVINCIAL_WORKSHOPS = [
-  { date: '24 Mar 2026', place: 'Cotabato City', covers: ['Maguindanao del Norte', 'Maguindanao del Sur', 'SGA'] },
-  { date: '12 May 2026', place: 'Marawi City',   covers: ['Lanao del Sur'] },
-  { date: '20 Jun 2026', place: 'Isabela City',  covers: ['Basilan'] },
-  { date: '28 Oct 2026', place: 'Bongao',        covers: ['Tawi-Tawi'] },
-] as const;
-const PROVINCES_CONSULTED = PROVINCIAL_WORKSHOPS.flatMap(w => w.covers).filter(p => p !== 'SGA').length;
-
-/** Confidence / readiness / urgency by BEIE cluster — survey Sections 4–9, 1–5 scale. */
-const CLUSTER_SIGNALS = [
-  { section: 4, label: 'Foundations',       confidence: 3.69, readiness: 3.45, urgency: 3.70, sdReadiness: 0.82, n: 73 },
-  { section: 5, label: 'Transformers',      confidence: 3.60, readiness: 3.40, urgency: 3.69, sdReadiness: 0.77, n: 65 },
-  { section: 6, label: 'Enablers',          confidence: 3.70, readiness: 3.33, urgency: 4.04, sdReadiness: 0.80, n: 73 },
-  { section: 7, label: 'Connectors',        confidence: 3.86, readiness: 3.61, urgency: 3.94, sdReadiness: 0.76, n: 71 },
-  { section: 8, label: 'Financiers',        confidence: 3.78, readiness: 3.55, urgency: 3.88, sdReadiness: 0.66, n: 67 },
-  { section: 9, label: 'Operating Systems', confidence: 3.85, readiness: 3.58, urgency: 3.93, sdReadiness: 0.69, n: 71 },
-] as const;
-
-/**
- * SEQUENCING VALIDATION — survey Section 10, items q10_2 / q10_3 / q10_4, 1–5.
- * The three IEDS investment sequences, rated on priority. Verified 2026-08-28.
- * Sequence C (BIMP-EAGA maritime corridor) runs through Basilan and Tawi-Tawi;
- * their view comes from the provincial workshops, not the online survey.
- */
-type SequenceValidation = 'validated' | 'partial' | 'unvalidated';
-const SEQUENCE_SIGNALS = [
-  { code: 'A', label: 'Halal & agro-industrial core',    mean: 4.20, sd: 0.79, n: 65, validation: 'partial'     as SequenceValidation },
-  { code: 'B', label: 'Green economy & resource base',   mean: 4.09, sd: 0.69, n: 67, validation: 'partial'     as SequenceValidation },
-  { code: 'C', label: 'BIMP-EAGA maritime integration',  mean: 4.00, sd: 0.74, n: 66, validation: 'partial'     as SequenceValidation },
-] as const;
-
-/**
- * PHASE FUNDING PREFERENCE — survey item q13_6, n=68. Verified 2026-08-28.
- * Materially important for a roadmap: respondents split almost evenly between
- * spreading the budget across all three phases (24) and front-loading Phase 1
- * (23). There is no mandate for back-loading — only 9 of 68 favoured the
- * consolidation phase, against a plan that allocates ₱35–50B to it.
- */
-const PHASE_FUNDING_PREFERENCE = [
-  { key: 'equal',       label: 'Spread evenly across phases', n: 24, phase: null },
-  { key: 'activate',    label: 'Front-load Phase 1 (Activate)', n: 23, phase: '01' },
-  { key: 'scale',       label: 'Weight Phase 2 (Scale)',        n: 12, phase: '02' },
-  { key: 'consolidate', label: 'Weight Phase 3 (Consolidate)',  n:  9, phase: '03' },
-] as const;
+const SURVEY_RESPONSES = 76;
 
 /**
  * WORKSHOP EVIDENCE DENSITY — MTIT-BARMM sector workshops 1, 2, 4 and 5.
@@ -141,54 +61,7 @@ const WORKSHOP_EVIDENCE = {
   totalRecords: 125,
 } as const;
 
-/**
- * Strategic option evaluation — survey Section 10, same seven weighted criteria as BIRD Chapter 3. `differentiatorScore` uses only the 50 respondents who
- * moved at least one slider; 25 of 75 left all 28 matrix cells at the default
- * value of 5, so `fullSampleScore` is midpoint-contaminated.
- */
-const STRATEGY_SIGNALS = {
-  /** Verified 2026-08-28. Of the 75 respondents who touched the 4×7 matrix, 25
-   *  left every one of their 28 cells on the identical default and 50 moved at
-   *  least one slider. `fullSampleScore` is therefore pulled toward 5.00 by a
-   *  third of the sample; `differentiatorScore` uses only the 50 who moved. */
-  defaultContamination: { respondents: 75, allCellsAtDefault: 25, differentiators: 50 },
-  /** expertScore = analytical baseline, report Chapter 3 Table 3-9 (canonical
-   *  weights 20/18/16/15/15/10/6). Respondent columns = report Table 3-11:
-   *  all respondents (n = 75) and slider movers (n = 50). 8.93/7.61/7.48 came
-   *  from superseded draft weights. Compare ranks, not levels, across columns. */
-  options: [
-    { code: 'IEDS', name: 'Integrated Ecosystem Development', expertScore: 8.83, differentiatorScore: 6.57, fullSampleScore: 6.05, expertRank: 1, respondentRank: 1 },
-    { code: 'HEDS', name: 'Halal Economy Dominance',          expertScore: 7.53, differentiatorScore: 6.35, fullSampleScore: 5.90, expertRank: 2, respondentRank: 2 },
-    { code: 'IFES', name: 'Infrastructure-First Enabling',    expertScore: 7.46, differentiatorScore: 6.16, fullSampleScore: 5.77, expertRank: 3, respondentRank: 3 },
-    { code: 'GEMS', name: 'Green Economy Monetization',       expertScore: 7.16, differentiatorScore: 6.10, fullSampleScore: 5.73, expertRank: 4, respondentRank: 4 },
-  ],
-  /** The finding that actually carries weight: the ordinal ranking is identical
-   *  across the expert panel, the full sample and the differentiators-only
-   *  subset. Level agreement is weak; rank agreement is total. */
-  rankStable: true,
-  endorsement: [
-    { label: 'Yes — endorse IEDS', n: 44 },
-    { label: 'Partially agree',    n: 20 },
-    { label: 'No answer',          n: 11 },
-    { label: 'Need more evidence', n:  1 },
-  ],
-} as const;
-
-/** Budget priority & risk posture — survey Section 13. */
-const BUDGET_SIGNALS = {
-  fundingMixFair:   3.68,
-  targetsRealistic: 3.80,
-  clusterPriority: [
-    { label: 'Foundations',       n: 29 },
-    { label: 'Operating Systems', n: 15 },
-    { label: 'Connectors',        n:  8 },
-    { label: 'Transformers',      n:  8 },
-    { label: 'Enablers',          n:  6 },
-    { label: 'Financiers',        n:  5 },
-  ],
-} as const;
-
-/** Scorecard alignment & KPI importance — survey Sections 11–12, 1–5 scale. */
+/** Scorecard alignment — survey Section 12, 1–5 scale. */
 /** Verified 2026-08-28. `perspective` keys these rows to the strategy-map layers
  *  so each BSC perspective renders with its own stakeholder alignment score. */
 const BSC_ALIGNMENT = [
@@ -197,49 +70,6 @@ const BSC_ALIGNMENT = [
   { label: 'Financial alignment',         value: 4.15, sd: 0.87, pct4plus: 80, n: 71, perspective: 'Financial'         as const },
   { label: 'Internal Process alignment',  value: 4.12, sd: 0.76, pct4plus: 77, n: 74, perspective: 'Internal Process'  as const },
 ] as const;
-
-/** Whole-scorecard readings — not perspective-specific. Verified 2026-08-28. */
-const SCORECARD_META = [
-  { label: 'Scorecard is a useful frame', value: 4.16, sd: 0.70, n: 74 },
-  { label: 'Vision is clearly stated',    value: 4.05, sd: 0.81, n: 74 },
-  { label: 'Vision is achievable',        value: 3.93, sd: 0.76, n: 74 },
-] as const;
-
-const KPI_IMPORTANCE = [
-  { label: 'Peace & Security KPIs', value: 4.42, n: 69 },
-  { label: 'Inclusivity KPIs',      value: 4.25, n: 69 },
-  { label: 'Governance KPIs',       value: 4.23, n: 69 },
-  { label: 'Resilience KPIs',       value: 4.23, n: 66 },
-] as const;
-
-/**
- * Regional baseline — PSA-BARMM / MFBM 2023–2025.
- *
- * GEOPOLITICAL FRAME (post-2024 BARMM). The region comprises FIVE provinces —
- * Tawi-Tawi, Basilan (excluding Isabela City), Maguindanao del Norte,
- * Maguindanao del Sur, Lanao del Sur — plus the Special Geographic Area and
- * Cotabato City. SULU IS NOT PART OF BARMM.
- *
- * All five current provinces have an Economic & Investment Outlook file
- * (₱245.77B, 2023). Only the SGA lacks a disaggregated series, so provincial
- * coverage of the CURRENT region is complete, not 84%.
- *
- * CAVEAT ON PUBLISHED SHARES: the outlook files state MdN = 28.0% and
- * LdS = 25.8% of BARMM, implying a ₱292.4B denominator. Five provinces total
- * ₱245.77B, leaving ₱46.58B — too large for 63 SGA barangays. Those shares
- * therefore predate Sulu's exit and are computed on the OLD region. Restated on
- * the current denominator every provincial share rises ~15% (MdN ≈ 32.3%,
- * LdS ≈ 29.7%). Do not quote the published shares as current.
- */
-const REGIONAL_TOTALS = {
-  gdpB: 266.59,             // ₱B, 2025, PSA five-province series (report Table 7-6)
-  gdpYear: 2025,
-  growthPct: 5.0,           // %, 2025
-  gdpPreExclusion2024B: 299.5, // ₱B, 2024, region before Sulu's exclusion — reference only
-  provincesCovered: 5,      // of 5 current provinces
-  coveragePct: 100,         // provincial outlook coverage of the CURRENT region
-  sharesRestatementNeeded: true,
-} as const;
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface MELDashboardProps {
@@ -372,7 +202,7 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
               { icon: Clock, label: 'Current Phase', value: 'Phase 1: Foundation', color: '#10b981' },
               { icon: Target, label: '2035 GRDP Target', value: '₱550B+', color: '#3b82f6' },
               { icon: Users, label: 'Jobs Target', value: '20,000+', color: '#8b5cf6' },
-              { icon: ClipboardCheck, label: 'Stakeholder Validation', value: `n=${RESPONDENTS.totalResponses}`, color: '#ef4444' },
+              { icon: ClipboardCheck, label: 'Stakeholder Validation', value: `n=${SURVEY_RESPONSES}`, color: '#ef4444' },
             ].map(({ icon: Icon, label, value, color }, i) => (
               <div
                 key={label}
@@ -509,17 +339,17 @@ const CircularProgress: React.FC<{ progress: number; color: string }> = ({ progr
 };
 
 // ─── Priority Badge ───────────────────────────────────────────────────────────
-/** Executive, BEIE and Investment Economics dashboards. The same element and data file serve the public pages. */
-const RegistryDashboards: React.FC = () => {
+/** A dashboard shared with the public pages: one custom element, loaded from /assets on first use. */
+const SharedDashboard: React.FC<{ tag: 'bird-dashboard' | 'bird-survey-results'; script: string }> = ({ tag, script }) => {
   useEffect(() => {
-    const src = '/assets/bird-dashboards.js';
+    const src = `/assets/${script}`;
     if (document.querySelector(`script[src="${src}"]`)) return;
-    const script = document.createElement('script');
-    script.src = src;
-    script.charset = 'utf-8';
-    document.head.appendChild(script);
-  }, []);
-  return React.createElement('bird-dashboard');
+    const el = document.createElement('script');
+    el.src = src;
+    el.charset = 'utf-8';
+    document.head.appendChild(el);
+  }, [script]);
+  return React.createElement(tag);
 };
 
 const PriorityBadge: React.FC<{ priority: string }> = ({ priority }) => {
@@ -548,46 +378,6 @@ const StatusBadge: React.FC<{ status: string }> = ({ status }) => {
     }`}>
       <span className={`w-1.5 h-1.5 rounded-full bg-current ${isActive ? 'animate-pulse' : ''}`} aria-hidden="true" />
       {status}
-    </span>
-  );
-};
-
-// ─── Signal Bar (survey Likert / tally, 1–5 or count) ─────────────────────────
-const SignalBar: React.FC<{
-  label: string; value: number; max: number; color?: string; suffix?: string; sub?: string;
-}> = ({ label, value, max, color = '#C9A84C', suffix = '', sub }) => (
-  <div className="mb-2.5">
-    <div className="flex justify-between items-baseline gap-3 mb-1">
-      <span className="text-xs text-[#d1fae5]/80 truncate">{label}</span>
-      <span className="text-xs font-bold tabular-nums flex-shrink-0" style={{ color }}>
-        {Number.isInteger(value) ? value : value.toFixed(2)}{suffix}
-      </span>
-    </div>
-    <div className="h-1.5 rounded-full bg-[rgba(255,255,255,0.08)] overflow-hidden">
-      <motion.div
-        className="h-full rounded-full"
-        style={{ background: color }}
-        initial={{ width: 0 }}
-        whileInView={{ width: `${Math.max(2, Math.min(100, (value / max) * 100))}%` }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
-      />
-    </div>
-    {sub && <div className="text-[0.6rem] text-[#ecfdf5]/28 mt-0.5">{sub}</div>}
-  </div>
-);
-
-// ─── Validation Badge — flags evidence strength on a reading ───────────────────
-const ValidationBadge: React.FC<{ level: 'validated' | 'partial' | 'unvalidated'; note?: string }> = ({ level, note }) => {
-  const map = {
-    validated:   { cls: 'bg-[rgba(16,185,129,0.12)] text-[#10b981] border-[rgba(16,185,129,0.3)]',  txt: 'Validated' },
-    partial:     { cls: 'bg-[rgba(245,158,11,0.12)] text-[#f59e0b] border-[rgba(245,158,11,0.3)]',  txt: 'Partially validated' },
-    unvalidated: { cls: 'bg-[rgba(239,68,68,0.12)] text-[#ef4444] border-[rgba(239,68,68,0.3)]',    txt: 'Not validated' },
-  }[level];
-  return (
-    <span className={`inline-flex items-center gap-1 text-[0.65rem] font-bold px-2 py-0.5 rounded border ${map.cls}`}>
-      <ClipboardCheck className="w-3 h-3" aria-hidden="true" />
-      {map.txt}{note ? ` · ${note}` : ''}
     </span>
   );
 };
@@ -950,26 +740,6 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
     };
   }, []);
 
-  // ─── Validation-survey derived metrics (Panel D) ────────────────────────────
-  const validation = useMemo(() => {
-    const weakest = [...CLUSTER_SIGNALS].sort(
-      (a, b) => (a.urgency - a.readiness) - (b.urgency - b.readiness),
-    ).reverse()[0];
-    const meanReadiness  = CLUSTER_SIGNALS.reduce((s, c) => s + c.readiness,  0) / CLUSTER_SIGNALS.length;
-    const meanConfidence = CLUSTER_SIGNALS.reduce((s, c) => s + c.confidence, 0) / CLUSTER_SIGNALS.length;
-    const meanUrgency    = CLUSTER_SIGNALS.reduce((s, c) => s + c.urgency,    0) / CLUSTER_SIGNALS.length;
-    const endorsed       = STRATEGY_SIGNALS.endorsement.find(e => e.label.startsWith('Yes'))?.n ?? 0;
-    const silentProvinces = RESPONDENTS.byProvince.filter(p => p.n === 0);
-    return {
-      weakest, meanReadiness, meanConfidence, meanUrgency, endorsed, silentProvinces,
-      endorsedPct: Math.round((endorsed / RESPONDENTS.totalResponses) * 100),
-      // Readiness converted to a 0–100 ring value so it reads like every other
-      // progress figure on this dashboard.
-      readinessRing: Math.round((meanReadiness / 5) * 100),
-      topCluster: [...BUDGET_SIGNALS.clusterPriority].sort((a, b) => b.n - a.n)[0],
-    };
-  }, []);
-
   useEffect(() => {
     const styleId = 'hide-bolt-badge';
     if (document.getElementById(styleId)) return;
@@ -1028,7 +798,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           </div>
           <div className="text-xs bg-[rgba(201,168,76,0.08)] border border-[rgba(201,168,76,0.32)] rounded px-3 py-1.5 text-[#C9A84C] flex items-center gap-1.5">
             <Target className="w-3 h-3" aria-hidden="true" />
-            6 Headline KPIs · 10 Priority Actions · {TOTAL_BUDGET.label} Public Catalytic Envelope · Validated by {RESPONDENTS.totalResponses} stakeholders
+            6 Headline KPIs · 10 Priority Actions · {TOTAL_BUDGET.label} Public Catalytic Envelope · Validated by {SURVEY_RESPONSES} stakeholders
           </div>
         </div>
       </header>
@@ -1054,13 +824,13 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
             </div>
           ))}
           <div className="ml-auto text-[0.7rem] text-[#ecfdf5]/35">
-            Baselines: PSA / BOI-MTIT / MTIT (provisional where marked). Targets: BIRD 2026–2035, Chapter 5. Validation: survey n={RESPONDENTS.totalResponses} (Aug 2026).
+            Baselines: PSA / BOI-MTIT / MTIT (provisional where marked). Targets: BIRD 2026–2035, Chapter 5. Validation: survey n={SURVEY_RESPONSES} (Aug 2026).
           </div>
         </motion.div>
 
         {/* ── KPI DASHBOARDS: Master KPI Registry ─────────────────────────────── */}
         <section aria-label="KPI dashboards">
-          <RegistryDashboards />
+          <SharedDashboard tag="bird-dashboard" script="bird-dashboards.js" />
         </section>
 
         {/* ── PANEL A: Pareto Vital Few KPIs ─────────────────────────────────── */}
@@ -1327,170 +1097,11 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
               <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2" aria-hidden="true" />
             </div>
             <span className="text-xs text-[#a7f3d0]/70 bg-[rgba(6,78,59,0.4)] border border-[rgba(201,168,76,0.32)] rounded-full px-3 py-1">
-              n = {RESPONDENTS.totalResponses} &middot; {RESPONDENTS.fieldedFrom} to {RESPONDENTS.fieldedTo}
+              n = {SURVEY_RESPONSES} &middot; 3 to 20 August 2026
             </span>
           </div>
 
-          {/* Coverage — online survey vs in-person provincial validation */}
-          <div className="flex items-start gap-3 rounded-lg border border-[rgba(201,168,76,0.35)] bg-[rgba(201,168,76,0.08)] px-4 py-3 mb-6">
-            <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#C9A84C]" aria-hidden="true" />
-            <div>
-              <p className="text-xs font-bold text-[#E8C560] mb-0.5">
-                Online survey: no respondents from {validation.silentProvinces.map(p => p.label).join(' or ')} &mdash; both validated at provincial workshops
-              </p>
-              <p className="text-[0.7rem] text-[#ecfdf5]/55 leading-relaxed">{RESPONDENTS.coverageGap}</p>
-            </div>
-          </div>
-
-          {/* Summary tiles — mirrors Panel C's summary card pattern */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-            {[
-              { color: '#10b981', val: RESPONDENTS.totalResponses,       lbl: 'Consented Responses' },
-              { color: '#C9A84C', val: `${validation.endorsedPct}%`,     lbl: 'Endorse IEDS Outright' },
-              { color: '#ef4444', val: validation.meanReadiness.toFixed(2), lbl: 'Mean Readiness (1–5)' },
-              { color: '#3b82f6', val: `${PROVINCES_CONSULTED} / 5`, lbl: 'Provinces Validated in Person' },
-            ].map(({ color, val, lbl }) => (
-              <div key={lbl} className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.32)] rounded-lg p-4 text-center relative overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: color }} aria-hidden="true" />
-                <div className="text-2xl font-bold" style={{ color, fontFamily: "'Cinzel', serif" }}>{val}</div>
-                <div className="text-[0.7rem] text-[#a7f3d0]/70 uppercase tracking-wider">{lbl}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-            {/* D-1 · The readiness gap, by BEIE cluster */}
-            <div className="bg-[rgba(2,44,34,0.55)] border border-[rgba(201,168,76,0.32)] rounded-xl p-5">
-              <div className="flex items-center gap-2 mb-1">
-                <Cog className="w-4 h-4 text-[#C9A84C]" aria-hidden="true" />
-                <h3 className="text-sm font-bold text-white font-display">The Readiness Gap</h3>
-              </div>
-              <p className="text-[0.68rem] text-[#ecfdf5]/45 mb-4 leading-relaxed">
-                Every cluster rates readiness below both confidence and urgency. Widest gap:{' '}
-                <strong className="text-[#ef4444]">{validation.weakest.label}</strong>{' '}
-                (+{(validation.weakest.urgency - validation.weakest.readiness).toFixed(2)}).
-              </p>
-              {CLUSTER_SIGNALS.map(c => (
-                <SignalBar
-                  key={c.section}
-                  label={c.label}
-                  value={c.readiness}
-                  max={5}
-                  color={c.readiness < 3.45 ? '#ef4444' : '#C9A84C'}
-                  sub={`confidence ${c.confidence.toFixed(2)} · urgency ${c.urgency.toFixed(2)} · n=${c.n}`}
-                />
-              ))}
-              <div className="mt-3 pt-3 border-t border-[rgba(201,168,76,0.15)] flex items-center justify-between">
-                <span className="text-[0.68rem] text-[#ecfdf5]/40">Region-wide readiness</span>
-                <span className="text-sm font-bold text-[#ef4444] font-display">
-                  {validation.meanReadiness.toFixed(2)} / 5
-                </span>
-              </div>
-            </div>
-
-            {/* D-2 · Strategic option validation */}
-            <div className="bg-[rgba(2,44,34,0.55)] border border-[rgba(201,168,76,0.32)] rounded-xl p-5">
-              <div className="flex items-center gap-2 mb-1">
-                <Target className="w-4 h-4 text-[#C9A84C]" aria-hidden="true" />
-                <h3 className="text-sm font-bold text-white font-display">Strategy Validation</h3>
-              </div>
-              <p className="text-[0.68rem] text-[#ecfdf5]/45 mb-4 leading-relaxed">
-                Stakeholders reproduce the consultant rank order exactly, at lower conviction. Scores below use only
-                the {STRATEGY_SIGNALS.defaultContamination.differentiators} respondents who differentiated their sliders.
-              </p>
-              {STRATEGY_SIGNALS.options.map(o => (
-                <SignalBar
-                  key={o.code}
-                  label={`${o.code} — ${o.name.replace(' Strategy', '')}`}
-                  value={o.differentiatorScore}
-                  max={10}
-                  color={o.code === 'IEDS' ? '#10b981' : '#3b82f6'}
-                  sub={`expert matrix ${o.expertScore.toFixed(2)} · rank ${o.expertRank}/${o.respondentRank}`}
-                />
-              ))}
-              <div className="mt-3 pt-3 border-t border-[rgba(201,168,76,0.15)]">
-                <ValidationBadge level="validated" note={`IEDS, ${validation.endorsed}/${RESPONDENTS.totalResponses}`} />
-                <p className="text-[0.62rem] text-[#ecfdf5]/28 mt-2 leading-relaxed">
-                  {STRATEGY_SIGNALS.defaultContamination.allCellsAtDefault} of {STRATEGY_SIGNALS.defaultContamination.respondents} respondents
-                  left all 28 matrix cells on the identical default; bars above use only the
-                  {' '}{STRATEGY_SIGNALS.defaultContamination.differentiators} who moved at least one slider.
-                  Full-sample IEDS score is {STRATEGY_SIGNALS.options[0].fullSampleScore.toFixed(2)}.
-                  Ranking is identical across expert, full-sample and differentiator sets — rank
-                  agreement is total even though level agreement is weak.
-                </p>
-              </div>
-            </div>
-
-            {/* D-3 · Where stakeholders want the money */}
-            <div className="bg-[rgba(2,44,34,0.55)] border border-[rgba(201,168,76,0.32)] rounded-xl p-5">
-              <div className="flex items-center gap-2 mb-1">
-                <DollarSign className="w-4 h-4 text-[#C9A84C]" aria-hidden="true" />
-                <h3 className="text-sm font-bold text-white font-display">Budget Priority Signal</h3>
-              </div>
-              <p className="text-[0.68rem] text-[#ecfdf5]/45 mb-4 leading-relaxed">
-                Asked where the {TOTAL_BUDGET.label} roadmap should concentrate, respondents chose{' '}
-                <strong className="text-[#10b981]">{validation.topCluster.label}</strong> first.
-              </p>
-              {BUDGET_SIGNALS.clusterPriority.map(c => (
-                <SignalBar
-                  key={c.label}
-                  label={c.label}
-                  value={c.n}
-                  max={Math.max(...BUDGET_SIGNALS.clusterPriority.map(x => x.n))}
-                  color={c.label === validation.topCluster.label ? '#10b981' : '#3b82f6'}
-                />
-              ))}
-              <div className="mt-3 pt-3 border-t border-[rgba(201,168,76,0.15)] rounded-lg">
-                <p className="text-[0.68rem] text-[#f59e0b] leading-relaxed">
-                  <strong>Contradicts the roadmap.</strong> Transformers rank fifth-equal (8) in stakeholder priority,
-                  yet Sequence B front-loads them. Funding-mix fairness scores {BUDGET_SIGNALS.fundingMixFair} and
-                  target realism {BUDGET_SIGNALS.targetsRealistic} &mdash; the two lowest ratings in the instrument.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* D-4 · Scorecard alignment strip — ties Panel D back to Panel B */}
-          <div className="mt-6 pt-6 border-t border-[rgba(201,168,76,0.2)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2 font-display">
-                <Layers className="w-4 h-4 text-[#C9A84C]" aria-hidden="true" />
-                Scorecard &amp; KPI Alignment
-                <span className="text-[0.65rem] font-normal text-[#ecfdf5]/35">(validates Panel B)</span>
-              </h3>
-              <span className="text-[0.68rem] text-[#ecfdf5]/35">Sections 11–12 · 1–5 agreement scale</span>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-              <div>
-                {BSC_ALIGNMENT.slice(0, 4).map(r => (
-                  <SignalBar key={r.label} label={r.label} value={r.value} max={5} color="#C9A84C" sub={`n=${r.n}`} />
-                ))}
-              </div>
-              <div>
-                {KPI_IMPORTANCE.map(r => (
-                  <SignalBar key={r.label} label={r.label} value={r.value} max={5} color="#10b981" sub={`n=${r.n}`} />
-                ))}
-              </div>
-            </div>
-            <p className="text-[0.68rem] text-[#ecfdf5]/40 mt-3 leading-relaxed">
-              Stakeholders endorse the <em>framework</em> more readily than the <em>target levels</em>: vision
-              achievability is the lowest-rated item in the section at{' '}
-              {SCORECARD_META.find(b => b.label === 'Vision is achievable')?.value ?? '—'}.
-            </p>
-          </div>
-
-          {/* Provenance */}
-          <p className="mt-6 flex items-start gap-2 text-[0.66rem] leading-relaxed text-[#ecfdf5]/32">
-            <Info className="w-3 h-3 mt-0.5 flex-shrink-0" aria-hidden="true" />
-            <span>
-              {RESPONDENTS.totalResponses} consented responses, mean {RESPONDENTS.meanFieldsAnswered} of ~245 fields
-              answered. Non-probability convenience sample with no weighting frame &mdash; these are stakeholder
-              validation signals, not population estimates. Regional baseline: &#8369;{REGIONAL_TOTALS.gdpB}B GRDP
-              ({REGIONAL_TOTALS.gdpYear}, five provinces), {REGIONAL_TOTALS.growthPct}% growth; provincial outlook files cover {REGIONAL_TOTALS.coveragePct}%
-              of regional GDP.
-            </span>
-          </p>
+          <SharedDashboard tag="bird-survey-results" script="bird-survey-results.js" />
         </motion.section>
 
         {/* ── PANEL F: Evidence Provenance ────────────────────────────────────── */}
@@ -1517,12 +1128,12 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
               </p>
             </div>
             <span className="text-xs text-[#a7f3d0]/70 bg-[rgba(6,78,59,0.4)] border border-[rgba(201,168,76,0.32)] rounded-full px-3 py-1">
-              {WORKSHOP_EVIDENCE.totalRecords} workshop records · n={RESPONDENTS.totalResponses} survey
+              {WORKSHOP_EVIDENCE.totalRecords} workshop records · n={SURVEY_RESPONSES} survey
             </span>
           </div>
 
           {/* F-1 · Workshop coverage matrix */}
-          <div className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl p-5 mb-4">
+          <div className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl p-5">
             <h3 className="text-sm font-bold text-white mb-1 font-display">
               Workshop Coverage by Sector
             </h3>
@@ -1593,113 +1204,6 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {/* F-2 · Sequencing validation */}
-            <div className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl p-5">
-              <h3 className="text-sm font-bold text-white mb-1 font-display">
-                IEDS Sequencing — Priority &amp; Standing
-              </h3>
-              <p className="text-[0.68rem] text-[#ecfdf5]/40 mb-4">Survey §10 · 1–5 priority scale</p>
-
-              {SEQUENCE_SIGNALS.map(s => (
-                <div key={s.code} className="mb-3 last:mb-0">
-                  <SignalBar
-                    label={`Sequence ${s.code} — ${s.label}`}
-                    value={s.mean}
-                    max={5}
-                    color={s.validation === 'unvalidated' ? '#ef4444' : '#10b981'}
-                    sub={`n=${s.n} · SD ${s.sd.toFixed(2)}`}
-                  />
-                  {s.validation === 'unvalidated' && (
-                    <div className="mt-1">
-                      <ValidationBadge level="unvalidated" note="zero island respondents" />
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              <p className="text-[0.68rem] text-[#ecfdf5]/45 leading-relaxed mt-3 pt-3 border-t border-[rgba(255,255,255,0.06)]">
-                The three sequences are separated by 0.20 of a scale point against SDs near 0.75 —
-                statistically these are one undifferentiated block, not a ranked order. Sequence C is
-                the BIMP-EAGA maritime corridor; the survey rating is mainland-weighted, and the island
-                view comes from the Basilan (20 June) and Tawi-Tawi (28 October) provincial workshops.
-              </p>
-            </div>
-
-            {/* F-3 · Phase funding preference vs plan */}
-            <div className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl p-5">
-              <h3 className="text-sm font-bold text-white mb-1 font-display">
-                Phase Funding Preference vs. Plan
-              </h3>
-              <p className="text-[0.68rem] text-[#ecfdf5]/40 mb-4">Survey §13 · q13_6 · n=68</p>
-
-              {PHASE_FUNDING_PREFERENCE.map(p => {
-                const planned = p.phase ? PHASES.find(ph => ph.num === p.phase) : undefined;
-                return (
-                  <SignalBar
-                    key={p.key}
-                    label={p.label}
-                    value={p.n}
-                    max={30}
-                    color={p.phase === '03' ? '#ef4444' : '#C9A84C'}
-                    suffix=" resp."
-                    sub={planned ? `plan allocates ${planned.budget}` : 'no single-phase weighting'}
-                  />
-                );
-              })}
-
-              <p className="text-[0.68rem] text-[#ecfdf5]/45 leading-relaxed mt-3 pt-3 border-t border-[rgba(255,255,255,0.06)]">
-                No mandate exists for back-loading. Only 9 of 68 respondents favoured weighting the
-                consolidation phase, against a plan that allocates {PHASES[2].budget} to it. The
-                modal preference — even spread (24) — is also the one the current three-phase profile
-                does not deliver.
-              </p>
-            </div>
-          </div>
-
-          {/* F-4 · Survey geographic coverage */}
-          <div className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl p-5 mt-4">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
-              <h3 className="text-sm font-bold text-white font-display">
-                Survey Coverage — Who Actually Answered
-              </h3>
-              <ValidationBadge level="partial" note="islands via provincial workshops" />
-            </div>
-            <p className="text-[0.68rem] text-[#ecfdf5]/40 mb-4">
-              All {RESPONDENTS.totalResponses} responses carry final consent; none quarantined.
-              Fielded {RESPONDENTS.fieldedFrom} – {RESPONDENTS.fieldedTo}.
-            </p>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {RESPONDENTS.byProvince.map(p => (
-                <div
-                  key={p.label}
-                  className="rounded-lg px-3 py-2 border"
-                  style={
-                    p.n === 0
-                      ? { background: 'rgba(239,68,68,0.08)', borderColor: 'rgba(239,68,68,0.35)' }
-                      : { background: 'rgba(6,78,59,0.35)', borderColor: 'rgba(201,168,76,0.2)' }
-                  }
-                >
-                  <div
-                    className="text-base font-bold leading-none tabular-nums"
-                    style={{ color: p.n === 0 ? '#ef4444' : '#C9A84C', fontFamily: "'Cinzel', serif" }}
-                  >
-                    {p.n}
-                  </div>
-                  <div className="text-[0.65rem] text-[#ecfdf5]/55 leading-snug mt-1">{p.label}</div>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-[0.68rem] text-[#ecfdf5]/45 leading-relaxed mt-4">
-              {RESPONDENTS.coverageGap}
-            </p>
-            <p className="text-[0.62rem] text-[#ecfdf5]/30 leading-relaxed mt-2">
-              Non-probability convenience sample with no weighting frame. Every figure in Panels D
-              and F is a stakeholder validation signal, not a population estimate for BARMM.
-            </p>
-          </div>
         </motion.section>
 
 
@@ -1788,7 +1292,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           <span className="text-[#C9A84C]">The Emerging Bangsamoro</span> · Investment Roadmap 2026–2035
         </p>
         <p className="text-[0.68rem] text-[#ecfdf5]/20 mt-1">
-          Data sources: PSA, BOI-MTIT, BEZA, MTIT, MENRE (2024 baselines) · Provincial Economic &amp; Investment Outlooks · Workshops 1/2/4/5 (2025) · Validation Survey n={RESPONDENTS.totalResponses} (Aug 2026). Targets per BIRD 2026–2035 &amp; BDP 2023–2028.
+          Data sources: PSA, BOI-MTIT, BEZA, MTIT, MENRE (2024 baselines) · Provincial Economic &amp; Investment Outlooks · Workshops 1/2/4/5 (2025) · Validation Survey n={SURVEY_RESPONSES} (Aug 2026). Targets per BIRD 2026–2035 &amp; BDP 2023–2028.
         </p>
       </footer>
     </div>

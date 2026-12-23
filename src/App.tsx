@@ -2,6 +2,8 @@ import React, { lazy, Suspense } from 'react';
 import { MTITLogo } from '@/components/branding/Logo';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Analytics } from '@vercel/analytics/react';
+import { cleanAnalyticsEvent } from '@/lib/analytics';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AppProvider } from '@/contexts/AppContext';
 import { AuthProvider } from '@/contexts/AuthContext';
@@ -130,6 +132,7 @@ const App: React.FC = () => (
               }}
             />
             </AuthProvider>
+            <Analytics beforeSend={cleanAnalyticsEvent} />
           </BrowserRouter>
         </AppProvider>
       </ThemeProvider>
