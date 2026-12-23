@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" style="color-scheme: dark">
+  <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQK6K26M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+    <!-- CRITICAL: Domain-based redirect for static HTML files in /public -->
+    <script>
+      (function() {
+        const hostname = window.location.hostname;
+        
+        // Map branded subdomains to their corresponding static HTML files in the /public folder
+        const redirects = {
+          'bangsamoro-investment-roadmap.asilvainnovations.com': '/bangsamoro-investment-roadmap.html',
+          'bird-resources.asilvainnovations.com': '/resources.html',
+          'bird-privacy-policy.asilvainnovations.com': '/privacy-policy.html',
+          'bird-terms-of-service.asilvainnovations.com': '/terms-of-service.html'
+        };
+        
+        if (redirects[hostname]) {
+          // Use replace() to prevent the redirect from cluttering browser history
+          // Preserves query parameters (e.g., ?utm_source=...) and hash fragments (#section)
+          window.location.replace(redirects[hostname] + window.location.search + window.location.hash);
+        } else {
+          // FALLBACK: If no redirect occurs (e.g., user visits the React app directly), 
+          // dynamically update SEO tags to match the current subdomain for accurate indexing.
+          const currentUrl = window.location.origin + window.location.pathname;
+          
+          const canonical = document.querySelector('link[rel="canonical"]');
+          if (canonical) canonical.href = currentUrl;
+          
+          const ogUrl = document.querySelector('meta[property="og:url"]');
+          if (ogUrl) ogUrl.content = currentUrl;
+          
+          // Update JSON-LD URLs dynamically as well
+          const scripts = document.querySelectorAll('script[type="application/ld+json"]');
+          scripts.forEach(script => {
+            try {
+              const data = JSON.parse(script.textContent);
+              if (data.url) data.url = currentUrl;
+              script.textContent = JSON.stringify(data);
+            } catch (e) {
+              // Ignore parsing errors
+            }
+          });
+        }
+      })();
+    </script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2CNG7D15Q7"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2CNG7D15Q7');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIRD 2026-2035 | Bangsamoro Investment Roadmap Development</title>
+
+    <!-- Meta Description (max 160 chars for SEO) -->
+    <meta
+      name="description"
+      content="BIRD 2026-2035 - Official strategic planning platform for the Bangsamoro Investment Roadmap Development. AI-powered SWOT, Systems Thinking, Balanced Scorecard, and MEL Dashboard for BOI-MTIT, BARMM."
+    />
+    <meta name="keywords" content="BARMM, Bangsamoro, investment, roadmap, BIRD, halal, BIMP-EAGA, strategic planning, BOI-MTIT, MTIT, Philippines, Mindanao, autonomous region" />
+    <meta name="author" content="BOI-MTIT, BARMM" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Canonical URL (Will be dynamically updated by script above if accessed via subdomain) -->
+    <link rel="canonical" href="https://bird2026-2035.mtit-barmm.com/platform" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/MTIT-logo-192.png" />
+    <link rel="apple-touch-icon" href="/assets/MTIT-logo-192.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Preconnect for faster CDN asset loading -->
+    <link rel="preconnect" href="https://lydsisparsmvextskevw.supabase.co" crossorigin />
+    <link rel="dns-prefetch" href="https://api.github.com" />
+
+    <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+    <meta property="og:title" content="BIRD 2026-2035 | Bangsamoro Investment Roadmap Development" />
+    <meta
+      property="og:description"
+      content="Official AI-powered strategic planning platform for the Bangsamoro Investment Roadmap Development 2026-2035. BOI-MTIT, BARMM, Philippines. Built with C.A.R.E. Framework and Khalifa stewardship principles."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BIRD 2026-2035" />
+    <meta property="og:locale" content="en_PH" />
+    <meta property="og:locale:alternate" content="fil_PH" />
+    <meta property="og:image" content="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/1.Banner.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="BIRD 2026-2035 - Bangsamoro Investment Roadmap Development Banner" />
+    <meta property="og:url" content="https://bird2026-2035.mtit-barmm.com/platform" />
+
+    <!-- Twitter/X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@BOI_MTIT" />
+    <meta name="twitter:creator" content="@BOI_MTIT" />
+    <meta name="twitter:title" content="BIRD 2026-2035 | Bangsamoro Investment Roadmap" />
+    <meta
+      name="twitter:description"
+      content="AI-powered strategic planning for BARMM - SWOT, Systems Thinking, Balanced Scorecard, MEL Dashboard & the BIRD Assistant. Official BOI-MTIT platform."
+    />
+    <meta name="twitter:image" content="https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/1.Banner.png" />
+    <meta name="twitter:image:alt" content="BIRD 2026-2035 Strategic Planning Platform" />
+
+    <!-- PWA / Theme -->
+    <meta name="theme-color" content="#022c22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BIRD 2026-2035" />
+    <meta name="application-name" content="BIRD 2026-2035" />
+    <meta name="msapplication-TileColor" content="#0A1628" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+
+    <!-- Structured Data (JSON-LD) for Search Engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "BIRD 2026-2035",
+        "description": "Bangsamoro Investment Roadmap Development - Official AI-powered strategic planning platform for BARMM, Philippines. Features SWOT analysis, Systems Thinking, Balanced Scorecard, and MEL Dashboard.",
+        "url": "https://bird2026-2035.mtit-barmm.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "author": {
+          "@type": "Organization",
+          "name": "BOI-MTIT, BARMM",
+          "url": "https://www.facebook.com/BOI.MTIT.BARMM"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "ASilva Innovations",
+          "url": "https://asilvainnovations.com"
+        },
+        "publisher": {
+          "@type": "GovernmentOrganization",
+          "name": "Ministry of Trade, Investments and Tourism - BARMM",
+          "alternateName": "BOI-MTIT, BARMM"
+        },
+        "inLanguage": "en",
+        "image": "https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/1.Banner.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "PHP"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GovernmentOrganization",
+        "name": "Ministry of Trade, Investments and Tourism - BARMM",
+        "alternateName": "BOI-MTIT, BARMM",
+        "url": "https://bird2026-2035.mtit-barmm.com",
+        "logo": "https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/MTIT%20Logo.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Cotabato City",
+          "addressRegion": "Bangsamoro Autonomous Region in Muslim Mindanao",
+          "addressCountry": "PH"
+        },
+        "sameAs": [
+          "https://www.facebook.com/BOI.MTIT.BARMM"
+        ]
+      }
+    </script>
+    <base target="_blank">
+    <script type="module" crossorigin src="/assets/index-D1AC_rfq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-XKyaHtl9.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-DOR4xfYZ.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-IFrMuBUp.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-data-Dk4Me4bJ.js">
+    <link rel="modulepreload" crossorigin href="/assets/supabase-dt6neap9.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-ui-E_mczlHC.js">
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-7y9sWmk5.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-OXdv6iaO.css">
+  </head>
+
+  <body>
+    <!-- Fallback for users with JavaScript disabled -->
+    <noscript>
+      <div style="text-align: center; padding: 2rem; font-family: sans-serif; color: #333;">
+        <h2>JavaScript Required</h2>
+        <p>This platform requires JavaScript to route you to the correct section or load the interactive application.</p>
+        <p>Please enable JavaScript in your browser settings, or navigate directly to:</p>
+        <ul style="list-style: none; padding: 0;">
+          <li><a href="https://bird-survey.asilvainnovations.com">Validation Survey</a></li>
+          <li><a href="https://bird2026-2035.mtit-barmm.com/platform">BIRD App</a></li>
+          <li><a href="/roadmap.html">Roadmap</a></li>
+          <li><a href="/resouces.html">Roadmap</a></li>
+          <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </noscript>
+
+    <div id="root"></div>
+  </body>
+</html>

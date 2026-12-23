@@ -70,6 +70,7 @@ interface TeamCollaborationProps {
   presenceUsers?: Record<string, PresenceUser[]>;
   cursors?: Record<string, CursorPosition>;
   onCursorUpdate?: (x: number, y: number) => void;
+  onNavigate?: (view: string) => void;
 }
 
 interface Organization {
@@ -393,6 +394,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
   presenceUsers,
   cursors,
   onCursorUpdate,
+  onNavigate,
 }) => {
   // Core states
   const [activeTab, setActiveTab] = useState<TabType>('team');
@@ -1551,14 +1553,13 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             </span>
             <h3 className="text-base font-bold text-[#E8C560]">Accountability &amp; Calendar of Activities</h3>
           </div>
-          <a
-            href="https://bird-dashboard.asilvainnovations.com"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => onNavigate?.('dashboard')}
             className="flex items-center gap-1.5 px-4 py-2 bg-[#022c22] text-white rounded-lg text-sm font-medium hover:bg-[#022c22]/80 transition-colors"
           >
             <BarChart3 className="w-4 h-4" aria-hidden="true" /> Open MEL Dashboard
-          </a>
+          </button>
         </div>
 
         {/* Status roll-up */}
