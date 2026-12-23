@@ -154,7 +154,9 @@ question
    ▼
 src/lib/localKnowledgeEngine.ts   askAssistant()
    │  tries in order: small talk and safety, the open plan, how-to guides,
-   │  sums and scores, exact look-ups (KPIs, provinces, actions, phases …)
+   │  sums and scores, dataGuide() (below), exact look-ups (KPIs, provinces, actions, phases …)
+   │     └─ src/lib/dataGuide.ts     what a KPI means, where a table or figure is, dashboards, slides
+   │           └─ src/lib/kpiPlaces.ts   any KPI asked for any province, town or mapped site
    ▼
 src/lib/birdCorpus.ts             answerFromCorpus(): ranked text search
    │
@@ -168,11 +170,16 @@ src/lib/birdCorpus.ts             answerFromCorpus(): ranked text search
 | File | Role |
 |---|---|
 | `src/lib/localKnowledgeEngine.ts` | Greeting, starter prompts, intent rules and exact answers |
+| `src/lib/dataGuide.ts` | Interprets KPIs, and finds tables, figures, dashboards, slides and single numbers |
+| `src/lib/kpiPlaces.ts` | Answers a KPI question about one place |
+| `src/lib/birdKpis.ts` | Everyday names, number formats and small helpers for the 58 KPIs |
 | `src/lib/birdCorpus.ts` | Loads `corpus.json` on first use and searches it |
 | `src/data/bird/corpus.json` | Facts, report passages and structured data |
 | `src/components/strategic/FloatingAIAssistant.tsx` | The chat window (`AssistantPanel`) and its button |
 | `src/components/strategic/ChatText.tsx` | Shows bold, lists, tables and links safely |
 | `src/bird-assistant.ts` | The same engine for static pages, built to `/bird-assistant.js` |
+| `public/assets/assistant-chat.js` | The chat window on the public HTML pages |
+| `docs/data/bird-kpi-guide.json` | Plain meaning of a KPI, and what to keep in mind when reading it |
 | `src/lib/localStrategist.ts` | “Add from BIRD evidence” buttons inside the modules |
 | `supabase/functions/ai-strategy-assistant/` | The online half, used by the survey |
 
@@ -183,6 +190,8 @@ src/lib/birdCorpus.ts             answerFromCorpus(): ranked text search
 - Give a figure with its year and its source. Never guess one.
 - General information only: no financial, legal or religious advice, and no promised returns.
 - If the sources are silent, say so.
+- A target is regional. For a province or town, say that first, give the figure as regional, then add what the sources hold for the place. Never divide a regional target between provinces.
+- A yearly value is a planning value, never a result.
 
 ### Update its knowledge
 
@@ -192,11 +201,19 @@ python3 scripts/kb/build.py          # rebuild
 python3 scripts/kb/build.py --check  # fails if the committed file is out of date
 ```
 
-Run it after any change to the registry, the report, a page it reads or `src/data/bird/*.ts`. Then copy the shared files to the survey repository (section 11).
+It reads the registry data, the location CSV, the KPI guide, the data register, the report, the public pages, the territorial map, the notes in `slides.html`, and the loop, model and Tawi-Tawi guides in `docs/`. The header of the script lists every source. Working papers with open questions, such as `docs/research/bpda-knowledge-portal.md`, are left out.
+
+Run it after any change to one of these sources or `src/data/bird/*.ts`. Then copy the shared files to the survey repository (section 11).
 
 To add an exact answer or a how-to, add a rule in `localKnowledgeEngine.ts`. Every prompt it offers must itself have an answer.
 
-### Use it on a static page
+### The public pages
+
+`public/assets/site-chrome.js` loads `assistant-chat.js`, so every page with the site menu has the assistant. A new page gets it by loading `site-chrome.js`. The chat is drawn in a shadow root, downloads the engine only when a reader opens it, and passes the page address, so the first questions fit the page. `pageStarters()` in `dataGuide.ts` sets those questions.
+
+It stays off `slides.html`, which fills the screen, and off `user-manual.html`, which has its own chat window.
+
+### Use it in your own page code
 
 ```js
 const ai = await import('/bird-assistant.js');
@@ -204,7 +221,7 @@ const reply = await ai.askAssistant({ query: 'What is BIRD?' });
 element.innerHTML = ai.answerToHtml(reply.text);   // text is escaped first
 ```
 
-`public/user-manual.html` is the working example. The file exists only after a build, so it does not load in `npm run dev`.
+`public/user-manual.html` is a working example. The file exists only after a build, so it does not load in `npm run dev`.
 
 ### The online function
 
@@ -250,11 +267,16 @@ src/bird-assistant.ts
 src/components/strategic/FloatingAIAssistant.tsx
 src/components/strategic/ChatText.tsx
 src/lib/localKnowledgeEngine.ts
+src/lib/dataGuide.ts
+src/lib/kpiPlaces.ts
+src/lib/birdKpis.ts
 src/lib/birdCorpus.ts
 src/lib/formulas.ts
 src/data/bird/corpus.json
 supabase/functions/ai-strategy-assistant/index.ts
 ```
+
+`public/assets/assistant-chat.js` is also the same file, but in the survey it is `public/assistant-chat.js`, because that site keeps `/assets/` in browsers for a year.
 
 Both repositories deploy to the same Supabase project, so an older copy of the function in one can overwrite the newer one.
 
@@ -263,10 +285,11 @@ Both repositories deploy to the same Supabase project, so an older copy of the f
 | Task | How |
 |---|---|
 | Change a KPI figure | Edit the workbook, then run `scripts/kpi-registry/build.py` and `scripts/kb/build.py` |
-| Add a starter question | `STARTERS` in `localKnowledgeEngine.ts` |
+| Add a starter question | `STARTERS` in `localKnowledgeEngine.ts`, or `pageStarters()` in `dataGuide.ts` for a public page |
+| Change how a KPI is explained | `docs/data/bird-kpi-guide.json`, then run `scripts/kb/build.py` |
 | Change the online model | `ai-strategy-assistant/index.ts`, in both repositories |
 | Add an app page | Route in `App.tsx`, view in `AppLayout.tsx`, item in `Sidebar.tsx` |
-| Add a public page | HTML file in `public/`, with the Tag Manager snippet and the site menu |
+| Add a public page | HTML file in `public/`, with the Tag Manager snippet and the site menu, which also adds the assistant |
 
 Do not run `scripts/site-chrome/apply.py` or `scripts/report/compile.py`. Both overwrite newer work in the pages.
 

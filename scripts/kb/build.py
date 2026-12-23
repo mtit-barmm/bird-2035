@@ -7,9 +7,18 @@ Sources (in order of authority):
                                        plus the preliminary pages (glossary)
   3. public/*-outlook.html and the other public pages listed in PAGES
                                     -> provincial outlooks, workshop findings, guides
-  4. "data": structured records the assistant can look up exactly
-       public/data/bird-kpi-registry.json  -> 58 KPIs, 16 mapped sites, Basilan figures
+  4. public/slides.html             -> its "How to read this slide" notes (read only)
+     docs/cld_archetypes.md, docs/MODEL_SPECIFICATION.md, docs/tawi-tawi-guide.md
+                                    -> loops, model assumptions, Tawi-Tawi briefing facts
+  5. FIGURE_PAGES and the number tiles of every page -> "figures", used to trace a number
+  6. "data": structured records the assistant can look up exactly
+       public/data/bird-kpi-registry.json  -> 58 KPIs, 16 mapped sites, and the figures a
+                                              province has of its own
                                               (itself built from the Master KPI Registry)
+       docs/data/Updated-BIRD -Targets-with-Locations.csv -> the activity behind each KPI
+       docs/data/bird-kpi-guide.json       -> plain meaning, and what to keep in mind
+       the report and the public pages     -> where every table, figure and chart is
+       bird-territorial-orchestration.html -> the towns and sites on the territorial map
        src/data/bird/*.ts                  -> actions, phases, loops, archetypes,
                                               clusters, objectives, roadmap arithmetic
        docs/research/barmm-masterplan-sites.md -> named masterplan sites
@@ -28,7 +37,7 @@ Usage:
   python3 scripts/kb/build.py --check   exit 1 if the corpus is out of date (CI)
 """
 from __future__ import annotations
-import json, re, subprocess, sys
+import csv, json, re, subprocess, sys
 from pathlib import Path
 from bs4 import BeautifulSoup, NavigableString, Tag
 
@@ -227,6 +236,210 @@ def register_facts() -> list[dict]:
     return facts
 
 
+# ─── Slides, reading guides and pages with figures ───────────────────────────
+def slide_notes() -> list[dict]:
+    """The "How to read this slide" notes: how to interpret each chart and figure."""
+    soup = BeautifulSoup((ROOT / "public" / "slides.html").read_text(encoding="utf-8"), "lxml")
+    out = []
+    for sec in soup.select("section[id]"):
+        title = clean(sec.get("data-title") or "")
+        for p in sec.select("aside.notes p"):
+            topic = clean(p.b.extract().get_text(" ")).rstrip(".") if p.b else title
+            out.append({"slide": int(re.sub(r"\D", "", sec["id"])), "title": title, "topic": topic,
+                        "text": clean(p.get_text(" ")), "href": f"/slides.html#{sec['id']}"})
+    if len(out) < 40:
+        sys.exit(f"reading notes not found in slides.html ({len(out)})")
+    return out
+
+
+def slide_passages(notes: list[dict]) -> list[dict]:
+    return [{"kind": "page", "doc": f"Slide {n['slide']}", "title": f"{n['topic']}: how to read it",
+             "href": n["href"], "text": f"{n['topic']}. {n['text']}"}
+            for n in notes if len(n["text"]) > 60]
+
+
+# Reader-facing guides in docs/, and the public page each one explains.
+# The engineering files in docs/ (deployment, database, editing rules) and the
+# research notes that list open data questions are left out on purpose.
+GUIDES = [
+    ("cld_archetypes.md", "Systems archetypes guide", "/report/Chapter3.html#ch3-b-2", None),
+    ("MODEL_SPECIFICATION.md", "Flight simulator guide", "/management-flight-simulator.html",
+     re.compile(r"^(Purpose|System boundary|Stocks|R1|B1|B2|Indicative outputs|Strategic pathway)")),
+    ("tawi-tawi-guide.md", "Tawi-Tawi workshop guide", "/tawi-tawi-validation-workshop.html",
+     re.compile(r"^(Briefing facts|Propositions)")),
+]
+
+
+def guide_passages() -> list[dict]:
+    out = []
+    for fname, doc, href, keep in GUIDES:
+        title, buf = doc, []
+
+        def flush():
+            text = "\n".join(buf).strip()
+            if len(text) > 80 and (keep is None or keep.match(title)):
+                out.extend({"kind": "page", "doc": doc, "title": title, "href": href, "text": c} for c in split_long(text))
+            buf.clear()
+
+        for line in (ROOT / "docs" / fname).read_text(encoding="utf-8").splitlines() + ["# end"]:
+            if line.startswith("#"):
+                flush()
+                title = re.sub(r"^\d+\.\s*", "", line.lstrip("# ").strip())
+            elif line.startswith(("**Image", "---", "Use only", "Population:", "```")) or line.strip() == "**Description:**" or re.match(r"^\|[\s|:-]+\|$", line):
+                continue
+            elif line.strip():
+                t = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line)
+                t = re.sub(r"\*\*|`|\\", "", t).strip()
+                buf.append(" | ".join(c.strip() for c in t.strip("|").split("|")) if t.startswith("|") else re.sub(r"^[-*]\s+", "• ", t))
+    return out
+
+
+# Other public pages. Searched only when a reader asks about one figure, because
+# much of their text repeats the report.
+FIGURE_PAGES = [
+    ("action-plan.html", "2026 action plan page"),
+    ("dashboard.html", "MEL dashboard page"),
+    ("bangsamoro-investment-roadmap.html", "Roadmap overview page"),
+    ("management-flight-simulator.html", "Flight simulator"),
+    ("report/strategic-dashboard.html", "Executive strategic dashboard"),
+    ("resources.html", "Resources page"),
+    ("slides.html", "Slides"),
+]
+
+
+def tile_text(main: Tag) -> list[tuple[Tag, str]]:
+    """Short number tiles (a figure and its label), which walk_sections leaves out."""
+    out, seen = [], set()
+    for el in main.find_all(["div", "li", "a", "article", "figcaption"]):
+        t = clean(el.get_text(" "))
+        if not (8 < len(t) <= 220 and re.search(r"\d", t)) or any(a in seen for a in map(id, el.parents)):
+            continue
+        if el.find_parent("table"):
+            continue
+        seen.add(id(el))
+        out.append((el, t))
+    return out
+
+
+def figure_passages() -> list[dict]:
+    out = []
+    for fname, doc in PAGES + FIGURE_PAGES:
+        soup = BeautifulSoup((ROOT / "public" / fname).read_text(encoding="utf-8"), "lxml")
+        strip_noise(soup)
+        for t in soup.select(".bird-reg, .bird-partner, .notes"):
+            t.decompose()
+        main = soup.find("main") or soup.body
+        found = [(t, a, x) for t, a, x in walk_sections(main, doc, fname, doc, None)] if (fname, doc) in FIGURE_PAGES else []
+        for el, t in tile_text(main):
+            head = el.find_previous(["h1", "h2", "h3"])
+            sec = el.find_parent(id=True)
+            found.append((clean(head.get_text(" ")) if head else doc, (head.get("id") if head else None) or (sec.get("id") if sec else None), t))
+        for title, anchor, text in found:
+            for chunk in split_long(text):
+                if not re.search(r"\d", chunk) or (OUT_OF_SCOPE.search(chunk) and not IN_SCOPE_NOTE.search(chunk)):
+                    continue
+                if any(chunk in o["text"] for o in out[-40:]):
+                    continue
+                out.append({"kind": "page", "doc": doc, "title": title, "href": f"/{fname}" + (f"#{anchor}" if anchor else ""), "text": chunk})
+    return out
+
+
+# ─── Where every table, figure and dashboard is ──────────────────────────────
+KPI_ID = re.compile(r"BIRD-0\d\d")
+
+
+def cut(t: str, n: int) -> str:
+    """Shorten at a word, and say so."""
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,;:|") + " …"
+
+
+def exhibits() -> list[dict]:
+    """Every numbered table and figure of the report, with what it shows and which KPIs it holds."""
+    whole = BeautifulSoup((ROOT / "public" / "report" / "integrated-report.html").read_text(encoding="utf-8"), "lxml")
+    full: dict[tuple[str, str, str], tuple[str, str]] = {}  # some titles are used in more than one chapter
+    for c in whole.select("caption[data-label], figcaption[data-label]"):
+        el, sec = c.find_parent(["table", "figure"]), c.find_parent("section", id=True)
+        title = clean(c["data-title"])
+        if "(continued)" in title:
+            continue
+        kind = c["data-label"].split()[0]
+        full.setdefault((sec["id"].split("-")[0], kind, title), (c["data-label"].split()[1], (el.get("id") if el else None) or sec["id"]))
+    out: list[dict] = []
+    for fname, doc in REPORT[1:]:
+        soup = BeautifulSoup((ROOT / "public" / "report" / fname).read_text(encoding="utf-8"), "lxml")
+        by_title: dict[str, dict] = {}
+        part = f"c{doc[-1]}" if doc.startswith("Chapter") else ""
+        for c in soup.select("caption, figcaption"):
+            el, sec = c.find_parent(["table", "figure"]), c.find_parent("section", id=True)
+            m = re.match(r"(Table|Figure) (\d+)\s+(.*)", clean(c.get_text(" ")))
+            if not m or not el:
+                continue
+            kind, num, title = m.groups()
+            cont = title.endswith("(continued)")
+            title = title.removesuffix("(continued)").strip()
+            x = by_title.get(f"{kind} {num}")
+            if x is None:
+                x = by_title[f"{kind} {num}"] = {"kind": kind.lower(), "num": int(num), "doc": doc, "title": title,
+                    "href": f"/report/{fname}#{el.get('id') or c.get('id') or (sec['id'] if sec else '')}", "kpis": []}
+                at = full.get((part, kind, title)) or (None if part else next((v for (_, a, b), v in full.items() if (a, b) == (kind, title)), None))
+                if at:
+                    x["full"], x["fullHref"] = int(at[0]), f"/report/integrated-report.html#{at[1]}"
+                out.append(x)
+            x["kpis"] = sorted(set(x["kpis"]) | set(KPI_ID.findall(str(el))))
+            note = el.select_one(".apa-note, .note") or (el.find_next_sibling() if kind == "Table" else None)
+            if note is not None and re.match(r"\s*Note", note.get_text()):
+                t = re.sub(r"^Note\s*\.\s*", "", clean(note.get_text(" ")))
+                t = re.sub(r"\s*(?:From|Adapted from) BIRD 2026–2035: The Emerging Bangsamoro \[Slide deck\].*", "", t)
+                x.setdefault("note", t if len(t) <= 520 else t[:520].rsplit(". ", 1)[0] + ".")
+            img = el.find("img", alt=True)
+            if img and len(img["alt"]) > 20:
+                x.setdefault("alt", clean(img["alt"]))
+            if kind == "Table":
+                rows = [[clean(d.get_text(" ")).replace("\u00ad", "") for d in tr.find_all(["th", "td"])] for tr in el.find_all("tr")]
+                rows = [r for r in rows if len(r) > 1]
+                if rows and not cont:
+                    x["cols"] = [r[:40] for r in rows[0]]
+                x["rows"] = (x.get("rows", []) + [" | ".join(cut(d, 60) for d in r[:7]) for r in rows[1:]])[:14]
+    if len(out) < 100:
+        sys.exit(f"report tables and figures not found ({len(out)})")
+    return out
+
+
+def page_exhibits() -> list[dict]:
+    """Tables, charts and KPI blocks on the public pages, by heading."""
+    out = []
+    names = dict(PAGES + FIGURE_PAGES) | {"kpi.html": "KPI page", "survey-dashboard.html": "Survey results page"}
+    for fname, doc in names.items():
+        if fname == "slides.html":
+            continue
+        soup = BeautifulSoup((ROOT / "public" / fname).read_text(encoding="utf-8"), "lxml")
+        seen = set()
+        for el in soup.find_all(["table", "canvas", "bird-dashboard"]):
+            head = el.find_previous(["h2", "h3", "h4"]) or el.find_previous("h1")
+            sec = el.find_parent(id=True)
+            title = "Executive, BEIE and Investment Economics dashboards" if el.name == "bird-dashboard" and not el.get("province") else clean(head.get_text(" ")) if head else doc
+            title = re.sub(r"^\W+|\s*Total Budget:.*", "", title) or doc
+            if title in seen:
+                continue
+            seen.add(title)
+            anchor = (head.get("id") if head and el.name != "bird-dashboard" else None) or (sec.get("id") if sec else None)
+            kind = {"table": "table", "canvas": "chart", "bird-dashboard": "dashboard"}[el.name]
+            cap = el.find("caption") if el.name == "table" else None
+            x = {"kind": kind, "doc": doc, "title": title, "href": f"/{fname}" + (f"#{anchor}" if anchor else ""),
+                 "kpis": sorted(set(KPI_ID.findall(str(el))))}
+            if el.name == "table":
+                rows = [[clean(d.get_text(" ")) for d in tr.find_all(["th", "td"])] for tr in el.find_all("tr")]
+                rows = [r for r in rows if len(r) > 1]
+                if rows:
+                    x["cols"] = [r[:40] for r in rows[0]]
+                if not x["kpis"]:
+                    x["rows"] = [" | ".join(r)[:120] for r in rows[1:15]]
+            if cap and clean(cap.get_text(" ")) != title:
+                x["note"] = clean(cap.get_text(" "))[:300]
+            out.append(x)
+    return out
+
+
 # ─── Structured data ─────────────────────────────────────────────────────────
 def ts_data() -> dict:
     """Read the TypeScript data modules through Node, so there is no second copy."""
@@ -314,6 +527,11 @@ def provinces(registry: dict) -> dict:
     bas = registry["provinces"]["Basilan"]
     out["Basilan"]["population"] = f"{bas['population']['total']:,} (2024 census)"
     out["Basilan"]["clusters"] = bas["clusters"]
+    # What a province's own dashboard shows beside each regional KPI
+    for name, p in registry["provinces"].items():
+        out[name]["kpis"] = {i: {**{f: k[f] for f in ("value", "note", "focus") if f in k},
+                                 **({"source": k["source"]["name"], "url": k["source"].get("url", "")} if "source" in k else {})}
+                             for i, k in p["kpis"].items()}
     add_populations(out)
     return out
 
@@ -327,6 +545,33 @@ def add_populations(out: dict) -> None:
         m = re.search(r"The (20\d\d) Census recorded .{0,60}?population at ((?:over )?[\d.,]+\d(?: million)?)", text)
         if m:
             out[name]["population"] = f"{m.group(2)} ({m.group(1)} census)"
+
+
+def map_data() -> dict:
+    """The data behind the territorial map: provinces, towns and the sites on each layer."""
+    page = (ROOT / "public" / "bird-territorial-orchestration.html").read_text(encoding="utf-8")
+    at = page.index("const DATA = ") + len("const DATA = ")
+    return json.JSONDecoder().raw_decode(page[at:])[0]
+
+
+def map_passages() -> list[dict]:
+    """The sites on each layer of the territorial map, with their status and purpose."""
+    data, out = map_data(), []
+    for key, theme in data["planThemes"].items():
+        rows = [f"• {x['name']} ({x['place']}, {x['prov']}): {x['status']}. {x['what']}" for x in data["plans"] if x["t"] == key]
+        for chunk in split_long("\n".join(rows)):
+            out.append({"kind": "page", "doc": "Territorial map", "title": theme["label"].replace("Forum · ", "Investment forum: ") + ("" if "Forum" in theme["label"] or theme["label"].endswith("sites") else " sites"),
+                        "href": "/bird-territorial-orchestration.html", "text": chunk})
+    if len(out) < 10:
+        sys.exit(f"territorial map sites not found ({len(out)})")
+    return out
+
+
+def kpi_activities() -> dict[str, str]:
+    """The economic activity each KPI is linked to, from the location file."""
+    with open(ROOT / "docs" / "data" / "Updated-BIRD -Targets-with-Locations.csv", encoding="utf-8-sig", newline="") as f:
+        return {r["KPI ID"]: clean(r["Indicative investment priority / economic activity"]) for r in csv.DictReader(f)
+                if r["Indicative investment priority / economic activity"].strip()}
 
 
 def glossary() -> list[dict]:
@@ -353,13 +598,25 @@ def swot() -> dict:
     return out
 
 
+# Sites whose own name does not show the town they are in ("Map Feature Name" in the registry's crosswalk)
+SITE_TOWN = {"LOC-115": "Parang"}
+
+
 def structured() -> dict:
     reg = json.loads((ROOT / "public" / "data" / "bird-kpi-registry.json").read_text(encoding="utf-8"))
     keep = ["id", "name", "cluster", "perspective", "objective", "objectiveName", "lp", "unit", "falls",
-            "baselineText", "targetText", "years", "sites", "plain", "formula", "lead"]
+            "baselineText", "targetText", "years", "sites", "plain", "formula", "lead", "type", "views",
+            "baseline", "baselineYear", "target", "primary"]
+    activity = kpi_activities()
+    guide = json.loads((ROOT / "docs" / "data" / "bird-kpi-guide.json").read_text(encoding="utf-8"))["kpis"]
     kpis = []
     for k in reg["kpis"]:
         r = {f: k[f] for f in keep if k.get(f) not in (None, [], "")}
+        r = {**guide.get(k["id"], {}), **r}
+        if k["id"] in activity:
+            r["activity"] = activity[k["id"]]
+        if k.get("provisional"):
+            r["start"] = "limit" if re.match(r"Below|Up to|₱0", k["baselineText"]) else "estimate"
         reading = k.get("actual") or k.get("proxy")
         if reading:
             r["reading"] = {"values": reading["values"], "proxy": "actual" not in k,
@@ -367,9 +624,14 @@ def structured() -> dict:
         kpis.append(r)
     return {
         "kpis": kpis,
-        "sites": [{f: s[f] for f in ("id", "name", "province", "category", "lat", "lon")} for s in reg["sites"]],
+        "views": reg["views"],
+        "scenarioIcor": reg["scenarioIcor"],
+        "exhibits": exhibits() + page_exhibits(),
+        "notes": slide_notes(),
+        "sites": [{**{f: s[f] for f in ("id", "name", "province", "category", "lat", "lon")}, **({"town": SITE_TOWN[s["id"]]} if s["id"] in SITE_TOWN else {})} for s in reg["sites"]],
         "leveragePointNames": reg["leveragePoints"],
         "provinces": provinces(reg),
+        "towns": [{"name": f["properties"]["name"], "province": f["properties"]["province"]} for f in map_data()["muni"]["features"]],
         "masterplan": masterplan_sites(),
         "glossary": glossary(),
         "swot": swot(),
@@ -378,7 +640,7 @@ def structured() -> dict:
 
 
 def build() -> dict:
-    passages = report_passages() + page_passages()
+    passages = report_passages() + page_passages() + slide_passages(slide_notes()) + guide_passages() + map_passages()
     # de-duplicate identical text (repeated running heads, duplicated panels)
     seen, uniq = set(), []
     for p in passages:
@@ -388,7 +650,8 @@ def build() -> dict:
         seen.add(key)
         uniq.append(p)
     facts = register_facts()
-    return {"version": 2, "facts": facts, "data": structured(), "passages": uniq}
+    figures = [p for p in figure_passages() if p["text"][:240] not in seen]
+    return {"version": 3, "facts": facts, "data": structured(), "passages": uniq, "figures": figures}
 
 
 def function_source(data: dict) -> str:

@@ -53,3 +53,12 @@
     window.addEventListener('scroll', setTop, { passive: true });
   }
 })();
+
+/* The BIRD Assistant, on every page that loads this file. */
+(function () {
+  'use strict';
+  var s = document.createElement('script');
+  s.src = new URL('assistant-chat.js', document.currentScript.src).href;
+  s.defer = true;
+  document.head.appendChild(s);
+})();
