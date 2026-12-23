@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Clock, ArrowUpRight, ArrowDownLeft, Plus, FileEdit as Edit, Trash, User, CheckCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
-import { useStrategicPlan } from '@/hooks/useStrategicPlan';
+import type { StrategicPlan } from '@/lib/strategicPlanStore';
 // Existing module — verified exports: ACTION_PLAN_2026, ACTION_SUMMARY, ActionPlan,
 // LP_COLOR_MAP. Nothing else is imported from @/data/bird beyond what ships in the repo.
 import { ACTION_PLAN_2026, ACTION_SUMMARY, type ActionPlan } from '@/data/bird/actions';
@@ -232,9 +232,8 @@ const ACTION_MILESTONES: TimelineRow[] = (() => {
     });
 })();
 
-export function ActivityTimeline() {
+export function ActivityTimeline({ plan: currentPlan }: { plan?: StrategicPlan }) {
   const { isAuthenticated } = useAuth();
-  const { currentPlan } = useStrategicPlan();
   const navigate = useNavigate();
   const [activities, setActivities] = useState<ActivityLog[]>([]);
   const [filter, setFilter] = useState<string>('all');

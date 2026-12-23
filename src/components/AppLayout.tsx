@@ -76,7 +76,7 @@ const AppLayout: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { user, profile, isAuthenticated, isAdmin, isLoading: authLoading, signOut } = useAuth();
-  const { plans, currentPlan, activeView, isOnline, lastSynced, isLoading: plansLoading, setActiveView, setCurrentPlan, createPlan, addSWOTItem, updateSWOTItem, removeSWOTItem, bulkAddSWOTItems, addStrategicOption, updateStrategicOption, removeStrategicOption, bulkAddStrategicOptions, addObjective, updateObjective, removeObjective, addKPI, updateKPI, removeKPI, addPAP, updatePAP, removePAP } = useStrategicPlan();
+  const { plans, currentPlan, activeView, isOnline, lastSynced, isLoading: plansLoading, setActiveView, setCurrentPlan, createPlan, addSWOTItem, updateSWOTItem, removeSWOTItem, bulkAddSWOTItems, addStrategicOption, updateStrategicOption, removeStrategicOption, bulkAddStrategicOptions, addObjective, updateObjective, removeObjective, addKPI, updateKPI, removeKPI, addPAP, updatePAP, removePAP, saveCLDSnapshot, loadCLDSnapshot, renameCLDSnapshot, deleteCLDSnapshot } = useStrategicPlan();
 
   const [uiState, setUiState] = useState({
     showLanding: true,
@@ -195,7 +195,7 @@ const AppLayout: React.FC = () => {
       case 'swot':
         return <SWOTAnalysis {...common} onAddItem={addSWOTItem} onUpdateItem={updateSWOTItem} onRemoveItem={removeSWOTItem} onBulkAdd={bulkAddSWOTItems} />;
       case 'systems':
-        return <SystemsThinking {...common} onUpdateItem={updateSWOTItem} />;
+        return <SystemsThinking {...common} onUpdateItem={updateSWOTItem} saveCLDSnapshot={saveCLDSnapshot} loadCLDSnapshot={loadCLDSnapshot} renameCLDSnapshot={renameCLDSnapshot} deleteCLDSnapshot={deleteCLDSnapshot} />;
       case 'strategy':
         return <StrategicOptions {...common} onAddOption={addStrategicOption} onUpdateOption={updateStrategicOption} onRemoveOption={removeStrategicOption} onBulkAdd={bulkAddStrategicOptions} onUpdateSWOTItem={updateSWOTItem} />;
       case 'scorecard':
@@ -214,7 +214,7 @@ const AppLayout: React.FC = () => {
       default:
         return <MELDashboard {...common} />;
     }
-  }, [activeView, currentPlan, user, profile, isAuthenticated, userDisplayInfo.name, addSWOTItem, updateSWOTItem, removeSWOTItem, bulkAddSWOTItems, addStrategicOption, updateStrategicOption, removeStrategicOption, bulkAddStrategicOptions, addObjective, updateObjective, removeObjective, addKPI, updateKPI, removeKPI, addPAP, updatePAP, removePAP, navigateToView, handleCreateFromTemplate, handleStartPlanning, goToView, plans.length, mfsRepository]);
+  }, [activeView, currentPlan, user, profile, isAuthenticated, userDisplayInfo.name, addSWOTItem, updateSWOTItem, removeSWOTItem, bulkAddSWOTItems, addStrategicOption, updateStrategicOption, removeStrategicOption, bulkAddStrategicOptions, addObjective, updateObjective, removeObjective, addKPI, updateKPI, removeKPI, addPAP, updatePAP, removePAP, saveCLDSnapshot, loadCLDSnapshot, renameCLDSnapshot, deleteCLDSnapshot, navigateToView, handleCreateFromTemplate, handleStartPlanning, goToView, plans.length, mfsRepository]);
 
   const isLoading = authLoading || (isAuthenticated && plansLoading);
 

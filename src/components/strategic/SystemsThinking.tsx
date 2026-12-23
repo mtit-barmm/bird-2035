@@ -55,7 +55,7 @@ import {
 } from 'lucide-react';
 
 // Import your actual hook
-import { useStrategicPlan } from '@/hooks/useStrategicPlan';
+import type { CLDSnapshotActions } from '@/hooks/useStrategicPlan';
 
 import { StrategicPlan, SWOTItem, CLDNode, CLDLink, CLDSnapshot, CLDNodeCategory } from '@/lib/strategicPlanStore';
 import { cn } from '@/lib/utils';
@@ -201,7 +201,7 @@ const BIRD_SWOT_BASELINE: SWOTItem[] = [
   { id: 'bird-q4-t1-pestalotiopsis', category: 'threat', description: 'Rubber Pestalotiopsis Disease — A fungal disease is attacking rubber plantations in Basilan and could spread to other rubber-producing areas, threatening farmer livelihoods.', impactScore: 3.89, likelihoodScore: 3.81, aiGenerated: false, leveragePoint: 'LP5', beieCluster: 'foundations' },
 ];
 
-interface SystemsThinkingProps {
+interface SystemsThinkingProps extends CLDSnapshotActions {
   plan: StrategicPlan;
   onUpdateItem?: (id: string, updates: Partial<SWOTItem>) => void;
   planId?: string;
@@ -1781,14 +1781,9 @@ const AnalysisSidePanel: React.FC<AnalysisSidePanelProps> = ({
 
 // ─── MAIN COMPONENT ───────────────────────────────────────────────────────────
 
-const SystemsThinking: React.FC<SystemsThinkingProps> = ({ plan, onUpdateItem, planId }) => {
-  const {
-    saveCLDSnapshot,
-    loadCLDSnapshot,
-    renameCLDSnapshot,
-    deleteCLDSnapshot,
-    toggleArchetype,
-  } = useStrategicPlan();
+const SystemsThinking: React.FC<SystemsThinkingProps> = ({
+  plan, onUpdateItem, planId, saveCLDSnapshot, loadCLDSnapshot, renameCLDSnapshot, deleteCLDSnapshot,
+}) => {
 
   const [viewMode,           setViewMode]           = useState<'explorer' | 'bot' | 'iceberg' | 'cld'>('explorer');
   const [explorerArchId,     setExplorerArchId]     = useState<string>('ltg');
@@ -1813,6 +1808,13 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({ plan, onUpdateItem, p
       })));
     }
   }, [plan.cldNodes, plan.cldLinks, planId]);
+
+  /** Save what is on the canvas now, in the store's representation (the reverse of the conversion above). */
+  const saveSnapshot = (name: string) => saveCLDSnapshot(name, localCldNodes, localCldLinks.map((l) => ({
+    ...l,
+    delay: !!l.delay,
+    strength: (l.strength ?? 3) >= 4 ? 'strong' : (l.strength ?? 3) <= 2 ? 'weak' : 'moderate',
+  })));
 
   const buildFromSWOT = useCallback(() => {
     const allItems = plan.swotItems || [];
@@ -2237,7 +2239,7 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({ plan, onUpdateItem, p
               <SnapshotsPanel
                 snapshots={plan.cldSnapshots || []}
                 activeSnapshotId={plan.activeCLDSnapshotId}
-                onSaveSnapshot={saveCLDSnapshot}
+                onSaveSnapshot={saveSnapshot}
                 onLoadSnapshot={loadCLDSnapshot}
                 onDeleteSnapshot={deleteCLDSnapshot}
                 renameSnapshot={renameCLDSnapshot}
@@ -2255,7 +2257,7 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({ plan, onUpdateItem, p
             <SnapshotsPanel
               snapshots={plan.cldSnapshots || []}
               activeSnapshotId={plan.activeCLDSnapshotId}
-              onSaveSnapshot={saveCLDSnapshot}
+              onSaveSnapshot={saveSnapshot}
               onLoadSnapshot={loadCLDSnapshot}
               onDeleteSnapshot={deleteCLDSnapshot}
               renameSnapshot={renameCLDSnapshot}

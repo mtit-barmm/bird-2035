@@ -57,6 +57,11 @@ const SYNC_API_URL =
   EDGE_FUNCTIONS.STRATEGIC_PLANNER_SYNC;
 
 // ─────────────────────────────────────────────────────────
+/**
+ * The plan store. Call it ONCE, in AppLayout, and pass plans and actions down as props. Each call makes a separate
+ * copy of the plans and opens the plan's realtime channel; a second call while the first is connected throws
+ * "cannot add `presence` callbacks after `subscribe()`" and takes the whole app down for signed-in users.
+ */
 export const useStrategicPlan = () => {
   const { user, session, isAuthenticated, isLoading: authLoading } = useAuth();
 
@@ -1058,18 +1063,20 @@ export const useStrategicPlan = () => {
    * Capture the current canvas state as a named snapshot.
    *
    * @param label - Human-readable name for this snapshot
+   * @param nodes - Factors on the canvas
+   * @param links - Links on the canvas
    * @returns The generated snapshot id (use to highlight it in the UI)
    */
   const saveCLDSnapshot = useCallback(
-    (label: string): string | null => {
+    (label: string, nodes: CLDNode[], links: CLDLink[]): string | null => {
       if (!currentPlan) return null;
 
       const snapshotId = generateId();
       const snapshot: CLDSnapshot = {
         id: snapshotId,
         label: label.trim() || `Snapshot ${new Date().toLocaleTimeString()}`,
-        nodes: currentPlan.cldNodes ?? [],
-        links: currentPlan.cldLinks ?? [],
+        nodes,
+        links,
         createdAt: new Date().toISOString(),
       };
 
@@ -1241,3 +1248,9 @@ export const useStrategicPlan = () => {
     clearConflicts,
   };
 };
+
+/** The snapshot actions that Systems Thinking receives from AppLayout. */
+export type CLDSnapshotActions = Pick<
+  ReturnType<typeof useStrategicPlan>,
+  'saveCLDSnapshot' | 'loadCLDSnapshot' | 'renameCLDSnapshot' | 'deleteCLDSnapshot'
+>;
