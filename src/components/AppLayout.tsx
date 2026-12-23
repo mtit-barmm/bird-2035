@@ -233,7 +233,7 @@ const AppLayout: React.FC = () => {
 
   // ─── MAIN APP LAYOUT ──────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#022c22] text-[#ecfdf5] flex overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen bg-background text-[#ecfdf5] flex overflow-hidden transition-colors duration-300">
       <Suspense fallback={<div className="w-16 lg:w-64 bg-[#011a12] shrink-0" />}>
         <Sidebar
           activeView={activeView}

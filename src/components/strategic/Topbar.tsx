@@ -12,8 +12,10 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import ThemeToggle from '@/components/ThemeToggle';
 import NotificationBell from './NotificationBell';
 import type { StrategicPlan } from '@/lib/strategicPlanStore';
+import { useTr } from '@/lib/i18n';
 
 // ─── Types ──────────────────────────────────────────────────────────────
 
@@ -61,6 +63,7 @@ const Topbar: React.FC<TopbarProps> = ({
   onOpenSettings,
   onNavigateView,
 }) => {
+  const tr = useTr();
   const navigate = useNavigate();
 
   const [showPlanSelector, setShowPlanSelector] = useState(false);
@@ -144,13 +147,13 @@ const Topbar: React.FC<TopbarProps> = ({
                   'transition-all duration-200 hover:scale-105',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8C560]/60'
                 )}
-                aria-label="Open navigation menu"
+                aria-label={tr('Open navigation menu')}
               >
                 <Menu className="w-4 h-4 text-[#022c22]" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="bottom" className="bg-[#022c22] border-[#C9A84C]/30 text-[#E8C560]">
-              <p className="text-xs">Open navigation menu</p>
+              <p className="text-xs">{tr('Open navigation menu')}</p>
             </TooltipContent>
           </Tooltip>
 
@@ -160,7 +163,7 @@ const Topbar: React.FC<TopbarProps> = ({
             className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors text-sm font-medium text-[#ecfdf5]/90"
           >
             <FileText className="w-4 h-4 text-[#C9A84C]" />
-            <span className="max-w-[140px] truncate hidden sm:inline">{planName || 'Select Plan'}</span>
+            <span className="max-w-[140px] truncate hidden sm:inline">{planName || tr('Select Plan')}</span>
             <ChevronDown className={cn("w-3.5 h-3.5 text-[#a3bfb3] transition-transform", showPlanSelector && "rotate-180")} />
           </button>
 
@@ -168,7 +171,7 @@ const Topbar: React.FC<TopbarProps> = ({
           {showPlanSelector && (
             <div className="absolute top-14 left-4 w-64 rounded-xl border border-white/10 bg-[#022c22] shadow-2xl shadow-black/40 py-2 z-50">
               <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-[#a3bfb3] border-b border-white/5 mb-1">
-                Your Plans
+                {tr('Your Plans')}
               </div>
               {plans.map((p) => (
                 <button
@@ -184,14 +187,14 @@ const Topbar: React.FC<TopbarProps> = ({
                 </button>
               ))}
               {plans.length === 0 && (
-                <p className="px-3 py-2 text-xs text-[#a3bfb3]">No plans yet.</p>
+                <p className="px-3 py-2 text-xs text-[#a3bfb3]">{tr('No plans yet.')}</p>
               )}
               <div className="border-t border-white/5 mt-1 pt-1">
                 <button
                   onClick={() => { onNavigateView('templates'); setShowPlanSelector(false); }}
                   className="w-full flex items-center gap-2 px-3 py-2 text-sm text-[#6ee7b7] hover:bg-white/5 transition-colors"
                 >
-                  <span className="text-lg leading-none">+</span> New Plan
+                  <span className="text-lg leading-none">+</span> {tr('New Plan')}
                 </button>
               </div>
             </div>
@@ -214,7 +217,7 @@ const Topbar: React.FC<TopbarProps> = ({
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="bg-[#022c22] border-[#C9A84C]/30 text-[#E8C560]">
-                <p className="text-xs">{showMobileSearch ? 'Close search' : 'Search plans'}</p>
+                <p className="text-xs">{showMobileSearch ? tr('Close search') : tr('Search plans')}</p>
               </TooltipContent>
             </Tooltip>
 
@@ -225,7 +228,7 @@ const Topbar: React.FC<TopbarProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search KPIs, SWOT, PAPs..."
+                placeholder={tr('Search KPIs, SWOT, PAPs...')}
                 className="w-56 lg:w-72 pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-[#ecfdf5]/90 placeholder:text-[#ecfdf5]/80 focus:outline-none focus:border-[#C9A84C]/40 focus:bg-white/[0.07] transition-colors"
               />
               {searchQuery && (
@@ -246,7 +249,7 @@ const Topbar: React.FC<TopbarProps> = ({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search KPIs, SWOT, PAPs..."
+                  placeholder={tr('Search KPIs, SWOT, PAPs...')}
                   autoFocus
                   className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#022c22] border border-white/10 text-sm text-[#ecfdf5]/90 placeholder:text-[#ecfdf5]/80 focus:outline-none focus:border-[#C9A84C]/40 transition-colors"
                 />
@@ -272,7 +275,7 @@ const Topbar: React.FC<TopbarProps> = ({
             )}
           </div>
 
-          {/* Theme toggle removed: BIRD uses the single brand dark theme (see theme-provider.tsx). */}
+          <ThemeToggle />
 
           {isAuthenticated && <NotificationBell userId={userId} />}
 
@@ -290,7 +293,7 @@ const Topbar: React.FC<TopbarProps> = ({
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="bg-[#022c22] border-[#C9A84C]/30 text-[#E8C560]">
-                  <p className="text-xs">{userName} — {isAdmin ? 'Admin' : 'Member'}</p>
+                  <p className="text-xs">{userName} — {isAdmin ? tr('Admin') : tr('Member')}</p>
                 </TooltipContent>
               </Tooltip>
 
@@ -300,26 +303,26 @@ const Topbar: React.FC<TopbarProps> = ({
                   <div className="px-4 py-2 border-b border-white/5 mb-1">
                     <p className="text-sm font-semibold text-white truncate">{userName}</p>
                     <p className="text-[10px] text-[#a3bfb3] truncate">{userEmail}</p>
-                    <p className="text-[10px] text-[#a3bfb3] uppercase tracking-wider">{isAdmin ? 'admin' : 'member'}</p>
+                    <p className="text-[10px] text-[#a3bfb3] uppercase tracking-wider">{isAdmin ? tr('admin') : tr('member')}</p>
                   </div>
                   <button
                     onClick={() => { onOpenProfile(); setShowAccountMenu(false); }}
                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-[#a3bfb3] hover:bg-white/5 transition-colors"
                   >
-                    <User className="w-4 h-4" /> Profile
+                    <User className="w-4 h-4" /> {tr('Profile')}
                   </button>
                   <button
                     onClick={() => { onOpenSettings(); setShowAccountMenu(false); }}
                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-[#a3bfb3] hover:bg-white/5 transition-colors"
                   >
-                    <Settings className="w-4 h-4" /> Settings
+                    <Settings className="w-4 h-4" /> {tr('Settings')}
                   </button>
                   {isAdmin && (
                     <button
                       onClick={() => { navigate('/admin'); setShowAccountMenu(false); }}
                       className="w-full flex items-center gap-2 px-4 py-2 text-sm text-amber-400 hover:bg-white/5 transition-colors"
                     >
-                      <Shield className="w-4 h-4" /> Admin Dashboard
+                      <Shield className="w-4 h-4" /> {tr('Admin Dashboard')}
                     </button>
                   )}
                   <div className="border-t border-white/5 mt-1 pt-1">
@@ -327,7 +330,7 @@ const Topbar: React.FC<TopbarProps> = ({
                       onClick={() => { onSignOut(); setShowAccountMenu(false); }}
                       className="w-full flex items-center gap-2 px-4 py-2 text-sm text-rose-400 hover:bg-white/5 transition-colors"
                     >
-                      <LogOut className="w-4 h-4" /> Sign Out
+                      <LogOut className="w-4 h-4" /> {tr('Sign Out')}
                     </button>
                   </div>
                 </div>
@@ -342,11 +345,11 @@ const Topbar: React.FC<TopbarProps> = ({
                   className="flex items-center gap-1.5 px-3 py-2 bg-[#C9A84C] hover:bg-[#E8C560] text-[#022c22] rounded-xl text-xs font-bold transition-colors"
                 >
                   <LogIn className="w-4 h-4" />
-                  <span>Sign In</span>
+                  <span>{tr('Sign In')}</span>
                 </button>
               </TooltipTrigger>
               <TooltipContent side="bottom" className="bg-[#022c22] border-[#C9A84C]/30 text-[#E8C560]">
-                <p className="text-xs">Sign in to your account</p>
+                <p className="text-xs">{tr('Sign in to your account')}</p>
               </TooltipContent>
             </Tooltip>
           )}

@@ -6,10 +6,12 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/hooks/useAuth';
+import { useTr } from '@/lib/i18n';
 
 const MIN_LENGTH = 8;
 
 export default function ResetPassword() {
+  const tr = useTr();
   const { updatePassword } = useAuth();
   const navigate = useNavigate();
   const [ready, setReady] = useState(false);
@@ -44,15 +46,15 @@ export default function ResetPassword() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (password.length < MIN_LENGTH) return setError(`Password must be at least ${MIN_LENGTH} characters.`);
-    if (password !== confirm) return setError('Passwords do not match.');
+    if (password.length < MIN_LENGTH) return setError(tr('Password must be at least {count} characters.', { count: MIN_LENGTH }));
+    if (password !== confirm) return setError(tr('Passwords do not match.'));
     setBusy(true);
     try {
       await updatePassword(password);
       setDone(true);
       setTimeout(() => navigate('/platform', { replace: true }), 1500);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update password.');
+      setError(err instanceof Error ? err.message : tr('Could not update password.'));
     } finally {
       setBusy(false);
     }
@@ -64,23 +66,23 @@ export default function ResetPassword() {
   return (
     <div className="min-h-screen bg-[#011a12] text-[#ecfdf5] flex items-center justify-center p-6">
       <div className="w-full max-w-md rounded-2xl border border-[#C9A84C]/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl">
-        <h1 className="text-2xl font-bold mb-2 text-center">Set a new password</h1>
+        <h1 className="text-2xl font-bold mb-2 text-center">{tr('Set a new password')}</h1>
 
         {done ? (
           <p className="text-center text-green-300 text-sm mt-4" role="status">
-            Password updated. Redirecting…
+            {tr('Password updated. Redirecting…')}
           </p>
         ) : ready ? (
           <form onSubmit={submit} className="space-y-4 mt-6">
             {error && (
               <div role="alert" className="rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-red-300 text-sm">
-                {error}
+                {tr(error)}
               </div>
             )}
             <input
               type="password"
               className={inputCls}
-              placeholder="New password"
+              placeholder={tr('New password')}
               autoComplete="new-password"
               minLength={MIN_LENGTH}
               required
@@ -90,7 +92,7 @@ export default function ResetPassword() {
             <input
               type="password"
               className={inputCls}
-              placeholder="Confirm new password"
+              placeholder={tr('Confirm new password')}
               autoComplete="new-password"
               minLength={MIN_LENGTH}
               required
@@ -102,19 +104,19 @@ export default function ResetPassword() {
               disabled={busy}
               className="w-full px-4 py-2.5 rounded-lg bg-[#C9A84C] text-[#011a12] font-semibold text-sm hover:bg-[#C9A84C]/90 disabled:opacity-50 transition-all"
             >
-              {busy ? 'Updating…' : 'Update password'}
+              {busy ? tr('Updating…') : tr('Update password')}
             </button>
           </form>
         ) : expired ? (
           <div className="text-center mt-4">
             <p className="text-[#a3bfb3] text-sm mb-5">
-              This recovery link is invalid or has expired. Request a new one from the sign-in dialog (“Forgot password?”).
+              {tr('This recovery link is invalid or has expired. Request a new one from the sign-in dialog (“Forgot password?”).')}
             </p>
             <a
               href="/platform"
               className="inline-block px-4 py-2 rounded-lg bg-[#C9A84C] text-[#011a12] font-semibold text-sm hover:bg-[#C9A84C]/90 transition-all"
             >
-              Back to BIRD
+              {tr('Back to BIRD')}
             </a>
           </div>
         ) : (

@@ -796,7 +796,7 @@ const MiniNavPreview: React.FC<{
   return (
     <div className="hidden lg:flex flex-col gap-3 w-60 flex-shrink-0">
       {/* Mini Topbar */}
-      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12]/90 p-2.5 space-y-1.5">
+      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12] p-2.5 space-y-1.5">
         <p className="text-[9px] font-bold uppercase tracking-widest text-[#a3bfb3] mb-1.5">Topbar</p>
         <div className="flex flex-wrap gap-1">
           {topbarItems.slice(0, 6).map(el => {
@@ -822,7 +822,7 @@ const MiniNavPreview: React.FC<{
       </div>
 
       {/* Mini Sidebar */}
-      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12]/90 p-2.5 flex-1 space-y-0.5 overflow-y-auto">
+      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12] p-2.5 flex-1 space-y-0.5 overflow-y-auto">
         <p className="text-[9px] font-bold uppercase tracking-widest text-[#a3bfb3] mb-1.5">Sidebar</p>
         {sidebarItems.filter(s => s.id !== "sidebar-header").map(el => {
           const isActive = el.id === activeElementId;
@@ -849,7 +849,7 @@ const MiniNavPreview: React.FC<{
       </div>
 
       {/* Mini Hero CTAs */}
-      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12]/90 p-2.5 space-y-1.5">
+      <div className="rounded-lg border border-[#C9A84C]/10 bg-[#011a12] p-2.5 space-y-1.5">
         <p className="text-[9px] font-bold uppercase tracking-widest text-[#a3bfb3] mb-1.5">Hero CTAs</p>
         {heroItems.map(el => {
           const isActive = el.id === activeElementId;
@@ -1041,7 +1041,7 @@ const NavigationTutorial: React.FC<NavigationTutorialProps> = ({
 
           {/* Main Modal Card */}
           <div
-            className="relative flex-1 rounded-xl overflow-hidden shadow-2xl border border-[#C9A84C]/15"
+            className="dark relative flex-1 rounded-xl overflow-hidden shadow-2xl border border-[#C9A84C]/15"
             style={{
               background: "linear-gradient(165deg, #022c22 0%, #011a12 60%, #000 100%)",
               boxShadow: "0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.08) inset",

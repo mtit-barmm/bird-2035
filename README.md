@@ -147,7 +147,7 @@ bird-2035/
 │   ├── App.tsx                         # Routes (/…module paths /admin /share/:shareId /validation-survey→ext)
 │   ├── components/
 │   │   ├── AppLayout.tsx               # Shell: sidebar/topbar routing, auth, plan switching
-│   │   ├── theme-provider.tsx          # One brand theme (deep green and gold)
+│   │   ├── theme-provider.tsx          # Dark, light or device theme (key: bird-theme)
 │   │   ├── auth/                       # AuthModal, UserProfileModal (Supabase Auth)
 │   │   ├── branding/                   # StratLogo, PlatformBadge
 │   │   ├── settings/SettingsPage.tsx
@@ -344,7 +344,7 @@ Any static host (Netlify, Cloudflare Pages, GitHub Pages + SPA fallback) works i
 | Muted | `#64748b` | Secondary text |
 | Typography | Cinzel (headers) · DM Sans (body) | — |
 
-The UI follows a **Liquid Glass** aesthetic: glassmorphism cards, gold hairline borders (`#C9A84C/15–30`), deep-green backdrop blur, and the MTIT logo badge (`PlatformBadge`) on every screen. There is one brand theme.
+The UI follows a **Liquid Glass** aesthetic: glassmorphism cards, gold hairline borders (`#C9A84C/15–30`), deep-green backdrop blur, and the MTIT logo badge (`PlatformBadge`) on every screen. Dark is the default; the Topbar button and Settings, Theme switch to light or to the device's setting.
 
 ---
 

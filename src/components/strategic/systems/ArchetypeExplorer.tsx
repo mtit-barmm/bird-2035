@@ -212,7 +212,7 @@ const ArchetypeExplorer: React.FC<Props> = ({ archId, onArchChange, validation, 
             <div className="rounded-xl border border-[#C9A84C]/20 border-t-4 bg-[#022c22]/60 p-4 space-y-3" style={{ borderTopColor: activeLoop.kind === 'R' ? SD.loopR : SD.loopB }} aria-live="polite">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded"
-                  style={{ background: activeLoop.kind === 'R' ? SD.loopRTint : SD.loopBTint, color: activeLoop.kind === 'R' ? SD.goldHi : '#7dd3fc' }}>
+                  style={{ background: activeLoop.kind === 'R' ? SD.loopRTint : SD.loopBTint, color: activeLoop.kind === 'R' ? SD.goldHi : SD.loopB }}>
                   {activeLoop.kind === 'R' ? 'Reinforcing loop' : 'Balancing loop'}
                 </span>
                 <button type="button" onClick={() => setLoopFilter('all')} className="text-[11px] text-[#a3bfb3] hover:text-[#E8C560]">Show all loops</button>

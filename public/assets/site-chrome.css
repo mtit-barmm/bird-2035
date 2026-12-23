@@ -50,6 +50,21 @@
   background: var(--bc-gold); color: var(--bc-green); font-weight: 700; font-size: 13.5px; text-decoration: none; white-space: nowrap; }
 .bc-scope .bc-cta:hover, .bc-scope .bc-cta:focus-visible { background: var(--bc-gold-2); }
 
+/* ── Theme button (added by site-chrome.js, works through theme.js) ───── */
+.bc-scope button.bc-theme { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 44px; height: 44px; margin: 0 0 0 auto; padding: 0;
+  border-radius: 10px; border: 1px solid var(--bc-line); background: transparent; color: var(--bc-gold-2); cursor: pointer; }
+.bc-scope button.bc-theme:hover { border-color: var(--bc-gold); }
+.bc-scope button.bc-theme:focus-visible { outline: 3px solid var(--bc-gold); outline-offset: 2px; }
+.bc-scope .bc-theme svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bc-scope .bc-theme + details.bc-menu { margin-left: 0; }
+.bc-scope.bc-embedded button.bc-theme { width: 36px; height: 36px; margin: 0; }
+@media (min-width: 1100px) { .bc-scope button.bc-theme { margin-left: 0; } }
+@media (max-width: 480px) { .bc-scope.bc-embedded .bc-word { display: none; } }
+
+/* On a dark page shown in light, the bar that holds the embedded menu turns white. */
+[data-bt-on=light] .bc-scope.bc-embedded .bc-word strong, [data-bt-on=light] .bc-scope.bc-embedded summary { color: var(--bc-green); }
+[data-bt-on=light] .bc-scope.bc-embedded .bc-word strong span, [data-bt-on=light] .bc-scope.bc-embedded button.bc-theme { color: #7a5c1e; }
+
 /* ── Menu (no-JS <details>; JS adds outside-click / Escape) ────────────── */
 .bc-scope details.bc-menu { display: block; margin: 0 0 0 auto; position: static; }
 .bc-scope .bc-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; min-width: 44px;

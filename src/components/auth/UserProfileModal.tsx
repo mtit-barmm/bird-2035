@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, User, Mail, Building, Phone, Briefcase, Key, Save, Check, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useTr } from '@/lib/i18n';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -8,6 +9,7 @@ interface UserProfileModalProps {
 }
 
 export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
+  const tr = useTr();
   const { user, profile, updateProfile, updatePassword } = useAuth();
 
   // ── Profile form state ──────────────────────────────────────────
@@ -52,9 +54,9 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
     setLoading(true);
     try {
       await updateProfile({ full_name: fullName, organization, job_title: jobTitle, phone });
-      setSuccess('Profile updated successfully');
+      setSuccess(tr('Profile updated successfully'));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to update profile');
+      setError(err instanceof Error ? err.message : tr('Failed to update profile'));
     } finally {
       setLoading(false);
     }
@@ -65,11 +67,11 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
     setError('');
     setSuccess('');
     if (newPassword !== confirmPassword) {
-      setError('Passwords do not match');
+      setError(tr('Passwords do not match'));
       return;
     }
     if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters');
+      setError(tr('Password must be at least 6 characters'));
       return;
     }
     setLoading(true);
@@ -78,9 +80,9 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
       setNewPassword('');
       setConfirmPassword('');
       setShowPassword(false);
-      setSuccess('Password updated successfully');
+      setSuccess(tr('Password updated successfully'));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to update password');
+      setError(err instanceof Error ? err.message : tr('Failed to update password'));
     } finally {
       setLoading(false);
     }
@@ -93,20 +95,20 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
   };
 
   const avatarInitial = (fullName || user?.email || 'U').charAt(0).toUpperCase();
-  const displayName = fullName || user?.email || 'User';
+  const displayName = fullName || user?.email || tr('User');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
+        className="dark relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           onClick={onClose}
           className="absolute right-4 top-4 text-white/40 hover:text-white transition-colors"
-          aria-label="Close modal"
+          aria-label={tr('Close modal')}
         >
           <X size={20} />
         </button>
@@ -114,10 +116,10 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
         {/* Header */}
         <div className="text-center mb-8">
           <h2 className="font-cinzel text-2xl font-bold text-gold-gradient mb-2">
-            My Profile
+            {tr('My Profile')}
           </h2>
           <p className="text-white/50 text-sm">
-            Manage your account and preferences
+            {tr('Manage your account and preferences')}
           </p>
         </div>
 
@@ -132,7 +134,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             }`}
           >
             <User size={14} />
-            Profile
+            {tr('Profile')}
           </button>
           <button
             onClick={() => switchTab('password')}
@@ -143,14 +145,14 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             }`}
           >
             <Key size={14} />
-            Password
+            {tr('Password')}
           </button>
         </div>
 
         {/* Alert messages */}
         {error && (
           <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-red-300 text-sm">
-            {error}
+            {tr(error)}
           </div>
         )}
         {success && (
@@ -181,7 +183,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             {/* Full Name */}
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                Full Name
+                {tr('Full Name')}
               </label>
               <div className="relative">
                 <User
@@ -193,7 +195,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Juan dela Cruz"
-                  className="pl-10"
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -201,7 +203,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             {/* Organization */}
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                Organization
+                {tr('Organization')}
               </label>
               <div className="relative">
                 <Building
@@ -212,8 +214,8 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type="text"
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="Organization / Company"
-                  className="pl-10"
+                  placeholder={tr('Organization / Company')}
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -221,7 +223,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             {/* Job Title */}
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                Job Title
+                {tr('Job Title')}
               </label>
               <div className="relative">
                 <Briefcase
@@ -232,8 +234,8 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type="text"
                   value={jobTitle}
                   onChange={(e) => setJobTitle(e.target.value)}
-                  placeholder="Job Title"
-                  className="pl-10"
+                  placeholder={tr('Job Title')}
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -241,7 +243,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
             {/* Phone */}
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                Phone
+                {tr('Phone')}
               </label>
               <div className="relative">
                 <Phone
@@ -252,8 +254,8 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="Phone Number"
-                  className="pl-10"
+                  placeholder={tr('Phone Number')}
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -269,7 +271,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
               ) : (
                 <>
                   <Save size={16} />
-                  Save Changes
+                  {tr('Save Changes')}
                 </>
               )}
             </button>
@@ -279,7 +281,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
           <form onSubmit={handleChangePassword} className="space-y-4">
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                New Password
+                {tr('New Password')}
               </label>
               <div className="relative">
                 <Key
@@ -290,8 +292,8 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type={showPassword ? 'text' : 'password'}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Min 6 characters"
-                  className="pl-10 pr-10"
+                  placeholder={tr('Min 6 characters')}
+                  className="auth-field pl-10 pr-10"
                   required
                   minLength={6}
                 />
@@ -299,7 +301,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? tr('Hide password') : tr('Show password')}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -308,7 +310,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
 
             <div>
               <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">
-                Confirm New Password
+                {tr('Confirm New Password')}
               </label>
               <div className="relative">
                 <Key
@@ -319,8 +321,8 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Confirm New Password"
-                  className="pl-10 pr-10"
+                  placeholder={tr('Confirm New Password')}
+                  className="auth-field pl-10 pr-10"
                   required
                   minLength={6}
                 />
@@ -328,7 +330,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white transition-colors"
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? tr('Hide password') : tr('Show password')}
                 >
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
@@ -345,7 +347,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
               ) : (
                 <>
                   <Key size={16} />
-                  Update Password
+                  {tr('Update Password')}
                 </>
               )}
             </button>

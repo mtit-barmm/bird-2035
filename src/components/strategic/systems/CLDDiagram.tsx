@@ -196,7 +196,7 @@ const CLDDiagram: React.FC<Props> = ({ arch, loopFilter, selectedNodeId, showLev
             style={{ cursor: 'pointer', opacity: dim ? 0.3 : 1, transition: 'opacity 150ms' }}
             className="focus:outline-none [&:focus-visible>rect:first-child]:stroke-[#E8C560]"
           >
-            <rect x={x} y={y} width={w} height={h} rx={8} fill={sel ? '#0a5a45' : SD.node} stroke={sel ? accent : 'rgba(201,168,76,0.28)'} strokeWidth={sel ? 2.6 : 1.3} />
+            <rect x={x} y={y} width={w} height={h} rx={8} fill={sel ? 'var(--sd-nodeSel)' : SD.node} stroke={sel ? accent : 'rgba(201,168,76,0.28)'} strokeWidth={sel ? 2.6 : 1.3} />
             <rect x={x} y={y} width={6} height={h} rx={3} fill={accent} />
             {n.role === 'lever' && (
               <text x={x + w - 8} y={y + 13} textAnchor="end" fontSize="9" fontWeight={800} fill={SD.gold}>⚡</text>

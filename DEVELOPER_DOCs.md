@@ -113,6 +113,20 @@ SWOT ► Systems Thinking ► Strategic Options ► Balanced Scorecard ► PAPs 
 
 **Leverage points.** Every new feature names the leverage point it serves (LP1 to LP5) in its component comment.
 
+### Themes
+
+- `theme-provider.tsx` holds the choice (dark, light, system) and puts the class `dark` or `light` on `<html>`. Dark is the default.
+- Write components in the dark palette as usual. `theme-colors.mjs`, a PostCSS plugin, turns each color class into a variable and works out the light value. Dark output does not change.
+- A color typed in JavaScript (a chart, an inline style) does not pass through the plugin. For text use `ink()` from `src/lib/ink.ts`; for diagrams use the `--sd-*` variables in `index.css`.
+- Put the class `dark` on a section that must stay dark in both themes, such as the MEL Dashboard hero or the sign-in dialog.
+
+### Languages
+
+- `src/lib/i18n.ts` holds the choice (`bird-language` in the browser). Texts are written in English as `tr('English text')`, and `src/locales/fil.json` gives the Filipino for each. Part of a text that changes is `{name}`.
+- Only the menus, sign-in, Settings and the notifications under the bell are translated. Planning screens, KPI names, the report, emails and Slack messages stay in English.
+- Notifications are stored in English. The bell matches them to the entries that hold a `{name}`, so a change to a message in the database needs the same change in the language file.
+- `npm run check:languages` fails if a text has no translation. To add a language, add its file and one line each in `LANGUAGES` and `TEXTS`.
+
 ## 5. Scoring formulas
 
 They live in `src/lib/formulas.ts`. Never copy or approximate them elsewhere.
@@ -220,6 +234,16 @@ To add an exact answer or a how-to, add a rule in `localKnowledgeEngine.ts`. Eve
 `public/assets/site-chrome.js` loads `assistant-chat.js`, so every page with the site menu has the assistant. A new page gets it by loading `site-chrome.js`. The chat is drawn in a shadow root, downloads the engine only when a reader opens it, and passes the page address, so the first questions fit the page. `pageStarters()` in `dataGuide.ts` sets those questions.
 
 It stays off `slides.html`, which fills the screen, and off `user-manual.html`, which has its own chat window.
+
+### Light and dark on the public pages
+
+`public/assets/theme.js` gives every public page and report page both themes from the one palette it was written in. It reads the page's CSS in the browser and adds the other theme's colors after it. The choice is the platform's own (`bird-theme`). `site-chrome.js` draws the button in the menu bar.
+
+- A new page needs `<script src="assets/theme.js"></script>` at the end of `<head>`, without `defer`. Add `data-native="light"` if the page is designed in light.
+- `data-native="own"` is for a page with its own theme CSS and button, such as `bird-territorial-orchestration.html`.
+- `data-theme-keep` on an element keeps it as designed in both themes.
+- Nothing applies to print, so PDF output does not change. `slides.html` does not load the file.
+- Do not add this through `scripts/site-chrome/apply.py`, which would bring back older menus.
 
 ### Use it in your own page code
 
