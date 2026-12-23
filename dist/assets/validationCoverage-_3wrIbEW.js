@@ -1,0 +1,1 @@
+var e=`The online survey drew no respondents from Basilan or Tawi-Tawi; both provinces were validated in person at provincial workshops: Basilan at a consultative workshop in Isabela City (20 June 2026), which accepted all data and insights in its outlook, and Tawi-Tawi at a provincial validation in Bongao (28 October 2026).`;export{e as t};

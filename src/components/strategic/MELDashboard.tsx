@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion-shim';
-import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf, ClipboardCheck } from 'lucide-react';
+import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf } from 'lucide-react';
 import { StrategicPlan } from '@/lib/strategicPlanStore';
 
 // ─── Import HeroSection from external file ────────────────────────────────────
@@ -79,6 +79,16 @@ interface MELDashboardProps {
 // ═══════════════════════════════════════════════════════════════════════════════
 // HERO SECTION COMPONENT
 // ═══════════════════════════════════════════════════════════════════════════════
+/** The hero sits on the dashboard itself, so its links move to a panel lower on this page. */
+const scrollToPanel = (headingId: string) => {
+  const heading = document.getElementById(headingId);
+  if (!heading) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+};
+
 const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = ({ onNavigate }) => {
   const [bannerLoaded, setBannerLoaded] = useState(false);
   const [bannerError, setBannerError] = useState(false);
@@ -89,28 +99,28 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
       title: 'Strategic MEL Dashboard',
       desc: 'Follow the eight key indicators and all 58 KPIs',
       color: '#C9A84C',
-      view: 'dashboard',
+      onOpen: () => scrollToPanel('panel-a-title'),
     },
     {
       icon: GitBranch,
       title: 'Systems Thinking',
       desc: 'Visualize causal loops and feedback dynamics',
       color: '#10b981',
-      view: 'systems',
+      onOpen: () => onNavigate?.('systems'),
     },
     {
       icon: FolderKanban,
       title: 'Priority Action Board',
       desc: 'Track 10 critical actions for Phase 1 (2026-2028)',
       color: '#3b82f6',
-      view: 'dashboard',
+      onOpen: () => scrollToPanel('panel-c-title'),
     },
     {
       icon: Layers,
       title: 'Implementation Roadmap',
-      desc: '3-phase ₱120-160B investment pathway to 2035',
+      desc: 'Follow the three phases from 2026 to 2035',
       color: '#8b5cf6',
-      view: 'dashboard',
+      onOpen: () => scrollToPanel('panel-e-title'),
     },
   ];
 
@@ -189,35 +199,6 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
             Southeast Asia's premier halal, agro-industrial, and sustainable investment destination.
           </motion.p>
 
-          {/* Key metrics row */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap gap-4 mb-12"
-          >
-            {[
-              { icon: DollarSign, label: 'Total Roadmap', value: TOTAL_BUDGET.label, color: '#C9A84C' },
-              { icon: Clock, label: 'Current Phase', value: 'Phase 1: Foundation', color: '#10b981' },
-              { icon: Target, label: '2035 GRDP Target', value: '₱550B+', color: '#3b82f6' },
-              { icon: Users, label: 'Jobs Target', value: '20,000+', color: '#8b5cf6' },
-              { icon: ClipboardCheck, label: 'Stakeholder Validation', value: `n=${SURVEY_RESPONSES}`, color: '#ef4444' },
-            ].map(({ icon: Icon, label, value, color }, i) => (
-              <div
-                key={label}
-                className="bg-[rgba(2,44,34,0.6)] backdrop-blur-sm border border-[rgba(201,168,76,0.32)] rounded-xl px-5 py-4 flex items-center gap-3 hover:border-[rgba(201,168,76,0.55)] transition-all"
-              >
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: `${color}20` }}>
-                  <Icon className="w-5 h-5" style={{ color }} aria-hidden="true" />
-                </div>
-                <div>
-                  <div className="text-[0.65rem] text-[#ecfdf5]/50 uppercase tracking-wider font-bold">{label}</div>
-                  <div className="text-sm font-bold text-white font-display">{value}</div>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-
           {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -226,7 +207,7 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
             className="flex flex-wrap gap-4 mb-16"
           >
             <button
-              onClick={() => onNavigate?.('dashboard')}
+              onClick={() => scrollToPanel('panel-a-title')}
               className="group px-8 py-4 bg-gradient-to-r from-[#7a5c1e] via-[#c9a84c] to-[#7a5c1e] text-[#022c22] rounded-xl font-bold text-base hover:shadow-2xl hover:shadow-[#C9A84C]/40 transition-all flex items-center gap-3 font-display"
             >
               <Target className="w-5 h-5" aria-hidden="true" />
@@ -242,13 +223,13 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
             transition={{ duration: 0.7, delay: 0.5 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
           >
-            {features.map(({ icon: Icon, title, desc, color, view }, i) => (
+            {features.map(({ icon: Icon, title, desc, color, onOpen }, i) => (
               <motion.button
                 key={title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
-                onClick={() => onNavigate?.(view)}
+                onClick={onOpen}
                 className="group bg-[rgba(2,44,34,0.5)] backdrop-blur-sm border border-[rgba(201,168,76,0.32)] rounded-xl p-6 text-left hover:-translate-y-1 hover:border-[rgba(201,168,76,0.55)] transition-all relative overflow-hidden"
               >
                 {/* Top accent line */}
@@ -769,7 +750,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           </div>
           <div className="text-xs bg-[rgba(201,168,76,0.08)] border border-[rgba(201,168,76,0.32)] rounded px-3 py-1.5 text-[#C9A84C] flex items-center gap-1.5">
             <Target className="w-3 h-3" aria-hidden="true" />
-            8 Key Indicators · 10 Priority Actions · {TOTAL_BUDGET.label} Public Catalytic Envelope · Validated by {SURVEY_RESPONSES} stakeholders
+            8 Key Indicators · 10 Priority Actions · 3 Phases
           </div>
         </div>
       </header>
@@ -802,7 +783,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
         {/* ── PANEL A: the eight key indicators and the KPI dashboards ─────────── */}
         <section aria-labelledby="panel-a-title">
           <span className="text-[0.68rem] font-bold tracking-widest uppercase text-[#C9A84C] block mb-1">Panel A · Key Indicators</span>
-          <h2 id="panel-a-title" className="text-xl md:text-2xl font-bold text-white font-display">
+          <h2 id="panel-a-title" className="scroll-mt-24 outline-none text-xl md:text-2xl font-bold text-white font-display">
             Eight Key Indicators and the KPI Dashboards
           </h2>
           <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2 mb-6" aria-hidden="true" />
@@ -914,7 +895,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
             <div>
               <span className="text-[0.68rem] font-bold tracking-widest uppercase text-[#C9A84C] block mb-1">Panel C · Priority Action Plan 2026</span>
-              <h2 id="panel-c-title" className="text-xl md:text-2xl font-bold text-white font-display">
+              <h2 id="panel-c-title" className="scroll-mt-24 outline-none text-xl md:text-2xl font-bold text-white font-display">
                 Urgent &amp; Priority Actions — Foundation Phase
               </h2>
               <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2" aria-hidden="true" />
@@ -1149,7 +1130,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
             <div>
               <span className="text-[0.68rem] font-bold tracking-widest uppercase text-[#C9A84C] block mb-1">Panel E · Implementation Roadmap</span>
-              <h2 id="panel-e-title" className="text-xl md:text-2xl font-bold text-white font-display">
+              <h2 id="panel-e-title" className="scroll-mt-24 outline-none text-xl md:text-2xl font-bold text-white font-display">
                 Phase Progress Tracker — 2026–2035
               </h2>
               <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2" aria-hidden="true" />
