@@ -426,20 +426,6 @@ table.bsc-tbl td.target{color:var(--lg);font-weight:600;}
 }
 .rationale-box strong{color:var(--gold);}
 
-/* ===================== KPI SUMMARY GRID ===================== */
-.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem;}
-@media(min-width:640px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
-@media(min-width:900px){.kpi-grid{grid-template-columns:repeat(6,1fr);}}
-.kpi-card{
-  background:rgba(0,0,0,.3);border:1px solid var(--gold-border);
-  border-radius:var(--r-md);padding:1rem;text-align:center;
-  transition:transform .3s,border-color .3s;
-}
-.kpi-card:hover{transform:translateY(-3px);border-color:var(--gold);}
-.kpi-num{font-family:'Cinzel',serif;font-size:1.4rem;font-weight:700;color:var(--gold);display:block;line-height:1;margin-bottom:.3rem;}
-.kpi-lbl{font-size:.73rem;color:rgba(167,243,208,.8);line-height:1.35;}
-.kpi-note{font-size:.66rem;color:rgba(255,255,255,.35);margin-top:.2rem;}
-
 /* ===================== COMPARISON TABLE ===================== */
 .comp-wrap{overflow-x:auto;}
 table.comp-tbl{width:100%;border-collapse:collapse;font-size:.78rem;min-width:700px;}
@@ -468,7 +454,7 @@ table.comp-tbl tr:hover td{background:rgba(201,168,76,.04);}
   .edit-bar,.site-nav{display:none!important;}
   body{background:white;color:black;}
   .page-wrap{max-width:100%;padding:0 1rem;}
-  .card,.swot-card,.pedset-card,.option-card,.pillar-card,.phase-item,.lp-card,.kpi-card{
+  .card,.swot-card,.pedset-card,.option-card,.pillar-card,.phase-item,.lp-card{
     background:#f9f9f9!important;color:#000!important;border:1px solid #ccc!important;
   }
   h1,h2,h3,h4,.section-hdr h2,.swot-label,.pc-label,.lp-title,.opt-meta h3,.pillar-card h3{
@@ -1110,43 +1096,6 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 
     <div class="rationale-box fade-in">
       <strong>Strategic Edge — Why Option D Wins:</strong> The integrated approach creates self-reinforcing growth dynamics: halal industry growth generates demand for infrastructure and services → infrastructure improvements reduce costs and attract more investment → governance reforms build confidence and accelerate investment decisions → green economy monetization provides sustainable revenue streams for LGUs and communities. These reinforcing loops create self-sustaining momentum that isolated single-pillar strategies cannot achieve. Critically, it simultaneously mitigates all three systems archetypes identified in the CLD analysis.
-    </div>
-
-    <!-- KPI Summary -->
-    <div class="section-hdr" style="margin-top:2rem;margin-bottom:1.25rem;">
-      <h3 style="font-family:'Cinzel',serif;color:var(--gold);font-size:1rem;">2035 Vision Targets</h3>
-    </div>
-    <div class="kpi-grid fade-in">
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi1-n">PHP 550B+</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi1-l">GRDP Target</div>
-        <div class="kpi-note">from PHP 266.59B (2025)</div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi2-n">PHP 15B</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi2-l">Annual Investment Approvals</div>
-        <div class="kpi-note">from PHP 5.1B (Jan–Apr 2026)</div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi3-n">5,000+</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi3-l">Halal-Certified Firms</div>
-        <div class="kpi-note">from ~500 estimated</div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi4-n">90%</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi4-l">Household Electrification by 2035</div>
-        <div class="kpi-note">from 39.5% in EC areas (NEA 2023); 100% by 2040</div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi5-n">85%</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi5-l">Broadband Connectivity</div>
-        <div class="kpi-note">from <30% rural</div>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-num" contenteditable="false" data-key="kpi6-n">PHP 500M</span>
-        <div class="kpi-lbl" contenteditable="false" data-key="kpi6-l">Carbon & PES Revenue / yr</div>
-        <div class="kpi-note">Green Economy target</div>
-      </div>
     </div>
 
   </section>

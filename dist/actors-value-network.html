@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQK6K26M"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BIRD 2026-2035 BEIE Actors-Value Mapping: Interactive network visualization of 34 stakeholders across the Bangsamoro Economic and Investment Ecosystem. Explore influence relationships, governance dynamics, and investment pathways shaping the Emerging Bangsamoro.">
+<meta name="keywords" content="BARMM, Bangsamoro, BEIE Framework, BIRD 2026-2035, Actors Mapping, Stakeholder Analysis, Investment Roadmap, BTA-BARMM, MILF, BOI-MTIT, Halal Economy, BEZA, Network Visualization">
+<meta name="author" content="Bureau of Investments - Ministry of Trade, Investments and Tourism (BOI-MTIT), BARMM">
+<meta property="og:title" content="BIRD 2026-2035 | BEIE Actors-Value Mapping Network">
+<meta property="og:description" content="Interactive network of 34 stakeholders shaping the Bangsamoro Investment Roadmap. Explore governance dynamics, security relationships, and investment pathways.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bird-app.asilvainnovations.com/actors-mapping">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bird-app.asilvainnovations.com/actors-mapping">
+<title>BIRD 2026-2035 | BEIE Actors-Value Mapping Network — The Emerging Bangsamoro</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+<style>
+:root{
+  --gold-grad: linear-gradient(135deg,#7a5c1e 0%,#c9a84c 35%,#e8c560 50%,#c9a84c 65%,#7a5c1e 100%);
+  --gold-border:rgba(201,168,76,0.32);
+  --gold-border-strong:rgba(201,168,76,0.55);
+  --gold-glow:rgba(201,168,76,0.20);
+  --status-critical:#ef4444;
+  --status-high:#f59e0b;
+  --status-on-track:#10b981;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',system-ui,sans-serif;background:linear-gradient(160deg,#011a12 0%,#022c22 45%,#0a1628 100%);min-height:100vh;color:#ecfdf5;}
+
+/* ── Navigation ── */
+.site-nav{background:rgba(2,44,34,.97);backdrop-filter:blur(18px);position:sticky;top:0;width:100%;z-index:200;border-bottom:2px solid var(--gold-border);}
+.nav-inner{max-width:1400px;margin:0 auto;padding:.65rem 1rem;display:flex;align-items:center;gap:.75rem;min-height:44px;}
+.nav-logo-wrap{display:flex;align-items:center;gap:.75rem;text-decoration:none;flex-shrink:0;}
+.nav-logo-wrap img{height:40px;width:auto;object-fit:contain;}
+.nav-title{display:none;font-family:'Cinzel',serif;font-size:.72rem;color:#C9A84C;font-weight:700;letter-spacing:.06em;line-height:1.3;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;}
+.nav-back{color:#6ee7b7;text-decoration:none;font-size:.82rem;font-weight:500;display:flex;align-items:center;gap:.4rem;transition:color .2s;padding:.4rem .6rem;border-radius:.5rem;border:1px solid var(--gold-border);font-family:'DM Sans',sans-serif;white-space:nowrap;}
+.nav-back:hover{color:#C9A84C;border-color:var(--gold-border-strong);}
+.live-badge{display:flex;align-items:center;gap:.4rem;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:2rem;padding:.3rem .8rem;font-size:.72rem;font-weight:700;color:#10b981;letter-spacing:.04em;text-transform:uppercase;font-family:'DM Sans',sans-serif;}
+.live-dot{width:7px;height:7px;background:#10b981;border-radius:50%;animation:livePulse 2s infinite;}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+@media(min-width:768px){.nav-title{display:block;}.nav-inner{padding:.55rem 2rem;}}
+
+/* ── Flourish Banner ── */
+.flourish-banner {
+  width: 100%;
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  background: rgba(6,78,59,0.08);
+  border-top: 2px solid var(--gold-border);
+  border-bottom: 2px solid var(--gold-border);
+  overflow: hidden;
+  position: relative;
+}
+.flourish-banner .flourish-embed {
+  width: 100% !important;
+  min-height: 60vh;
+}
+
+/* ── Hero ── */
+.hero{text-align:center;padding:3rem 1rem 2rem;position:relative;max-width:900px;margin:0 auto;}
+.hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:3px;background:var(--gold-grad);border-radius:2px;}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#C9A84C;display:block;margin-bottom:.5rem;font-family:'DM Sans',sans-serif;}
+h1{font-family:'Cinzel',serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:700;background:var(--gold-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.75rem;line-height:1.2;}
+.subtitle{font-size:.9rem;color:rgba(236,253,245,.6);max-width:700px;margin:0 auto;line-height:1.6;font-family:'DM Sans',sans-serif;}
+
+/* ── Story Section ── */
+.story-section{max-width:1100px;margin:0 auto;padding:0 1.5rem 2.5rem;}
+.story-text{font-size:.88rem;color:rgba(236,253,245,.75);line-height:1.7;font-family:'DM Sans',sans-serif;text-align:center;max-width:800px;margin:0 auto 2rem;}
+.story-text strong{color:#E8C560;font-weight:600;}
+
+/* ── Legend ── */
+.legend-bar{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-bottom:1.5rem;padding:0 1rem;}
+.legend-item{display:flex;align-items:center;gap:.4rem;font-size:.72rem;color:rgba(236,253,245,.6);font-family:'DM Sans',sans-serif;}
+.legend-dot{width:10px;height:10px;border-radius:50%;}
+
+/* ── Network Container ── */
+.network-wrap{max-width:1400px;margin:0 auto;padding:0 1rem 2rem;position:relative;}
+#network-container{background:rgba(6,78,59,.08);border:1px solid var(--gold-border);border-radius:1.25rem;overflow:hidden;position:relative;}
+#network-container::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);z-index:5;}
+.tooltip{position:absolute;padding:.6rem .85rem;background:rgba(1,26,18,.95);border:1px solid var(--gold-border-strong);border-radius:.75rem;color:#ecfdf5;font-size:.78rem;font-family:'DM Sans',sans-serif;pointer-events:none;opacity:0;transition:opacity .25s;z-index:100;max-width:260px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.tooltip.visible{opacity:1;}
+
+/* ── Stats ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;max-width:900px;margin:0 auto 2rem;padding:0 1rem;}
+.stat-card{background:rgba(2,44,34,.5);border:1px solid var(--gold-border);border-radius:1rem;padding:1rem;text-align:center;transition:all .3s;}
+.stat-card:hover{border-color:var(--gold-border-strong);transform:translateY(-2px);}
+.stat-number{font-family:'Cinzel',serif;font-size:1.75rem;font-weight:700;color:#E8C560;line-height:1;}
+.stat-label{font-size:.72rem;color:rgba(236,253,245,.55);margin-top:.35rem;font-family:'DM Sans',sans-serif;}
+
+/* ── Actor Cards Section ── */
+.cards-section{max-width:1400px;margin:0 auto;padding:3rem 1rem;}
+.section-header{text-align:center;margin-bottom:2rem;}
+.section-title{font-family:'Cinzel',serif;font-size:clamp(1.25rem,3vw,1.75rem);font-weight:700;color:#C9A84C;margin-bottom:.5rem;}
+.section-desc{font-size:.85rem;color:rgba(236,253,245,.55);font-family:'DM Sans',sans-serif;}
+
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem;}
+.filter-btn{background:rgba(2,44,34,.6);border:1px solid var(--gold-border);color:rgba(236,253,245,.7);padding:.5rem 1rem;border-radius:2rem;font-size:.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .3s;}
+.filter-btn:hover,.filter-btn.active{border-color:var(--gold-border-strong);background:rgba(201,168,76,.12);color:#E8C560;}
+.actor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;}
+.actor-card{background:rgba(6,78,59,.12);border:1px solid var(--gold-border);border-radius:1rem;padding:1.25rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;cursor:pointer;}
+.actor-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold-grad);}
+.actor-card:hover{border-color:var(--gold-border-strong);transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.3);}
+.actor-header{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;}
+.actor-img-wrap{width:52px;height:52px;border-radius:50%;background:rgba(2,44,34,.7);border:2px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:1.5rem;}
+.actor-img-wrap img{width:100%;height:100%;object-fit:cover;}
+.actor-title{flex:1;min-width:0;}
+.actor-name{font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;color:#ecfdf5;line-height:1.2;margin-bottom:.25rem;}
+.actor-category{font-size:.68rem;color:#C9A84C;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-family:'DM Sans',sans-serif;}
+.influence-bar{height:6px;border-radius:3px;background:rgba(2,44,34,.5);overflow:hidden;margin-bottom:.5rem;position:relative;}
+.influence-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.22,1,.36,1);position:relative;}
+.influence-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:shimmer 2s infinite;}
+@keyframes shimmer{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+.influence-label{display:flex;justify-content:space-between;font-size:.68rem;color:rgba(236,253,245,.5);font-family:'DM Sans',sans-serif;margin-bottom:.75rem;}
+.influence-score{font-weight:700;color:#E8C560;}
+.actor-desc{font-size:.78rem;color:rgba(236,253,245,.7);line-height:1.5;font-family:'DM Sans',sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:all .3s;}
+.actor-card:hover .actor-desc{-webkit-line-clamp:unset;}
+
+/* ── Popup ── */
+.popup-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:1rem;}
+.popup-overlay.active{display:flex;}
+.popup-content{background:rgba(1,26,18,.97);border:1px solid var(--gold-border-strong);border-radius:1.25rem;padding:2rem;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;position:relative;box-shadow:0 16px 64px rgba(0,0,0,.5);}
+.popup-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid var(--gold-border);color:#C9A84C;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.popup-close:hover{background:rgba(201,168,76,.3);}
+.popup-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;}
+.popup-img{width:64px;height:64px;border-radius:50%;background:rgba(2,44,34,.7);border:2px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;font-size:2rem;}
+.popup-img img{width:100%;height:100%;object-fit:cover;}
+.popup-name{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;color:#ecfdf5;}
+.popup-category{font-size:.75rem;color:#C9A84C;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-family:'DM Sans',sans-serif;margin-top:.25rem;}
+.popup-desc{font-size:.82rem;color:rgba(236,253,245,.8);line-height:1.65;font-family:'DM Sans',sans-serif;margin-bottom:1.25rem;}
+.popup-meta{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.meta-item{background:rgba(2,44,34,.5);border:1px solid var(--gold-border);border-radius:.75rem;padding:.75rem;text-align:center;}
+.meta-label{font-size:.65rem;color:#C9A84C;text-transform:uppercase;letter-spacing:.06em;font-family:'DM Sans',sans-serif;margin-bottom:.25rem;font-weight:600;}
+.meta-value{font-size:1.25rem;font-weight:700;color:#E8C560;font-family:'DM Sans',sans-serif;}
+
+/* ── CTA ── */
+.cta-section{text-align:center;padding:3rem 1rem;background:rgba(6,78,59,.08);border-top:1px solid var(--gold-border);}
+.cta-title{font-family:'Cinzel',serif;font-size:clamp(1.2rem,3vw,1.6rem);font-weight:700;color:#C9A84C;margin-bottom:1rem;}
+.cta-text{font-size:.85rem;color:rgba(236,253,245,.6);max-width:600px;margin:0 auto 1.5rem;line-height:1.6;font-family:'DM Sans',sans-serif;}
+.cta-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold-grad);color:#022c22;font-weight:700;padding:1rem 2.5rem;border-radius:2rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.9rem;text-decoration:none;transition:transform .3s,box-shadow .3s;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,168,76,.4);}
+
+/* ── Footer ── */
+footer{border-top:1px solid var(--gold-border);background:rgba(2,44,34,.7);backdrop-filter:blur(8px);padding:2rem 1rem;margin-top:2rem;text-align:center;}
+.footer-text{font-size:.72rem;color:rgba(236,253,245,.45);font-family:'DM Sans',sans-serif;line-height:1.5;}
+
+/* ── Category colors ── */
+.cat-gov .influence-fill{background:linear-gradient(90deg,#064e3b,#C9A84C);}
+.cat-security .influence-fill{background:linear-gradient(90deg,#7f1d1d,#ef4444);}
+.cat-economic .influence-fill{background:linear-gradient(90deg,#0e7490,#22d3ee);}
+.cat-finance .influence-fill{background:linear-gradient(90deg,#581c87,#a78bfa);}
+.cat-private .influence-fill{background:linear-gradient(90deg,#1e3a5f,#60a5fa);}
+.cat-dev .influence-fill{background:linear-gradient(90deg,#3f6212,#84cc16);}
+.cat-beneficiaries .influence-fill{background:linear-gradient(90deg,#9d174d,#f472b6);}
+.cat-traditional .influence-fill{background:linear-gradient(90deg,#713f12,#f59e0b);}
+.cat-informal .influence-fill{background:linear-gradient(90deg,#292524,#78716c);}
+.cat-education .influence-fill{background:linear-gradient(90deg,#1e3a5f,#38bdf8);}
+
+@media(max-width:640px){.actor-grid{grid-template-columns:1fr;}.stats-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "BIRD 2026-2035 BEIE Actors-Value Mapping",
+  "applicationCategory": "BusinessApplication",
+  "description": "Interactive network visualization of 34 stakeholders across the Bangsamoro Economic and Investment Ecosystem (BEIE)",
+  "author": {"@type": "Organization", "name": "BOI-MTIT, BARMM"}
+}
+</script>
+<base target="_blank">
+<meta name="theme-color" content="#022c22">
+
+
+<!-- bird-chrome:head --><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="assets/MTIT-logo-192.png"><link rel="icon" type="image/png" href="assets/MTIT-logo-192.png"><link rel="stylesheet" href="assets/site-chrome.css"><script defer src="assets/site-chrome.js"></script><!-- /bird-chrome:head --><style id="bird-kpi-registry-css">
+.bird-reg{max-width:1200px;margin:2.5rem auto;padding:1.5rem;border:1px solid rgba(201,168,76,.3);border-radius:16px;background:rgba(2,44,34,.72);color:#ecfdf5;font-family:'DM Sans',system-ui,sans-serif;font-size:.86rem;line-height:1.5;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bird-reg h2{font-family:'Cinzel',serif;color:#E8C560;font-size:1.35rem;margin:0 0 .35rem}
+.bird-reg .br-sub{color:rgba(209,250,229,.78);margin:0 0 1rem}
+.bird-reg .br-note{border-left:3px solid #C9A84C;background:rgba(201,168,76,.08);padding:.6rem .85rem;margin:0 0 1rem;border-radius:0 8px 8px 0;color:rgba(236,253,245,.9)}
+.bird-reg .br-wrap{overflow-x:auto;border-radius:10px;border:1px solid rgba(201,168,76,.18)}
+.bird-reg table{width:100%;border-collapse:collapse;min-width:860px}
+.bird-reg th{position:sticky;top:0;background:#011a12;color:#E8C560;text-align:left;font-weight:700;padding:.55rem .6rem;border-bottom:1px solid rgba(201,168,76,.35);white-space:nowrap}
+.bird-reg td{padding:.5rem .6rem;border-bottom:1px solid rgba(201,168,76,.1);vertical-align:top}
+.bird-reg tr:nth-child(even) td{background:rgba(255,255,255,.025)}
+.bird-reg .br-id{font-family:'Space Mono',ui-monospace,monospace;color:#6ee7b7;white-space:nowrap}
+.bird-reg .br-muted{color:rgba(209,250,229,.65);font-size:.78rem}
+.bird-reg .br-chip{display:inline-block;padding:.05rem .45rem;margin:0 .2rem .2rem 0;border-radius:999px;border:1px solid rgba(201,168,76,.35);font-size:.72rem;color:#E8C560;white-space:nowrap}
+.bird-reg details{margin-top:.25rem}
+.bird-reg summary{cursor:pointer;color:#E8C560;font-weight:700;margin:.25rem 0 .75rem}
+.bird-reg a{color:#E8C560}
+.bird-reg .br-src{margin-top:.85rem;color:rgba(209,250,229,.65);font-size:.76rem}
+html.light .bird-reg,[data-theme="light"] .bird-reg{background:#f8faf9;color:#022c22;border-color:rgba(201,168,76,.5)}
+html.light .bird-reg td,[data-theme="light"] .bird-reg td{color:#022c22}
+html.light .bird-reg th,[data-theme="light"] .bird-reg th{background:#022c22}
+html.light .bird-reg .br-sub,html.light .bird-reg .br-muted,html.light .bird-reg .br-src,[data-theme="light"] .bird-reg .br-sub,[data-theme="light"] .bird-reg .br-muted,[data-theme="light"] .bird-reg .br-src{color:#475569}
+html.light .bird-reg .br-id,[data-theme="light"] .bird-reg .br-id{color:#065f46}
+html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summary,html.light .bird-reg h2,[data-theme="light"] .bird-reg .br-chip,[data-theme="light"] .bird-reg a,[data-theme="light"] .bird-reg summary,[data-theme="light"] .bird-reg h2{color:#7a5c1e}
+@media print{.bird-reg{background:#fff;color:#000;border-color:#999}.bird-reg th{position:static;background:#022c22;color:#fff}}
+</style>
+</head>
+<body class="bc-on"><!-- bird-chrome:bar --><header class="bc-scope bc-bar" role="banner"><div class="bc-in"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><nav class="bc-primary" aria-label="Main"><a href='/report/executive-summary'>Report</a><a href='/roadmap'>Roadmap</a><a href='/dashboard'>Dashboard</a><a href='/kpi'>KPIs</a><a href='/ieb'>Ecosystem</a><a href='/resources'>Resources</a></nav><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a><details class="bc-menu"><summary aria-label="Open site menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></summary><nav class="bc-panel" aria-label="Site menu"><div class="bc-group"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform"><span>BIRD Strategic Planning Platform<small>SWOT → Systems → Strategy → BSC → PAPs → MEL</small></span></a></li><li><a href='/survey-dashboard'><span>Validation survey results<small>Closed · n = 76</small></span></a></li><li><a href='/user-manual'><span>Platform user manual</span></a></li></ul></div><div class="bc-group"><h2>The Report</h2><ul><li><a href='/report/executive-summary'><span>Executive Summary</span></a></li><li><a href='/report/chapter1'><span>Read the report<small>Chapters 1–7</small></span></a></li><li><a href='/report/integrated-report'><span>Integrated report<small>Single-volume edition</small></span></a></li><li><a href='/report/strategic-dashboard'><span>Strategic dashboard</span></a></li><li><a href='/report/indexes'><span>Subject index</span></a></li></ul></div><div class="bc-group"><h2>Strategy</h2><ul><li><a href='/roadmap'><span>Investment roadmap</span></a></li><li><a href='/options'><span>Strategy formulation</span></a></li><li><a href='/action-plan'><span>One-year action plan 2026</span></a></li><li><a href='/strategy-map'><span>Strategy map</span></a></li><li><a href='/dashboard'><span>MEL dashboard</span></a></li><li><a href='/kpi'><span>KPIs and metrics</span></a></li><li><a href='/ieb'><span>BEIE ecosystem framework</span></a></li><li><a aria-current='page' href='/actors-value-network'><span>Actors and value network</span></a></li></ul></div><div class="bc-group"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'><span>Basilan</span></a></li><li><a href='/lanao-delsur-outlook'><span>Lanao del Sur</span></a></li><li><a href='/lds-poa'><span>Lanao del Sur · programme of activities</span></a></li><li><a href='/maguindanao-delnorte-outlook'><span>Maguindanao del Norte</span></a></li><li><a href='/maguindanao-delsur-outlook'><span>Maguindanao del Sur</span></a></li><li><a href='/sga-outlook'><span>Special Geographic Area</span></a></li><li><a href='/tawi-tawi-outlook'><span>Tawi-Tawi</span></a></li><li><a href='/tawi-tawi-validation-workshop'><span>Tawi-Tawi validation workshop</span></a></li></ul></div><div class="bc-group"><h2>Learn more</h2><ul><li><a href='/resources'><span>Resource library</span></a></li><li><a href='/slides'><span>Presentation slides</span></a></li><li><a href='/student-guide'><span>BEIE student&#x27;s guide</span></a></li><li><a href='/contact'><span>Contact us</span></a></li></ul></div></nav></details></div></header><!-- /bird-chrome:bar --><!-- ── Navigation ── -->
+
+
+<!-- ── Flourish Network Banner ── -->
+<div class="flourish-banner">
+  <div class="flourish-embed flourish-network" data-src="visualisation/10095720">
+    <script src="https://public.flourish.studio/resources/embed.js"></script>
+    <noscript>
+      <img src="https://public.flourish.studio/visualisation/10095720/thumbnail" width="100%" alt="network visualization" />
+    </noscript>
+  </div>
+</div>
+
+<!-- ── Hero ── -->
+<header class="hero">
+  <span class="kicker">BEIE Framework &middot; Stakeholder Analysis</span>
+  <h1>34 Actors. One Ecosystem.<br>Who Shapes the Emerging Bangsamoro?</h1>
+  <p class="subtitle">Every investment decision ripples through a web of governance, tradition, security, and community. Explore the relationships that will make or break the BIRD 2026&ndash;2035 roadmap.</p>
+</header>
+
+<!-- ── Stats ── -->
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-number">34</div><div class="stat-label">Key Actors</div></div>
+  <div class="stat-card"><div class="stat-number">110</div><div class="stat-label">Relationships</div></div>
+  <div class="stat-card"><div class="stat-number">7</div><div class="stat-label">Categories</div></div>
+  <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">BEIE Clusters</div></div>
+</div>
+
+<!-- ── Story / Context ── -->
+<div class="story-section">
+  <p class="story-text">
+    The <strong>Bangsamoro Economic and Investment Ecosystem (BEIE)</strong> is not a blueprint on paper. It is a living web of people, institutions, and power dynamics. From the <strong>BTA-BARMM</strong> transition authority holding the legislative pen, to <strong>clan leaders</strong> who control land access in practice, to <strong>vulnerable groups</strong> whose livelihoods depend on every decision — each actor pulls a thread that shapes the whole tapestry. <strong style="color:#C9A84C;">Hover over the network</strong> to explore how these forces connect. <strong style="color:#C9A84C;">Scroll down</strong> for detailed actor profiles with influence scores and value contributions.
+  </p>
+
+  <!-- Legend -->
+  <div class="legend-bar">
+    <div class="legend-item"><div class="legend-dot" style="background:#C9A84C;"></div>State & Autonomous Institutions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22d3ee;"></div>Economic & Investment Drivers</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ef4444;"></div>Security & Stability Actors</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div>Local Governance</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#84cc16;"></div>Civil Society & Social Partners</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#78716c;"></div>Armed Non-State Actors</div>
+  </div>
+</div>
+
+<!-- ── D3.js Network Diagram ── -->
+<div class="network-wrap">
+  <div id="network-container">
+    <svg id="network-svg" width="100%" height="700"></svg>
+  </div>
+  <div class="tooltip" id="tooltip"></div>
+</div>
+
+<!-- ── Actor Cards ── -->
+<div class="cards-section">
+  <div class="section-header">
+    <h2 class="section-title">Actor Profiles</h2>
+    <p class="section-desc">Click any card for full details. Use filters to explore by category.</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All Actors</button>
+    <button class="filter-btn" data-filter="government">State Institutions</button>
+    <button class="filter-btn" data-filter="economic">Economic Drivers</button>
+    <button class="filter-btn" data-filter="security">Security & Stability</button>
+    <button class="filter-btn" data-filter="traditional">Local Governance</button>
+    <button class="filter-btn" data-filter="dev">Civil Society</button>
+    <button class="filter-btn" data-filter="informal">Armed Non-State</button>
+  </div>
+
+  <div class="actor-grid" id="actorGrid"></div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-section">
+  <h3 class="cta-title">See Where Your Organization Fits</h3>
+  <p class="cta-text">See how the 34 actors map onto the BIRD strategy, its programmes and the provincial outlooks.</p>
+  <a class='cta-btn' href='/report/executive-summary'>Read the Report &rarr;</a>
+</div>
+
+<!-- ── Footer ── -->
+
+
+<!-- ── Popup ── -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup(event)">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <div id="popupBody"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════
+// DATA: 34 Actors + 110 Relationships
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const ACTORS = [
+  { id:"BTA-BARMM", name:"BTA-BARMM", category:"State / Transition Authority", influence:100, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Bangsamoro Transition Authority is the interim government of BARMM, vested with executive and legislative powers. It oversees the transition, sets policy direction for the investment roadmap, and appoints the Chief Minister, creating the enabling environment for all investment clusters." },
+  { id:"OCM-BARMM", name:"OCM-BARMM", category:"State / Chief Minister's Office", influence:99, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Office of the Chief Minister is the executive arm of the BTA, directing all ministries. It translates parliamentary policy into executive action, oversees BIRD 2026-2035 implementation, and serves as the primary interface between government and investors." },
+  { id:"BBOI", name:"BBOI", category:"State / Board of Investments", influence:97, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"The Bangsamoro Board of Investments operates under the Chief Minister's Office to drive economic growth. It facilitates investor registration, manages investment incentives, and leads the Halal Economy Dominance Strategy, acting as the operational heart of investment facilitation." },
+  { id:"GRP", name:"GRP", category:"State / National Government", influence:95, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Government of the Republic of the Philippines created BARMM through the Bangsamoro Organic Law. It provides the Annual Block Grant, oversees national security operations, and represents BARMM in international treaties, determining the ecosystem's macro stability." },
+  { id:"BOI-MTIT", name:"BOI-MTIT", category:"State / Investment Promotion (BARMM)", influence:90, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"The Bureau of Investments within the Ministry of Trade, Investments and Tourism is BARMM's primary investment promotion agency. It coordinates with BEZA on economic zones and facilitates investor onboarding, driving the region's economic and investment agenda." },
+  { id:"BEZA", name:"BEZA", category:"State / Economic Zone Authority", influence:85, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Bangsamoro Economic Zone Authority manages special economic zones offering tax incentives, simplified regulations, and infrastructure support. Modeled after PEZA, it is central to the Halal Economy Dominance Strategy through proposed zones like the Halal Park in Matanog." },
+  { id:"AFP", name:"AFP", category:"State / Security Forces (Military)", influence:82, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"The Armed Forces of the Philippines provide military security and maintain territorial integrity in BARMM. They conduct counter-insurgency and counter-terrorism operations, with security stability being the absolute precondition for all large-scale investment." },
+  { id:"PNP", name:"PNP", category:"State / Security Forces (Police)", influence:80, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"The Philippine National Police provide civil security and maintain law and order in BARMM. They work alongside the AFP to secure investment sites, protect supply chains, and ensure a safe environment for businesses and communities." },
+  { id:"BHB", name:"BHB", category:"Regulatory / Halal Standards Body", influence:75, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Bangsamoro Halal Board is the region's halal accreditation and certification body. Supported by international partners, it develops halal standards aligned with OIC/SMIIC, certifying products for export to GCC and ASEAN markets, underpinning the entire Halal Economy cluster." },
+  { id:"MAFAR", name:"MAFAR", category:"State / Agriculture & Fisheries Ministry", influence:70, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Ministry of Agriculture, Fisheries and Agrarian Reform manages foundational sectors — agriculture, fisheries, forestry, and energy. It supports cooperatives, agricultural MSMEs, and anchor agribusiness investors, critical for food security and rural livelihoods." },
+  { id:"Local Politicians", name:"Local Politicians", category:"State / Local Government Units", influence:60, catClass:"cat-traditional", filter:"traditional", color:"#f59e0b", desc:"Local political figures, including provincial governors and municipal mayors, wield significant influence over local governance, business permits, and community consent. Their cooperation directly determines the ease of doing business and investment localization at the grassroots level." },
+  { id:"LGUs", name:"LGUs", category:"State / Local Government Units", influence:60, catClass:"cat-traditional", filter:"traditional", color:"#f59e0b", desc:"Local Government Units implement national and regional policies at the local level, issue business permits, manage local infrastructure, and deliver basic services. They are the frontline interface between investment projects and communities." },
+  { id:"MENRE", name:"MENRE", category:"State / Environment & Natural Resources Ministry", influence:70, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"The Ministry of Environment, Natural Resources and Energy oversees environmental compliance, natural resource management, and renewable energy. It is the gatekeeper for sustainable investment in natural resource-based industries and green energy projects." },
+  { id:"TESDA/Academe", name:"TESDA/Academe", category:"State & Private / Education & Skills Development", influence:60, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"TESDA and academic institutions provide workforce training, skills certification, and research. They are the human capital engine producing the skilled labor force needed by anchor investors, halal processors, and service industries, reducing skills mismatch." },
+  { id:"Bangsamoro Corp", name:"Bangsamoro Corp", category:"State / Government-Owned Corporation", influence:55, catClass:"cat-gov", filter:"government", color:"#C9A84C", desc:"Bangsamoro Government-owned and controlled corporations (GOCCs) operate in strategic sectors like energy, infrastructure, and agribusiness. They serve as anchor investors, joint venture partners, and vehicles for public-private partnerships." },
+  { id:"Foreign Investors", name:"Foreign Investors", category:"Private Sector / International Capital", influence:65, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"International investors from GCC, ASEAN, and BIMP-EAGA countries bring capital, technology, and market access. Key targets include halal food processors, Islamic banks, and infrastructure developers, linking BARMM to global value chains." },
+  { id:"Islamic Banks", name:"Islamic Banks", category:"Private Sector / Islamic Finance", influence:65, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"Islamic banks in BARMM provide Shariah-compliant financial services — sukuk, mudarabah, and microfinance. They are critical for financial inclusion and channeling domestic savings and international Islamic finance into productive investment." },
+  { id:"Anchor Investors", name:"Anchor Investors", category:"Private Sector / Large-Scale Investors", influence:65, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"Large domestic and multinational corporations that commit significant capital to BARMM projects. They create employment, develop supply chains, and signal confidence to other investors, validating the investment climate." },
+  { id:"Cooperatives", name:"Cooperatives", category:"Private Sector / Collective Enterprise", influence:60, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"Agricultural and consumer cooperatives aggregate smallholder production, provide shared services, and enable economies of scale. They are the primary interface between government agricultural programs and grassroots farmers, channeling investment benefits to the community level." },
+  { id:"MSMEs", name:"MSMEs", category:"Private Sector / Micro, Small & Medium Enterprises", influence:60, catClass:"cat-economic", filter:"economic", color:"#22d3ee", desc:"Micro, small and medium enterprises form the backbone of BARMM's private sector. They absorb the majority of employment, innovate at the grassroots level, and distribute investment benefits widely, though constrained by limited access to finance and markets." },
+  { id:"MILF", name:"MILF", category:"Peace Process / Former Revolutionary Group", influence:55, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"The Moro Islamic Liberation Front is the largest Moro revolutionary group that signed the Comprehensive Agreement on the Bangsamoro. It provides political legitimacy, grassroots mobilization, and peace infrastructure, fundamental to investor confidence." },
+  { id:"Int. Dev Partners", name:"Int. Dev Partners", category:"International / Development & Aid", influence:65, catClass:"cat-dev", filter:"dev", color:"#84cc16", desc:"International development partners — JICA, World Bank, ADB, UN agencies, IsDB, USAID, EU — provide grants, concessional loans, technical assistance, and policy advice, acting as essential co-investors in the BIRD roadmap." },
+  { id:"Int. CSOs", name:"Int. CSOs", category:"Civil Society / International NGOs", influence:65, catClass:"cat-dev", filter:"dev", color:"#84cc16", desc:"International civil society organizations deliver humanitarian assistance, capacity building, and advocacy. They bridge the gap between international funding and grassroots implementation, particularly in conflict-affected and vulnerable communities." },
+  { id:"OIC/SMIIC", name:"OIC/SMIIC", category:"International / Standards & Certification Body", influence:50, catClass:"cat-dev", filter:"dev", color:"#84cc16", desc:"The Standards and Metrology Institute for Islamic Countries sets international halal standards. Alignment with these standards enables mutual recognition of halal certification across 57 OIC member countries, making BARMM products internationally competitive." },
+  { id:"Local CSOs", name:"Local CSOs", category:"Civil Society / Local Community Organizations", influence:45, catClass:"cat-dev", filter:"dev", color:"#84cc16", desc:"Local civil society organizations are community-based groups that implement development projects, advocate for marginalized groups, monitor governance, and facilitate grassroots participation. They have deep local knowledge and cultural legitimacy." },
+  { id:"Vulnerable Groups", name:"Vulnerable Groups", category:"Civil Society / Marginalized Communities", influence:25, catClass:"cat-dev", filter:"dev", color:"#84cc16", desc:"IDPs, women, children, indigenous peoples, and conflict survivors who face disproportionate barriers to economic participation. The BIRD roadmap's inclusivity depends on how effectively investment reaches these groups through targeted programs and social safety nets." },
+  { id:"MNLF", name:"MNLF", category:"Peace Process / Former Revolutionary Group", influence:55, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"The Moro National Liberation Front signed the 1996 Final Peace Agreement. While it has a separate political track from MILF, some MNLF members participate in the BTA Parliament. Its full integration is essential for comprehensive peace and inclusive investment." },
+  { id:"Clan Leaders / Big Men", name:"Clan Leaders / Big Men", category:"Informal / Traditional Power Brokers", influence:80, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"Traditional leaders and political strongmen who control local patronage networks, land, and informal security arrangements. They wield significant de facto influence over local politics and community consent, and can either facilitate or block investment." },
+  { id:"Shadow Economies", name:"Shadow Economies", category:"Informal / Illicit Economy Networks", influence:40, catClass:"cat-security", filter:"security", color:"#ef4444", desc:"Unregulated economic activities — smuggling, illegal logging, informal money transfers — that operate outside formal governance. They deprive government of revenue and often fund armed groups, though formalizing them can channel informal activity into productive investment." },
+  { id:"Private Militias", name:"Private Militias", category:"Non-State Armed / Paramilitary Groups", influence:35, catClass:"cat-informal", filter:"informal", color:"#78716c", desc:"Privately armed groups maintained by clan leaders and political figures for protection and territorial control. They create insecurity, distort political competition, and undermine the state's monopoly on violence, deterring law-abiding investors." },
+  { id:"CPP/NPA", name:"CPP/NPA", category:"Non-State Armed / Communist Insurgents", influence:8, catClass:"cat-informal", filter:"informal", color:"#78716c", desc:"The Communist Party of the Philippines-New People's Army has a persistent presence in BARMM's hinterlands, primarily engaging in extortion of businesses and plantations. NPA activity adds to the cost of doing business in remote agricultural areas." },
+  { id:"BIFF", name:"BIFF", category:"Non-State Armed Group", influence:12, catClass:"cat-informal", filter:"informal", color:"#78716c", desc:"The Bangsamoro Islamic Freedom Fighters is a splinter group that rejects the peace process. Operating primarily in Maguindanao, its activities create investor risk, disrupt agricultural supply chains, and drain security resources." },
+  { id:"DI-Maute Group", name:"DI-Maute Group", category:"Terrorist / Extremist Organization", influence:5, catClass:"cat-informal", filter:"informal", color:"#78716c", desc:"The Dawlah Islamiyah-Maute Group was responsible for the 2017 Marawi Siege. Remnants continue asymmetric operations, representing a high-impact terrorism risk that directly affects rehabilitation and investment in mainland BARMM." },
+  { id:"Abu Sayyaf", name:"Abu Sayyaf", category:"Terrorist / Extremist Organization", influence:5, catClass:"cat-informal", filter:"informal", color:"#78716c", desc:"A militant group based in Sulu and Basilan known for kidnapping-for-ransom and ties to international terrorism. Activities severely deter investment in island provinces and increase security costs, though counter-terrorism cooperation is gradually reducing its capacity." }
+];
+
+const RELATIONSHIPS = [
+  {source:"BTA-BARMM",target:"OCM-BARMM",value:100},{source:"BTA-BARMM",target:"BBOI",value:95},
+  {source:"BTA-BARMM",target:"BOI-MTIT",value:90},{source:"BTA-BARMM",target:"MAFAR",value:85},
+  {source:"BTA-BARMM",target:"MILF",value:85},{source:"BTA-BARMM",target:"BEZA",value:80},
+  {source:"BTA-BARMM",target:"BHB",value:85},{source:"BTA-BARMM",target:"Int. Dev Partners",value:75},
+  {source:"BTA-BARMM",target:"Local Politicians",value:70},{source:"BTA-BARMM",target:"LGUs",value:70},
+  {source:"GRP",target:"AFP",value:100},{source:"GRP",target:"PNP",value:95},
+  {source:"GRP",target:"BTA-BARMM",value:80},{source:"GRP",target:"MILF",value:65},
+  {source:"GRP",target:"Local Politicians",value:70},{source:"GRP",target:"LGUs",value:70},
+  {source:"OCM-BARMM",target:"BBOI",value:95},{source:"OCM-BARMM",target:"BOI-MTIT",value:95},
+  {source:"OCM-BARMM",target:"Local Politicians",value:85},{source:"OCM-BARMM",target:"LGUs",value:85},
+  {source:"OCM-BARMM",target:"BEZA",value:85},{source:"OCM-BARMM",target:"BHB",value:80},
+  {source:"BBOI",target:"BOI-MTIT",value:90},{source:"BBOI",target:"BEZA",value:85},
+  {source:"BBOI",target:"Anchor Investors",value:85},{source:"BBOI",target:"Foreign Investors",value:75},
+  {source:"BOI-MTIT",target:"BEZA",value:85},{source:"BOI-MTIT",target:"BHB",value:90},
+  {source:"BOI-MTIT",target:"Anchor Investors",value:85},{source:"BOI-MTIT",target:"Foreign Investors",value:75},
+  {source:"BOI-MTIT",target:"Bangsamoro Corp",value:80},{source:"BOI-MTIT",target:"MSMEs",value:70},
+  {source:"BEZA",target:"Anchor Investors",value:90},{source:"BEZA",target:"Foreign Investors",value:80},
+  {source:"BEZA",target:"Bangsamoro Corp",value:70},{source:"BEZA",target:"MSMEs",value:60},
+  {source:"BHB",target:"OIC/SMIIC",value:95},{source:"BHB",target:"Islamic Banks",value:85},
+  {source:"BHB",target:"Anchor Investors",value:70},{source:"BHB",target:"MSMEs",value:80},
+  {source:"MAFAR",target:"Cooperatives",value:90},{source:"MAFAR",target:"Anchor Investors",value:75},
+  {source:"MAFAR",target:"Local Politicians",value:70},{source:"MAFAR",target:"LGUs",value:70},
+  {source:"MAFAR",target:"MENRE",value:80},{source:"MENRE",target:"Int. Dev Partners",value:85},
+  {source:"MENRE",target:"Local Politicians",value:75},{source:"MENRE",target:"LGUs",value:75},
+  {source:"MENRE",target:"Vulnerable Groups",value:50},{source:"MENRE",target:"Bangsamoro Corp",value:70},
+  {source:"Islamic Banks",target:"MSMEs",value:80},{source:"Islamic Banks",target:"Bangsamoro Corp",value:65},
+  {source:"Islamic Banks",target:"Cooperatives",value:60},{source:"Islamic Banks",target:"BHB",value:85},
+  {source:"MILF",target:"Local CSOs",value:75},{source:"MILF",target:"MNLF",value:50},
+  {source:"MILF",target:"Local Politicians",value:70},{source:"MILF",target:"LGUs",value:70},
+  {source:"MILF",target:"Clan Leaders / Big Men",value:40},{source:"AFP",target:"BIFF",value:90},
+  {source:"AFP",target:"Abu Sayyaf",value:95},{source:"AFP",target:"DI-Maute Group",value:85},
+  {source:"AFP",target:"Clan Leaders / Big Men",value:45},{source:"AFP",target:"Private Militias",value:60},
+  {source:"AFP",target:"Shadow Economies",value:70},{source:"PNP",target:"BIFF",value:85},
+  {source:"PNP",target:"Abu Sayyaf",value:90},{source:"PNP",target:"DI-Maute Group",value:80},
+  {source:"PNP",target:"Clan Leaders / Big Men",value:50},{source:"PNP",target:"Private Militias",value:65},
+  {source:"PNP",target:"Shadow Economies",value:75},{source:"Clan Leaders / Big Men",target:"Private Militias",value:95},
+  {source:"Clan Leaders / Big Men",target:"Local Politicians",value:85},{source:"Clan Leaders / Big Men",target:"LGUs",value:80},
+  {source:"Clan Leaders / Big Men",target:"Shadow Economies",value:75},{source:"Clan Leaders / Big Men",target:"BIFF",value:30},
+  {source:"Int. Dev Partners",target:"Int. CSOs",value:85},{source:"Int. Dev Partners",target:"Local CSOs",value:65},
+  {source:"Int. Dev Partners",target:"MENRE",value:80},{source:"Int. Dev Partners",target:"BOI-MTIT",value:80},
+  {source:"Local Politicians",target:"Cooperatives",value:75},{source:"Local Politicians",target:"Vulnerable Groups",value:60},
+  {source:"LGUs",target:"Cooperatives",value:75},{source:"LGUs",target:"Vulnerable Groups",value:60},
+  {source:"Anchor Investors",target:"MSMEs",value:55},{source:"Anchor Investors",target:"Cooperatives",value:65},
+  {source:"Anchor Investors",target:"TESDA/Academe",value:70},{source:"Anchor Investors",target:"Foreign Investors",value:65},
+  {source:"Foreign Investors",target:"BOI-MTIT",value:85},{source:"Foreign Investors",target:"BEZA",value:75},
+  {source:"MSMEs",target:"BHB",value:80},{source:"MSMEs",target:"Cooperatives",value:70},
+  {source:"MSMEs",target:"TESDA/Academe",value:75},{source:"MSMEs",target:"Vulnerable Groups",value:60},
+  {source:"Local CSOs",target:"Vulnerable Groups",value:80},{source:"Local CSOs",target:"Int. CSOs",value:85},
+  {source:"Cooperatives",target:"TESDA/Academe",value:65},{source:"Cooperatives",target:"Vulnerable Groups",value:45},
+  {source:"Shadow Economies",target:"Abu Sayyaf",value:50},{source:"Shadow Economies",target:"Private Militias",value:80},
+  {source:"Vulnerable Groups",target:"MAFAR",value:50},{source:"Vulnerable Groups",target:"Islamic Banks",value:55},
+  {source:"Bangsamoro Corp",target:"Anchor Investors",value:75},{source:"Bangsamoro Corp",target:"MENRE",value:70},
+  {source:"CPP/NPA",target:"Shadow Economies",value:40},{source:"CPP/NPA",target:"Anchor Investors",value:30}
+];
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// D3.js FORCE-DIRECTED NETWORK
+// ═══════════════════════════════════════════════════════════════════════════════
+function initNetwork() {
+  const container = document.getElementById('network-container');
+  const svg = d3.select('#network-svg');
+  const tooltip = document.getElementById('tooltip');
+  const width = container.clientWidth;
+  const height = 700;
+
+  svg.attr('viewBox', `0 0 ${width} ${height}`);
+
+  const linkData = RELATIONSHIPS.map(r => ({...r}));
+  const radiusScale = d3.scaleSqrt().domain([0,100]).range([12,42]);
+  const linkWidth = d3.scaleLinear().domain([0,100]).range([0.5,5]);
+
+  const simulation = d3.forceSimulation(ACTORS)
+    .force('link', d3.forceLink(linkData).id(d => d.id).distance(d => 220 - d.value * 1.5).strength(0.4))
+    .force('charge', d3.forceManyBody().strength(-400))
+    .force('center', d3.forceCenter(width / 2, height / 2))
+    .force('collision', d3.forceCollide().radius(d => radiusScale(d.influence) + 15))
+    .force('x', d3.forceX(width / 2).strength(0.05))
+    .force('y', d3.forceY(height / 2).strength(0.05));
+
+  const link = svg.append('g')
+    .selectAll('line')
+    .data(linkData)
+    .enter().append('line')
+    .attr('stroke', d => {
+      const avgInf = ((ACTORS.find(a=>a.id===d.source)?.influence||50) + (ACTORS.find(a=>a.id===d.target)?.influence||50))/2;
+      return d.value >= 80 ? 'rgba(201,168,76,0.5)' : d.value >= 60 ? 'rgba(110,231,183,0.3)' : 'rgba(236,253,245,0.12)';
+    })
+    .attr('stroke-width', d => linkWidth(d.value))
+    .attr('stroke-opacity', 0.7);
+
+  svg.append('defs').selectAll('marker')
+    .data(['arrow'])
+    .enter().append('marker')
+    .attr('id', 'arrow')
+    .attr('viewBox', '0 -5 10 10')
+    .attr('refX', 25)
+    .attr('refY', 0)
+    .attr('markerWidth', 6)
+    .attr('markerHeight', 6)
+    .attr('orient', 'auto')
+    .append('path')
+    .attr('d', 'M0,-5L10,0L0,5')
+    .attr('fill', 'rgba(201,168,76,0.4)');
+
+  const node = svg.append('g')
+    .selectAll('g')
+    .data(ACTORS)
+    .enter().append('g')
+    .style('cursor', 'pointer')
+    .call(d3.drag()
+      .on('start', dragstarted)
+      .on('drag', dragged)
+      .on('end', dragended));
+
+  node.append('circle')
+    .attr('r', d => radiusScale(d.influence))
+    .attr('fill', d => d.color)
+    .attr('stroke', d => d.color)
+    .attr('stroke-width', 2)
+    .attr('stroke-opacity', 0.9)
+    .style('filter', d => `drop-shadow(0 0 ${d.influence > 80 ? 12 : 6}px ${d.color}66)`);
+
+  node.append('circle')
+    .attr('r', d => radiusScale(d.influence) - 2)
+    .attr('fill', d => `radial-gradient(circle at 30% 30%, ${d.color}88, ${d.color}33)`)
+    .attr('fill-opacity', 0.4);
+
+  node.append('text')
+    .attr('text-anchor', 'middle')
+    .attr('dy', '.35em')
+    .style('font-family', 'Cinzel, serif')
+    .style('font-size', d => Math.max(9, radiusScale(d.influence) * 0.35) + 'px')
+    .style('font-weight', 700)
+    .style('fill', '#011a12')
+    .style('pointer-events', 'none')
+    .text(d => {
+      const parts = d.name.split(/[\/\s]/);
+      if(parts.length >= 2 && parts[0].length <= 4) return parts[0].substring(0,3);
+      return d.name.substring(0,3);
+    });
+
+  const labels = svg.append('g')
+    .selectAll('text')
+    .data(ACTORS)
+    .enter().append('text')
+    .attr('text-anchor', 'middle')
+    .attr('dy', d => radiusScale(d.influence) + 16)
+    .style('font-family', 'DM Sans, sans-serif')
+    .style('font-size', '10px')
+    .style('font-weight', 600)
+    .style('fill', 'rgba(236,253,245,0.85)')
+    .style('pointer-events', 'none')
+    .text(d => d.name.length > 18 ? d.name.substring(0,16) + '..' : d.name);
+
+  node.on('mouseenter', function(event, d) {
+    tooltip.innerHTML = `<strong style="color:#E8C560;font-family:Cinzel,serif;">${d.name}</strong><br><span style="color:#C9A84C;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;">${d.category}</span><br><span style="color:rgba(236,253,245,.7);margin-top:.35rem;display:block;">Influence: <strong style="color:#E8C560;">${d.influence}</strong>/100</span>`;
+    tooltip.classList.add('visible');
+    tooltip.style.left = (event.pageX + 15) + 'px';
+    tooltip.style.top = (event.pageY - 10) + 'px';
+
+    link.attr('stroke-opacity', l => (l.source.id === d.id || l.target.id === d.id) ? 1 : 0.05);
+    node.style('opacity', n => {
+      if(n.id === d.id) return 1;
+      const connected = linkData.some(l => (l.source.id===d.id&&l.target.id===n.id)||(l.target.id===d.id&&l.source.id===n.id));
+      return connected ? 1 : 0.2;
+    });
+    labels.style('opacity', n => {
+      if(n.id === d.id) return 1;
+      const connected = linkData.some(l => (l.source.id===d.id&&l.target.id===n.id)||(l.target.id===d.id&&l.source.id===n.id));
+      return connected ? 0.8 : 0.1;
+    });
+  })
+  .on('mousemove', function(event) {
+    tooltip.style.left = (event.pageX + 15) + 'px';
+    tooltip.style.top = (event.pageY - 10) + 'px';
+  })
+  .on('mouseleave', function() {
+    tooltip.classList.remove('visible');
+    link.attr('stroke-opacity', 0.7);
+    node.style('opacity', 1);
+    labels.style('opacity', 1);
+  })
+  .on('click', function(event, d) { openPopup(d.id); });
+
+  simulation.on('tick', () => {
+    link
+      .attr('x1', d => d.source.x)
+      .attr('y1', d => d.source.y)
+      .attr('x2', d => d.target.x)
+      .attr('y2', d => d.target.y);
+
+    node.attr('transform', d => `translate(${d.x},${d.y})`);
+    labels
+      .attr('x', d => d.x)
+      .attr('y', d => d.y);
+  });
+
+  function dragstarted(event, d) { if(!event.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; }
+  function dragged(event, d) { d.fx = event.x; d.fy = event.y; }
+  function dragended(event, d) { if(!event.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// CARD RENDERING
+// ═══════════════════════════════════════════════════════════════════════════════
+function renderCards(filter) {
+  const grid = document.getElementById('actorGrid');
+  const filtered = filter === 'all' ? ACTORS : ACTORS.filter(a => a.filter === filter);
+  grid.innerHTML = filtered.map(actor => {
+    const initial = actor.name.charAt(0);
+    return `
+    <div class="actor-card ${actor.catClass}" onclick="openPopup('${actor.id}')">
+      <div class="actor-header">
+        <div class="actor-img-wrap" style="color:${actor.color};">${initial}</div>
+        <div class="actor-title">
+          <div class="actor-name">${actor.name}</div>
+          <div class="actor-category">${actor.category}</div>
+        </div>
+      </div>
+      <div class="influence-bar"><div class="influence-fill ${actor.catClass}" style="width:${actor.influence}%"></div></div>
+      <div class="influence-label"><span>Influence</span><span class="influence-score">${actor.influence}/100</span></div>
+      <div class="actor-desc">${actor.desc}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// POPUP
+// ═══════════════════════════════════════════════════════════════════════════════
+function openPopup(id) {
+  const actor = ACTORS.find(a => a.id === id);
+  if(!actor) return;
+  const connected = RELATIONSHIPS.filter(r => r.source===id||r.target===id).length;
+  document.getElementById('popupBody').innerHTML = `
+    <div class="popup-header">
+      <div class="popup-img" style="color:${actor.color};">${actor.name.charAt(0)}</div>
+      <div><div class="popup-name">${actor.name}</div><div class="popup-category">${actor.category}</div></div>
+    </div>
+    <div style="margin-bottom:1.25rem;"><div class="influence-bar"><div class="influence-fill ${actor.catClass}" style="width:${actor.influence}%"></div></div><div class="influence-label"><span>Influence Score</span><span class="influence-score">${actor.influence}/100</span></div></div>
+    <div class="popup-desc">${actor.desc}</div>
+    <div class="popup-meta">
+      <div class="meta-item"><div class="meta-label">Category</div><div class="meta-value" style="font-size:.85rem;text-transform:capitalize;">${actor.category.split('/')[0].trim()}</div></div>
+      <div class="meta-item"><div class="meta-label">Connections</div><div class="meta-value">${connected}</div></div>
+    </div>`;
+  document.getElementById('popupOverlay').classList.add('active');
+}
+function closePopup(e) {
+  if(!e || e.target === document.getElementById('popupOverlay') || e.target.closest('.popup-close')) {
+    document.getElementById('popupOverlay').classList.remove('active');
+  }
+}
+  
+// ═══════════════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════════════
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderCards(this.dataset.filter);
+  });
+});
+
+renderCards('all');
+initNetwork();
+</script>
+
+
+<!-- bird-chrome:footer --><!-- BIRD-KPI-REGISTRY:START -->
+<section class="bird-reg" id="bird-kpi-registry" aria-labelledby="bird-kpi-registry-h"><h2 id="bird-kpi-registry-h">Eight key indicators: targets and indicative locations</h2><p class="br-sub">The eight indicators of the Executive Dashboard, with what each one tells and the sites where it is observed or delivered. All 58 indicators are on <a href="kpi.html#bird-kpi-registry">KPIs and metrics</a>.</p><p class="br-note"><strong>Pre-launch draft.</strong> BIRD has not been launched and these figures are not final. Baselines and 2035 targets are proposed and await custodian verification and formal adoption; a newer official figure is an update to the record, not a claim that a target has been met. Mapped sites are <strong>planning candidates and representative monitoring points, not approved project sites</strong>: project boundaries, land tenure, feasibility and agency approval still need to be verified. Coverage is the five provinces (Basilan excluding Isabela City, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur, Tawi-Tawi) plus the Special Geographic Area and Cotabato City; Sulu is excluded.</p><bird-dashboard brief></bird-dashboard><script src="assets/bird-dashboards.js" charset="utf-8" defer></script><p class="br-src">Sources: BIRD Master KPI Registry (integrated), Updated BIRD Targets and Updated BIRD Targets with Locations (BOI-MTIT / ASilva Innovations, December 2026); coordinates WGS84 from the BARMM map atlas and PSGC 2026 Q3 province boundaries. Registry update: 20 December 2026.</p></section>
+<!-- BIRD-KPI-REGISTRY:END -->
+<!-- BIRD-PARTNER:START -->
+<style>
+.bird-partner{box-sizing:border-box;clear:both;display:block;width:100%;max-width:none;margin:0;padding:clamp(2rem,5vw,4rem) 0 0;background:linear-gradient(160deg,#011a12 0%,#022c22 60%,#011a12 100%);border:0;border-top:1px solid rgba(201,168,76,.3);text-align:center;position:relative}
+.bird-partner .bp-btn,.bird-partner .bp-btn:visited{box-sizing:border-box;display:inline-block;min-height:48px;margin:0 0 clamp(1.5rem,4vw,2.5rem);padding:1rem 2.5rem;border:2px solid #C9A84C;border-radius:3rem;background:linear-gradient(135deg,#C9A84C,#E8C560);color:#022c22;font:700 1.1rem/1.3 'Cinzel',Georgia,serif;text-decoration:none;box-shadow:0 8px 30px rgba(201,168,76,.3);transition:transform .3s,box-shadow .3s}
+.bird-partner .bp-btn:hover,.bird-partner .bp-btn:focus-visible{color:#022c22;transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,168,76,.5)}
+.bird-partner .bp-btn:focus-visible{outline:3px solid #ecfdf5;outline-offset:3px}
+.bird-partner .bp-img{display:block;box-sizing:border-box;width:100%;max-width:none;height:auto;max-height:none;margin:0;padding:0;object-fit:contain;border:0;border-radius:0}
+.bird-partner .bp-img+.bp-img{border-top:1px solid rgba(201,168,76,.35)}
+.bird-partner.bp-inset{margin:2.5rem 0;padding:0;background:none;border:0}
+.bird-partner.bp-inset .bp-img{border:1px solid rgba(201,168,76,.35);border-radius:16px}
+.bird-partner.bp-inset .bp-img+.bp-img{margin-top:clamp(1rem,2.5vw,2rem)}
+body.present .bird-partner{display:none}
+@media (prefers-reduced-motion:reduce){.bird-partner .bp-btn{transition:none}.bird-partner .bp-btn:hover{transform:none}}
+@media print{.bird-partner{display:none}}
+</style>
+<section class="bird-partner" aria-label="Partner with us">
+<a class="bp-btn" href="contact.html">Partner With Us →</a>
+<img class="bp-img" src="assets/slides/38-choose-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Choose Bangsamoro: a future-ready, resilient, culturally rooted Bangsamoro. Ministry of Trade, Investments and Tourism, Bureau of Investments, Bangsamoro Government Center, Cotabato City.">
+<img class="bp-img" src="assets/slides/39-invest-in-bangsamoro.webp" width="1834" height="1024" loading="lazy" decoding="async" alt="Invest Bangsamoro: invest in the future of peace and prosperity. BARMM is open for business, backed by a growing peace dividend and a clear legislative framework for incentives. Magsukol! Includes a QR code.">
+</section>
+<!-- BIRD-PARTNER:END -->
+<footer class="bc-scope bc-footer" role="contentinfo"><div class="bc-fin"><div class="bc-fgrid"><div class="bc-fbrand"><a class="bc-brand" href="https://bird2026-2035.mtit-barmm.com/" aria-label="BIRD 2026–2035 Investment Roadmap — home"><img class="bc-seal" src="assets/MTIT-logo-circle.webp" width="38" height="38" alt="" decoding="async" onerror="this.onerror=null;this.src='assets/MTIT-logo-circle.png'"><span class="bc-word"><strong>BIRD <span>2026–2035</span></strong><small>MTIT · BARMM</small></span></a><p>Bangsamoro Investment Roadmap Development 2026–2035. Prepared for the Bureau of Investments, Ministry of Trade, Investments and Tourism, BARMM.</p><a class="bc-cta" href="https://bird2026-2035.mtit-barmm.com/platform">Open the Platform</a></div><div class="bc-fcol"><h2>Platform</h2><ul><li><a href="https://bird2026-2035.mtit-barmm.com/platform">BIRD Strategic Planning Platform</a></li><li><a href='/survey-dashboard'>Validation survey results</a></li><li><a href='/user-manual'>Platform user manual</a></li><li><a href='/resources'>Resource library</a></li><li><a href='/contact'>Contact us</a></li></ul></div><div class="bc-fcol"><h2>The Report</h2><ul><li><a href='/report/executive-summary'>Executive Summary</a></li><li><a href='/report/chapter1'>Read the report</a></li><li><a href='/report/integrated-report'>Integrated report</a></li><li><a href='/report/strategic-dashboard'>Strategic dashboard</a></li><li><a href='/report/indexes'>Subject index</a></li></ul></div><div class="bc-fcol"><h2>Strategy</h2><ul><li><a href='/roadmap'>Investment roadmap</a></li><li><a href='/options'>Strategy formulation</a></li><li><a href='/action-plan'>One-year action plan 2026</a></li><li><a href='/strategy-map'>Strategy map</a></li><li><a href='/dashboard'>MEL dashboard</a></li><li><a href='/kpi'>KPIs and metrics</a></li></ul></div><div class="bc-fcol"><h2>Provinces</h2><ul><li><a href='/basilan-outlook'>Basilan</a></li><li><a href='/lanao-delsur-outlook'>Lanao del Sur</a></li><li><a href='/lds-poa'>Lanao del Sur · programme of activities</a></li><li><a href='/maguindanao-delnorte-outlook'>Maguindanao del Norte</a></li><li><a href='/maguindanao-delsur-outlook'>Maguindanao del Sur</a></li><li><a href='/sga-outlook'>Special Geographic Area</a></li><li><a href='/tawi-tawi-outlook'>Tawi-Tawi</a></li></ul></div></div><div class="bc-fbottom"><p>© 2026 Bangsamoro Autonomous Region in Muslim Mindanao · MTIT. Developed by <a href="https://asilvainnovations.com" target="_blank" rel="noopener noreferrer">ASilva Innovations</a>.</p><div class="bc-flegal"><a href='/privacy-policy'>Privacy</a><a href='/cookie-policy'>Cookies</a><a href='/terms-of-service'>Terms</a></div></div></div></footer><!-- /bird-chrome:footer --></body>
+</html>
