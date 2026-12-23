@@ -658,7 +658,7 @@ const TUTORIAL_STEPS: TutorialStep[] = [
       'Click "Navigation Tutorial" in the sidebar anytime to revisit this walkthrough',
       "All your work auto-saves locally and syncs to the cloud when online",
       "Your input shapes the Bangsamoro Investment Roadmap 2026\u20132035",
-      "Click the BIRD AI Strategist widget for AI-powered strategic guidance",
+      "Open the BIRD Assistant (bottom right) and ask a question in your own words",
     ],
     gradient: "from-[#C9A84C] via-[#B8942E] to-[#064e3b]",
     accentFrom: "#C9A84C",

@@ -1,3 +1,5 @@
+> This page records the first version of the local assistant. The current design is in [DEVELOPER_DOCs.md](DEVELOPER_DOCs.md#7-the-bird-assistant).
+
 # BIRD Local Intelligence Architecture
 ## Systems Architect Refactor — FloatingAIAssistant.tsx
 

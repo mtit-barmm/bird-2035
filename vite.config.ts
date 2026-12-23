@@ -70,6 +70,14 @@ export default defineConfig(({ mode }) => {
       // into a log nobody reads.
       reportCompressedSize: !isProd,
       rollupOptions: {
+        // Second entry: the BIRD Assistant for static pages (user-manual.html).
+        // It keeps a fixed name at the site root, outside /assets/, because
+        // those pages import it by address and /assets/ is cached for a year.
+        input: {
+          index: path.resolve(import.meta.dirname, "index.html"),
+          "bird-assistant": path.resolve(import.meta.dirname, "src/bird-assistant.ts"),
+        },
+        preserveEntrySignatures: "exports-only",
         output: {
           // Function form — see the note above. Never breaks on a missing path.
           manualChunks(id: string) {
@@ -84,7 +92,8 @@ export default defineConfig(({ mode }) => {
           },
           // Stable, cache-friendly asset names.
           chunkFileNames: "assets/[name]-[hash].js",
-          entryFileNames: "assets/[name]-[hash].js",
+          entryFileNames: (chunk) =>
+            chunk.name === "bird-assistant" ? "bird-assistant.js" : "assets/[name]-[hash].js",
           assetFileNames: "assets/[name]-[hash][extname]",
         },
       },

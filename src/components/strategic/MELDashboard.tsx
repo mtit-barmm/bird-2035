@@ -1,10 +1,7 @@
-import React, { useMemo, useState, useRef, useEffect } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion-shim';
-import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Info, X, Send, Sparkles, Globe, ChevronDown, Loader as Loader2, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf, ClipboardCheck } from 'lucide-react';
+import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Info, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf, ClipboardCheck } from 'lucide-react';
 import { StrategicPlan } from '@/lib/strategicPlanStore';
-import { BRAND_ASSETS } from '@/lib/supabase';
-import { generateAnswer } from '@/lib/localKnowledgeEngine';
-import ChatText from './ChatText';
 
 // ─── Import HeroSection from external file ────────────────────────────────────
 import HeroSection from './HeroSection';
@@ -12,7 +9,6 @@ import HeroSection from './HeroSection';
 // ─── Asset constants (env-var backed) ────────────────────────────────────────
 const BIRD_BANNER_URL =
   'https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/public/BIRD%20Banner.png';
-const AI_AVATAR_URL = BRAND_ASSETS.AI_AVATAR_URL;
 
 // ─── BIRD 2026-2035 Data ──────────────────────────────────────────────────────
 import { PARETO_KPIS }                                     from '@/data/bird/kpis';
@@ -249,12 +245,6 @@ const REGIONAL_TOTALS = {
 interface MELDashboardProps {
   plan?: StrategicPlan;
   onNavigate?: (view: string) => void;
-}
-interface ChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
-  timestamp: Date;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -602,171 +592,6 @@ const ValidationBadge: React.FC<{ level: 'validated' | 'partial' | 'unvalidated'
   );
 };
 
-// ─── AI Avatar ────────────────────────────────────────────────────────────────
-const AIAvatar: React.FC<{ size?: number }> = ({ size = 36 }) => (
-  <div
-    className="relative inline-flex items-center justify-center rounded-full overflow-hidden shadow-lg ring-2 ring-[#C9A84C]/40 flex-shrink-0"
-    style={{ width: size, height: size }}
-    aria-hidden="true"
-  >
-    <img src={AI_AVATAR_URL} alt="" className="w-full h-full object-cover" />
-  </div>
-);
-
-// ─── AI Strategist Sidebar Chat ───────────────────────────────────────────────
-const AIStrategistChat: React.FC<{ onClose: () => void }> = ({ onClose }) => {
-  const [messages, setMessages] = useState<ChatMessage[]>([{
-    id: '0', role: 'assistant', timestamp: new Date(),
-    content: "As-salamu alaykum. Ask me about the dashboard's KPIs, the phases and actions, or anything in the BIRD 2026–2035 report.",
-  }]);
-  const [input, setInput]     = useState('');
-  const [loading, setLoading] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLTextAreaElement>(null);
-
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: 'smooth' }); }, [messages, loading]);
-  useEffect(() => { setTimeout(() => inputRef.current?.focus(), 80); }, []);
-
-  const SUGGESTIONS = [
-    'Analyze the B1 Growth-Resource Constraints feedback loop',
-    'Explain how LP1 Halal Certification addresses "Fixes that Fail"',
-    'What is the Phase 1 ₱35–45B budget allocation breakdown?',
-    'How does the R2 Governance–Investor Confidence loop work?',
-    'What are the most critical Q2 2026 actions for BHB?',
-  ];
-
-  const send = async (text: string) => {
-    const q = text.trim();
-    if (!q || loading) return;
-
-    const history = messages.slice(-14).map(({ role, content }) => ({ role, content }));
-    setMessages(p => [...p, { id: Date.now().toString(), role: 'user', content: q, timestamp: new Date() }]);
-    setInput('');
-    setLoading(true);
-
-    try {
-      const reply = await generateAnswer({ query: q, activeView: 'dashboard', history });
-      setMessages(p => [...p, { id: (Date.now()+1).toString(), role: 'assistant', content: reply, timestamp: new Date() }]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const onKey = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input); }
-  };
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 80, scale: 0.97 }} animate={{ opacity: 1, x: 0, scale: 1 }}
-      exit={{ opacity: 0, x: 80, scale: 0.97 }} transition={{ type: 'spring', damping: 24, stiffness: 260 }}
-      className="fixed right-0 top-0 h-full w-full max-w-md z-50 flex flex-col shadow-2xl bg-[#022c22] border-l border-[rgba(201,168,76,0.32)]"
-      role="dialog" aria-modal="true" aria-label="BIRD Local Intelligence"
-    >
-      {/* Header */}
-      <div className="flex items-center gap-3 px-5 py-4 border-b border-[rgba(201,168,76,0.32)] bg-[rgba(6,78,59,0.5)] flex-shrink-0">
-        <AIAvatar size={36} />
-        <div className="flex-1 min-w-0">
-          <p className="font-bold text-[#ecfdf5] text-sm font-display">BIRD Local Intelligence</p>
-          <p className="text-xs text-[#C9A84C] flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" aria-hidden="true" />
-            BIRD 2026–2035 · MEL Dashboard
-          </p>
-        </div>
-        <button
-          onClick={onClose} aria-label="Close assistant"
-          className="p-1.5 rounded-lg hover:bg-white/10 text-[#ecfdf5]/60 hover:text-white transition"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
-
-      {/* Messages */}
-      <div
-        className="flex-1 overflow-y-auto px-4 py-4 space-y-4 bg-[rgba(2,44,34,0.5)]"
-        role="log" aria-live="polite" aria-label="Chat messages"
-        style={{ scrollbarWidth: 'thin' }}
-      >
-        {messages.map(msg => (
-          <motion.div
-            key={msg.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-            className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            {msg.role === 'assistant' && <AIAvatar size={28} />}
-            <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
-              msg.role === 'user'
-                ? 'bg-gradient-to-br from-[#C9A84C] to-[#8B6C28] text-[#022c22] rounded-br-sm ml-2'
-                : 'bg-[rgba(6,78,59,0.6)] text-[#ecfdf5] border border-[rgba(201,168,76,0.32)] rounded-bl-sm ml-2'
-            }`}>
-              {msg.role === 'assistant'
-                ? <ChatText text={msg.content} />
-                : <p>{msg.content}</p>
-              }
-              <p className={`text-[10px] mt-2 opacity-50`}>
-                {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-              </p>
-            </div>
-          </motion.div>
-        ))}
-
-        {loading && (
-          <div className="flex items-center gap-2">
-            <AIAvatar size={28} />
-            <div className="bg-[rgba(6,78,59,0.6)] border border-[rgba(201,168,76,0.32)] rounded-2xl rounded-bl-sm px-4 py-3 flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 text-[#C9A84C] animate-spin" />
-              <span className="text-xs text-[#ecfdf5]/60">Analyzing BIRD data…</span>
-            </div>
-          </div>
-        )}
-        <div ref={endRef} />
-      </div>
-
-      {/* Suggestions (first message only) */}
-      {messages.length === 1 && (
-        <div className="px-4 pb-3 bg-[rgba(2,44,34,0.5)] flex-shrink-0">
-          <p className="text-[10px] text-[#C9A84C] mb-2 font-semibold uppercase tracking-wider">Suggested questions</p>
-          <div className="flex flex-col gap-1.5">
-            {SUGGESTIONS.map((s, i) => (
-              <button
-                key={i} onClick={() => send(s)}
-                className="text-left text-xs px-3 py-2 rounded-xl bg-[rgba(6,78,59,0.6)] border border-[rgba(201,168,76,0.32)] text-[#ecfdf5]/80 hover:bg-[rgba(201,168,76,0.15)] hover:text-[#C9A84C] transition"
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Input */}
-      <div className="px-4 pb-4 pt-2 border-t border-[rgba(201,168,76,0.32)] bg-[#022c22] flex-shrink-0">
-        <div className="flex gap-2 items-end bg-[rgba(6,78,59,0.4)] border border-[rgba(201,168,76,0.32)] rounded-2xl px-4 py-3 focus-within:border-[#C9A84C] transition">
-          <textarea
-            ref={inputRef}
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={onKey}
-            placeholder="Ask about systems thinking, BARMM investment…"
-            rows={1}
-            aria-label="Message BIRD Local Intelligence"
-            className="flex-1 bg-transparent text-sm text-[#ecfdf5] placeholder-[#ecfdf5]/40 resize-none focus:outline-none leading-relaxed"
-            style={{ maxHeight: 100 }}
-          />
-          <button
-            onClick={() => send(input)}
-            disabled={!input.trim() || loading}
-            aria-label="Send message"
-            className="p-1.5 rounded-xl bg-gradient-to-br from-[#C9A84C] to-[#8B6C28] text-[#022c22] disabled:opacity-40 hover:shadow-lg hover:shadow-[#C9A84C]/30 transition flex-shrink-0"
-          >
-            <Send className="w-3.5 h-3.5" />
-          </button>
-        </div>
-        <p className="text-center text-[10px] text-[#ecfdf5]/20 mt-2">BIRD Local Intelligence · BOI-MTIT, BARMM · Offline capable</p>
-      </div>
-    </motion.div>
-  );
-};
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // STRATEGY MAP — Balanced Scorecard rendered as a causal roadmap
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1069,7 +894,6 @@ const PerspectiveLayer: React.FC<{
 // MEL DASHBOARD (Main Component)
 // ═══════════════════════════════════════════════════════════════════════════════
 const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
-  const [showAIChat,    setShowAIChat]    = useState(false);
   const [actionFilter,  setActionFilter]  = useState('all');
 
   const filteredActions = useMemo(() => PRIORITY_ACTIONS.filter(a => {
@@ -1967,36 +1791,6 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           Data sources: PSA, BOI-MTIT, BEZA, MTIT, MENRE (2024 baselines) · Provincial Economic &amp; Investment Outlooks · Workshops 1/2/4/5 (2025) · Validation Survey n={RESPONDENTS.totalResponses} (Aug 2026). Targets per BIRD 2026–2035 &amp; BDP 2023–2028.
         </p>
       </footer>
-
-      {/* AI Chat slide-in */}
-      <AnimatePresence>
-        {showAIChat && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40"
-              onClick={() => setShowAIChat(false)}
-              aria-hidden="true"
-            />
-            <AIStrategistChat onClose={() => setShowAIChat(false)} />
-          </>
-        )}
-      </AnimatePresence>
-
-      {/* AI FAB */}
-      <AnimatePresence>
-        {!showAIChat && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.95 }}
-            onClick={() => setShowAIChat(true)}
-            aria-label="Open BIRD Local Intelligence"
-            className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#022c22]/90 backdrop-blur shadow-xl shadow-[#C9A84C]/40 flex items-center justify-center border-2 border-[#C9A84C]/50 hover:border-[#C9A84C] transition"
-          >
-            <AIAvatar size={48} />
-          </motion.button>
-        )}
-      </AnimatePresence>
     </div>
   );
 };

@@ -154,7 +154,7 @@ const SettingsPage: React.FC = () => {
     { id: 'profile', label: 'Profile', icon: UserIcon },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'theme', label: 'Theme', icon: Palette },
-    { id: 'ai', label: 'Local Intelligence', icon: Cpu },
+    { id: 'ai', label: 'BIRD Assistant', icon: Cpu },
     { id: 'security', label: 'Security', icon: Shield },
     { id: 'language', label: 'Language', icon: Languages },
     { id: 'integrations', label: 'Integrations', icon: Plug },
@@ -234,14 +234,15 @@ const SettingsPage: React.FC = () => {
 
           {tab === 'ai' && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Local Intelligence</h2>
+              <h2 className="text-xl font-bold text-white">BIRD Assistant</h2>
               <div className="rounded-xl border border-[#C9A84C]/20 bg-[#022c22]/60 p-4 text-sm text-[#ecfdf5]/85 leading-relaxed space-y-2">
                 <p>
                   The assistant and every “Add” or “Suggest” button run in your browser on the BIRD 2026–2035 report,
-                  the provincial outlooks and the data register. Nothing is sent to an outside AI service, and it works offline.
+                  the Master KPI Registry and the provincial outlooks. Nothing you type is sent to an outside AI service, and it
+                  keeps working without a connection once the page has loaded.
                 </p>
                 <p>
-                  Figures come from the report’s canonical data register (Table 7-6). Suggestions are the report’s own
+                  Figures come from the Master KPI Registry and the report’s data register (Table 7-6). Suggestions are the report’s own
                   survey-scored SWOT factors, TOWS options, BSC objectives and KPIs, and Phase 1 PAPs, matched to your plan.
                 </p>
                 <p>There is nothing to configure.</p>

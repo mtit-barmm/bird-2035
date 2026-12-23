@@ -17,7 +17,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Pillars-4-C9A84C" alt="4 Pillars">
   <img src="https://img.shields.io/badge/Leverage_Points-5-1B4D3E" alt="5 CLPs">
-  <img src="https://img.shields.io/badge/Planning_Modules-9-022c22" alt="9 Modules">
+  <img src="https://img.shields.io/badge/Planning_Modules-8-022c22" alt="8 Modules">
   <img src="https://img.shields.io/badge/Framework-BEIE-065f46" alt="BEIE">
 </p>
 
@@ -59,7 +59,8 @@ The platform operationalizes the roadmap through the **Strat Planner Pro** engin
 | **Developer** | [ASilva Innovations](https://asilvainnovations.com) |
 | **Framework** | Bangsamoro Economic & Investment Ecosystem (BEIE) |
 | **Horizon** | 2026–2035 (3 implementation phases) |
-| **Companion app** | [BIRD Validation Survey](https://github.com/asilvainnovations/bird-validation-survey) (standalone) |
+| **Companion app** | [BIRD Validation Survey](https://bird-validation-survey.mtit-barmm.com) · [repo](https://github.com/mtit-barmm/bird-validation-survey) |
+| **Live site** | [bird2026-2035.mtit-barmm.com](https://bird2026-2035.mtit-barmm.com) · app at [/platform](https://bird2026-2035.mtit-barmm.com/platform) |
 
 ---
 
@@ -93,22 +94,23 @@ Each feature declares which leverage point(s) it serves:
 The workflow is a single continuous pipeline — each module consumes the previous module's outputs:
 
 ```
-SWOT ──► Systems Thinking ──► Strategy Matrix ──► Balanced Scorecard ──► PAPs ──► MEL Dashboard
+SWOT ──► Systems Thinking ──► Strategic Options ──► Balanced Scorecard ──► PAPs ──► MEL Dashboard
  (diagnose)    (understand)        (choose)            (translate)      (execute)    (monitor)
 ```
 
 | Module | What it does |
 |--------|--------------|
-| **MEL Dashboard** | Command-center view: 6 Pareto KPIs, CLP badges, phase progress, 3 view modes (Command / Executive / Public) |
+| **MEL Dashboard** | Pareto KPIs, strategy map, 2026 priority actions, stakeholder validation, implementation roadmap and evidence |
 | **SWOT Analysis** | 4-quadrant diagnostic with computed Relevance / Risk / Vulnerability indices and bulk factor import |
-| **Systems Thinking** | Causal Loop Diagram editor: node/link canvas, reinforcing & balancing loop auto-detection, 9 systems archetypes, CLP linkage |
-| **Strategy Matrix** | TOWS-derived strategic options (SO / WO / ST / WT) scored on the 7-criteria matrix |
+| **Systems Thinking** | Causal Loop Diagram editor: node/link canvas, reinforcing and balancing loop detection, systems archetypes, CLP linkage |
+| **Strategic Options** | TOWS-derived strategic options (SO / WO / ST / WT) scored on the 7-criteria matrix |
 | **Balanced Scorecard** | 4 perspectives (Financial → Stakeholders → Internal Process → Learning & Growth) with causal-chain visualization, objectives, KPIs, targets |
 | **PAPs Management** | Programs / Activities / Projects tracking: budgets, timelines, status, responsible units |
-| **Plan Export** | Full strategic-plan export (formatted document) with archetype and CLD appendices |
+| **Management Flight Simulator** | Policy levers and scenarios to 2035; also public at `/management-flight-simulator` |
+| **Plan Generator** | Exports the plan as PDF, Word or Excel, by section |
 | **Team Collaboration** | Real-time presence, activity timeline, shared learning resources |
 | **Templates Library** | Pre-built BIRD plan templates (incl. the official sample plan) for one-click plan creation |
-| **AI Strategist** | Floating assistant powered by the `ai-strategy-assistant` Edge Function (Kimi/Moonshot) with confidence-scored suggestions |
+| **BIRD Assistant** | Answers questions in plain words on every page, from the BIRD data and the open plan. Greets first, then offers questions to press. Runs in the browser ([how it works](DEVELOPER_DOCs.md#7-the-bird-assistant)) |
 | **Navigation Tutorial** | Interactive guided tour of every module |
 | **Admin Dashboard** | Visit analytics, user management, platform health (`/admin`, role-gated) |
 
@@ -128,20 +130,24 @@ SWOT ──► Systems Thinking ──► Strategy Matrix ──► Balanced Sco
 | Validation | Zod |
 | Toasts | sonner |
 | Monitoring | Sentry (optional, via `VITE_SENTRY_DSN`) |
-| Deploy | Netlify (primary, `netlify.toml`) · Vercel (`vercel.json`) — static SPA + security headers |
+| Assistant | Local knowledge engine over `corpus.json`, built from the report, registry and pages |
+| Analytics | Google Tag Manager `GTM-PQK6K26M` |
+| Deploy | Vercel (`vercel.json`): static site and SPA with security headers. `netlify.toml` is kept for the older address |
 
 ### Project Structure
 
 ```
-BIRD-2026-2035/
+bird-2035/
+├── DEVELOPER_DOCs.md                   # Developer guide
 ├── index.html                          # SPA entry (SEO/OG/JSON-LD); served as /platform after build
 ├── netlify.toml                        # Netlify build (Node 22, npm) + headers + SPA fallback
 ├── vercel.json                         # Vercel build + headers
 ├── src/
+│   ├── bird-assistant.ts               # BIRD Assistant for static pages → /bird-assistant.js
 │   ├── App.tsx                         # Routes (/…module paths /admin /share/:shareId /validation-survey→ext)
 │   ├── components/
 │   │   ├── AppLayout.tsx               # Shell: sidebar/topbar routing, auth, plan switching
-│   │   ├── theme-provider.tsx          # dark/light/system theme (storageKey: bird-theme)
+│   │   ├── theme-provider.tsx          # One brand theme (deep green and gold)
 │   │   ├── auth/                       # AuthModal, UserProfileModal (Supabase Auth)
 │   │   ├── branding/                   # StratLogo, PlatformBadge
 │   │   ├── settings/SettingsPage.tsx
@@ -149,20 +155,20 @@ BIRD-2026-2035/
 │   │   │   ├── MELDashboard.tsx        # KPI command center (default view)
 │   │   │   ├── SWOTAnalysis.tsx        # 4-quadrant diagnostic + RI/Risk/VI scoring
 │   │   │   ├── SystemsThinking.tsx     # CLD canvas + archetype detection
-│   │   │   ├── StrategyMatrix.tsx      # TOWS options + 7-criteria scoring
+│   │   │   ├── StrategicOptions.tsx    # TOWS options + 7-criteria scoring
 │   │   │   ├── BalancedScorecard.tsx   # 4-perspective objectives & KPIs
 │   │   │   ├── PAPsManagement.tsx      # Programs/Activities/Projects
 │   │   │   ├── PlanExport.tsx          # Document export
 │   │   │   ├── TeamCollaboration.tsx   # Presence, activity, resources
 │   │   │   ├── TemplatesLibrary.tsx    # Plan templates
 │   │   │   ├── NavigationTutorial.tsx  # Guided tour
-│   │   │   ├── FloatingAIAssistant.tsx # AI strategist (edge function)
+│   │   │   ├── FloatingAIAssistant.tsx # BIRD Assistant chat window
 │   │   │   ├── HeroSection.tsx         # Landing page
 │   │   │   ├── ActivityTimeline.tsx    # Audit log
 │   │   │   ├── Sidebar.tsx / Topbar.tsx
 │   │   └── ui/                         # shadcn/ui component set
 │   ├── contexts/AppContext.tsx         # UI state (active view, modals, sidebar)
-│   ├── data/bird/                      # BEIE datasets: kpis, phases, clds, actions
+│   ├── data/bird/                      # BEIE datasets: kpis, phases, clds, actions, corpus.json (generated)
 │   ├── hooks/
 │   │   ├── useStrategicPlan.ts         # Plan CRUD + Supabase sync + presence
 │   │   ├── useAuth.ts                  # Auth session, roles (admin)
@@ -170,6 +176,8 @@ BIRD-2026-2035/
 │   ├── lib/
 │   │   ├── strategicPlanStore.ts       # Types, store, KPI/status enums
 │   │   ├── formulas.ts                 # ── Exact BIRD formulas (see below) ──
+│   │   ├── localKnowledgeEngine.ts     # BIRD Assistant: rules and exact answers
+│   │   ├── birdCorpus.ts               # BIRD Assistant: search over corpus.json
 │   │   ├── templateData.ts             # Template → plan converter data
 │   │   ├── bird-urls.ts                # Asset registries + external app URLs
 │   │   ├── supabase.ts                 # Client + EDGE_FUNCTIONS registry
@@ -177,11 +185,14 @@ BIRD-2026-2035/
 │   └── pages/                          # Index, AdminDashboard, SharedPlanView, NotFound
 ├── supabase/
 │   ├── functions/
-│   │   ├── ai-strategy-assistant/      # Kimi/Moonshot strategy AI
+│   │   ├── ai-strategy-assistant/      # Online half of the assistant (used by the survey)
 │   │   ├── strategic-planner-sync/     # Plan state sync (GET/POST/DELETE)
 │   │   ├── email-notifications/        # Welcome & alert emails (Resend)
 │   │   └── crm-dispatcher/             # CRM webhooks
-│   └── migrations/                     # complete_schema, security_fix, visit_logs
+│   └── migrations/                     # New files: YYYYMMDDHHMMSS_name.sql
+├── docs/data/                          # Master KPI Registry workbook and locations
+├── scripts/kpi-registry/build.py       # Workbook → dashboards and simulator data
+├── scripts/kb/build.py                 # Report, registry and pages → corpus.json
 └── public/                             # 30+ static pages (see Companion Apps)
 ```
 
@@ -200,8 +211,10 @@ strategic-planner-sync Edge Function (JWT-authenticated)
 Supabase Postgres (RLS: users see only their own plans)
         │
         ├──► Realtime presence ──► TeamCollaboration (who's online)
-        ├──► activity_logs ──────► ActivityTimeline (audit trail)
-        └──► ai-strategy-assistant ──► FloatingAIAssistant (Kimi AI)
+        ├──► activity log ───────► ActivityTimeline (audit trail)
+        └──► shares and comments ──► TeamCollaboration
+
+corpus.json + open plan ──► localKnowledgeEngine ──► BIRD Assistant (in the browser)
 ```
 
 ---
@@ -217,7 +230,7 @@ The platform uses exact BIRD formulas — never approximations (`src/lib/formula
 | **Risk Index** | Weaknesses | `Impact × Likelihood` | 1–25 |
 | **Vulnerability Index (VI)** | Threats | `(Impact² × Likelihood) / 25` | 1–5 |
 
-Supporting methodologies: **7-Criteria Matrix** (strategy scoring), **BSC causal linkage weighting**, **IEDS sequencing**, **R/B loop auto-detection** with the 9 systems archetypes.
+Supporting methodologies: **7-Criteria Matrix** (strategy scoring), **BSC causal linkage weighting**, **IEDS sequencing**, **R/B loop auto-detection**.
 
 ---
 
@@ -225,7 +238,7 @@ Supporting methodologies: **7-Criteria Matrix** (strategy scoring), **BSC causal
 
 ### Prerequisites
 
-- Node.js **22.x** (`.nvmrc`; `@supabase/supabase-js` ≥ 2.110 requires Node ≥ 22)
+- Node.js **22 to 24** (`.nvmrc`; `@supabase/supabase-js` ≥ 2.110 requires Node ≥ 22)
 - npm 10+ — **npm only**. Do not commit `yarn.lock` / `pnpm-lock.yaml`: Netlify runs Yarn if it finds one.
 
 ### Installation
@@ -255,7 +268,7 @@ npm run preview      # serve the production build
 
 ## Environment Variables
 
-Copy `.env.example` to `.env.local` for development; in production set these in **Vercel → Project → Settings → Environment Variables**. A fallback for the public key of project `vlhhkrzvygabrcyuhoxd` is baked in, but production should set them explicitly.
+Copy `.env example` to `.env.local` for development; in production set these in **Vercel → Project → Settings → Environment Variables**. A fallback for the public key of project `vlhhkrzvygabrcyuhoxd` is baked in, but production should set them explicitly.
 
 | Variable | Purpose |
 |----------|---------|
@@ -267,7 +280,7 @@ Copy `.env.example` to `.env.local` for development; in production set these in 
 | `VITE_BRAND_LOGO_URL` | Override the MTIT logo asset |
 | `VITE_PWA_EXTERNAL_URL` | Override the PWA companion URL |
 
-> **Security note:** publishable/anon keys are public-by-design and gated by Row Level Security. Never put `SUPABASE_SECRET_KEY` or a service-role key in a `VITE_` variable or in Netlify — this is a static SPA with no server. Edge Functions get `SUPABASE_URL`, keys and the JWKS URL injected automatically.
+> **Security note:** publishable/anon keys are public-by-design and gated by Row Level Security. Never put `SUPABASE_SECRET_KEY` or a service-role key in a `VITE_` variable or in the host settings — this is a static SPA with no server. Edge Functions get `SUPABASE_URL`, keys and the JWKS URL injected automatically.
 
 ---
 
@@ -277,27 +290,22 @@ Copy `.env.example` to `.env.local` for development; in production set these in 
 
 | Function | Purpose |
 |----------|---------|
-| `ai-strategy-assistant` | Kimi/Moonshot-powered strategy suggestions with confidence scoring |
+| `ai-strategy-assistant` | Online half of the BIRD Assistant (Anthropic Claude). Used by the survey when local data has no answer; the platform does not call it |
 | `strategic-planner-sync` | Plan persistence: GET full state, POST save, DELETE archive |
 | `email-notifications` | Welcome emails, share notifications, KPI alerts (Resend) |
 | `crm-dispatcher` | Outbound CRM webhook dispatch |
 
-Deploy with:
-
-```bash
-supabase db push                                            # apply migrations
-supabase functions deploy ai-strategy-assistant strategic-planner-sync email-notifications crm-dispatcher
-```
+Merging a change to `supabase/functions/` or a new timestamped migration into `main` deploys it through `.github/workflows/upload-release-asset.yml`. That needs the GitHub secrets `SUPABASE_ACCESS_TOKEN` and `SUPABASE_DB_PASSWORD`. Do not use `supabase db push`: the live migration history differs from the older files.
 
 ### Database
 
-Migrations live in `supabase/migrations/` (`complete_schema.sql`, `security_fix.sql`, `create_visit_logs_table.sql`). All user tables enforce **Row Level Security** — users can only read/write their own plans; shared plans are exposed through token-gated views (`/shared/:token`).
+Migrations live in `supabase/migrations/`. All user tables enforce **Row Level Security** — users can only read/write their own plans; shared plans open at `/share/:shareId`.
 
 ---
 
 ## Deployment
 
-**Netlify** (production — `netlify.toml`) and **Vercel** (`vercel.json`) are both preconfigured:
+**Vercel** (`vercel.json`) publishes `main` and makes a preview for each pull request. `netlify.toml` is also kept:
 
 - Build: `npm ci` → `npm run build` → output `dist/`
 - Home page: `public/roadmap.html` is served at `/` and the platform SPA at `/platform` (`scripts/postbuild-home.mjs` renames the built files; unknown paths fall back to `/platform.html`)
@@ -312,13 +320,14 @@ Any static host (Netlify, Cloudflare Pages, GitHub Pages + SPA fallback) works i
 
 | Asset | URL / Path |
 |-------|-----------|
-| **Validation Survey** (standalone app) | [bird-validation-survey.bolt.host](https://bird-validation-survey.bolt.host/) · [repo](https://github.com/asilvainnovations/bird-validation-survey) |
+| **Validation Survey** (standalone app) | [bird-validation-survey.mtit-barmm.com](https://bird-validation-survey.mtit-barmm.com) · [repo](https://github.com/mtit-barmm/bird-validation-survey) |
 | Roadmap & KPI pages | `public/roadmap.html`, `public/kpi.html`, `public/dashboard.html` |
-| Strategy documents | `public/action-plan.html`, `public/options.html`, `public/strategy-map.html`, `public/bird-report.html` |
+| Strategy documents | `public/action-plan.html`, `public/options.html`, `public/bangsamoro-investment-roadmap.html`, `public/report/` |
 | Provincial outlooks | `public/{basilan, lanao-delsur, maguindanao-delnorte, maguindanao-delsur, sga, tawi-tawi}-outlook.html` |
-| Stakeholder tools | `public/actors-value-mapping.html`, `public/feedback.html`, `public/ieb.html` |
+| Maps and simulator | `public/bird-territorial-orchestration.html`, `public/management-flight-simulator.html` |
+| Stakeholder tools | `public/actors-value-network.html`, `public/survey-dashboard.html`, `public/ieb.html`, `public/contact.html` |
 | Guides | `public/user-manual.html`, `public/student-guide.html`, `public/resources.html`, `public/slides.html` |
-| Policies (DPA 2012) | `public/privacy-policy.html`, `public/cookie-policy.html` |
+| Policies (DPA 2012) | `public/privacy-policy.html`, `public/cookie-policy.html`, `public/terms-of-service.html` |
 
 ---
 
@@ -332,7 +341,7 @@ Any static host (Netlify, Cloudflare Pages, GitHub Pages + SPA fallback) works i
 | Muted | `#64748b` | Secondary text |
 | Typography | Cinzel (headers) · DM Sans (body) | — |
 
-The UI follows a **Liquid Glass** aesthetic: glassmorphism cards, gold hairline borders (`#C9A84C/15–30`), deep-green backdrop blur, and the MTIT logo badge (`PlatformBadge`) on every screen. Dark/light/system themes are supported via `theme-provider.tsx` (toggle in the Topbar).
+The UI follows a **Liquid Glass** aesthetic: glassmorphism cards, gold hairline borders (`#C9A84C/15–30`), deep-green backdrop blur, and the MTIT logo badge (`PlatformBadge`) on every screen. There is one brand theme.
 
 ---
 
@@ -340,9 +349,10 @@ The UI follows a **Liquid Glass** aesthetic: glassmorphism cards, gold hairline 
 
 | Document | Content |
 |----------|---------|
-| [USER_MANUAL.md](USER_MANUAL.md) | End-user guide for every module |
-| [SURVEY_GUIDE.md](SURVEY_GUIDE.md) | Validation-survey methodology & question architecture |
-| [CHANGELOG.md](CHANGELOG.md) | Release history |
+| [User manual](public/user-manual.html) | End-user guide for every module, with the BIRD Assistant built in |
+| [DEVELOPER_DOCs.md](DEVELOPER_DOCs.md) | Architecture, data pipeline, assistant, backend and deployment |
+| [docs/DATA_REGISTER.md](docs/DATA_REGISTER.md) | Agreed figures and their sources |
+| [docs/VALIDATION.md](docs/VALIDATION.md) | How the figures were validated |
 
 ---
 
