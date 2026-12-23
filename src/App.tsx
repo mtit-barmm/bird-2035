@@ -6,6 +6,8 @@ import { Analytics } from '@vercel/analytics/react';
 import { cleanAnalyticsEvent } from '@/lib/analytics';
 import { ThemeProvider } from '@/components/theme-provider';
 import { AppProvider } from '@/contexts/AppContext';
+import MfaGate from '@/components/auth/MfaGate';
+import AutoSignOut from '@/components/auth/AutoSignOut';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { RequireAuth } from '@/components/auth/RequireAuth';
 import { Toaster as Sonner } from '@/components/ui/sonner';
@@ -94,6 +96,8 @@ const App: React.FC = () => (
         <AppProvider>
           <BrowserRouter>
             <AuthProvider>
+            <MfaGate />
+            <AutoSignOut />
             <Suspense fallback={<AppLoadingFallback />}>
               <Routes>
                 <Route path="/" element={<Index />} />
@@ -112,6 +116,7 @@ const App: React.FC = () => (
                 <Route path="/validation-survey" element={<Index />} />
                 <Route path="/admin" element={<AdminDashboard />} />
                 <Route path="/share/:shareId" element={<SharedPlanView />} />
+                <Route path="/shared-plan/:planId" element={<SharedPlanView />} />
                 {/* Authentication */}
                 <Route path="/auth/callback" element={<AuthCallback />} />
                 <Route path="/reset-password" element={<ResetPassword />} />

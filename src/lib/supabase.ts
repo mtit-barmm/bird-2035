@@ -159,22 +159,3 @@ export async function archivePlan(planId: string, token: string): Promise<boolea
     return false;
   }
 }
-
-/** POST: Send welcome or notification email */
-export async function triggerEmailNotification(
-  type: 'welcome' | 'share' | 'kpi_alert' | 'weekly_digest',
-  userId: string,
-  metadata?: Record<string, unknown>,
-): Promise<boolean> {
-  try {
-    const res = await fetch(EDGE_FUNCTIONS.EMAIL_NOTIFICATIONS, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type, user_id: userId, ...metadata }),
-    });
-    return res.ok;
-  } catch (err) {
-    console.error('[supabase] triggerEmailNotification error:', err);
-    return false;
-  }
-}

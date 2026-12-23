@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ISLAND_COVERAGE } from '@/lib/validationCoverage';
 import { supabase } from '@/lib/supabase';
 import {
@@ -61,6 +62,11 @@ import {
 import { StrategicPlan } from '@/lib/strategicPlanStore';
 import { PresenceUser, CursorPosition } from '@/hooks/useStrategicPlan';
 import { cn } from '@/lib/utils';
+import {
+  formatTimeAgo, refreshPlanOnline, rpc, savePlanOnline, sendQueuedEmails, sharedPlanUrl,
+  type PlanComment, type SharedWithMe,
+} from '@/lib/collaboration';
+import { COLLABORATION_CHANGED } from '@/hooks/useNotifications';
 
 interface TeamCollaborationProps {
   plan: StrategicPlan;
@@ -76,44 +82,34 @@ interface TeamCollaborationProps {
 interface Organization {
   id: string;
   name: string;
-  description?: string;
-  owner_id?: string;
-  slug?: string;
-  created_at?: string;
-  updated_at?: string;
+  description?: string | null;
+  created_by: string;
 }
 
 interface Member {
   id: string;
-  user_id?: string;
-  user_email: string;
-  user_name: string;
-  role: 'viewer' | 'editor' | 'admin' | 'owner';
-  joined_at: string;
-  status?: 'active' | 'pending' | 'invited';
+  user_id: string;
+  name: string;
+  email: string;
+  role: 'member' | 'editor' | 'admin';
+  is_owner: boolean;
 }
+
+interface PendingInvite { id: string; email: string; role: string }
 
 interface PlanShare {
   id: string;
-  shared_with_email: string;
-  permission: 'viewer' | 'editor' | 'admin';
-  created_at: string;
+  kind: 'person' | 'team';
+  name: string;
+  email: string | null;
+  permission: string;
 }
 
-interface Comment {
-  id: string;
-  user_name: string;
-  user_email: string;
-  user_id: string;
-  content: string;
-  is_resolved: boolean;
-  created_at: string;
-  pap_item_id?: string;
-  pap_item_name?: string;
-  urgency?: 'low' | 'medium' | 'high' | 'critical';
-  importance?: 'low' | 'medium' | 'high' | 'critical';
-  mentions?: string[];
-}
+type SharePermission = 'viewer' | 'comment';
+
+const PERMISSION_LABEL: Record<string, string> = {
+  viewer: 'Can view', comment: 'Can comment', editor: 'Can comment', admin: 'Can comment',
+};
 
 interface KpiItem {
   id: string;
@@ -130,19 +126,9 @@ interface KpiItem {
 interface ActivityItem {
   id: string;
   user_name: string;
-  description: string;
+  action_type: string;
+  entity_type: string;
   created_at: string;
-  type: 'comment' | 'share' | 'member' | 'kpi' | 'system';
-}
-
-interface NotificationItem {
-  id: string;
-  title: string;
-  message: string;
-  type: 'info' | 'warning' | 'success' | 'urgent';
-  read: boolean;
-  created_at: string;
-  link?: string;
 }
 
 interface PapItem {
@@ -165,14 +151,6 @@ interface ResourceItem {
 
 type TabType = 'team' | 'sharing' | 'comments' | 'activity' | 'kpis' | 'resources';
 type CommentFilter = 'all' | 'urgent' | 'important' | 'pap_related' | 'unresolved';
-
-const getWindowProperty = <T,>(name: string, defaultValue: T): T => {
-  if (typeof window !== 'undefined') {
-    const value = (window as any)[name];
-    return value !== undefined ? value : defaultValue;
-  }
-  return defaultValue;
-};
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // BIRD 2026–2035 · RESOURCE LIBRARY
@@ -385,34 +363,42 @@ function LiveCursors({
   );
 }
 
+const ACTIVITY_TEXT: Record<string, string> = {
+  comment_added: 'added a comment',
+  plan_shared: 'shared this plan',
+};
+
 // ── Main Component ───────────────────────────────────────
 const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
   plan,
-  userId = 'demo-user',
-  userEmail = 'demo@example.com',
-  userName = 'Demo User',
+  userId,
+  userName = 'User',
   presenceUsers,
   cursors,
   onCursorUpdate,
   onNavigate,
 }) => {
   // Core states
+  const { search } = useLocation();
   const [activeTab, setActiveTab] = useState<TabType>('team');
+  useEffect(() => {
+    if (new URLSearchParams(search).get('tab') === 'comments') setActiveTab('comments');
+  }, [search]);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
   const [selectedOrg, setSelectedOrg] = useState<Organization | null>(null);
   const [members, setMembers] = useState<Member[]>([]);
+  const [invites, setInvites] = useState<PendingInvite[]>([]);
+  const [planInvites, setPlanInvites] = useState<PendingInvite[]>([]);
+  const [sharedWithMe, setSharedWithMe] = useState<SharedWithMe[]>([]);
+  const [linkToken, setLinkToken] = useState<string | null>(null);
   const [planShares, setPlanShares] = useState<PlanShare[]>([]);
-  const [comments, setComments] = useState<Comment[]>([]);
+  const [comments, setComments] = useState<PlanComment[]>([]);
   const [activities, setActivities] = useState<ActivityItem[]>([]);
-  const [kpis, setKpis] = useState<KpiItem[]>([]);
-  const [papItems, setPapItems] = useState<PapItem[]>([]);
-  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
 
   // UI States
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const [showNotifications, setShowNotifications] = useState(false);
   const [commentFilter, setCommentFilter] = useState<CommentFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [resourceCategory, setResourceCategory] = useState<string>('All');
@@ -421,7 +407,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
   const [showCreateOrgModal, setShowCreateOrgModal] = useState(false);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
-  const [isManagingCustomUrl, setIsManagingCustomUrl] = useState(false);
   const [showKpiDetail, setShowKpiDetail] = useState<string | null>(null);
 
   // Admin Org Management States
@@ -433,37 +418,20 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
   const [newOrgName, setNewOrgName] = useState('');
   const [newOrgDescription, setNewOrgDescription] = useState('');
   const [inviteEmail, setInviteEmail] = useState('');
-  const [inviteRole, setInviteRole] = useState<'viewer' | 'editor' | 'admin'>('viewer');
+  const [inviteRole, setInviteRole] = useState<'member' | 'admin'>('member');
   const [shareEmail, setShareEmail] = useState('');
-  const [sharePermission, setSharePermission] = useState<'viewer' | 'editor' | 'admin'>('viewer');
+  const [sharePermission, setSharePermission] = useState<SharePermission>('viewer');
   const [newComment, setNewComment] = useState('');
-  const [customUrl, setCustomUrl] = useState('');
-  const [customUrlSuccess, setCustomUrlSuccess] = useState('');
 
   // Comment context
   const [selectedPapItem, setSelectedPapItem] = useState<string>('');
   const [commentUrgency, setCommentUrgency] = useState<'low' | 'medium' | 'high' | 'critical'>('medium');
   const [commentImportance, setCommentImportance] = useState<'low' | 'medium' | 'high' | 'critical'>('medium');
 
-  // Notification settings
-  const [emailNotifications, setEmailNotifications] = useState(true);
-  const [whatsappNotifications, setWhatsappNotifications] = useState(false);
-  const [kpiAlerts, setKpiAlerts] = useState(true);
-  const [mentionAlerts, setMentionAlerts] = useState(true);
-
-  const notifRef = useRef<HTMLDivElement>(null);
   const createOrgInputRef = useRef<HTMLInputElement>(null);
   const editOrgInputRef = useRef<HTMLInputElement>(null);
 
-  // Determine current user's role in selected org
-  const currentUserOrgRole = useMemo(() => {
-    const member = members.find((m) => (m.user_id && m.user_id === userId) || m.user_email === userEmail);
-    return member?.role || 'viewer';
-  }, [members, userId, userEmail]);
-
-  const canManageOrg = useCallback((role?: string) => {
-    return role === 'owner' || role === 'admin';
-  }, []);
+  const isTeamAdmin = members.some((m) => m.user_id === userId && m.role === 'admin');
 
   // ── Realtime cursor tracking ───────────────────────────
   useEffect(() => {
@@ -475,39 +443,13 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [onCursorUpdate]);
 
-  // ── Sync KPIs / PAPs from realtime plan updates ──────────
-  useEffect(() => {
-    if (plan?.objectives) {
-      const planKpis = plan.objectives.flatMap((obj: any) => obj.kpis || []);
-      if (planKpis.length > 0) {
-        setKpis(planKpis);
-      }
-    }
-  }, [plan?.objectives]);
-
-  useEffect(() => {
-    if (plan?.paps && plan.paps.length > 0) {
-      setPapItems(
-        plan.paps.map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          priority: p.priority ?? 1,
-          status: p.status ?? 'pending',
-        }))
-      );
-    }
-  }, [plan?.paps]);
-
-  // Initialize Custom URL
-  useEffect(() => {
-    if (plan.custom_share_url) {
-      setCustomUrl(plan.custom_share_url);
-    } else {
-      const origin = getWindowProperty('location.origin', 'https://example.com');
-      const safeName = plan.name.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-      setCustomUrl(`${origin}/p/${safeName}`);
-    }
-  }, [plan.id, plan.custom_share_url, plan.name]);
+  // The same figures as the MEL Dashboard, so the two views never disagree.
+  const kpis = BIRD_CRITICAL_KPIS;
+  const papItems: PapItem[] = useMemo(() => (
+    plan?.paps?.length
+      ? plan.paps.map((p) => ({ id: p.id, name: p.name, priority: 1, status: p.status }))
+      : BIRD_PRIORITY_PAPS
+  ), [plan?.paps]);
 
   // Clear messages
   useEffect(() => {
@@ -523,24 +465,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
       return () => clearTimeout(timer);
     }
   }, [error]);
-
-  useEffect(() => {
-    if (customUrlSuccess) {
-      const timer = setTimeout(() => setCustomUrlSuccess(''), 4000);
-      return () => clearTimeout(timer);
-    }
-  }, [customUrlSuccess]);
-
-  // Click outside to close notifications
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
-        setShowNotifications(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
 
   // Escape key to close modals
   useEffect(() => {
@@ -573,391 +497,243 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
 
   // === DATA LOADING ===
 
-  const loadOrganizations = useCallback(async () => {
+  // Shows the reason when something fails, instead of failing silently.
+  const run = useCallback(async (action: () => Promise<string | void>) => {
+    setIsLoading(true); setError(null);
     try {
-      const { data, error } = await supabase.from('organizations').select('*');
-      if (error) throw error;
-      setOrganizations(data || []);
-      if (data && data.length > 0 && !selectedOrg) {
-        setSelectedOrg(data[0]);
-        await loadMembers(data[0].id);
-      }
-    } catch (err: any) {
-      console.warn('Orgs error:', err.message);
-    }
-  }, [selectedOrg]);
+      const message = await action();
+      if (message) setSuccess(message);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'That did not work. Please try again.');
+    } finally { setIsLoading(false); }
+  }, []);
 
   const loadMembers = useCallback(async (orgId: string) => {
-    try {
-      const { data, error } = await supabase
-        .from('organization_members')
-        .select('*')
-        .eq('organization_id', orgId);
-      if (error) throw error;
-      setMembers(data || []);
-    } catch (err: any) {
-      console.warn('Members error:', err.message);
-    }
+    const [list, open] = await Promise.all([
+      rpc<Member[]>('list_team_members', { p_org: orgId }),
+      supabase.from('team_invitations').select('id,email,role').eq('organization_id', orgId).eq('status', 'pending').order('created_at'),
+    ]);
+    setMembers(list ?? []);
+    setInvites((open.data ?? []) as PendingInvite[]);
+  }, []);
+
+  const loadOrganizations = useCallback(async () => {
+    const { data, error: failed } = await supabase.from('organizations').select('id,name,description,created_by').order('created_at');
+    if (failed) throw new Error(failed.message);
+    setOrganizations(data ?? []);
+    setSelectedOrg((current) => (data ?? []).find((o) => o.id === current?.id) ?? data?.[0] ?? null);
   }, []);
 
   const loadPlanShares = useCallback(async () => {
-    if (!plan?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('plan_shares')
-        .select('*')
-        .eq('plan_id', plan.id);
-      if (error) throw error;
-      setPlanShares(data || []);
-    } catch (err: any) {
-      console.warn('Shares error:', err.message);
-    }
-  }, [plan?.id]);
+    const [shares, open, link, mine] = await Promise.all([
+      rpc<PlanShare[]>('list_plan_shares', { p_plan: plan.id }),
+      supabase.from('team_invitations').select('id,email,role').eq('plan_id', plan.id).eq('status', 'pending').order('created_at'),
+      supabase.from('share_links').select('token').eq('plan_id', plan.id).eq('revoked', false).limit(1),
+      rpc<SharedWithMe[]>('plans_shared_with_me'),
+    ]);
+    setPlanShares(shares ?? []);
+    setPlanInvites((open.data ?? []) as PendingInvite[]);
+    setLinkToken(link.data?.[0]?.token ?? null);
+    setSharedWithMe(mine ?? []);
+  }, [plan.id]);
 
   const loadComments = useCallback(async () => {
-    if (!plan?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('plan_comments')
-        .select('*')
-        .eq('plan_id', plan.id)
-        .order('created_at', { ascending: false });
-      if (error) throw error;
-      setComments(data || []);
-    } catch (err: any) {
-      console.warn('Comments error:', err.message);
-    }
-  }, [plan?.id]);
+    setComments((await rpc<PlanComment[]>('list_plan_comments', { p_plan: plan.id })) ?? []);
+  }, [plan.id]);
 
   const loadActivities = useCallback(async () => {
-    if (!plan?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('activity_log')
-        .select('*')
-        .eq('plan_id', plan.id)
-        .limit(50);
-      if (error) throw error;
-      setActivities(data || []);
-    } catch (err: any) {
-      console.warn('Activities error:', err.message);
-    }
-  }, [plan?.id]);
+    setActivities((await rpc<ActivityItem[]>('list_plan_activity', { p_plan: plan.id })) ?? []);
+  }, [plan.id]);
 
-  const loadKpis = useCallback(async () => {
-    if (!plan?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('kpis')
-        .select('*')
-        .eq('plan_id', plan.id);
-      if (error) throw error;
-      setKpis(data || []);
-    } catch (err: any) {
-      console.warn('KPIs error:', err.message);
-      // MEL Dashboard fallback — the outcome KPIs that have targets and the
-      // urgent/critical Balanced Scorecard indicators carried by the BIRD MEL
-      // Dashboard. Baselines are PSA / BOI-MTIT / MTIT /
-      // MENRE actuals; targets are BIRD 2026–2035. These are the SAME figures
-      // the MEL Dashboard renders, so accountability stays consistent across
-      // the two views rather than diverging into placeholder numbers.
-      setKpis(BIRD_CRITICAL_KPIS);
-    }
-  }, [plan?.id]);
-
-  const loadPapItems = useCallback(async () => {
-    if (!plan?.id) return;
-    try {
-      const { data, error } = await supabase
-        .from('pap_items')
-        .select('id, name, priority, status')
-        .eq('plan_id', plan.id);
-      if (error) throw error;
-      setPapItems(data || []);
-    } catch (err: any) {
-      console.warn('PAP error:', err.message);
-      setPapItems(BIRD_PRIORITY_PAPS);
-    }
-  }, [plan?.id]);
-
-  const loadNotifications = useCallback(async () => {
-    // Simulated notifications - in production, fetch from Supabase
-    setNotifications([
-      { id: '1', title: 'KPI Alert', message: 'Customer Satisfaction is at risk (82/90)', type: 'warning', read: false, created_at: new Date(Date.now() - 3600000).toISOString(), link: '#kpis' },
-      { id: '2', title: 'New Comment', message: 'Alex mentioned you in "Digital Transformation Initiative"', type: 'info', read: false, created_at: new Date(Date.now() - 7200000).toISOString(), link: '#comments' },
-      { id: '3', title: 'Member Joined', message: 'Sarah Chen joined as Editor', type: 'success', read: true, created_at: new Date(Date.now() - 86400000).toISOString() },
-    ]);
-  }, []);
+  const loadAll = useCallback(async () => {
+    if (!userId) return;
+    await Promise.all([loadOrganizations(), loadPlanShares(), loadComments(), loadActivities()]);
+  }, [userId, loadOrganizations, loadPlanShares, loadComments, loadActivities]);
 
   useEffect(() => {
-    loadOrganizations();
-    loadPlanShares();
-    loadComments();
-    loadActivities();
-    loadKpis();
-    loadPapItems();
-    loadNotifications();
-  }, [loadOrganizations, loadPlanShares, loadComments, loadActivities, loadKpis, loadPapItems, loadNotifications]);
+    void run(loadAll);
+    const onChange = () => void run(loadAll);
+    window.addEventListener(COLLABORATION_CHANGED, onChange);
+    return () => window.removeEventListener(COLLABORATION_CHANGED, onChange);
+  }, [run, loadAll]);
+
+  const selectedOrgId = selectedOrg?.id;
+  useEffect(() => {
+    setMembers([]); setInvites([]);
+    if (selectedOrgId) void run(() => loadMembers(selectedOrgId));
+  }, [selectedOrgId, run, loadMembers]);
+
+  // People who can open this plan see its latest version, not the one first shared.
+  useEffect(() => {
+    if (!userId) return;
+    const timer = setTimeout(() => {
+      refreshPlanOnline(plan, userId).catch((e) => console.warn('Shared copy not refreshed:', e.message));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [plan, userId]);
 
   // === ACTIONS ===
 
-  const createOrganization = useCallback(async () => {
-    if (!newOrgName.trim()) { setError('Organization name is required'); return; }
-    setIsLoading(true); setError(null);
-    try {
-      const { data, error } = await supabase.from('organizations').insert({
-        name: newOrgName,
-        description: newOrgDescription,
-        owner_id: userId
-      }).select().single();
-      if (error) throw error;
-      await supabase.from('organization_members').insert({
-        organization_id: data.id, user_id: userId, user_email: userEmail, user_name: userName, role: 'owner',
-      });
-      setOrganizations([data, ...organizations]);
-      setSelectedOrg(data);
-      setShowCreateOrgModal(false);
-      setNewOrgName('');
-      setNewOrgDescription('');
-      setSuccess('Organization created successfully!');
-      await loadMembers(data.id);
-    } catch (err: any) { setError(err.message); } finally { setIsLoading(false); }
-  }, [newOrgName, newOrgDescription, userId, userEmail, userName, organizations, loadMembers]);
+  const emailNote = async (address: string) => {
+    const result = await sendQueuedEmails();
+    return result === 'sent'
+      ? `${address} is invited and will get an email.`
+      : `${address} is invited. No email was sent, so please tell them to sign in to BIRD with this address and open the bell.`;
+  };
 
-  const updateOrganization = useCallback(async () => {
+  const createOrganization = () => run(async () => {
+    const id = await rpc<string>('create_team', { p_name: newOrgName, p_description: newOrgDescription });
+    setShowCreateOrgModal(false); setNewOrgName(''); setNewOrgDescription('');
+    await loadOrganizations();
+    setSelectedOrg({ id, name: newOrgName.trim(), description: newOrgDescription, created_by: userId! });
+    return 'Team created.';
+  });
+
+  const updateOrganization = () => run(async () => {
     if (!editingOrg) return;
-    if (!editingOrg.name.trim()) { setError('Organization name is required'); return; }
-    if (!canManageOrg(currentUserOrgRole)) { setError('You do not have permission to edit this organization.'); return; }
+    const { data, error: failed } = await supabase.from('organizations')
+      .update({ name: editingOrg.name.trim(), description: editingOrg.description }).eq('id', editingOrg.id).select('id');
+    if (failed) throw new Error(failed.message);
+    if (!data?.length) throw new Error('Only the team owner can edit this team.');
+    setEditingOrg(null);
+    await loadOrganizations();
+    return 'Team updated.';
+  });
 
-    setIsLoading(true); setError(null);
-    try {
-      const { error } = await supabase
-        .from('organizations')
-        .update({
-          name: editingOrg.name,
-          description: editingOrg.description,
-          updated_at: new Date().toISOString()
-        })
-        .eq('id', editingOrg.id);
-      if (error) throw error;
-
-      setOrganizations(prev => prev.map(o => o.id === editingOrg.id ? { ...o, ...editingOrg } : o));
-      if (selectedOrg?.id === editingOrg.id) {
-        setSelectedOrg(prev => prev ? { ...prev, ...editingOrg } : prev);
-      }
-      setEditingOrg(null);
-      setSuccess('Organization updated successfully.');
-    } catch (err: any) {
-      setError(err.message || 'Failed to update organization.');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [editingOrg, currentUserOrgRole, selectedOrg]);
-
-  const deleteOrganization = useCallback(async () => {
+  const deleteOrganization = () => run(async () => {
     if (!deletingOrg) return;
-    if (!canManageOrg(currentUserOrgRole)) {
-      setError('You do not have permission to delete this organization.');
-      setDeletingOrg(null);
-      return;
-    }
+    const { data, error: failed } = await supabase.from('organizations').delete().eq('id', deletingOrg.id).select('id');
+    if (failed) throw new Error(failed.message);
+    if (!data?.length) throw new Error('Only the team owner can delete this team.');
+    setDeletingOrg(null);
+    await loadAll();
+    return 'Team deleted.';
+  });
 
-    setIsLoading(true); setError(null);
-    try {
-      // Delete members first to avoid FK constraints if no cascade
-      await supabase.from('organization_members').delete().eq('organization_id', deletingOrg.id);
-      const { error } = await supabase.from('organizations').delete().eq('id', deletingOrg.id);
-      if (error) throw error;
-
-      setOrganizations(prev => prev.filter(o => o.id !== deletingOrg.id));
-      if (selectedOrg?.id === deletingOrg.id) {
-        setSelectedOrg(null);
-        setMembers([]);
-      }
-      setDeletingOrg(null);
-      setSuccess('Organization deleted successfully.');
-    } catch (err: any) {
-      setError(err.message || 'Failed to delete organization.');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [deletingOrg, currentUserOrgRole, selectedOrg]);
-
-  const resetOrganization = useCallback(async () => {
+  const resetOrganization = () => run(async () => {
     if (!resettingOrg) return;
-    if (!canManageOrg(currentUserOrgRole)) {
-      setError('You do not have permission to reset this organization.');
-      setResettingOrg(null);
-      return;
-    }
+    const people = await supabase.from('organization_members').delete()
+      .eq('organization_id', resettingOrg.id).neq('user_id', resettingOrg.created_by);
+    if (people.error) throw new Error(people.error.message);
+    const open = await supabase.from('team_invitations').delete().eq('organization_id', resettingOrg.id).eq('status', 'pending');
+    if (open.error) throw new Error(open.error.message);
+    setResettingOrg(null);
+    await loadMembers(resettingOrg.id);
+    return 'Everyone except the owner was removed.';
+  });
 
-    setIsLoading(true); setError(null);
-    try {
-      // Remove all non-owner members
-      const { error: memberError } = await supabase
-        .from('organization_members')
-        .delete()
-        .eq('organization_id', resettingOrg.id)
-        .neq('role', 'owner');
-      if (memberError) throw memberError;
+  const inviteMember = () => run(async () => {
+    if (!selectedOrg) return;
+    const address = inviteEmail.trim().toLowerCase();
+    await rpc('invite_by_email', { p_email: address, p_role: inviteRole, p_org: selectedOrg.id });
+    setShowInviteModal(false); setInviteEmail(''); setInviteRole('member');
+    await loadMembers(selectedOrg.id);
+    return emailNote(address);
+  });
 
-      // Ensure owner is active
-      await supabase
-        .from('organization_members')
-        .update({ status: 'active' })
-        .eq('organization_id', resettingOrg.id)
-        .eq('role', 'owner');
+  const cancelInvite = (invite: PendingInvite) => run(async () => {
+    const { error: failed } = await supabase.from('team_invitations').delete().eq('id', invite.id);
+    if (failed) throw new Error(failed.message);
+    await Promise.all([loadPlanShares(), selectedOrg ? loadMembers(selectedOrg.id) : undefined]);
+    return `The invitation to ${invite.email} was cancelled.`;
+  });
 
-      // Clear plan shares for this org's plans if needed, or reset other data
-      // For now we just reset the team membership
+  const sharePlan = () => run(async () => {
+    const address = shareEmail.trim().toLowerCase();
+    await savePlanOnline(plan, userId!);
+    await rpc('invite_by_email', { p_email: address, p_role: sharePermission, p_plan: plan.id });
+    setShowShareModal(false); setShareEmail(''); setSharePermission('viewer');
+    await loadPlanShares();
+    return emailNote(address);
+  });
 
-      await loadMembers(resettingOrg.id);
-      setResettingOrg(null);
-      setSuccess('Organization reset successfully. All non-owner members have been removed.');
-    } catch (err: any) {
-      setError(err.message || 'Failed to reset organization.');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [resettingOrg, currentUserOrgRole, loadMembers]);
+  const sharePlanWithTeam = (org: Organization) => run(async () => {
+    await savePlanOnline(plan, userId!);
+    const { error: failed } = await supabase.from('plan_shares').insert({
+      plan_id: plan.id, shared_with_org_id: org.id, shared_by: userId, permission_level: sharePermission, accepted: true,
+    });
+    if (failed) throw new Error(failed.code === '23505' ? 'This plan is already shared with that team.' : failed.message);
+    setShowShareModal(false); setSharePermission('viewer');
+    await loadPlanShares();
+    void sendQueuedEmails();
+    return `Everyone in ${org.name} can now open this plan.`;
+  });
 
-  const inviteMember = useCallback(async () => {
-    if (!inviteEmail.trim() || !selectedOrg) { setError('Email is required'); return; }
-    setIsLoading(true); setError(null);
-    try {
-      await supabase.from('organization_members').insert({
-        organization_id: selectedOrg.id, user_email: inviteEmail, user_name: inviteEmail.split('@')[0], role: inviteRole, status: 'invited',
-      });
-      // Send email notification
-      if (emailNotifications) {
-        sendEmailNotification(inviteEmail, `You've been invited to ${selectedOrg.name}`, `Join as ${inviteRole}`);
-      }
-      setShowInviteModal(false);
-      setInviteEmail(''); setInviteRole('viewer');
-      setSuccess(`Invitation sent to ${inviteEmail}`);
-      await loadMembers(selectedOrg.id);
-    } catch (err: any) { setError(err.message); } finally { setIsLoading(false); }
-  }, [inviteEmail, selectedOrg, inviteRole, loadMembers, emailNotifications]);
+  const createLink = () => run(async () => {
+    await savePlanOnline(plan, userId!);
+    const { data, error: failed } = await supabase.from('share_links').insert({ plan_id: plan.id, owner_id: userId }).select('token').single();
+    if (failed) throw new Error(failed.message);
+    setLinkToken(data.token);
+    return 'The link is ready.';
+  });
 
-  const sharePlan = useCallback(async () => {
-    if (!shareEmail.trim() || !plan?.id) { setError('Email is required'); return; }
-    setIsLoading(true); setError(null);
-    try {
-      await supabase.from('plan_shares').insert({
-        plan_id: plan.id, shared_with_email: shareEmail, permission: sharePermission,
-      });
-      if (emailNotifications) {
-        sendEmailNotification(shareEmail, `Shared: ${plan.name}`, `Access level: ${sharePermission}`);
-      }
-      setShowShareModal(false);
-      setShareEmail(''); setSharePermission('viewer');
-      setSuccess(`Plan shared with ${shareEmail}`);
-      await loadPlanShares();
-    } catch (err: any) { setError(err.message); } finally { setIsLoading(false); }
-  }, [shareEmail, sharePermission, plan?.id, loadPlanShares, emailNotifications, plan?.name]);
+  const revokeLink = () => run(async () => {
+    if (!confirm('Turn off this link? Anyone who has it will lose access.')) return;
+    const { error: failed } = await supabase.from('share_links').update({ revoked: true }).eq('plan_id', plan.id);
+    if (failed) throw new Error(failed.message);
+    setLinkToken(null);
+    return 'The link no longer works.';
+  });
 
-  const addComment = useCallback(async () => {
-    if (!newComment.trim() || !plan?.id) { setError('Comment is required'); return; }
-    setIsLoading(true); setError(null);
-    try {
-      const papItem = papItems.find(p => p.id === selectedPapItem);
-      await supabase.from('plan_comments').insert({
-        plan_id: plan.id, user_id: userId, user_name: userName, user_email: userEmail,
-        content: newComment, pap_item_id: selectedPapItem || null,
-        pap_item_name: papItem?.name || null,
-        urgency: commentUrgency, importance: commentImportance,
-      });
-      setNewComment(''); setSelectedPapItem(''); setCommentUrgency('medium'); setCommentImportance('medium');
-      setSuccess('Comment added!');
-      await loadComments();
-    } catch (err: any) { setError(err.message); } finally { setIsLoading(false); }
-  }, [newComment, userId, userName, userEmail, plan?.id, selectedPapItem, papItems, commentUrgency, commentImportance, loadComments]);
+  const addComment = () => run(async () => {
+    if (!newComment.trim()) return;
+    await savePlanOnline(plan, userId!);
+    const { error: failed } = await supabase.from('plan_comments').insert({
+      plan_id: plan.id, user_id: userId, content: newComment.trim(),
+      pap_item_id: selectedPapItem || null, pap_item_name: papItems.find((p) => p.id === selectedPapItem)?.name ?? null,
+      urgency: commentUrgency, importance: commentImportance,
+    });
+    if (failed) throw new Error(failed.message);
+    setNewComment(''); setSelectedPapItem(''); setCommentUrgency('medium'); setCommentImportance('medium');
+    await Promise.all([loadComments(), loadActivities()]);
+    void sendQueuedEmails();
+    return 'Comment added.';
+  });
 
-  const resolveComment = useCallback(async (commentId: string) => {
-    try {
-      await supabase.from('plan_comments').update({ is_resolved: true }).eq('id', commentId);
-      await loadComments();
-      setSuccess('Comment resolved');
-    } catch (err: any) { console.error('Resolve error:', err.message); }
-  }, [loadComments]);
+  const resolveComment = (id: string) => run(async () => {
+    await rpc('resolve_plan_comment', { p_id: id });
+    await loadComments();
+    return 'Comment resolved.';
+  });
 
-  const removeMember = useCallback(async (memberId: string, memberEmail: string) => {
-    if (!confirm(`Remove ${memberEmail}?`)) return;
-    try {
-      await supabase.from('organization_members').delete().eq('id', memberId);
-      setMembers(members.filter((m) => m.id !== memberId));
-      setSuccess('Member removed');
-    } catch (err: any) { setError('Failed to remove member'); }
-  }, [members]);
+  const removeMember = (member: Member) => run(async () => {
+    const leaving = member.user_id === userId;
+    if (!confirm(leaving ? 'Leave this team?' : `Remove ${member.name} from this team?`)) return;
+    const { error: failed } = await supabase.from('organization_members').delete().eq('id', member.id);
+    if (failed) throw new Error(failed.message);
+    if (leaving) await loadAll(); else if (selectedOrg) await loadMembers(selectedOrg.id);
+    return leaving ? 'You left the team.' : 'Member removed.';
+  });
 
-  const removeShare = useCallback(async (shareId: string, email: string) => {
-    if (!confirm(`Remove access for ${email}?`)) return;
-    try {
-      await supabase.from('plan_shares').delete().eq('id', shareId);
-      setPlanShares(planShares.filter((s) => s.id !== shareId));
-      setSuccess('Share removed');
-    } catch (err: any) { setError('Failed to remove share'); }
-  }, [planShares]);
+  const removeShare = (share: PlanShare) => run(async () => {
+    if (!confirm(`Stop sharing this plan with ${share.name}?`)) return;
+    const { error: failed } = await supabase.from('plan_shares').delete().eq('id', share.id);
+    if (failed) throw new Error(failed.message);
+    await loadPlanShares();
+    return 'Access removed.';
+  });
 
-  const saveCustomUrl = useCallback(async () => {
-    if (!customUrl.trim()) { setCustomUrlSuccess('URL cannot be empty'); return; }
-    try {
-      await supabase.from('strategic_plans').update({ custom_share_url: customUrl }).eq('id', plan.id);
-      setCustomUrlSuccess('Custom URL saved!');
-      setIsManagingCustomUrl(false);
-    } catch (err: any) { console.error('Save error:', err.message); }
-  }, [customUrl, plan.id]);
-
-  const getPlanShareUrl = useCallback((org?: Organization) => {
-    if (!plan) return '';
-    if (plan.custom_share_url && plan.custom_share_url.startsWith('http')) return plan.custom_share_url;
-    const orgSlug = org?.slug || 'default';
-    const planSlug = plan.name.toLowerCase().replace(/[^a-z0-9]/g, '-');
-    const origin = getWindowProperty('location.origin', 'https://example.com');
-    return `${origin}/organization/${orgSlug}/plan/${planSlug}`;
-  }, [plan]);
-
-  const copyToClipboard = useCallback(async (text: string) => {
-    try { await navigator.clipboard.writeText(text); setSuccess('Copied to clipboard!'); }
-    catch { setError('Failed to copy'); }
-  }, []);
-
-  const shareViaWhatsApp = useCallback((text: string) => {
-    const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/?text=${encoded}`, '_blank');
-  }, []);
-
-  const sendEmailNotification = (to: string, subject: string, body: string) => {
-    const mailto = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body + '\n\n---\nSent from Strategic Planning Platform')}`;
-    window.open(mailto, '_blank');
+  const copyToClipboard = async (text: string) => {
+    try { await navigator.clipboard.writeText(text); setSuccess('Copied.'); }
+    catch { setError('Your browser did not allow copying. Please select the link and copy it.'); }
   };
 
-  const markNotificationRead = (id: string) => {
-    setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+  const shareViaWhatsApp = (text: string) => {
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
-  const unreadCount = notifications.filter(n => !n.read).length;
+  // Opens the person's own mail app with a ready message.
+  const openMailApp = (subject: string, body: string) => {
+    window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   // === UTILITY ===
-
-  const formatTimeAgo = (dateStr: string) => {
-    const date = new Date(dateStr);
-    const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const minutes = Math.floor(diff / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes}m ago`;
-    const hours = Math.floor(diff / 3600000);
-    if (hours < 24) return `${hours}h ago`;
-    const days = Math.floor(hours / 24);
-    if (days < 30) return `${days}d ago`;
-    return date.toLocaleDateString();
-  };
 
   const getRoleBadgeColor = (role: string) => {
     switch (role) {
       case 'owner': return 'bg-amber-500/15 text-amber-300 border-amber-500/25';
       case 'admin': return 'bg-purple-500/15 text-purple-300 border-purple-500/25';
+      case 'comment':
       case 'editor': return 'bg-[#C9A84C]/10 text-blue-300 border-blue-500/25';
       default: return 'bg-[#064e3b]/20 text-[#E8C560]/90 border-[#C9A84C]/30';
     }
@@ -1023,30 +799,30 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     <div className="p-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-[#ecfdf5]">Organizations</h2>
-          <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Manage teams and access control</p>
+          <h2 className="text-xl font-bold text-[#ecfdf5]">Teams</h2>
+          <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Work with colleagues on shared plans</p>
         </div>
         <button
           onClick={() => setShowCreateOrgModal(true)}
           className="flex items-center justify-center gap-2 px-5 py-3 bg-[#C9A84C] text-[#022c22] rounded-xl text-base font-medium hover:bg-[#C9A84C] shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-          aria-label="Create new organization"
+          aria-label="Create a team"
         >
-          <Plus className="w-5 h-5" aria-hidden="true" /> Create Organization
+          <Plus className="w-5 h-5" aria-hidden="true" /> Create Team
         </button>
       </div>
 
-      <div className="grid gap-4 mb-8" role="list" aria-label="Organizations list">
+      <div className="grid gap-4 mb-8" role="list" aria-label="Teams list">
         {organizations.length === 0 ? (
           <div className="text-center py-12 bg-[#064e3b]/10 rounded-xl border-2 border-dashed border-[#C9A84C]/30">
             <Building2 className="w-12 h-12 text-[#a3bfb3] mx-auto mb-3" aria-hidden="true" />
-            <p className="text-[#E8C560]/90 font-medium text-base">No organizations yet</p>
-            <p className="text-base text-[#ecfdf5]/80 mt-2 leading-relaxed">Create one to start collaborating</p>
+            <p className="text-[#E8C560]/90 font-medium text-base">No teams yet</p>
+            <p className="text-base text-[#ecfdf5]/80 mt-2 leading-relaxed">Create one, then invite your colleagues</p>
           </div>
         ) : (
           organizations.map((org) => (
             <div
               key={org.id}
-              onClick={() => { setSelectedOrg(org); loadMembers(org.id); }}
+              onClick={() => setSelectedOrg(org)}
               className={cn(
                 "p-5 rounded-xl border-2 cursor-pointer transition-all focus-within:ring-2 focus-within:ring-[#C9A84C]",
                 selectedOrg?.id === org.id
@@ -1060,7 +836,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
                   setSelectedOrg(org);
-                  loadMembers(org.id);
                 }
               }}
             >
@@ -1075,29 +850,29 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                 <div className="flex items-center gap-2">
                   {selectedOrg?.id === org.id && <Check className="w-5 h-5 text-[#C9A84C]" aria-hidden="true" />}
 
-                  {canManageOrg(currentUserOrgRole) && (
+                  {org.created_by === userId && (
                     <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                       <button
                         onClick={() => setEditingOrg(org)}
                         className="p-2 text-[#a3bfb3] hover:text-[#C9A84C] hover:bg-[#C9A84C]/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-                        aria-label={`Edit organization ${org.name}`}
-                        title="Edit organization"
+                        aria-label={`Edit team ${org.name}`}
+                        title="Edit team"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setResettingOrg(org)}
                         className="p-2 text-[#a3bfb3] hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500"
-                        aria-label={`Reset organization ${org.name}`}
-                        title="Reset organization"
+                        aria-label={`Remove everyone from ${org.name}`}
+                        title="Remove everyone except the owner"
                       >
                         <RotateCcw className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setDeletingOrg(org)}
                         className="p-2 text-[#a3bfb3] hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
-                        aria-label={`Delete organization ${org.name}`}
-                        title="Delete organization"
+                        aria-label={`Delete team ${org.name}`}
+                        title="Delete team"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1118,20 +893,13 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
               <p className="text-base text-[#ecfdf5]/80 mt-1">{members.length} member{members.length !== 1 ? 's' : ''}</p>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <button
-                onClick={() => shareViaWhatsApp(`Join our strategic plan team: ${getPlanShareUrl(selectedOrg)}`)}
-                className="flex items-center gap-2 px-4 py-3 bg-[#059669]/10 text-emerald-300 border border-emerald-500/25 rounded-xl text-sm font-medium hover:bg-emerald-500/25 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-                aria-label="Share team invite via WhatsApp"
-              >
-                <Phone className="w-4 h-4" aria-hidden="true" /> WhatsApp
-              </button>
-              <button
+              {isTeamAdmin && <button
                 onClick={() => setShowInviteModal(true)}
                 className="flex items-center gap-2 px-4 py-3 bg-[#022c22] text-white rounded-xl text-sm font-medium hover:bg-[#022c22]/60 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
                 aria-label="Invite team member"
               >
                 <UserPlus className="w-4 h-4" aria-hidden="true" /> Invite
-              </button>
+              </button>}
             </div>
           </div>
 
@@ -1149,23 +917,20 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                   role="listitem"
                 >
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C9A84C] to-blue-700 flex items-center justify-center text-[#022c22] font-bold text-sm flex-shrink-0" aria-hidden="true">
-                    {member.user_name?.charAt(0).toUpperCase() || 'U'}
+                    {member.name.charAt(0).toUpperCase()}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-[#ecfdf5] text-base">{member.user_name}</p>
-                    <p className="text-sm text-[#ecfdf5]/80">{member.user_email}</p>
+                    <p className="font-medium text-[#ecfdf5] text-base">{member.name}{member.user_id === userId && ' (you)'}</p>
+                    <p className="text-sm text-[#ecfdf5]/80">{member.email}</p>
                   </div>
-                  <span className={cn(getRoleBadgeColor(member.role), "px-3 py-1 rounded-full text-xs font-semibold border")}>
-                    {member.role}
+                  <span className={cn(getRoleBadgeColor(member.is_owner ? 'owner' : member.role), "px-3 py-1 rounded-full text-xs font-semibold border")}>
+                    {member.is_owner ? 'owner' : member.role}
                   </span>
-                  {member.status === 'invited' && (
-                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">Pending</span>
-                  )}
-                  {member.role !== 'owner' && canManageOrg(currentUserOrgRole) && (
+                  {!member.is_owner && (isTeamAdmin || member.user_id === userId) && (
                     <button
-                      onClick={() => removeMember(member.id, member.user_email)}
+                      onClick={() => removeMember(member)}
                       className="p-2 text-[#a3bfb3] hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
-                      aria-label={`Remove member ${member.user_name}`}
+                      aria-label={`Remove ${member.name}`}
                       title="Remove member"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1174,6 +939,14 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                 </div>
               ))
             )}
+            {invites.map((invite) => (
+              <div key={invite.id} className="flex items-center gap-4 p-4 border border-dashed border-[#C9A84C]/30 rounded-xl" role="listitem">
+                <Mail className="w-5 h-5 text-[#a3bfb3] flex-shrink-0" aria-hidden="true" />
+                <p className="flex-1 min-w-0 text-sm text-[#ecfdf5] break-all">{invite.email}</p>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">Invited</span>
+                <button onClick={() => cancelInvite(invite)} className="text-xs font-semibold text-red-300 hover:underline" aria-label={`Cancel invitation to ${invite.email}`}>Cancel</button>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -1187,158 +960,105 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-[#ecfdf5]">Plan Sharing</h2>
-          <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Share &quot;{plan?.name}&quot; with stakeholders</p>
+          <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Share &quot;{plan.name}&quot;. Others can read it and comment, but only you can change it.</p>
         </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          {!isManagingCustomUrl && (
-            <button
-              onClick={() => setIsManagingCustomUrl(true)}
-              className="flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#E8C560]/90 border border-[#C9A84C]/30 rounded-xl hover:bg-[#064e3b]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
-              aria-label="Customize share URL"
-            >
-              <Settings className="w-4 h-4" aria-hidden="true" /> Customize URL
-            </button>
-          )}
-          <button
-            onClick={() => setShowShareModal(true)}
-            className="flex items-center gap-2 px-5 py-3 bg-[#C9A84C] text-[#022c22] rounded-xl text-sm font-medium hover:bg-[#C9A84C] shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-            aria-label="Share plan"
-          >
-            <Share2 className="w-4 h-4" aria-hidden="true" /> Share Plan
-          </button>
-        </div>
+        <button
+          onClick={() => setShowShareModal(true)}
+          className="flex shrink-0 whitespace-nowrap items-center justify-center gap-2 px-5 py-3 bg-[#C9A84C] text-[#022c22] rounded-xl text-sm font-medium shadow-sm hover:bg-[#E8C560] focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
+        >
+          <Share2 className="w-4 h-4" aria-hidden="true" /> Share Plan
+        </button>
       </div>
 
       <div className="mb-6 p-5 bg-[#064e3b]/10 rounded-xl border border-[#C9A84C]/20">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <p className="text-base font-semibold text-[#E8C560] flex items-center gap-2">
-            <Link2 className="w-4 h-4" aria-hidden="true" /> Share Link
-          </p>
-          <div className="flex gap-2">
-            <button
-              onClick={() => shareViaWhatsApp(`Check out our strategic plan: ${getPlanShareUrl(selectedOrg || undefined)}`)}
-              className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-              aria-label="Share via WhatsApp"
-            >
-              <Phone className="w-4 h-4" aria-hidden="true" /> WhatsApp
-            </button>
-            <button
-              onClick={() => sendEmailNotification('', `Strategic Plan: ${plan?.name}`, `View here: ${getPlanShareUrl(selectedOrg || undefined)}`)}
-              className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-              aria-label="Share via Email"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" /> Email
-            </button>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            readOnly
-            value={getPlanShareUrl(selectedOrg || undefined)}
-            className="flex-1 px-4 py-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-lg text-sm text-[#E8C560]/90 focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-            aria-label="Shareable plan URL"
-          />
-          <button
-            onClick={() => copyToClipboard(getPlanShareUrl(selectedOrg || undefined))}
-            className="p-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-lg hover:bg-[#064e3b]/20 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-            aria-label="Copy link to clipboard"
-            title="Copy link"
-          >
-            <Copy className="w-5 h-5 text-[#ecfdf5]/80" aria-hidden="true" />
-          </button>
-          <button
-            onClick={() => window.open(getPlanShareUrl(selectedOrg || undefined), '_blank')}
-            className="p-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-lg hover:bg-[#064e3b]/20 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-            aria-label="Open share link in new tab"
-            title="Open link"
-          >
-            <ExternalLink className="w-5 h-5 text-[#ecfdf5]/80" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
-      {isManagingCustomUrl && (
-        <div className="mb-6 p-5 bg-[#C9A84C]/10 border-2 border-[#C9A84C]/20 rounded-xl">
-          <div className="flex items-start gap-3 mb-4">
-            <Info className="w-5 h-5 text-[#C9A84C] mt-0.5 flex-shrink-0" aria-hidden="true" />
-            <div className="flex-1">
-              <h3 className="font-semibold text-[#C9A84C] text-base">Custom URL</h3>
-              <p className="text-sm text-[#C9A84C] mt-1 leading-relaxed">Set a memorable link for easy access</p>
-            </div>
-            <button
-              onClick={() => setIsManagingCustomUrl(false)}
-              className="p-1 hover:bg-[#C9A84C]/10 rounded focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-              aria-label="Close custom URL editor"
-            >
-              <X className="w-5 h-5 text-[#C9A84C]" aria-hidden="true" />
-            </button>
-          </div>
-          <label htmlFor="custom-url" className="sr-only">Custom URL</label>
-          <input
-            id="custom-url"
-            type="text"
-            value={customUrl}
-            onChange={(e) => setCustomUrl(e.target.value)}
-            className="w-full px-4 py-3 text-base border border-[#C9A84C]/30 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:border-[#C9A84C]"
-          />
-          <div className="flex justify-end gap-3 mt-4">
-            <button
-              onClick={() => setIsManagingCustomUrl(false)}
-              className="px-5 py-2.5 text-sm font-medium text-[#E8C560]/90 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={saveCustomUrl}
-              disabled={isLoading}
-              className="px-5 py-2.5 text-sm font-medium bg-[#C9A84C] text-[#022c22] rounded-lg hover:bg-[#C9A84C] disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-            >
-              Save URL
-            </button>
-          </div>
-        </div>
-      )}
-
-      <div>
-        <h3 className="font-semibold text-[#ecfdf5] mb-4 text-base flex items-center gap-2">
-          <Shield className="w-5 h-5" aria-hidden="true" /> Shared With
+        <h3 className="text-base font-semibold text-[#E8C560] flex items-center gap-2 mb-1">
+          <Link2 className="w-4 h-4" aria-hidden="true" /> Public link
         </h3>
-        <div className="space-y-3" role="list" aria-label="External shares">
-          {planShares.length === 0 ? (
-            <div className="text-center py-8 bg-[#064e3b]/10 rounded-xl border-2 border-dashed border-[#C9A84C]/20">
-              <Share2 className="w-10 h-10 text-[#a3bfb3] mx-auto mb-2" aria-hidden="true" />
-              <p className="text-[#E8C560]/90 text-base">Not shared externally yet</p>
+        {linkToken ? (
+          <>
+            <p className="text-sm text-[#ecfdf5]/80 mb-3">Anyone who has this link can read the plan without signing in. Email addresses are left out.</p>
+            <div className="flex items-center gap-2 mb-3">
+              <input
+                type="text" readOnly value={sharedPlanUrl(linkToken)} aria-label="Public link to this plan"
+                onFocus={(e) => e.target.select()}
+                className="flex-1 min-w-0 px-4 py-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-lg text-sm text-[#E8C560]/90 focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
+              />
+              <button onClick={() => copyToClipboard(sharedPlanUrl(linkToken))} className="p-3 border border-[#C9A84C]/30 rounded-lg hover:bg-[#064e3b]/20" aria-label="Copy link" title="Copy link">
+                <Copy className="w-5 h-5 text-[#ecfdf5]/80" aria-hidden="true" />
+              </button>
+              <a href={sharedPlanUrl(linkToken)} target="_blank" rel="noopener noreferrer" className="p-3 border border-[#C9A84C]/30 rounded-lg hover:bg-[#064e3b]/20" aria-label="Open link in a new tab" title="Open link">
+                <ExternalLink className="w-5 h-5 text-[#ecfdf5]/80" aria-hidden="true" />
+              </a>
             </div>
-          ) : (
-            planShares.map((share) => (
-              <div
-                key={share.id}
-                className="flex items-center gap-4 p-4 bg-[#022c22]/60 border border-[#C9A84C]/20 rounded-xl focus-within:ring-2 focus-within:ring-[#C9A84C]"
-                role="listitem"
-              >
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#C9A84C] to-[#7a5c1e] flex items-center justify-center text-[#022c22] font-bold text-sm flex-shrink-0" aria-hidden="true">
-                  {share.shared_with_email.charAt(0).toUpperCase()}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium text-[#ecfdf5] text-base truncate">{share.shared_with_email}</p>
-                  <span className={cn(getRoleBadgeColor(share.permission), "px-2.5 py-1 rounded-full text-xs font-semibold border inline-block mt-1")}>
-                    {share.permission}
-                  </span>
-                </div>
-                <button
-                  onClick={() => removeShare(share.id, share.shared_with_email)}
-                  className="p-2 text-[#a3bfb3] hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-red-500"
-                  aria-label={`Revoke access for ${share.shared_with_email}`}
-                  title="Revoke access"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            ))
-          )}
-        </div>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => shareViaWhatsApp(`BIRD plan "${plan.name}": ${sharedPlanUrl(linkToken)}`)} className="flex items-center gap-1.5 px-4 py-2 bg-emerald-700 text-white rounded-lg text-sm font-medium hover:bg-emerald-800">
+                <Phone className="w-4 h-4" aria-hidden="true" /> WhatsApp
+              </button>
+              <button onClick={() => openMailApp(`BIRD plan: ${plan.name}`, sharedPlanUrl(linkToken))} className="flex items-center gap-1.5 px-4 py-2 border border-[#C9A84C]/30 text-[#ecfdf5] rounded-lg text-sm font-medium hover:bg-[#064e3b]/20">
+                <Mail className="w-4 h-4" aria-hidden="true" /> Email
+              </button>
+              <button onClick={revokeLink} disabled={isLoading} className="px-4 py-2 text-red-300 rounded-lg text-sm font-medium hover:bg-red-500/10 disabled:opacity-50">Turn off link</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="text-sm text-[#ecfdf5]/80 mb-3">Off. If you create a link, anyone who has it can read this plan without signing in.</p>
+            <button onClick={createLink} disabled={isLoading} className="px-4 py-2 border border-[#C9A84C]/40 text-[#E8C560] rounded-lg text-sm font-semibold hover:bg-[#C9A84C]/10 disabled:opacity-50">Create link</button>
+          </>
+        )}
       </div>
+
+      <h3 className="font-semibold text-[#ecfdf5] mb-4 text-base flex items-center gap-2">
+        <Shield className="w-5 h-5" aria-hidden="true" /> Shared With
+      </h3>
+      <div className="space-y-3 mb-8" role="list" aria-label="People and teams with access">
+        {planShares.length + planInvites.length === 0 && (
+          <p className="text-center py-8 bg-[#064e3b]/10 rounded-xl border-2 border-dashed border-[#C9A84C]/20 text-[#E8C560]/90">Not shared with anyone yet</p>
+        )}
+        {planShares.map((share) => (
+          <div key={share.id} className="flex items-center gap-4 p-4 bg-[#022c22]/60 border border-[#C9A84C]/20 rounded-xl" role="listitem">
+            {share.kind === 'team' ? <Building2 className="w-5 h-5 text-[#C9A84C] flex-shrink-0" aria-hidden="true" /> : <User className="w-5 h-5 text-[#C9A84C] flex-shrink-0" aria-hidden="true" />}
+            <div className="flex-1 min-w-0">
+              <p className="font-medium text-[#ecfdf5] text-base truncate">{share.name}</p>
+              <p className="text-sm text-[#ecfdf5]/80 break-all">{share.kind === 'team' ? 'Everyone in this team' : share.email}</p>
+            </div>
+            <span className={cn(getRoleBadgeColor(share.permission), 'px-2.5 py-1 rounded-full text-xs font-semibold border whitespace-nowrap')}>{PERMISSION_LABEL[share.permission]}</span>
+            <button onClick={() => removeShare(share)} className="p-2 text-[#a3bfb3] hover:text-red-400 hover:bg-red-500/10 rounded-lg" aria-label={`Stop sharing with ${share.name}`} title="Stop sharing">
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        ))}
+        {planInvites.map((invite) => (
+              <div key={invite.id} className="flex items-center gap-4 p-4 border border-dashed border-[#C9A84C]/30 rounded-xl" role="listitem">
+                <Mail className="w-5 h-5 text-[#a3bfb3] flex-shrink-0" aria-hidden="true" />
+                <p className="flex-1 min-w-0 text-sm text-[#ecfdf5] break-all">{invite.email}</p>
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25">Invited</span>
+                <button onClick={() => cancelInvite(invite)} className="text-xs font-semibold text-red-300 hover:underline" aria-label={`Cancel invitation to ${invite.email}`}>Cancel</button>
+              </div>
+            ))}
+      </div>
+
+      <h3 className="font-semibold text-[#ecfdf5] mb-4 text-base flex items-center gap-2">
+        <Users className="w-5 h-5" aria-hidden="true" /> Shared With Me
+      </h3>
+      {sharedWithMe.length === 0 ? (
+        <p className="text-sm text-[#ecfdf5]/80">Plans that others share with you appear here.</p>
+      ) : (
+        <ul className="space-y-3">
+          {sharedWithMe.map((p) => (
+            <li key={p.id}>
+              <Link to={`/shared-plan/${p.id}`} className="flex items-center gap-4 p-4 bg-[#022c22]/60 border border-[#C9A84C]/20 rounded-xl hover:border-[#C9A84C]/60">
+                <FileText className="w-5 h-5 text-[#C9A84C] flex-shrink-0" aria-hidden="true" />
+                <span className="flex-1 min-w-0">
+                  <span className="block font-medium text-[#ecfdf5] truncate">{p.name}</span>
+                  <span className="block text-sm text-[#ecfdf5]/80">From {p.owner_name}</span>
+                </span>
+                <span className="text-xs font-semibold text-[#E8C560]">{PERMISSION_LABEL[p.permission]}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 
@@ -1352,7 +1072,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Conversations on PAP items, KPIs, and strategy</p>
         </div>
         <button
-          onClick={() => loadComments()}
+          onClick={() => run(loadComments)}
           className="p-3 hover:bg-[#064e3b]/20 rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 self-start"
           aria-label="Refresh discussions"
           title="Refresh"
@@ -1373,9 +1093,9 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             type="text"
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Start a discussion... Use @ to mention"
+            placeholder="Start a discussion. Use @ and a full name to mention someone"
             className="flex-1 px-4 py-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
-            onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && addComment()}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !isLoading) void addComment(); }}
           />
           <button
             onClick={addComment}
@@ -1506,7 +1226,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                     )}
                   </div>
                 </div>
-                {!comment.is_resolved && (
+                {!comment.is_resolved && comment.can_resolve && (
                   <button
                     onClick={() => resolveComment(comment.id)}
                     className="p-2 text-[#34d399] hover:bg-[#059669]/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500"
@@ -1533,15 +1253,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           <h2 className="text-xl font-bold text-[#ecfdf5]">Critical KPIs</h2>
           <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Track performance and strategic health</p>
         </div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => loadKpis()}
-            className="p-3 hover:bg-[#064e3b]/20 rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500"
-            aria-label="Refresh KPIs"
-          >
-            <RefreshCw className="w-5 h-5 text-[#ecfdf5]/80" aria-hidden="true" />
-          </button>
-        </div>
       </div>
 
       {/* ── MEL Accountability Summary ─────────────────────────────────────── */}
@@ -1553,6 +1264,10 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             </span>
             <h3 className="text-base font-bold text-[#E8C560]">Accountability &amp; Calendar of Activities</h3>
           </div>
+          <a
+            href="/mel-dashboard"
+            target="_blank"
+            rel="noopener noreferrer"
           <button
             type="button"
             onClick={() => onNavigate?.('dashboard')}
@@ -1703,7 +1418,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                         <Phone className="w-4 h-4" aria-hidden="true" /> Share on WhatsApp
                       </button>
                       <button
-                        onClick={(e) => { e.stopPropagation(); sendEmailNotification('', `KPI Alert: ${kpi.name}`, `Current: ${kpi.current}/${kpi.target} ${kpi.unit}\nStatus: ${getKpiStatusText(kpi.status)}`); }}
+                        onClick={(e) => { e.stopPropagation(); openMailApp(`KPI Alert: ${kpi.name}`, `Current: ${kpi.current}/${kpi.target} ${kpi.unit}\nStatus: ${getKpiStatusText(kpi.status)}`); }}
                         className="flex items-center gap-1.5 px-4 py-2.5 bg-[#C9A84C]/10 text-blue-300 rounded-lg text-sm font-medium hover:bg-blue-500/25 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
                       >
                         <Mail className="w-4 h-4" aria-hidden="true" /> Email Update
@@ -1729,7 +1444,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           <p className="text-base text-[#ecfdf5]/80 mt-1 leading-relaxed">Recent changes and updates</p>
         </div>
         <button
-          onClick={() => loadActivities()}
+          onClick={() => run(loadActivities)}
           className="p-3 hover:bg-[#064e3b]/20 rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500"
           aria-label="Refresh activity log"
         >
@@ -1750,15 +1465,15 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
               role="listitem"
             >
               <div className="w-10 h-10 rounded-full bg-[#064e3b]/20 flex items-center justify-center flex-shrink-0" aria-hidden="true">
-                {activity.type === 'comment' ? <MessageSquare className="w-5 h-5 text-[#ecfdf5]/80" /> :
-                 activity.type === 'share' ? <Share2 className="w-5 h-5 text-[#ecfdf5]/80" /> :
-                 activity.type === 'kpi' ? <Target className="w-5 h-5 text-[#ecfdf5]/80" /> :
+                {activity.entity_type === 'comment' ? <MessageSquare className="w-5 h-5 text-[#ecfdf5]/80" /> :
+                 activity.action_type === 'plan_shared' ? <Share2 className="w-5 h-5 text-[#ecfdf5]/80" /> :
+                 activity.entity_type === 'kpi' ? <Target className="w-5 h-5 text-[#ecfdf5]/80" /> :
                  <Activity className="w-5 h-5 text-[#ecfdf5]/80" />}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-base text-[#E8C560] leading-relaxed">
                   <span className="font-semibold">{activity.user_name}</span>{' '}
-                  <span className="text-[#E8C560]/90">{activity.description}</span>
+                  <span className="text-[#E8C560]/90">{ACTIVITY_TEXT[activity.action_type] ?? activity.action_type.replace(/_/g, ' ')}</span>
                 </p>
                 <time className="text-sm text-[#a3bfb3] mt-1 block" dateTime={activity.created_at}>{formatTimeAgo(activity.created_at)}</time>
               </div>
@@ -1869,7 +1584,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
                     <Phone className="w-4 h-4" />
                   </button>
                   <button
-                    onClick={() => sendEmailNotification('', `Resource: ${resource.title}`, `${resource.description}\n\n${resource.url}`)}
+                    onClick={() => openMailApp(`Resource: ${resource.title}`, `${resource.description}\n\n${resource.url}`)}
                     className="p-2.5 text-[#C9A84C] hover:text-blue-300 hover:bg-[#C9A84C]/10 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
                     aria-label={`Share ${resource.title} via Email`}
                     title="Share via Email"
@@ -1887,28 +1602,28 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
 
   // === MODALS ===
 
-  const CreateOrgModal = () => (
+  const createOrgModal = () => (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="create-org-title">
       <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setShowCreateOrgModal(false)} />
-      <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+      <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
         <button
           onClick={() => setShowCreateOrgModal(false)}
           className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
-          aria-label="Close create organization modal"
+          aria-label="Close create team window"
         >
           <X className="w-5 h-5 text-[#a3bfb3]" aria-hidden="true" />
         </button>
-        <h2 id="create-org-title" className="text-xl font-bold mb-1 text-[#ecfdf5]">Create Organization</h2>
-        <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">Set up a new team workspace</p>
+        <h2 id="create-org-title" className="text-xl font-bold mb-1 text-[#ecfdf5]">Create Team</h2>
+        <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">You become its owner</p>
 
-        <label htmlFor="org-name" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Organization Name</label>
+        <label htmlFor="org-name" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Team Name</label>
         <input
           ref={createOrgInputRef}
           id="org-name"
           value={newOrgName}
           onChange={(e) => setNewOrgName(e.target.value)}
           placeholder="e.g., Strategy Team 2026"
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
         />
 
         <label htmlFor="org-desc" className="block text-sm font-medium text-[#E8C560]/90 mt-4 mb-2">Description <span className="text-[#a3bfb3] font-normal">(optional)</span></label>
@@ -1916,8 +1631,8 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           id="org-desc"
           value={newOrgDescription}
           onChange={(e) => setNewOrgDescription(e.target.value)}
-          placeholder="Brief description of this organization"
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
+          placeholder="Brief description of this team"
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
         />
 
         <button
@@ -1925,36 +1640,36 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           disabled={isLoading || !newOrgName.trim()}
           className="w-full py-3.5 bg-[#C9A84C] text-[#022c22] rounded-xl mt-6 hover:bg-[#C9A84C] disabled:opacity-50 font-semibold transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
         >
-          {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <Plus className="w-5 h-5" aria-hidden="true" />} Create Organization
+          {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <Plus className="w-5 h-5" aria-hidden="true" />} Create Team
         </button>
       </div>
     </div>
   );
 
-  const EditOrgModal = () => {
+  const editOrgModal = () => {
     if (!editingOrg) return null;
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="edit-org-title">
         <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setEditingOrg(null)} />
-        <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+        <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
           <button
             onClick={() => setEditingOrg(null)}
             className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
-            aria-label="Close edit organization modal"
+            aria-label="Close edit team window"
           >
             <X className="w-5 h-5 text-[#a3bfb3]" aria-hidden="true" />
           </button>
-          <h2 id="edit-org-title" className="text-xl font-bold mb-1 text-[#ecfdf5]">Edit Organization</h2>
-          <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">Update organization details</p>
+          <h2 id="edit-org-title" className="text-xl font-bold mb-1 text-[#ecfdf5]">Edit Team</h2>
+          <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">Update the team's details</p>
 
-          <label htmlFor="edit-org-name" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Organization Name</label>
+          <label htmlFor="edit-org-name" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Team Name</label>
           <input
             ref={editOrgInputRef}
             id="edit-org-name"
             value={editingOrg.name}
             onChange={(e) => setEditingOrg({...editingOrg, name: e.target.value})}
-            placeholder="Organization Name"
-            className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
+            placeholder="Team name"
+            className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
           />
 
           <label htmlFor="edit-org-desc" className="block text-sm font-medium text-[#E8C560]/90 mt-4 mb-2">Description <span className="text-[#a3bfb3] font-normal">(optional)</span></label>
@@ -1963,7 +1678,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             value={editingOrg.description || ''}
             onChange={(e) => setEditingOrg({...editingOrg, description: e.target.value})}
             placeholder="Brief description"
-            className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
+            className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3]"
           />
 
           <div className="flex gap-3 mt-6">
@@ -1986,12 +1701,12 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     );
   };
 
-  const DeleteOrgModal = () => {
+  const deleteOrgModal = () => {
     if (!deletingOrg) return null;
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="delete-org-title">
         <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setDeletingOrg(null)} />
-        <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+        <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
           <button
             onClick={() => setDeletingOrg(null)}
             className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
@@ -2003,13 +1718,13 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             <div className="p-3 bg-red-500 rounded-full">
               <AlertTriangle className="w-6 h-6 text-red-400" aria-hidden="true" />
             </div>
-            <h2 id="delete-org-title" className="text-xl font-bold text-[#ecfdf5]">Delete Organization</h2>
+            <h2 id="delete-org-title" className="text-xl font-bold text-[#ecfdf5]">Delete Team</h2>
           </div>
           <p className="text-base text-[#E8C560]/90 mb-2 leading-relaxed">
             Are you sure you want to delete <strong>{deletingOrg.name}</strong>?
           </p>
           <p className="text-sm text-[#ecfdf5]/80 mb-6 leading-relaxed">
-            This action cannot be undone. All members and associated data will be permanently removed.
+            This cannot be undone. Members lose access to plans shared with this team. The plans themselves are kept.
           </p>
 
           <div className="flex gap-3">
@@ -2032,12 +1747,12 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     );
   };
 
-  const ResetOrgModal = () => {
+  const resetOrgModal = () => {
     if (!resettingOrg) return null;
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reset-org-title">
         <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setResettingOrg(null)} />
-        <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+        <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
           <button
             onClick={() => setResettingOrg(null)}
             className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
@@ -2049,13 +1764,13 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             <div className="p-3 bg-amber-500 rounded-full">
               <RotateCcw className="w-6 h-6 text-amber-400" aria-hidden="true" />
             </div>
-            <h2 id="reset-org-title" className="text-xl font-bold text-[#ecfdf5]">Reset Organization</h2>
+            <h2 id="reset-org-title" className="text-xl font-bold text-[#ecfdf5]">Remove Everyone</h2>
           </div>
           <p className="text-base text-[#E8C560]/90 mb-2 leading-relaxed">
-            Reset <strong>{resettingOrg.name}</strong>?
+            Remove everyone except the owner from <strong>{resettingOrg.name}</strong>?
           </p>
           <p className="text-sm text-[#ecfdf5]/80 mb-6 leading-relaxed">
-            This will remove all members except the owner and clear all pending invitations. Organization settings and name will be preserved.
+            Open invitations are cancelled too. The team and its name stay.
           </p>
 
           <div className="flex gap-3">
@@ -2070,7 +1785,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
               disabled={isLoading}
               className="flex-1 py-3.5 bg-amber-700 text-white rounded-xl text-sm font-semibold hover:bg-amber-800 disabled:opacity-50 transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2"
             >
-              {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <RotateCcw className="w-5 h-5" aria-hidden="true" />} Reset Organization
+              {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <RotateCcw className="w-5 h-5" aria-hidden="true" />} Remove Everyone
             </button>
           </div>
         </div>
@@ -2078,10 +1793,10 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     );
   };
 
-  const InviteModal = () => (
+  const inviteModal = () => (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="invite-title">
       <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setShowInviteModal(false)} />
-      <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+      <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
         <button
           onClick={() => setShowInviteModal(false)}
           className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
@@ -2099,31 +1814,19 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           value={inviteEmail}
           onChange={(e) => setInviteEmail(e.target.value)}
           placeholder="colleague@company.com"
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3] mb-4"
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3] mb-4"
         />
 
         <label htmlFor="invite-role" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Role</label>
         <select
           id="invite-role"
           value={inviteRole}
-          onChange={(e) => setInviteRole(e.target.value as any)}
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-[#E8C560]"
+          onChange={(e) => setInviteRole(e.target.value as 'member' | 'admin')}
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-[#E8C560]"
         >
-          <option value="viewer">Viewer — Can view only</option>
-          <option value="editor">Editor — Can edit content</option>
-          <option value="admin">Admin — Full management access</option>
+          <option value="member">Member: opens plans shared with the team</option>
+          <option value="admin">Admin: can also invite and remove people</option>
         </select>
-
-        <div className="flex items-center gap-3 mt-5 p-4 bg-[#064e3b]/10 rounded-xl">
-          <input
-            type="checkbox"
-            id="sendEmail"
-            checked={emailNotifications}
-            onChange={(e) => setEmailNotifications(e.target.checked)}
-            className="w-4 h-4 rounded text-[#C9A84C] border-[#C9A84C]/30 focus:ring-[#C9A84C]"
-          />
-          <label htmlFor="sendEmail" className="text-base text-[#E8C560]/90">Send email notification</label>
-        </div>
 
         <button
           onClick={inviteMember}
@@ -2136,10 +1839,10 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
     </div>
   );
 
-  const ShareModal = () => (
+  const shareModal = () => (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <div className="absolute inset-0 bg-[#022c22]/70 backdrop-blur-sm" onClick={() => setShowShareModal(false)} />
-      <div className="relative bg-[#022c22]/60 rounded-2xl shadow-2xl w-full max-w-md p-6">
+      <div className="relative bg-[#022c22] border border-[#C9A84C]/30 rounded-2xl shadow-2xl w-full max-w-md p-6">
         <button
           onClick={() => setShowShareModal(false)}
           className="absolute top-4 right-4 p-2 hover:bg-[#064e3b]/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500"
@@ -2148,48 +1851,60 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           <X className="w-5 h-5 text-[#a3bfb3]" aria-hidden="true" />
         </button>
         <h2 id="share-title" className="text-xl font-bold mb-1 text-[#ecfdf5]">Share Plan</h2>
-        <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">Grant access to external stakeholders</p>
+        <p className="text-base text-[#ecfdf5]/80 mb-5 leading-relaxed">Choose what they can do, then a team or one person</p>
 
-        <label htmlFor="share-email" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Email Address</label>
+        <label htmlFor="share-permission" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Permission Level</label>
+        <select
+          id="share-permission"
+          value={sharePermission}
+          onChange={(e) => setSharePermission(e.target.value as SharePermission)}
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-[#E8C560]"
+        >
+          <option value="viewer">Can view</option>
+          <option value="comment">Can view and comment</option>
+        </select>
+
+        {organizations.length > 0 && (
+          <div className="mt-5">
+            <p className="text-sm font-medium text-[#E8C560]/90 mb-2">Share with a team</p>
+            <div className="flex flex-wrap gap-2">
+              {organizations.map((org) => (
+                <button key={org.id} onClick={() => sharePlanWithTeam(org)} disabled={isLoading} className="flex items-center gap-2 px-4 py-2 border border-[#C9A84C]/40 text-[#ecfdf5] rounded-lg text-sm hover:bg-[#C9A84C]/10 disabled:opacity-50">
+                  <Building2 className="w-4 h-4" aria-hidden="true" /> {org.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="mt-5" />
+        <label htmlFor="share-email" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Or invite one person by email</label>
         <input
           id="share-email"
           type="email"
           value={shareEmail}
           onChange={(e) => setShareEmail(e.target.value)}
           placeholder="stakeholder@example.com"
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3] mb-4"
+          className="w-full px-4 py-3 bg-[#011a12] border border-[#C9A84C]/30 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-base placeholder:text-[#a3bfb3] mb-4"
         />
 
-        <label htmlFor="share-permission" className="block text-sm font-medium text-[#E8C560]/90 mb-2">Permission Level</label>
-        <select
-          id="share-permission"
-          value={sharePermission}
-          onChange={(e) => setSharePermission(e.target.value as any)}
-          className="w-full px-4 py-3 border border-[#C9A84C]/30 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-[#C9A84C] text-[#E8C560]"
+        <button
+          onClick={sharePlan}
+          disabled={isLoading || !shareEmail.trim()}
+          className="w-full py-3.5 bg-[#C9A84C] text-[#022c22] rounded-xl text-sm font-semibold hover:bg-[#E8C560] disabled:opacity-50 flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
         >
-          <option value="viewer">Viewer</option>
-          <option value="editor">Editor</option>
-          <option value="admin">Admin</option>
-        </select>
-
-        <div className="flex gap-3 mt-6">
-          <button
-            onClick={() => shareViaWhatsApp(`Check out our strategic plan "${plan?.name}": ${getPlanShareUrl(selectedOrg || undefined)}`)}
-            className="flex-1 py-3.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-          >
-            <Phone className="w-4 h-4" aria-hidden="true" /> WhatsApp
-          </button>
-          <button
-            onClick={sharePlan}
-            disabled={isLoading || !shareEmail.trim()}
-            className="flex-[2] py-3.5 bg-[#C9A84C] text-[#022c22] rounded-xl text-sm font-semibold hover:bg-[#C9A84C] disabled:opacity-50 transition-colors flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#C9A84C] focus:ring-offset-2"
-          >
-            {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <Share2 className="w-4 h-4" aria-hidden="true" />} Share via Email
-          </button>
-        </div>
+          {isLoading ? <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" /> : <Send className="w-4 h-4" aria-hidden="true" />} Send Invitation
+        </button>
       </div>
     </div>
   );
+
+  const signedOutNote = (
+    <div className="text-center py-16 px-4">
+      <Users className="w-12 h-12 text-[#C9A84C] mx-auto mb-4" aria-hidden="true" />
+      <p className="text-[#ecfdf5]">Please sign in to use teams, sharing and discussions.</p>
+    </div>
+  );
+  const needsSignIn = !userId && activeTab !== 'kpis' && activeTab !== 'resources';
 
   return (
     <main className="space-y-6 max-w-6xl mx-auto px-4 py-6">
@@ -2208,98 +1923,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             </div>
           )}
 
-          {/* Notification Bell */}
-          <div className="relative" ref={notifRef}>
-            <button
-              onClick={() => setShowNotifications(!showNotifications)}
-              className="relative p-3 bg-[#022c22]/60 border border-[#C9A84C]/30 rounded-xl hover:bg-[#064e3b]/10 transition-colors focus:outline-none focus:ring-2 focus:ring-[#C9A84C]"
-              aria-label={`Notifications, ${unreadCount} unread`}
-              aria-expanded={showNotifications}
-            >
-              <Bell className="w-5 h-5 text-[#E8C560]/90" aria-hidden="true" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-red-600 text-white text-xs font-bold rounded-full flex items-center justify-center">
-                  {unreadCount}
-                </span>
-              )}
-            </button>
-            {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-[#022c22]/60 rounded-xl shadow-xl border border-[#C9A84C]/20 z-50 overflow-hidden">
-                <div className="p-4 border-b border-[#C9A84C]/15 flex items-center justify-between">
-                  <h3 className="font-semibold text-base text-[#ecfdf5]">Notifications</h3>
-                  <button
-                    onClick={() => setNotifications(prev => prev.map(n => ({ ...n, read: true })))}
-                    className="text-sm text-[#C9A84C] hover:text-[#C9A84C] font-medium focus:outline-none focus:ring-2 focus:ring-[#C9A84C] rounded"
-                  >
-                    Mark all read
-                  </button>
-                </div>
-                <div className="max-h-80 overflow-y-auto">
-                  {notifications.length === 0 ? (
-                    <p className="p-4 text-base text-[#ecfdf5]/80 text-center">No notifications</p>
-                  ) : (
-                    notifications.map(n => (
-                      <div
-                        key={n.id}
-                        onClick={() => markNotificationRead(n.id)}
-                        className={cn(
-                          "p-4 border-b border-slate-50 hover:bg-[#064e3b]/10 cursor-pointer transition-colors",
-                          !n.read ? 'bg-[#C9A84C]/10' : ''
-                        )}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => e.key === 'Enter' && markNotificationRead(n.id)}
-                      >
-                        <div className="flex items-start gap-3">
-                          <div
-                            className={cn(
-                              "w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0",
-                              n.type === 'warning' ? 'bg-amber-500' : n.type === 'urgent' ? 'bg-red-600' : n.type === 'success' ? 'bg-emerald-600' : 'bg-blue-600'
-                            )}
-                            aria-hidden="true"
-                          />
-                          <div className="flex-1">
-                            <p className="text-sm font-semibold text-[#ecfdf5]">{n.title}</p>
-                            <p className="text-sm text-[#ecfdf5]/80 mt-1 leading-relaxed">{n.message}</p>
-                            <time className="text-xs text-[#a3bfb3] mt-1 block" dateTime={n.created_at}>{formatTimeAgo(n.created_at)}</time>
-                          </div>
-                        </div>
-                      </div>
-                    ))
-                  )}
-                </div>
-                <div className="p-4 border-t border-[#C9A84C]/15 bg-[#064e3b]/10 space-y-3">
-                  <label className="flex items-center gap-3 text-sm text-[#E8C560]/90 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={emailNotifications}
-                      onChange={(e) => setEmailNotifications(e.target.checked)}
-                      className="w-4 h-4 rounded text-[#C9A84C] border-[#C9A84C]/30 focus:ring-[#C9A84C]"
-                    />
-                    Email notifications
-                  </label>
-                  <label className="flex items-center gap-3 text-sm text-[#E8C560]/90 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={whatsappNotifications}
-                      onChange={(e) => setWhatsappNotifications(e.target.checked)}
-                      className="w-4 h-4 rounded text-[#C9A84C] border-[#C9A84C]/30 focus:ring-[#C9A84C]"
-                    />
-                    WhatsApp alerts for critical KPIs
-                  </label>
-                  <label className="flex items-center gap-3 text-sm text-[#E8C560]/90 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={mentionAlerts}
-                      onChange={(e) => setMentionAlerts(e.target.checked)}
-                      className="w-4 h-4 rounded text-[#C9A84C] border-[#C9A84C]/30 focus:ring-[#C9A84C]"
-                    />
-                    @mention alerts
-                  </label>
-                </div>
-              </div>
-            )}
-          </div>
         </div>
       </header>
 
@@ -2310,7 +1933,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
 
       {/* Visual Alerts */}
       {error && (
-        <div className="flex items-center gap-3 p-4 bg-red-500/10 border-2 border-red-500/20 rounded-xl text-red-300" role="alert">
+        <div className="relative z-[60] flex items-center gap-3 p-4 bg-red-950 border-2 border-red-500/20 rounded-xl text-red-300" role="alert">
           <AlertCircle className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
           <span className="text-base font-medium">{error}</span>
           <button
@@ -2328,13 +1951,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
           <span className="text-base font-medium">{success}</span>
         </div>
       )}
-      {customUrlSuccess && (
-        <div className="flex items-center gap-3 p-4 bg-[#C9A84C]/10 border-2 border-[#C9A84C]/20 rounded-xl text-[#C9A84C]" role="alert">
-          <Check className="w-5 h-5" aria-hidden="true" />
-          <span className="text-base font-medium">{customUrlSuccess}</span>
-        </div>
-      )}
-
       {/* Tabs */}
       <nav aria-label="Collaboration sections">
         <div
@@ -2379,11 +1995,12 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
         aria-labelledby={`tab-${activeTab}`}
         className="bg-[#022c22]/60 rounded-2xl border border-[#C9A84C]/20 overflow-hidden shadow-sm"
       >
-        {activeTab === 'team' && renderTeamTab()}
-        {activeTab === 'sharing' && renderSharingTab()}
-        {activeTab === 'comments' && renderCommentsTab()}
+        {needsSignIn && signedOutNote}
+        {!needsSignIn && activeTab === 'team' && renderTeamTab()}
+        {!needsSignIn && activeTab === 'sharing' && renderSharingTab()}
+        {!needsSignIn && activeTab === 'comments' && renderCommentsTab()}
         {activeTab === 'kpis' && renderKpisTab()}
-        {activeTab === 'activity' && renderActivityTab()}
+        {!needsSignIn && activeTab === 'activity' && renderActivityTab()}
         {activeTab === 'resources' && renderResourcesTab()}
       </section>
 
@@ -2391,12 +2008,12 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
       {cursors && <LiveCursors cursors={cursors} currentUserId={userId} />}
 
       {/* Modals */}
-      {showCreateOrgModal && <CreateOrgModal />}
-      {editingOrg && <EditOrgModal />}
-      {deletingOrg && <DeleteOrgModal />}
-      {resettingOrg && <ResetOrgModal />}
-      {showInviteModal && <InviteModal />}
-      {showShareModal && <ShareModal />}
+      {showCreateOrgModal && createOrgModal()}
+      {editingOrg && editOrgModal()}
+      {deletingOrg && deleteOrgModal()}
+      {resettingOrg && resetOrgModal()}
+      {showInviteModal && inviteModal()}
+      {showShareModal && shareModal()}
     </main>
   );
 };

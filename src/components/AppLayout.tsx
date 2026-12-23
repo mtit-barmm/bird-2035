@@ -259,6 +259,7 @@ const AppLayout: React.FC = () => {
             onOpenMobileMenu={() => updateUiState({ isMobileMenuOpen: true })}
             isAuthenticated={isAuthenticated}
             isAdmin={isAdmin}
+            userId={user?.id}
             userEmail={user?.email}
             userName={userDisplayInfo.name}
             userInitials={userDisplayInfo.initials}
