@@ -15,7 +15,8 @@
     "typecheck": "tsc -p tsconfig.app.json && tsc -p tsconfig.node.json",
     "lint": "eslint .",
     "preview": "vite preview --port 4173",
-    "ci": "npm run typecheck && npm run lint && npm run build"
+    "check:languages": "node scripts/check-languages.mjs",
+    "ci": "npm run typecheck && npm run lint && npm run check:languages && npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

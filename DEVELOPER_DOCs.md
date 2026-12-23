@@ -120,6 +120,13 @@ SWOT ► Systems Thinking ► Strategic Options ► Balanced Scorecard ► PAPs 
 - A color typed in JavaScript (a chart, an inline style) does not pass through the plugin. For text use `ink()` from `src/lib/ink.ts`; for diagrams use the `--sd-*` variables in `index.css`.
 - Put the class `dark` on a section that must stay dark in both themes, such as the MEL Dashboard hero or the sign-in dialog.
 
+### Languages
+
+- `src/lib/i18n.ts` holds the choice (`bird-language` in the browser). Texts are written in English as `tr('English text')`, and `src/locales/fil.json` gives the Filipino for each. Part of a text that changes is `{name}`.
+- Only the menus, sign-in, Settings and the notifications under the bell are translated. Planning screens, KPI names, the report, emails and Slack messages stay in English.
+- Notifications are stored in English. The bell matches them to the entries that hold a `{name}`, so a change to a message in the database needs the same change in the language file.
+- `npm run check:languages` fails if a text has no translation. To add a language, add its file and one line each in `LANGUAGES` and `TEXTS`.
+
 ## 5. Scoring formulas
 
 They live in `src/lib/formulas.ts`. Never copy or approximate them elsewhere.

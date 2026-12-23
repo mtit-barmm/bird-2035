@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { X, Mail, Lock, User, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
+import { useTr } from '@/lib/i18n';
+import { LanguagePicker } from '@/components/settings/LanguageSettings';
 
 // Google's four-colour "G" mark (lucide-react ships no brand icons).
 function GoogleIcon() {
@@ -21,6 +23,7 @@ interface AuthModalProps {
 }
 
 export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalProps) {
+  const tr = useTr();
   const [view, setView] = useState<'login' | 'signup' | 'reset'>(defaultView);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -43,17 +46,17 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
     try {
       if (view === 'login') {
         await signIn(email, password);
-        setSuccess('Signed in successfully!');
+        setSuccess(tr('Signed in successfully!'));
         setTimeout(onClose, 1000);
       } else if (view === 'signup') {
         await signUp(email, password, fullName);
-        setSuccess('Account created! Please check your email to confirm.');
+        setSuccess(tr('Account created! Please check your email to confirm.'));
       } else if (view === 'reset') {
         await resetPassword(email);
-        setSuccess('Password reset link sent to your email.');
+        setSuccess(tr('Password reset link sent to your email.'));
       }
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'An error occurred';
+      const message = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
       setError(message);
     } finally {
       setLoading(false);
@@ -70,7 +73,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
     try {
       await signInWithGoogle();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Could not start Google sign-in');
+      setError(err instanceof Error ? err.message : tr('Could not start Google sign-in'));
       setGoogleLoading(false);
     }
   };
@@ -88,16 +91,16 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
 
         <div className="text-center mb-8">
           <h2 className="font-cinzel text-2xl font-bold text-gold-gradient mb-2">
-            {view === 'login' ? 'Welcome Back' : view === 'signup' ? 'Get Started' : 'Reset Password'}
+            {view === 'login' ? tr('Welcome Back') : view === 'signup' ? tr('Get Started') : tr('Reset Password')}
           </h2>
           <p className="text-white/50 text-sm">
-            {view === 'login' ? 'Sign in to access your strategic plans' : view === 'signup' ? 'Create your BIRD account' : 'Enter your email to reset password'}
+            {view === 'login' ? tr('Sign in to access your strategic plans') : view === 'signup' ? tr('Create your BIRD account') : tr('Enter your email to reset password')}
           </p>
         </div>
 
         {error && (
           <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-red-300 text-sm">
-            {error}
+            {tr(error)}
           </div>
         )}
         {success && (
@@ -119,13 +122,13 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
               ) : (
                 <>
                   <GoogleIcon />
-                  {view === 'signup' ? 'Sign up with Google' : 'Continue with Google'}
+                  {view === 'signup' ? tr('Sign up with Google') : tr('Continue with Google')}
                 </>
               )}
             </button>
             <div className="flex items-center gap-3 my-5">
               <div className="h-px flex-1 bg-white/10" />
-              <span className="text-[11px] uppercase tracking-wider text-white/30">or</span>
+              <span className="text-[11px] uppercase tracking-wider text-white/30">{tr('or')}</span>
               <div className="h-px flex-1 bg-white/10" />
             </div>
           </>
@@ -134,7 +137,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
         <form onSubmit={handleSubmit} className="space-y-4">
           {view === 'signup' && (
             <div>
-              <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">Full Name</label>
+              <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">{tr('Full Name')}</label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" size={16} />
                 <input
@@ -150,7 +153,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
           )}
 
           <div>
-            <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">Email</label>
+            <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">{tr('Email')}</label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" size={16} />
               <input
@@ -166,14 +169,14 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
 
           {view !== 'reset' && (
             <div>
-              <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">Password</label>
+              <label className="block text-xs font-medium text-gold/70 mb-1.5 uppercase tracking-wider">{tr('Password')}</label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30" size={16} />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Min 6 characters"
+                  placeholder={tr('Min 6 characters')}
                   className="auth-field pl-10 pr-10"
                   required={true}
                   minLength={6}
@@ -198,31 +201,33 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
               <span className="animate-spin inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full" />
             ) : (
               <>
-                {view === 'login' ? 'Sign In' : view === 'signup' ? 'Create Account' : 'Send Reset Link'}
+                {view === 'login' ? tr('Sign In') : view === 'signup' ? tr('Create Account') : tr('Send Reset Link')}
                 <ArrowRight size={16} />
               </>
             )}
           </button>
         </form>
 
+        <LanguagePicker />
+
         <div className="mt-6 text-center space-y-2 text-sm">
           {view === 'login' ? (
             <>
               <button onClick={() => { setView('signup'); setError(''); setSuccess(''); }} className="text-gold hover:text-gold-light transition-colors">
-                Don't have an account? Sign up
+                {tr("Don't have an account? Sign up")}
               </button>
               <br />
               <button onClick={() => { setView('reset'); setError(''); setSuccess(''); }} className="text-white/40 hover:text-white/60 transition-colors">
-                Forgot password?
+                {tr('Forgot password?')}
               </button>
             </>
           ) : view === 'signup' ? (
             <button onClick={() => { setView('login'); setError(''); setSuccess(''); }} className="text-gold hover:text-gold-light transition-colors">
-              Already have an account? Sign in
+              {tr('Already have an account? Sign in')}
             </button>
           ) : (
             <button onClick={() => { setView('login'); setError(''); setSuccess(''); }} className="text-gold hover:text-gold-light transition-colors">
-              Back to sign in
+              {tr('Back to sign in')}
             </button>
           )}
         </div>

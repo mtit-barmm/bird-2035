@@ -5,16 +5,18 @@ import {
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import IntegrationSettings from './IntegrationSettings';
+import LanguageSettings from './LanguageSettings';
 import NotificationSettings from './NotificationSettings';
 import ThemeSettings from './ThemeSettings';
 import { AutoSignOutSetting, TwoFactor } from './SecuritySettings';
 import { StratLogo } from '@/components/branding/Logo';
+import { useTr } from '@/lib/i18n';
 
-// Show a control only when it takes effect. Anything still being built gets a
-// plain <NotYet> note instead of a switch.
+// Show a control only when it takes effect.
 type TabId = 'profile' | 'notifications' | 'theme' | 'ai' | 'security' | 'language' | 'integrations';
 
 const SettingsPage: React.FC = () => {
+  const tr = useTr();
   const { user, profile, updateProfile, updatePassword } = useAuth();
   const [tab, setTab] = useState<TabId>('profile');
   const { search } = useLocation();
@@ -46,15 +48,15 @@ const SettingsPage: React.FC = () => {
       await action();
       setSavedAt(new Date().toLocaleTimeString());
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : (e as { message?: string })?.message || 'Your change was not saved. Please try again.');
+      setError(e instanceof Error ? e.message : (e as { message?: string })?.message || tr('Your change was not saved. Please try again.'));
     } finally { setLoading(false); }
   };
 
   const handleSaveProfile = () => save(() => updateProfile(profileForm));
 
   const handleChangePassword = () => save(async () => {
-    if (passwordForm.next !== passwordForm.confirm) throw new Error('Passwords do not match.');
-    if (passwordForm.next.length < 6) throw new Error('Use at least 6 characters.');
+    if (passwordForm.next !== passwordForm.confirm) throw new Error(tr('Passwords do not match.'));
+    if (passwordForm.next.length < 6) throw new Error(tr('Use at least 6 characters.'));
     await updatePassword(passwordForm.next);
     setPasswordForm({ next: '', confirm: '' });
   });
@@ -74,17 +76,17 @@ const SettingsPage: React.FC = () => {
       <div className="flex items-center gap-4 mb-8">
         <StratLogo size="lg" withGlow />
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight">Settings</h1>
-          <p className="text-[#a3bfb3] text-sm">Configure your BIRD 2026–2035 platform experience</p>
+          <h1 className="text-3xl font-black text-white tracking-tight">{tr('Settings')}</h1>
+          <p className="text-[#a3bfb3] text-sm">{tr('Configure your BIRD 2026–2035 platform experience')}</p>
         </div>
         {savedAt && (
           <div className="ml-auto flex items-center gap-2 text-xs text-[#6ee7b7]">
-            <CheckCircle2 className="w-4 h-4" /> Saved at {savedAt}
+            <CheckCircle2 className="w-4 h-4" /> {tr('Saved at {time}', { time: savedAt })}
           </div>
         )}
         {error && (
           <div role="alert" className="ml-auto flex items-center gap-2 text-sm text-rose-300">
-            <AlertTriangle className="w-4 h-4" /> {error}
+            <AlertTriangle className="w-4 h-4" /> {tr(error)}
           </div>
         )}
       </div>
@@ -99,7 +101,7 @@ const SettingsPage: React.FC = () => {
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all ${
                   active ? 'bg-[#C9A84C] text-[#022c22] shadow-lg shadow-[#C9A84C]/20' : 'text-[#a3bfb3] hover:bg-[#022c22]/60 hover:text-white'
                 }`}>
-                <Icon className="w-4 h-4" /> {t.label}
+                <Icon className="w-4 h-4" /> {tr(t.label)}
               </button>
             );
           })}
@@ -108,15 +110,15 @@ const SettingsPage: React.FC = () => {
         <main className="bg-[#022c22]/60 border border-[#C9A84C]/15 rounded-2xl p-6 min-h-[480px]">
           {tab === 'profile' && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Profile Settings</h2>
+              <h2 className="text-xl font-bold text-white">{tr('Profile Settings')}</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Field label="Full Name" value={profileForm.full_name} onChange={(v) => setProfileForm(s => ({ ...s, full_name: v }))} />
-                <Field label="Organization" value={profileForm.organization} onChange={(v) => setProfileForm(s => ({ ...s, organization: v }))} />
-                <Field label="Job Title" value={profileForm.job_title} onChange={(v) => setProfileForm(s => ({ ...s, job_title: v }))} />
-                <Field label="Phone" value={profileForm.phone} onChange={(v) => setProfileForm(s => ({ ...s, phone: v }))} />
-                <Field label="Email (read-only)" value={user?.email || ''} onChange={() => {}} disabled />
+                <Field label={tr('Full Name')} value={profileForm.full_name} onChange={(v) => setProfileForm(s => ({ ...s, full_name: v }))} />
+                <Field label={tr('Organization')} value={profileForm.organization} onChange={(v) => setProfileForm(s => ({ ...s, organization: v }))} />
+                <Field label={tr('Job Title')} value={profileForm.job_title} onChange={(v) => setProfileForm(s => ({ ...s, job_title: v }))} />
+                <Field label={tr('Phone')} value={profileForm.phone} onChange={(v) => setProfileForm(s => ({ ...s, phone: v }))} />
+                <Field label={tr('Email (read-only)')} value={user?.email || ''} onChange={() => {}} disabled />
               </div>
-              <PrimaryBtn onClick={handleSaveProfile} loading={loading}>Save Profile</PrimaryBtn>
+              <PrimaryBtn onClick={handleSaveProfile} loading={loading}>{tr('Save Profile')}</PrimaryBtn>
             </div>
           )}
 
@@ -128,44 +130,36 @@ const SettingsPage: React.FC = () => {
 
           {tab === 'ai' && (
             <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">BIRD Assistant</h2>
+              <h2 className="text-xl font-bold text-white">{tr('BIRD Assistant')}</h2>
               <div className="rounded-xl border border-[#C9A84C]/20 bg-[#022c22]/60 p-4 text-sm text-[#ecfdf5]/85 leading-relaxed space-y-2">
                 <p>
-                  The assistant and every “Add” or “Suggest” button run in your browser on the BIRD 2026–2035 report,
-                  the Master KPI Registry and the provincial outlooks. Nothing you type is sent to an outside AI service, and it
-                  keeps working without a connection once the page has loaded.
+                  {tr('The assistant and every “Add” or “Suggest” button run in your browser on the BIRD 2026–2035 report, the Master KPI Registry and the provincial outlooks. Nothing you type is sent to an outside AI service, and it keeps working without a connection once the page has loaded.')}
                 </p>
                 <p>
-                  Figures come from the Master KPI Registry and the report’s data register (Table 7-6). Suggestions are the report’s own
-                  survey-scored SWOT factors, TOWS options, BSC objectives and KPIs, and Phase 1 PAPs, matched to your plan.
+                  {tr('Figures come from the Master KPI Registry and the report’s data register (Table 7-6). Suggestions are the report’s own survey-scored SWOT factors, TOWS options, BSC objectives and KPIs, and Phase 1 PAPs, matched to your plan.')}
                 </p>
-                <p>There is nothing to configure.</p>
+                <p>{tr('There is nothing to configure.')}</p>
               </div>
             </div>
           )}
 
           {tab === 'security' && (
             <div className="space-y-10">
-              <h2 className="text-xl font-bold text-white">Security Settings</h2>
+              <h2 className="text-xl font-bold text-white">{tr('Security Settings')}</h2>
               <div>
-                <h3 className="font-bold text-white mb-3">Change Password</h3>
+                <h3 className="font-bold text-white mb-3">{tr('Change Password')}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <Field label="New Password" type="password" value={passwordForm.next} onChange={(v) => setPasswordForm(s => ({ ...s, next: v }))} />
-                  <Field label="Confirm Password" type="password" value={passwordForm.confirm} onChange={(v) => setPasswordForm(s => ({ ...s, confirm: v }))} />
+                  <Field label={tr('New Password')} type="password" value={passwordForm.next} onChange={(v) => setPasswordForm(s => ({ ...s, next: v }))} />
+                  <Field label={tr('Confirm Password')} type="password" value={passwordForm.confirm} onChange={(v) => setPasswordForm(s => ({ ...s, confirm: v }))} />
                 </div>
-                <PrimaryBtn onClick={handleChangePassword} loading={loading}>Update Password</PrimaryBtn>
+                <PrimaryBtn onClick={handleChangePassword} loading={loading}>{tr('Update Password')}</PrimaryBtn>
               </div>
               {user && <TwoFactor save={save} loading={loading} />}
               <AutoSignOutSetting save={save} loading={loading} />
             </div>
           )}
 
-          {tab === 'language' && (
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Language Settings</h2>
-              <NotYet>BIRD is in English only for now.</NotYet>
-            </div>
-          )}
+          {tab === 'language' && <LanguageSettings />}
 
           {tab === 'integrations' && <IntegrationSettings save={save} loading={loading} />}
         </main>
@@ -175,13 +169,6 @@ const SettingsPage: React.FC = () => {
 };
 
 // Helpers
-const NotYet: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="rounded-xl border border-[#C9A84C]/20 bg-[#022c22]/60 p-4 text-sm text-[#ecfdf5]/85 leading-relaxed">
-    <p className="font-bold text-[#E8C560] mb-1">Not available yet</p>
-    <div>{children}</div>
-  </div>
-);
-
 const Field: React.FC<{ label: string; value: string; onChange: (v: string) => void; type?: string; disabled?: boolean }> =
   ({ label, value, onChange, type = 'text', disabled }) => (
   <div>

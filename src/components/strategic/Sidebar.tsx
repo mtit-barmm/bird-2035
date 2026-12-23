@@ -8,6 +8,7 @@ import {
 import { cn } from '@/lib/utils';
 import { MTITLogo } from '@/components/branding/Logo';
 import { openExternal } from '@/lib/bird-urls';
+import { useTr } from '@/lib/i18n';
 
 interface SidebarProps {
   activeView: string;
@@ -93,6 +94,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   onShowTutorial,
   onShowProfile,
 }) => {
+  const tr = useTr();
   const [publicPagesOpen, setPublicPagesOpen] = React.useState(false);
   const isExpanded = !isCollapsed || isMobileMenuOpen;
 
@@ -110,7 +112,7 @@ const Sidebar: React.FC<SidebarProps> = ({
           "text-[#a3bfb3] hover:bg-[#022c22]/60 hover:text-[#ecfdf5]",
           isExpanded ? "pl-6" : ""
         )}
-        aria-label={`${page.label} (opens in a new tab)`}
+        aria-label={tr('{page} (opens in a new tab)', { page: page.label })}
       >
         <Icon className="w-4 h-4 flex-shrink-0 transition-colors group-hover:text-[#C9A84C]" />
         {isExpanded && (
@@ -122,7 +124,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         {!isExpanded && (
           <div className="absolute left-full ml-4 px-3 py-2 bg-[#022c22]/60 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50 border border-[#C9A84C]/20 shadow-xl">
             <p className="font-semibold text-sm">{page.label}</p>
-            <p className="text-[#a3bfb3] text-[10px] mt-0.5">{page.description}</p>
+            <p className="text-[#a3bfb3] text-[10px] mt-0.5">{tr(page.description)}</p>
           </div>
         )}
       </button>
@@ -165,7 +167,7 @@ const Sidebar: React.FC<SidebarProps> = ({
         {(!isCollapsed || isMobileMenuOpen) && (
           <div className="text-left overflow-hidden flex-1">
             <div className="flex items-center gap-2">
-              <p className="text-sm font-semibold truncate leading-none mb-1">{item.label}</p>
+              <p className="text-sm font-semibold truncate leading-none mb-1">{tr(item.label)}</p>
               {item.badge && (
                 <span className="px-1.5 py-0.5 text-[9px] font-bold bg-[#C9A84C] text-[#022c22] rounded-full uppercase tracking-wider">
                   {item.badge}
@@ -179,7 +181,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                   ? isHighlighted ? "text-[#022c22]/90" : "text-[#022c22]/90"
                   : isHighlighted ? "text-[#E8C560]/70" : "text-[#a3bfb3]"
               )}>
-                {item.description}
+                {tr(item.description)}
               </p>
             )}
           </div>
@@ -190,14 +192,14 @@ const Sidebar: React.FC<SidebarProps> = ({
         {isCollapsed && !isMobileMenuOpen && (
           <div className="absolute left-full ml-4 px-3 py-2 bg-[#022c22]/60 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50 border border-[#C9A84C]/20 shadow-xl">
             <div className="flex items-center gap-2">
-              <p className="font-semibold text-sm">{item.label}</p>
+              <p className="font-semibold text-sm">{tr(item.label)}</p>
               {item.badge && (
                 <span className="px-1.5 py-0.5 text-[9px] font-bold bg-[#C9A84C] text-[#022c22] rounded-full uppercase tracking-wider">
                   {item.badge}
                 </span>
               )}
             </div>
-            <p className="text-[#a3bfb3] text-[10px] mt-0.5">{item.description}</p>
+            <p className="text-[#a3bfb3] text-[10px] mt-0.5">{tr(item.description)}</p>
           </div>
         )}
       </button>
@@ -233,7 +235,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             )}
           </div>
           {isMobileMenuOpen && (
-            <button onClick={onCloseMobileMenu} className="p-1 hover:bg-[#022c22]/60 rounded-md lg:hidden">
+            <button onClick={onCloseMobileMenu} aria-label={tr('Close menu')} className="p-1 hover:bg-[#022c22]/60 rounded-md lg:hidden">
               <X className="w-5 h-5 text-[#a3bfb3]" />
             </button>
           )}
@@ -242,10 +244,10 @@ const Sidebar: React.FC<SidebarProps> = ({
         {/* Plan Context */}
         {(!isCollapsed || isMobileMenuOpen) && (
           <div className="px-4 py-4 bg-[#022c22]/30">
-            <p className="text-[10px] text-[#a3bfb3] uppercase tracking-widest font-bold mb-1">Current Focus</p>
+            <p className="text-[10px] text-[#a3bfb3] uppercase tracking-widest font-bold mb-1">{tr('Current Focus')}</p>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-[#C9A84C] animate-pulse" />
-              <p className="text-sm font-medium text-[#ecfdf5]/90 truncate">{planName || 'Select a Plan'}</p>
+              <p className="text-sm font-medium text-[#ecfdf5]/90 truncate">{planName || tr('Select a Plan')}</p>
             </div>
           </div>
         )}
@@ -267,14 +269,14 @@ const Sidebar: React.FC<SidebarProps> = ({
               <Globe className="w-5 h-5 flex-shrink-0" />
               {isExpanded && (
                 <>
-                  <span className="text-sm font-semibold flex-1 text-left">Access to Public Pages</span>
+                  <span className="text-sm font-semibold flex-1 text-left">{tr('Access to Public Pages')}</span>
                   <ChevronDown className={cn("w-4 h-4 transition-transform", publicPagesOpen ? "rotate-180" : "")} />
                 </>
               )}
               {!isExpanded && (
                 <div className="absolute left-full ml-4 px-3 py-2 bg-[#022c22]/60 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap z-50 border border-[#C9A84C]/20 shadow-xl">
-                  <p className="font-semibold text-sm">Access to Public Pages</p>
-                  <p className="text-[#a3bfb3] text-[10px] mt-0.5">Roadmap, outlooks & guides (new tab)</p>
+                  <p className="font-semibold text-sm">{tr('Access to Public Pages')}</p>
+                  <p className="text-[#a3bfb3] text-[10px] mt-0.5">{tr('Roadmap, outlooks & guides (new tab)')}</p>
                 </div>
               )}
             </button>
@@ -283,7 +285,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 {publicPageGroups.map((group) => (
                   <div key={group.title} className="pt-2">
                     {isExpanded && (
-                      <p className="px-3 pb-1 text-[9px] text-[#a3bfb3]/80 uppercase tracking-widest font-bold">{group.title}</p>
+                      <p className="px-3 pb-1 text-[9px] text-[#a3bfb3]/80 uppercase tracking-widest font-bold">{tr(group.title)}</p>
                     )}
                     {group.pages.map((page) => (
                       <PublicPageLink key={page.id} page={page} />
@@ -303,7 +305,7 @@ const Sidebar: React.FC<SidebarProps> = ({
             >
               <HelpCircle className="w-5 h-5 flex-shrink-0" />
               {(!isCollapsed || isMobileMenuOpen) && (
-                <span className="text-sm font-semibold">Navigation Tutorial</span>
+                <span className="text-sm font-semibold">{tr('Navigation Tutorial')}</span>
               )}
             </button>
           </div>
@@ -317,7 +319,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               {(!isCollapsed || isMobileMenuOpen) && (
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold text-[#a3bfb3] leading-none">
-                    {isOnline ? 'CLOUD CONNECTED' : 'OFFLINE MODE'}
+                    {isOnline ? tr('CLOUD CONNECTED') : tr('OFFLINE MODE')}
                   </span>
                   <span className="text-[9px] text-[#a3bfb3] mt-1">{lastSynced}</span>
                 </div>
@@ -330,7 +332,7 @@ const Sidebar: React.FC<SidebarProps> = ({
               {isCollapsed ? <ChevronRight className="w-5 h-5 mx-auto" /> : (
                 <>
                   <ChevronLeft className="w-5 h-5" />
-                  <span className="text-xs font-bold">COLLAPSE</span>
+                  <span className="text-xs font-bold">{tr('COLLAPSE')}</span>
                 </>
               )}
             </button>

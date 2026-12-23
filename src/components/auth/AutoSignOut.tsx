@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { useAuth } from '@/hooks/useAuth';
 import { AUTO_SIGN_OUT_CHANGED, LAST_ACTIVE_KEY, loadAutoSignOut, localAutoSignOut } from '@/lib/autoSignOut';
+import { useTr } from '@/lib/i18n';
 
 const WARNING_ID = 'auto-sign-out';
 const read = () => { try { return Number(localStorage.getItem(LAST_ACTIVE_KEY)) || 0; } catch { return 0; } };
@@ -9,6 +10,7 @@ const write = () => { try { localStorage.setItem(LAST_ACTIVE_KEY, String(Date.no
 
 /** Signs the person out of this browser after the idle time chosen in Settings. All open tabs share one clock. */
 const AutoSignOut: React.FC = () => {
+  const tr = useTr();
   const { user, isLoading, signOutHere } = useAuth();
   const userId = user?.id;
   const [minutes, setMinutes] = useState(0);
@@ -39,10 +41,10 @@ const AutoSignOut: React.FC = () => {
       if (idle >= limit) {
         done = true;
         toast.dismiss(WARNING_ID);
-        void signOutHere().then(() => toast.info(`You were signed out after ${minutes} minutes without activity.`, { duration: Infinity }));
+        void signOutHere().then(() => toast.info(tr('You were signed out after {count} minutes without activity.', { count: minutes }), { duration: Infinity }));
       } else if (idle >= limit - 60_000 && !warned) {
         warned = true;
-        toast.warning('You will be signed out in one minute. Move the mouse or press a key to stay signed in.', { id: WARNING_ID, duration: 60_000 });
+        toast.warning(tr('You will be signed out in one minute. Move the mouse or press a key to stay signed in.'), { id: WARNING_ID, duration: 60_000 });
       } else if (idle < limit - 60_000 && warned) {
         warned = false;
         toast.dismiss(WARNING_ID);
