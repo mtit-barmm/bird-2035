@@ -241,7 +241,8 @@ element.innerHTML = ai.answerToHtml(reply.text);   // text is escaped first
 |---|---|---|
 | `strategic-planner-sync` | Loads, saves and archives plans | |
 | `ai-strategy-assistant` | Online half of the assistant | `ANTHROPIC_API_KEY`, `IP_HASH_SALT`, `EXTRA_ALLOWED_ORIGINS` (optional) |
-| `email-notifications` | Welcome and share emails through Resend | `RESEND_API_KEY`, `FROM_EMAIL`, `SITE_URL` |
+| `email-notifications` | Welcome email, only for the signed-in person | `RESEND_API_KEY`, `FROM_EMAIL`, `SITE_URL` |
+| `send-notification-emails` | Sends the emails the database has queued. Takes no input. | `RESEND_API_KEY`, `FROM_EMAIL`, `SITE_URL` |
 | `crm-dispatcher` | Sends contacts to the CRM | `CRM_API_KEY`, `CRM_BUILDER_URL`, `CRM_PROJECT_ID` |
 
 - Secrets are set in Supabase under **Edge Functions → Secrets**. Supabase adds `SUPABASE_URL` and its keys by itself.
@@ -249,6 +250,10 @@ element.innerHTML = ai.answerToHtml(reply.text);   // text is escaped first
 - In a function, check a user with `getUser(token)`. `getSession()` is always empty there.
 - Database functions run with an empty `search_path`, so write `public.table_name` in full.
 - User tables have row level security. A person reads only their own plans and those shared with them.
+
+**Teams, sharing and notifications** (`20261223170000_teams_sharing_notifications.sql`). People join a team or open a plan only by accepting an invitation (`team_invitations`, `respond_to_invitation`). `share_links` holds public links; `get_plan_by_link` returns the plan without email addresses. Database triggers write `user_notifications`: comments, team shares, and a KPI turning `at-risk` or `delayed` when `strategic_planner_state` is saved. `pg_cron` creates the weekly digest (Mondays 8 AM Manila) and calls `send-notification-emails` every five minutes. Queued emails older than two days are never sent.
+
+**Two-factor authentication.** `bird_session_ok()` is false when the account has a verified authenticator and the session has not passed it. The `second_step_required` policy applies it to every table with personal work, so give any new table of that kind the same policy, and call it in new `security definer` functions. To help someone who lost their phone, confirm who they are, then delete their row in `auth.mfa_factors` in the Supabase SQL editor.
 
 **Administrators.** A platform administrator is an email in the `admins` table, added in the Supabase dashboard (Table Editor → `admins`). It counts only after that person confirms the address. `bird_is_admin()` decides, for the app and the access rules alike. A team admin is different: that is `organization_members.role`, for one organization, and it does not open `/admin`.
 

@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react';
 import {
   User as UserIcon, Bell, Palette, Cpu, Shield, Languages, Plug, Save, CheckCircle2, AlertTriangle, Loader2,
 } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import NotificationSettings from './NotificationSettings';
+import { AutoSignOutSetting, TwoFactor } from './SecuritySettings';
 import { StratLogo } from '@/components/branding/Logo';
 
 // Show a control only when it takes effect. Anything still being built gets a
@@ -17,6 +20,10 @@ const PLANNED_INTEGRATIONS = [
 const SettingsPage: React.FC = () => {
   const { user, profile, updateProfile, updatePassword } = useAuth();
   const [tab, setTab] = useState<TabId>('profile');
+  const { search } = useLocation();
+  useEffect(() => {
+    if (new URLSearchParams(search).get('tab') === 'notifications') setTab('notifications');
+  }, [search]);
   const [profileForm, setProfileForm] = useState({
     full_name: '', organization: '', job_title: '', phone: '',
   });
@@ -117,13 +124,7 @@ const SettingsPage: React.FC = () => {
           )}
 
           {tab === 'notifications' && (
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Notification Settings</h2>
-              <NotYet>
-                KPI alerts, team mentions and the weekly digest are not sent yet, so there is nothing to switch on or off.
-                Your choices will appear here when they are.
-              </NotYet>
-            </div>
+            <NotificationSettings save={save} loading={loading} />
           )}
 
           {tab === 'theme' && (
@@ -156,7 +157,7 @@ const SettingsPage: React.FC = () => {
           )}
 
           {tab === 'security' && (
-            <div className="space-y-4">
+            <div className="space-y-10">
               <h2 className="text-xl font-bold text-white">Security Settings</h2>
               <div>
                 <h3 className="font-bold text-white mb-3">Change Password</h3>
@@ -166,10 +167,8 @@ const SettingsPage: React.FC = () => {
                 </div>
                 <PrimaryBtn onClick={handleChangePassword} loading={loading}>Update Password</PrimaryBtn>
               </div>
-              <NotYet>
-                Two-factor authentication and automatic sign-out are not available yet. Until they are, use a strong password
-                that you use nowhere else, and sign out on shared computers.
-              </NotYet>
+              {user && <TwoFactor save={save} loading={loading} />}
+              <AutoSignOutSetting save={save} loading={loading} />
             </div>
           )}
 

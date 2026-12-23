@@ -39,6 +39,8 @@ interface AuthState {
   isLoading: boolean;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  /** Signed in, but the two-factor code is still to be entered. */
+  needsMfa: boolean;
 }
 
 const SIGNED_OUT: AuthState = {
@@ -48,6 +50,7 @@ const SIGNED_OUT: AuthState = {
   isLoading: false,
   isAuthenticated: false,
   isAdmin: false,
+  needsMfa: false,
 };
 
 /** sessionStorage key holding the in-app path to return to after an OAuth round-trip. */
@@ -195,6 +198,12 @@ function useAuthState() {
 
   const hydrate = useCallback(
     async (session: Session) => {
+      // The database decides whether this session has passed the second step.
+      const { data: sessionOk } = await supabase.rpc('bird_session_ok');
+      if (sessionOk === false) {
+        setAuthState({ ...SIGNED_OUT, needsMfa: true });
+        return;
+      }
       const [profile, isAdmin] = await Promise.all([
         fetchProfile(session.user),
         checkAdmin(),
@@ -206,6 +215,7 @@ function useAuthState() {
         isLoading: false,
         isAuthenticated: true,
         isAdmin,
+        needsMfa: false,
       });
     },
     [fetchProfile, checkAdmin],
@@ -316,6 +326,19 @@ function useAuthState() {
     setAuthState(SIGNED_OUT);
   };
 
+  /** Sign out of this browser only (automatic sign-out). */
+  const signOutHere = useCallback(async () => {
+    const { error } = await supabase.auth.signOut({ scope: 'local' });
+    if (error) console.error('Sign-out failed:', error.message);
+    setAuthState(SIGNED_OUT);
+  }, []);
+
+  /** Read the session again, for example after the two-factor code. */
+  const refreshSession = useCallback(async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) await hydrate(session);
+  }, [hydrate]);
+
   const resetPassword = async (email: string) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${getAppUrl()}/reset-password`,
@@ -354,6 +377,8 @@ function useAuthState() {
     signInWithMagicLink,
     signInWithGoogle,
     signOut,
+    signOutHere,
+    refreshSession,
     resetPassword,
     updatePassword,
     updateProfile,

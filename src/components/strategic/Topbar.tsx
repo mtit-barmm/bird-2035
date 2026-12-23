@@ -12,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import NotificationBell from './NotificationBell';
 import type { StrategicPlan } from '@/lib/strategicPlanStore';
 
 // ─── Types ──────────────────────────────────────────────────────────────
@@ -23,6 +24,7 @@ interface TopbarProps {
   onOpenMobileMenu: () => void;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  userId?: string;
   userEmail?: string;
   userName: string;
   userInitials: string;
@@ -49,6 +51,7 @@ const Topbar: React.FC<TopbarProps> = ({
   onOpenMobileMenu,
   isAuthenticated,
   isAdmin,
+  userId,
   userEmail,
   userName,
   userInitials,
@@ -270,6 +273,8 @@ const Topbar: React.FC<TopbarProps> = ({
           </div>
 
           {/* Theme toggle removed: BIRD uses the single brand dark theme (see theme-provider.tsx). */}
+
+          {isAuthenticated && <NotificationBell userId={userId} />}
 
           {/* Account menu / Sign in */}
           {isAuthenticated ? (

@@ -1,104 +1,102 @@
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { supabase } from '@/lib/supabase';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { Eye, Loader2, Lock, MessageCircle } from 'lucide-react';
 import { StratLogo } from '@/components/branding/Logo';
-import { Loader2, Lock, Eye, MessageCircle } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { formatTimeAgo, rpc, sendQueuedEmails, type PlanComment, type PublicPlan } from '@/lib/collaboration';
+import { supabase } from '@/lib/supabase';
 
-interface ShareLink {
-  share_id: string;
-  plan_data: any;
-  public_access: 'view' | 'comment';
-  owner_email: string;
-  revoked: boolean;
-  created_at: string;
-}
+const CARD = 'bg-[#022c22]/70 border border-[#C9A84C]/20 rounded-2xl p-6';
+const QUADRANTS = [['strength', 'Strengths'], ['weakness', 'Weaknesses'], ['opportunity', 'Opportunities'], ['threat', 'Threats']] as const;
 
+/**
+ * Read-only plan. /share/:shareId opens a public link for anyone;
+ * /shared-plan/:planId opens a plan shared with the signed-in person.
+ */
 const SharedPlanView: React.FC = () => {
-  const { shareId } = useParams<{ shareId: string }>();
-  const [link, setLink] = useState<ShareLink | null>(null);
+  const { shareId, planId } = useParams<{ shareId?: string; planId?: string }>();
+  const { user, isLoading: authLoading } = useAuth();
+  const userId = user?.id;
+  const [plan, setPlan] = useState<PublicPlan | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!shareId) return;
+    if (planId && authLoading) return;
+    let cancelled = false;
     (async () => {
+      setLoading(true); setError(null);
       try {
-        const { data, error } = await supabase
-          .from('share_links')
-          .select('*')
-          .eq('share_id', shareId)
-          .maybeSingle();
-        if (error || !data) throw new Error('Share link not found');
-        if (data.revoked) throw new Error('This share link has been revoked by the owner');
-        setLink(data as ShareLink);
-      } catch (e: any) {
-        setError(e?.message || 'Unable to load shared plan');
-      } finally { setLoading(false); }
+        if (planId && !userId) throw new Error('Please sign in to open this plan.');
+        const data = planId
+          ? await rpc<PublicPlan | null>('get_shared_plan', { p_plan: planId })
+          : await rpc<PublicPlan | null>('get_plan_by_link', { p_token: shareId });
+        if (!data) {
+          throw new Error(planId
+            ? 'This plan is not shared with you, or it was removed.'
+            : 'This link does not work any more. Ask the person who sent it for a new one.');
+        }
+        if (!cancelled) setPlan(data);
+      } catch (e) {
+        if (!cancelled) setError(e instanceof Error ? e.message : 'The plan could not be opened.');
+      } finally { if (!cancelled) setLoading(false); }
     })();
-  }, [shareId]);
+    return () => { cancelled = true; };
+  }, [shareId, planId, userId, authLoading]);
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+      <div className="min-h-screen bg-[#011a12] flex items-center justify-center" role="status" aria-label="Opening the plan">
+        <Loader2 className="w-8 h-8 text-[#C9A84C] animate-spin" />
       </div>
     );
   }
 
-  if (error || !link) {
+  if (error || !plan) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-center p-6">
-        <Lock className="w-12 h-12 text-rose-400 mb-4" />
-        <h1 className="text-2xl font-bold text-white mb-2">Plan Unavailable</h1>
-        <p className="text-slate-400">{error || 'Unknown error'}</p>
+      <div className="min-h-screen bg-[#011a12] flex flex-col items-center justify-center text-center p-6">
+        <Lock className="w-12 h-12 text-[#C9A84C] mb-4" aria-hidden="true" />
+        <h1 className="text-2xl font-bold text-white mb-2">Plan unavailable</h1>
+        <p className="text-[#a3bfb3] mb-6">{error}</p>
+        <Link to="/team-collaboration" className="px-5 py-2.5 rounded-xl bg-[#C9A84C] text-[#022c22] font-bold text-sm">Go to BIRD</Link>
       </div>
     );
   }
-
-  const plan = link.plan_data || {};
-  const cldNodes = plan.cldNodes || [];
-  const cldLinks = plan.cldLinks || [];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <StratLogo size="md" />
-            <div>
-              <h1 className="font-bold text-lg">{plan.name || 'Strategic Plan'}</h1>
-              <p className="text-xs text-slate-500">Shared by {link.owner_email}</p>
+    <div className="min-h-screen bg-[#011a12] text-[#ecfdf5]">
+      <header className="bg-[#022c22] border-b border-[#C9A84C]/20 sticky top-0 z-30">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="hidden sm:block"><StratLogo size="md" /></div>
+            <div className="min-w-0">
+              <h1 className="font-bold text-lg text-white truncate">{plan.name}</h1>
+              <p className="text-xs text-[#a3bfb3]">Shared by {plan.ownerName} · Updated {formatTimeAgo(plan.updatedAt)}</p>
             </div>
           </div>
-          <span className={`px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 ${
-            link.public_access === 'comment' ? 'bg-amber-500/20 text-amber-400' : 'bg-cyan-500/20 text-cyan-400'
-          }`}>
-            {link.public_access === 'comment' ? <><MessageCircle className="w-3 h-3" /> COMMENT</> : <><Eye className="w-3 h-3" /> READ-ONLY</>}
+          <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-[#C9A84C]/15 text-[#E8C560]">
+            {plan.canComment ? <><MessageCircle className="w-3 h-3" /> Can comment</> : <><Eye className="w-3 h-3" /> View only</>}
           </span>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto p-6 space-y-6">
-        {/* Plan summary */}
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <h2 className="text-xl font-black mb-3">{plan.organization || 'Organization'}</h2>
-          {plan.vision && <p className="text-sm text-slate-300"><span className="font-bold text-cyan-400">Vision:</span> {plan.vision}</p>}
-          {plan.mission && <p className="text-sm text-slate-300 mt-2"><span className="font-bold text-cyan-400">Mission:</span> {plan.mission}</p>}
-          {plan.strategicIntent && <p className="text-sm text-slate-300 mt-2"><span className="font-bold text-cyan-400">Strategic Intent:</span> {plan.strategicIntent}</p>}
+      <main className="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
+        <section className={CARD}>
+          <h2 className="text-xl font-bold text-white mb-3">{plan.organization || plan.name}</h2>
+          {([['Vision', plan.vision], ['Mission', plan.mission], ['Strategic intent', plan.strategicIntent]] as const).map(([label, text]) => (
+            text ? <p key={label} className="text-sm mt-2 leading-relaxed"><strong className="text-[#E8C560]">{label}:</strong> {text}</p> : null
+          ))}
         </section>
 
-        {/* SWOT */}
-        {plan.swotItems?.length > 0 && (
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <h3 className="text-lg font-bold mb-3">SWOT Analysis</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {(['strength', 'weakness', 'opportunity', 'threat'] as const).map(cat => (
-                <div key={cat} className="bg-slate-800/40 rounded-xl p-3">
-                  <h4 className="font-bold uppercase text-xs text-cyan-400 mb-2">{cat}s</h4>
-                  <ul className="space-y-1 text-sm text-slate-300">
-                    {plan.swotItems.filter((i: any) => i.category === cat).map((i: any) => (
-                      <li key={i.id}>• {i.description}</li>
-                    ))}
+        {plan.swotItems.length > 0 && (
+          <section className={CARD}>
+            <h2 className="text-lg font-bold text-white mb-3">SWOT Analysis</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {QUADRANTS.map(([category, label]) => (
+                <div key={category}>
+                  <h3 className="font-bold text-sm text-[#E8C560] mb-2">{label}</h3>
+                  <ul className="space-y-2 text-sm list-disc pl-5">
+                    {plan.swotItems.filter((i) => i.category === category).map((i) => <li key={i.id}>{i.description}</li>)}
                   </ul>
                 </div>
               ))}
@@ -106,41 +104,87 @@ const SharedPlanView: React.FC = () => {
           </section>
         )}
 
-        {/* CLD */}
-        {cldNodes.length > 0 && (
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <h3 className="text-lg font-bold mb-3">Causal Loop Diagram</h3>
-            <p className="text-xs text-slate-400 mb-3">{cldNodes.length} variables, {cldLinks.length} causal links</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-              {cldNodes.slice(0, 16).map((n: any, i: number) => (
-                <div key={i} className="bg-slate-800/50 rounded-lg p-2 text-xs">
-                  <span className="font-bold text-cyan-300">{n.label || n.name || `Var ${i+1}`}</span>
-                </div>
-              ))}
+        {plan.cldNodes.length > 0 && (
+          <section className={CARD}>
+            <h2 className="text-lg font-bold text-white mb-1">Causal Loop Diagram</h2>
+            <p className="text-xs text-[#a3bfb3] mb-3">{plan.cldNodes.length} variables, {plan.cldLinkCount} links</p>
+            <div className="flex flex-wrap gap-2">
+              {plan.cldNodes.map((n, i) => <span key={i} className="bg-[#064e3b]/40 rounded-lg px-3 py-1.5 text-xs">{n.label || `Variable ${i + 1}`}</span>)}
             </div>
           </section>
         )}
 
-        {/* Objectives */}
-        {plan.objectives?.length > 0 && (
-          <section className="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-            <h3 className="text-lg font-bold mb-3">Strategic Objectives</h3>
-            <ul className="space-y-2">
-              {plan.objectives.map((o: any) => (
-                <li key={o.id} className="bg-slate-800/40 rounded-lg p-3">
-                  <p className="font-bold text-white">{o.objective || o.name}</p>
-                  <p className="text-xs text-slate-400 mt-1">{o.description}</p>
+        {plan.objectives.length > 0 && (
+          <section className={CARD}>
+            <h2 className="text-lg font-bold text-white mb-3">Strategic Objectives</h2>
+            <ul className="space-y-5">
+              {plan.objectives.map((o) => (
+                <li key={o.id}>
+                  <h3 className="font-bold text-white text-sm">{o.objective}</h3>
+                  {o.description && <p className="text-sm text-[#a3bfb3] mt-1">{o.description}</p>}
+                  <ul className="mt-2 space-y-1">
+                    {o.kpis.map((k) => (
+                      <li key={k.id} className="text-sm flex flex-wrap justify-between gap-x-4 border-t border-[#C9A84C]/10 pt-1">
+                        <span>{k.name}</span>
+                        <span className="text-[#E8C560]">{k.currentValue ?? '-'} of {k.targetValue ?? '-'} {k.unit}{k.status && ` · ${k.status.replace('-', ' ')}`}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
             </ul>
           </section>
         )}
 
-        <footer className="text-center py-8 text-xs text-[#ecfdf5]/70">
-          Shared via BIRD 2026–2035 · {new Date(link.created_at).toLocaleDateString()}
-        </footer>
+        {planId && userId && <Comments planId={planId} userId={userId} canComment={!!plan.canComment} />}
       </main>
     </div>
+  );
+};
+
+const Comments: React.FC<{ planId: string; userId: string; canComment: boolean }> = ({ planId, userId, canComment }) => {
+  const [comments, setComments] = useState<PlanComment[]>([]);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try { setComments((await rpc<PlanComment[]>('list_plan_comments', { p_plan: planId })) ?? []); }
+    catch { setError('Comments could not be loaded.'); }
+  }, [planId]);
+  useEffect(() => { void load(); }, [load]);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setError(null);
+    const { error: failed } = await supabase.from('plan_comments').insert({ plan_id: planId, user_id: userId, content: text.trim() });
+    if (failed) setError('Your comment was not saved. Please try again.');
+    else { setText(''); await load(); void sendQueuedEmails(); }
+    setBusy(false);
+  };
+
+  return (
+    <section id="comments" className={CARD}>
+      <h2 className="text-lg font-bold text-white mb-3">Comments</h2>
+      {canComment && (
+        <form onSubmit={submit} className="mb-5">
+          <label htmlFor="shared-comment" className="sr-only">Your comment</label>
+          <textarea id="shared-comment" value={text} onChange={(e) => setText(e.target.value)} maxLength={5000} rows={3} placeholder="Write a comment"
+            className="w-full p-3 rounded-xl bg-[#011a12] border border-[#C9A84C]/30 text-sm text-[#ecfdf5] placeholder:text-[#a3bfb3] focus:outline-none focus:ring-2 focus:ring-[#C9A84C]" />
+          <button disabled={busy || !text.trim()} className="mt-2 px-5 py-2.5 rounded-xl bg-[#C9A84C] text-[#022c22] font-bold text-sm disabled:opacity-50">Add comment</button>
+        </form>
+      )}
+      {error && <p role="alert" className="text-sm text-rose-300 mb-3">{error}</p>}
+      {comments.length === 0 && !error && <p className="text-sm text-[#a3bfb3]">No comments yet.</p>}
+      <ul className="space-y-4">
+        {comments.map((c) => (
+          <li key={c.id} className="border-t border-[#C9A84C]/10 pt-3">
+            <p className="text-sm"><strong className="text-white">{c.user_name}</strong> <span className="text-xs text-[#a3bfb3]">{formatTimeAgo(c.created_at)}{c.is_resolved && ' · Resolved'}</span></p>
+            <p className="text-sm mt-1 whitespace-pre-wrap break-words">{c.content}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 };
 
