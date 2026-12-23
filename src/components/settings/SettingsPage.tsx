@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import IntegrationSettings from './IntegrationSettings';
 import NotificationSettings from './NotificationSettings';
 import { AutoSignOutSetting, TwoFactor } from './SecuritySettings';
 import { StratLogo } from '@/components/branding/Logo';
@@ -11,11 +12,6 @@ import { StratLogo } from '@/components/branding/Logo';
 // Show a control only when it takes effect. Anything still being built gets a
 // plain <NotYet> note instead of a switch.
 type TabId = 'profile' | 'notifications' | 'theme' | 'ai' | 'security' | 'language' | 'integrations';
-
-const PLANNED_INTEGRATIONS = [
-  'WhatsApp Business', 'Gmail', 'Google Analytics', 'Google Drive', 'Google Sheets',
-  'Google Calendar', 'Zapier', 'Trello', 'Slack', 'GitHub',
-];
 
 const SettingsPage: React.FC = () => {
   const { user, profile, updateProfile, updatePassword } = useAuth();
@@ -179,18 +175,7 @@ const SettingsPage: React.FC = () => {
             </div>
           )}
 
-          {tab === 'integrations' && (
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Integrations</h2>
-              <NotYet>
-                <p>BIRD does not connect to these services yet:</p>
-                <ul className="list-disc pl-5 my-2 grid sm:grid-cols-2 gap-x-6">
-                  {PLANNED_INTEGRATIONS.map((name) => <li key={name}>{name}</li>)}
-                </ul>
-                <p>Never share an API key or password for them in a comment or a plan.</p>
-              </NotYet>
-            </div>
-          )}
+          {tab === 'integrations' && <IntegrationSettings save={save} loading={loading} />}
         </main>
       </div>
     </div>
