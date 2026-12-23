@@ -92,17 +92,15 @@ function useAuthState() {
   const [authState, setAuthState] = useState<AuthState>({ ...SIGNED_OUT, isLoading: true });
   const welcomeSentFor = useRef<string | null>(null);
 
-  const checkAdmin = useCallback(async (email: string): Promise<boolean> => {
-    try {
-      const { data } = await supabase
-        .from('admins')
-        .select('email')
-        .eq('email', email.toLowerCase())
-        .maybeSingle();
-      return !!data;
-    } catch {
+  // Platform administrator, decided by the database so the page and the access
+  // rules always agree. Team admins (organization_members.role) are separate.
+  const checkAdmin = useCallback(async (): Promise<boolean> => {
+    const { data, error } = await supabase.rpc('bird_is_admin');
+    if (error) {
+      console.error('Admin check failed:', error.message);
       return false;
     }
+    return data === true;
   }, []);
 
   const fetchProfile = useCallback(async (user: User): Promise<UserProfile | null> => {
@@ -199,7 +197,7 @@ function useAuthState() {
     async (session: Session) => {
       const [profile, isAdmin] = await Promise.all([
         fetchProfile(session.user),
-        session.user.email ? checkAdmin(session.user.email) : Promise.resolve(false),
+        checkAdmin(),
       ]);
       setAuthState({
         user: session.user,

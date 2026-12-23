@@ -10,7 +10,7 @@
 - `created_at` (timestamptz, default now())
 2. Security
 - Enable RLS on `visit_logs`.
-- Allow anon + authenticated CRUD because the data is intentionally shared/public (no sign-in screen).
+- Policies are set in 20261223150000_admin_access_rules.sql.
 */
 
 CREATE TABLE IF NOT EXISTS visit_logs (
@@ -23,18 +23,4 @@ CREATE TABLE IF NOT EXISTS visit_logs (
 
 ALTER TABLE visit_logs ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS "anon_select_visit_logs" ON visit_logs;
-CREATE POLICY "anon_select_visit_logs" ON visit_logs FOR SELECT
-  TO anon, authenticated USING (true);
-
-DROP POLICY IF EXISTS "anon_insert_visit_logs" ON visit_logs;
-CREATE POLICY "anon_insert_visit_logs" ON visit_logs FOR INSERT
-  TO anon, authenticated WITH CHECK (true);
-
-DROP POLICY IF EXISTS "anon_update_visit_logs" ON visit_logs;
-CREATE POLICY "anon_update_visit_logs" ON visit_logs FOR UPDATE
-  TO anon, authenticated USING (true) WITH CHECK (true);
-
-DROP POLICY IF EXISTS "anon_delete_visit_logs" ON visit_logs;
-CREATE POLICY "anon_delete_visit_logs" ON visit_logs FOR DELETE
-  TO anon, authenticated USING (true);
+-- Access rules for this table are in 20261223150000_admin_access_rules.sql.
