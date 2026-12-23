@@ -1264,10 +1264,6 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             </span>
             <h3 className="text-base font-bold text-[#E8C560]">Accountability &amp; Calendar of Activities</h3>
           </div>
-          <a
-            href="/mel-dashboard"
-            target="_blank"
-            rel="noopener noreferrer"
           <button
             type="button"
             onClick={() => onNavigate?.('dashboard')}
