@@ -79,7 +79,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
+        className="dark relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button onClick={onClose} className="absolute right-4 top-4 text-white/40 hover:text-white transition-colors">
@@ -142,7 +142,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Juan dela Cruz"
-                  className="pl-10"
+                  className="auth-field pl-10"
                   required
                 />
               </div>
@@ -158,7 +158,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="pl-10"
+                className="auth-field pl-10"
                 required
               />
             </div>
@@ -174,7 +174,7 @@ export function AuthModal({ isOpen, onClose, defaultView = 'login' }: AuthModalP
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="pl-10 pr-10"
+                  className="auth-field pl-10 pr-10"
                   required={true}
                   minLength={6}
                 />

@@ -6,10 +6,8 @@
 
 @layer base {
   :root {
-    /* BIRD is dark-only: :root carries the brand palette directly (same values as
-       .dark), so nothing renders with generic light/blue tokens even before the
-       `dark` class is applied. See theme-provider.tsx. */
-    color-scheme: dark;
+    /* Dark is the default: :root carries the same values as .dark, so nothing
+       renders in other colors before the theme class is applied. */
     /* Core Colors */
     --background: 166 91% 9%;
     --foreground: 152 81% 96%;
@@ -152,6 +150,40 @@
     --sidebar-accent-foreground: 152 81% 96%;
     --sidebar-border: 45 40% 30%;
     --sidebar-ring: 45 55% 55%;
+  }
+
+  /* Light: brand green ink on white and pale green. Colors written in class
+     names get their light counterpart from theme-colors.mjs. */
+  .light {
+    --background: 148 29% 95%;
+    --foreground: 166 91% 9%;
+    --glass-background: 0 0% 100%;
+    --glass-background-alpha: 0.85;
+    --glass-border: 42 62% 33%;
+    --glass-border-alpha: 0.25;
+    --card: 0 0% 100%;
+    --card-foreground: 166 91% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 166 91% 9%;
+    --primary: 42 62% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 151 32% 88%;
+    --secondary-foreground: 166 91% 9%;
+    --muted: 151 32% 90%;
+    --muted-foreground: 162 30% 28%;
+    --accent: 151 32% 88%;
+    --accent-foreground: 166 91% 9%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 42 30% 72%;
+    --input: 42 30% 65%;
+    --ring: 42 62% 33%;
+    --shadow-sm: 0 1px 2px 0 rgb(2 44 34 / 0.08);
+    --shadow-md: 0 4px 6px -1px rgb(2 44 34 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(2 44 34 / 0.12);
+    --shadow-xl: 0 20px 25px -5px rgb(2 44 34 / 0.14);
+    --shadow-2xl: 0 25px 50px -12px rgb(2 44 34 / 0.2);
+    --shadow-glass: 0 8px 32px 0 rgb(2 44 34 / 0.1);
   }
 }
 
@@ -339,6 +371,19 @@
 
   .interactive:active {
     transform: scale(0.98);
+  }
+
+  /* Sign-in and profile dialogs */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-colors disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-[#C9A84C] text-[#022c22] hover:bg-[#E8C560];
+  }
+
+  .auth-field {
+    @apply w-full rounded-lg border border-white/15 bg-white/5 py-2.5 pr-3 text-sm text-white placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#C9A84C]/60;
   }
 
   /* Frosted Glass Button */
@@ -638,5 +683,82 @@ iframe[data-bolt] {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+  .light .text-gold-gradient { background-image: linear-gradient(135deg, #8a6a20 0%, #6b4f14 100%); }
+}
+
+/* Systems Thinking diagrams (systems/palette.ts) and the MEL Dashboard page. */
+@layer base {
+  :root, .dark {
+    --sd-bg: #022c22;
+    --sd-panel: #03362a;
+    --sd-node: #053f31;
+    --sd-ink: #ecfdf5;
+    --sd-inkSoft: #a3bfb3;
+    --sd-rule: rgba(201,168,76,0.22);
+    --sd-ruleSoft: rgba(163,191,179,0.18);
+    --sd-gold: #C9A84C;
+    --sd-goldHi: #E8C560;
+    --sd-plus: #34d399;
+    --sd-plusTint: rgba(52,211,153,0.16);
+    --sd-minus: #f87171;
+    --sd-minusTint: rgba(248,113,113,0.16);
+    --sd-loopR: #C9A84C;
+    --sd-loopRTint: rgba(201,168,76,0.18);
+    --sd-loopB: #38bdf8;
+    --sd-loopBTint: rgba(56,189,248,0.16);
+    --sd-delay: #fbbf24;
+    --sd-violet: #c084fc;
+    --sd-neutral: #64748b;
+    --sd-nodeSel: #0a5a45;
+    --page-gradient: linear-gradient(to bottom right, #011a12, #022c22, #0a1628);
+  }
+  .light {
+    --sd-bg: #ffffff;
+    --sd-panel: #f4f9f6;
+    --sd-node: #e3f0e9;
+    --sd-nodeSel: #c5e3d4;
+    --sd-ink: #022c22;
+    --sd-inkSoft: #43594f;
+    --sd-rule: rgba(138,106,32,0.3);
+    --sd-ruleSoft: rgba(67,89,79,0.2);
+    --sd-gold: #7a5c1e;
+    --sd-goldHi: #6b4f14;
+    --sd-plus: #04704f;
+    --sd-plusTint: rgba(4,112,79,0.14);
+    --sd-minus: #b42323;
+    --sd-minusTint: rgba(180,35,35,0.12);
+    --sd-loopR: #7a5c1e;
+    --sd-loopRTint: rgba(138,106,32,0.16);
+    --sd-loopB: #0b6a94;
+    --sd-loopBTint: rgba(11,106,148,0.13);
+    --sd-delay: #8a5a00;
+    --sd-violet: #7a3fb0;
+    --sd-neutral: #5a6879;
+    --page-gradient: none;
+    --heat-ink: #022c22;
+  }
+  .light .dark {
+    --sd-bg: #022c22;
+    --sd-panel: #03362a;
+    --sd-node: #053f31;
+    --sd-ink: #ecfdf5;
+    --sd-inkSoft: #a3bfb3;
+    --sd-rule: rgba(201,168,76,0.22);
+    --sd-ruleSoft: rgba(163,191,179,0.18);
+    --sd-gold: #C9A84C;
+    --sd-goldHi: #E8C560;
+    --sd-plus: #34d399;
+    --sd-plusTint: rgba(52,211,153,0.16);
+    --sd-minus: #f87171;
+    --sd-minusTint: rgba(248,113,113,0.16);
+    --sd-loopR: #C9A84C;
+    --sd-loopRTint: rgba(201,168,76,0.18);
+    --sd-loopB: #38bdf8;
+    --sd-loopBTint: rgba(56,189,248,0.16);
+    --sd-delay: #fbbf24;
+    --sd-violet: #c084fc;
+    --sd-neutral: #64748b;
+    --sd-nodeSel: #0a5a45;
   }
 }

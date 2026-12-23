@@ -470,7 +470,7 @@ const PLATFORM_GUIDES: Guide[] = [
     'Open **Management Flight Simulator** from the sidebar. Move the policy levers and watch how the results change up to 2035. There is also a [public version](/management-flight-simulator.html). The results are planning scenarios, not forecasts.',
     ['How fast must the economy grow to reach ₱550B?', 'What are the feedback loops in BIRD?']],
   [/\b(?:dark mode|light mode|theme|settings|language)\b/i,
-    'Open **Settings** from the sidebar. You will find tabs for your profile, notifications, theme, language, security and this assistant.', ['How do I sign in?']],
+    'Open **Settings** from the sidebar. You will find tabs for your profile, notifications, theme, language, security and this assistant. To switch between dark and light, you can also press the sun or moon button in the top bar.', ['How do I sign in?']],
   [/\b(?:tour|tutorial|user manual|guide|learn (?:to use )?(?:this|the) platform|use (?:this|the) platform)\b/i,
     'The [user manual](/user-manual.html) explains every module step by step. You can also start the **Navigation Tutorial** from the sidebar for a guided tour.\n\nWork in this order: SWOT Analysis, Systems Thinking, Strategic Options, Balanced Scorecard, PAPs Management, MEL Dashboard.',
     ['What should I do first in a new plan?', 'How do I use a plan template?']],

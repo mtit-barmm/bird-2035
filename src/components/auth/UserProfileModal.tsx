@@ -99,7 +99,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
       <div
-        className="relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
+        className="dark relative w-full max-w-md rounded-2xl border border-gold/20 bg-gradient-to-b from-[#022c22] to-[#011a12] p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -193,7 +193,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Juan dela Cruz"
-                  className="pl-10"
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={organization}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="Organization / Company"
-                  className="pl-10"
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -233,7 +233,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={jobTitle}
                   onChange={(e) => setJobTitle(e.target.value)}
                   placeholder="Job Title"
-                  className="pl-10"
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone Number"
-                  className="pl-10"
+                  className="auth-field pl-10"
                 />
               </div>
             </div>
@@ -291,7 +291,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="pl-10 pr-10"
+                  className="auth-field pl-10 pr-10"
                   required
                   minLength={6}
                 />
@@ -320,7 +320,7 @@ export function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm New Password"
-                  className="pl-10 pr-10"
+                  className="auth-field pl-10 pr-10"
                   required
                   minLength={6}
                 />

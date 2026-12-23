@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import IntegrationSettings from './IntegrationSettings';
 import NotificationSettings from './NotificationSettings';
+import ThemeSettings from './ThemeSettings';
 import { AutoSignOutSetting, TwoFactor } from './SecuritySettings';
 import { StratLogo } from '@/components/branding/Logo';
 
@@ -123,16 +124,7 @@ const SettingsPage: React.FC = () => {
             <NotificationSettings save={save} loading={loading} />
           )}
 
-          {tab === 'theme' && (
-            <div className="space-y-4">
-              <h2 className="text-xl font-bold text-white">Theme</h2>
-              <div className="rounded-xl border border-[#C9A84C]/20 bg-[#022c22]/60 p-4 text-sm text-[#ecfdf5]/85 leading-relaxed">
-                BIRD uses a single brand theme — Liquid Glass deep green and gold — so the
-                platform matches the public roadmap and dashboard pages and every module stays
-                readable. Light mode will return once each module has a tested light palette.
-              </div>
-            </div>
-          )}
+          {tab === 'theme' && <ThemeSettings />}
 
           {tab === 'ai' && (
             <div className="space-y-4">

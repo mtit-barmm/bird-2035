@@ -1,3 +1,4 @@
+import { ink } from '@/lib/ink';
 import React, { useState, useMemo } from 'react';
 import { ISLAND_COVERAGE } from '@/lib/validationCoverage';
 import { motion, AnimatePresence } from '@/lib/motion-shim';
@@ -1129,7 +1130,7 @@ const SWOTAnalysis: React.FC<SWOTAnalysisProps> = ({
             ] as const).map(({ key, label, formula, scale, color }) => (
               <div key={key}>
                 <div className="flex items-baseline justify-between mb-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color }}>{label}</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: ink(color) }}>{label}</h3>
                   <span className="text-[0.6rem] text-[#ecfdf5]/30">{formula}</span>
                 </div>
                 {topFactors[key].map(({ item, metric }) => (
@@ -1138,7 +1139,7 @@ const SWOTAnalysis: React.FC<SWOTAnalysisProps> = ({
                       <span className="text-xs text-[#d1fae5]/80 truncate">
                         {item.description.split(' — ')[0]}
                       </span>
-                      <span className="text-xs font-bold tabular-nums flex-shrink-0" style={{ color }}>
+                      <span className="text-xs font-bold tabular-nums flex-shrink-0" style={{ color: ink(color) }}>
                         {metric.toFixed(2)}
                       </span>
                     </div>

@@ -113,6 +113,13 @@ SWOT ► Systems Thinking ► Strategic Options ► Balanced Scorecard ► PAPs 
 
 **Leverage points.** Every new feature names the leverage point it serves (LP1 to LP5) in its component comment.
 
+### Themes
+
+- `theme-provider.tsx` holds the choice (dark, light, system) and puts the class `dark` or `light` on `<html>`. Dark is the default.
+- Write components in the dark palette as usual. `theme-colors.mjs`, a PostCSS plugin, turns each color class into a variable and works out the light value. Dark output does not change.
+- A color typed in JavaScript (a chart, an inline style) does not pass through the plugin. For text use `ink()` from `src/lib/ink.ts`; for diagrams use the `--sd-*` variables in `index.css`.
+- Put the class `dark` on a section that must stay dark in both themes, such as the MEL Dashboard hero or the sign-in dialog.
+
 ## 5. Scoring formulas
 
 They live in `src/lib/formulas.ts`. Never copy or approximate them elsewhere.

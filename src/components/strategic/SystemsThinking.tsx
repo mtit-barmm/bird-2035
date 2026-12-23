@@ -1,3 +1,4 @@
+import { ink } from '@/lib/ink';
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { ISLAND_COVERAGE } from '@/lib/validationCoverage';
 import { similarity } from '@/lib/localStrategist';
@@ -2087,7 +2088,7 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({
                         </span>
                       )}
                     </span>
-                    <span className="text-xs font-bold tabular-nums flex-shrink-0" style={{ color }}>
+                    <span className="text-xs font-bold tabular-nums flex-shrink-0" style={{ color: ink(color) }}>
                       {a.meanScore.toFixed(2)}
                     </span>
                   </div>
@@ -2132,7 +2133,7 @@ const SystemsThinking: React.FC<SystemsThinkingProps> = ({
                     <span className="text-xs text-[#d1fae5]/80 truncate">{c.label}</span>
                     <span
                       className="text-xs font-bold tabular-nums"
-                      style={{ color: c.readiness < 3.45 ? '#ef4444' : '#10b981' }}
+                      style={{ color: ink(c.readiness < 3.45 ? '#ef4444' : '#10b981') }}
                     >
                       {c.readiness.toFixed(2)}
                     </span>

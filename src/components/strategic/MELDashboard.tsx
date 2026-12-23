@@ -1,3 +1,4 @@
+import { ink } from '@/lib/ink';
 import React, { useMemo, useState, useEffect } from 'react';
 import { motion, AnimatePresence } from '@/lib/motion-shim';
 import { TrendingUp, TriangleAlert as AlertTriangle, CircleCheck as CheckCircle2, Clock, Target, DollarSign, Users, Cog, GraduationCap, ArrowUpRight, FolderKanban, Sparkles, Globe, ChevronDown, ExternalLink, BookOpen, GitBranch, BrainCircuit, Layers, ArrowRight, Play, Zap, Shield, Leaf } from 'lucide-react';
@@ -129,7 +130,7 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
       {/* ════════════════════════════════════════════════════════════════════════
           HERO BANNER — Full-width immersive section
           ════════════════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full" style={{ minHeight: 600 }}>
+      <div className="dark relative w-full" style={{ minHeight: 600 }}>
         {/* Background gradient base */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#011a12] via-[#022c22] to-[#0a1628]" />
 
@@ -236,11 +237,11 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
                 <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: color }} aria-hidden="true" />
 
                 <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform" style={{ background: `${color}20` }}>
-                  <Icon className="w-6 h-6" style={{ color }} aria-hidden="true" />
+                  <Icon className="w-6 h-6" style={{ color: ink(color) }} aria-hidden="true" />
                 </div>
                 <h3 className="text-base font-bold text-white mb-2 font-display">{title}</h3>
                 <p className="text-sm text-[#ecfdf5]/60 leading-relaxed">{desc}</p>
-                <div className="flex items-center gap-2 mt-4 text-xs font-bold" style={{ color }}>
+                <div className="flex items-center gap-2 mt-4 text-xs font-bold" style={{ color: ink(color) }}>
                   <span>Explore</span>
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </div>
@@ -404,7 +405,7 @@ const ObjectiveCard: React.FC<{
       >
         <span
           className="text-[0.6rem] font-black tracking-wider px-1.5 py-0.5 rounded flex-shrink-0"
-          style={{ background: `${accent}22`, color: accent }}
+          style={{ background: `${accent}22`, color: ink(accent) }}
         >
           {kpi.bscCode}
         </span>
@@ -428,7 +429,7 @@ const ObjectiveCard: React.FC<{
               transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
             />
           </span>
-          <span className="text-[0.7rem] font-bold tabular-nums" style={{ color: accent }}>
+          <span className="text-[0.7rem] font-bold tabular-nums" style={{ color: ink(accent) }}>
             {kpi.progress}%
           </span>
         </span>
@@ -547,7 +548,7 @@ const PerspectiveLayer: React.FC<{
           className="absolute left-1/2 -translate-x-1/2 -bottom-[22px] flex flex-col items-center z-10"
           aria-hidden="true"
         >
-          <ArrowUpRight className="w-4 h-4 -rotate-45" style={{ color: layer.accent }} />
+          <ArrowUpRight className="w-4 h-4 -rotate-45" style={{ color: ink(layer.accent) }} />
         </div>
       )}
 
@@ -565,7 +566,7 @@ const PerspectiveLayer: React.FC<{
             className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
             style={{ background: `${layer.accent}1F` }}
           >
-            <Icon className="w-5 h-5" style={{ color: layer.accent }} />
+            <Icon className="w-5 h-5" style={{ color: ink(layer.accent) }} />
           </div>
 
           <div className="flex-1 min-w-0">
@@ -573,7 +574,7 @@ const PerspectiveLayer: React.FC<{
               <h3 className="text-base font-bold text-white font-display">
                 {layer.perspective}
               </h3>
-              <span className="text-[0.62rem] uppercase tracking-wider font-bold" style={{ color: layer.accent }}>
+              <span className="text-[0.62rem] uppercase tracking-wider font-bold" style={{ color: ink(layer.accent) }}>
                 Tier {layer.tier} · {layer.role}
               </span>
             </div>
@@ -587,7 +588,7 @@ const PerspectiveLayer: React.FC<{
             {alignment && (
               <span className="text-[0.62rem] text-[#ecfdf5]/40">
                 Alignment{' '}
-                <span className="font-bold" style={{ color: layer.accent }}>
+                <span className="font-bold" style={{ color: ink(layer.accent) }}>
                   {alignment.value.toFixed(2)}
                 </span>
                 /5 · n={alignment.n}
@@ -715,7 +716,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
 
   return (
     <div
-      className="min-h-screen bg-gradient-to-br from-[#011a12] via-[#022c22] to-[#0a1628] text-[#ecfdf5]"
+      className="min-h-screen bg-[image:var(--page-gradient)] text-[#ecfdf5]"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
 
@@ -848,9 +849,9 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
               },
             ].map(({ icon: Icon, color, v, l, s }) => (
               <div key={l} className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.2)] rounded-xl px-4 py-3 flex items-start gap-3">
-                <Icon className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color }} aria-hidden="true" />
+                <Icon className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: ink(color) }} aria-hidden="true" />
                 <div className="min-w-0">
-                  <div className="text-lg font-bold leading-none" style={{ color, fontFamily: "'Cinzel', serif" }}>{v}</div>
+                  <div className="text-lg font-bold leading-none" style={{ color: ink(color), fontFamily: "'Cinzel', serif" }}>{v}</div>
                   <div className="text-[0.7rem] text-white font-semibold mt-1">{l}</div>
                   <div className="text-[0.6rem] text-[#ecfdf5]/35 leading-snug mt-0.5 break-words">{s}</div>
                 </div>
@@ -915,7 +916,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
             ].map(({ color, val, lbl }) => (
               <div key={lbl} className="bg-[rgba(2,44,34,0.5)] border border-[rgba(201,168,76,0.32)] rounded-lg p-4 text-center relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: color }} aria-hidden="true" />
-                <div className="text-2xl font-bold" style={{ color, fontFamily: "'Cinzel', serif" }}>{val}</div>
+                <div className="text-2xl font-bold" style={{ color: ink(color), fontFamily: "'Cinzel', serif" }}>{val}</div>
                 <div className="text-[0.7rem] text-[#a7f3d0]/70 uppercase tracking-wider">{lbl}</div>
               </div>
             ))}
@@ -1091,8 +1092,8 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
                               className="inline-flex items-center justify-center w-9 h-7 rounded-md text-[0.72rem] font-bold tabular-nums"
                               style={
                                 v === 0
-                                  ? { background: 'rgba(239,68,68,0.10)', color: '#ef4444', border: '1px solid rgba(239,68,68,0.35)' }
-                                  : { background: `rgba(16,185,129,${a})`, color: a > 0.5 ? '#022c22' : '#6ee7b7' }
+                                  ? { background: 'rgba(239,68,68,0.10)', color: ink('#ef4444'), border: '1px solid rgba(239,68,68,0.35)' }
+                                  : { background: `rgba(16,185,129,${a})`, color: a > 0.5 ? '#022c22' : 'var(--heat-ink, #6ee7b7)' }
                               }
                               title={`${row.sector} · ${code}: ${v} record${v === 1 ? '' : 's'}`}
                             >

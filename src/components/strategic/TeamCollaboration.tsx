@@ -1,3 +1,4 @@
+import { ink } from '@/lib/ink';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ISLAND_COVERAGE } from '@/lib/validationCoverage';
@@ -1282,7 +1283,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
             { key: 'on_track',  label: 'On Track',   color: '#10b981' },
           ] as const).map(({ key, label, color }) => (
             <div key={key} className="bg-[#022c22]/40 border border-[#C9A84C]/20 rounded-lg p-3 text-center">
-              <div className="text-2xl font-bold" style={{ color }}>
+              <div className="text-2xl font-bold" style={{ color: ink(color) }}>
                 {kpis.filter(k => k.status === key).length}
               </div>
               <div className="text-[0.7rem] text-[#a7f3d0]/70 uppercase tracking-wider">{label}</div>
@@ -1327,7 +1328,7 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
               return (
                 <div key={k.id} className="flex items-center gap-3 text-xs border-b border-[#C9A84C]/10 pb-1.5">
                   <Calendar className="w-3.5 h-3.5 flex-shrink-0 text-[#a3bfb3]" aria-hidden="true" />
-                  <time className="tabular-nums font-semibold flex-shrink-0 w-24" dateTime={k.due_date} style={{ color: overdue ? '#ef4444' : '#C9A84C' }}>
+                  <time className="tabular-nums font-semibold flex-shrink-0 w-24" dateTime={k.due_date} style={{ color: ink(overdue ? '#ef4444' : '#C9A84C') }}>
                     {k.due_date}
                   </time>
                   <span className="flex-1 truncate text-[#d1fae5]/80">{k.name}</span>

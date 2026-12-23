@@ -12,6 +12,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import ThemeToggle from '@/components/ThemeToggle';
 import NotificationBell from './NotificationBell';
 import type { StrategicPlan } from '@/lib/strategicPlanStore';
 
@@ -272,7 +273,7 @@ const Topbar: React.FC<TopbarProps> = ({
             )}
           </div>
 
-          {/* Theme toggle removed: BIRD uses the single brand dark theme (see theme-provider.tsx). */}
+          <ThemeToggle />
 
           {isAuthenticated && <NotificationBell userId={userId} />}
 

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="en" class="dark" style="color-scheme: dark">
   <head>
+    <!-- Saved theme, before anything is drawn. Same key as src/components/theme-provider.tsx -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('bird-theme'), r = document.documentElement;
+          if (t === 'light' || (t === 'system' && matchMedia('(prefers-color-scheme: light)').matches)) {
+            r.classList.replace('dark', 'light');
+            r.style.colorScheme = 'light';
+          }
+        } catch (e) { /* no storage: stay dark */ }
+      })();
+    </script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQK6K26M"></script>
 <script>
   window.dataLayer = window.dataLayer || [];

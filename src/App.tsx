@@ -130,9 +130,9 @@ const App: React.FC = () => (
               closeButton
               toastOptions={{
                 style: {
-                  background: '#011a12',
-                  border: '1px solid rgba(201,168,76,0.2)',
-                  color: '#ecfdf5',
+                  background: 'hsl(var(--popover))',
+                  border: '1px solid rgba(201,168,76,0.35)',
+                  color: 'hsl(var(--popover-foreground))',
                 },
               }}
             />

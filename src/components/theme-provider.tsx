@@ -1,55 +1,66 @@
 import * as React from "react"
-import { createContext, useContext, useEffect } from "react"
+import { createContext, useCallback, useContext, useEffect, useState } from "react"
 
 /**
- * BIRD uses ONE theme: the Liquid Glass brand dark palette (deep green #022c22,
- * gold #C9A84C, cream #ecfdf5) — the same as public/roadmap.html and
- * public/dashboard.html.
+ * Light, dark or the device's own setting. The choice is kept in this browser
+ * under "bird-theme", which the public pages read too.
  *
- * The previous provider offered light / dark / system. But the app shell
- * (Sidebar, Topbar, MEL Dashboard) hard-codes the dark palette, while content
- * panels used `bg-white dark:bg-…` pairs. Whenever the `dark` class was missing
- * (the topbar toggle, or "system" on a light-mode OS) panels turned white while
- * their text stayed cream/gold — the white-on-white bug. A real light theme
- * would need every component redesigned; until then the theme is locked.
- *
- * The API (`theme`, `setTheme`, `Theme`) is kept so existing callers compile;
- * `setTheme` is a no-op.
+ * Dark is the brand palette and the default. Light comes from the variables that
+ * theme-colors.mjs builds out of the color classes, plus the tokens in index.css.
+ * Put the class `dark` on a section that should stay dark in both.
  */
 export type Theme = "dark" | "light" | "system"
 
-interface ThemeProviderProps {
-  children: React.ReactNode
-  /** Accepted for compatibility; ignored. */
-  defaultTheme?: Theme
-  /** Accepted for compatibility; ignored. */
-  storageKey?: string
-}
-
 type ThemeContextType = {
   theme: Theme
+  /** The theme on screen now: "system" already worked out. */
+  resolvedTheme: "dark" | "light"
   setTheme: (theme: Theme) => void
 }
 
 const ThemeContext = createContext<ThemeContextType | null>(null)
-const LOCKED: ThemeContextType = { theme: "dark", setTheme: () => {} }
+const prefersLight = () => window.matchMedia("(prefers-color-scheme: light)")
 
-export function ThemeProvider({ children, storageKey = "bird-theme" }: ThemeProviderProps) {
+function readTheme(storageKey: string, fallback: Theme): Theme {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    if (saved === "light" || saved === "dark" || saved === "system") return saved
+  } catch { /* storage unavailable: use the default */ }
+  return fallback
+}
+
+export function ThemeProvider({ children, defaultTheme = "dark", storageKey = "bird-theme" }: {
+  children: React.ReactNode
+  defaultTheme?: Theme
+  storageKey?: string
+}) {
+  const [theme, setThemeState] = useState<Theme>(() => readTheme(storageKey, defaultTheme))
+  const [systemLight, setSystemLight] = useState(() => prefersLight().matches)
+  const resolvedTheme = theme === "system" ? (systemLight ? "light" : "dark") : theme
+
   useEffect(() => {
-    const root = window.document.documentElement
-    root.classList.remove("light")
-    root.classList.add("dark")
-    root.style.colorScheme = "dark"
-    // Clear stale preferences written by earlier builds.
-    try {
-      localStorage.removeItem(storageKey)
-      localStorage.removeItem("theme")
-    } catch {
-      /* storage unavailable — nothing to clear */
-    }
+    const media = prefersLight()
+    const onSystem = () => setSystemLight(media.matches)
+    // Another tab, or a public page open beside the platform.
+    const onStorage = (e: StorageEvent) => { if (e.key === storageKey) setThemeState(readTheme(storageKey, defaultTheme)) }
+    media.addEventListener("change", onSystem)
+    window.addEventListener("storage", onStorage)
+    return () => { media.removeEventListener("change", onSystem); window.removeEventListener("storage", onStorage) }
+  }, [storageKey, defaultTheme])
+
+  React.useLayoutEffect(() => {
+    const root = document.documentElement
+    root.classList.remove("light", "dark")
+    root.classList.add(resolvedTheme)
+    root.style.colorScheme = resolvedTheme
+  }, [resolvedTheme])
+
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next)
+    try { localStorage.setItem(storageKey, next) } catch { /* the choice lasts until the page closes */ }
   }, [storageKey])
 
-  return <ThemeContext.Provider value={LOCKED}>{children}</ThemeContext.Provider>
+  return <ThemeContext.Provider value={{ theme, resolvedTheme, setTheme }}>{children}</ThemeContext.Provider>
 }
 
 export const useTheme = (): ThemeContextType => {

@@ -1,3 +1,4 @@
+import ThemeToggle from '@/components/ThemeToggle';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Eye, Loader2, Lock, MessageCircle } from 'lucide-react';
@@ -74,9 +75,12 @@ const SharedPlanView: React.FC = () => {
               <p className="text-xs text-[#a3bfb3]">Shared by {plan.ownerName} · Updated {formatTimeAgo(plan.updatedAt)}</p>
             </div>
           </div>
-          <span className="shrink-0 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-[#C9A84C]/15 text-[#E8C560]">
+          <div className="flex items-center gap-2 shrink-0">
+          <span className="px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 bg-[#C9A84C]/15 text-[#E8C560]">
             {plan.canComment ? <><MessageCircle className="w-3 h-3" /> Can comment</> : <><Eye className="w-3 h-3" /> View only</>}
           </span>
+          <ThemeToggle />
+          </div>
         </div>
       </header>
 
