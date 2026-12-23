@@ -110,7 +110,7 @@ SWOT ──► Systems Thinking ──► Strategic Options ──► Balanced S
 | **Plan Generator** | Exports the plan as PDF, Word or Excel, by section |
 | **Team Collaboration** | Real-time presence, activity timeline, shared learning resources |
 | **Templates Library** | Pre-built BIRD plan templates (incl. the official sample plan) for one-click plan creation |
-| **BIRD Assistant** | Answers questions in plain words on every page, from the BIRD data and the open plan. Greets first, then offers questions to press. Runs in the browser ([how it works](DEVELOPER_DOCs.md#7-the-bird-assistant)) |
+| **BIRD Assistant** | Answers questions in plain words, in the platform and on the public pages, from the BIRD data and the open plan. Explains what each KPI means, shows where a table or figure is, and answers any KPI for any province. Greets first, then offers questions to press. Runs in the browser ([how it works](DEVELOPER_DOCs.md#7-the-bird-assistant)) |
 | **Navigation Tutorial** | Interactive guided tour of every module |
 | **Admin Dashboard** | Visit analytics, user management, platform health (`/admin`, role-gated) |
 
@@ -177,6 +177,9 @@ bird-2035/
 │   │   ├── strategicPlanStore.ts       # Types, store, KPI/status enums
 │   │   ├── formulas.ts                 # ── Exact BIRD formulas (see below) ──
 │   │   ├── localKnowledgeEngine.ts     # BIRD Assistant: rules and exact answers
+│   │   ├── dataGuide.ts                # BIRD Assistant: what the data means and where it is
+│   │   ├── kpiPlaces.ts                # BIRD Assistant: any KPI for any place
+│   │   ├── birdKpis.ts                 # BIRD Assistant: KPI names and number formats
 │   │   ├── birdCorpus.ts               # BIRD Assistant: search over corpus.json
 │   │   ├── templateData.ts             # Template → plan converter data
 │   │   ├── bird-urls.ts                # Asset registries + external app URLs
