@@ -140,6 +140,8 @@ When two sources differ, the higher one in this list wins:
 
 Hand-kept data in `src/data/bird/`: `actions.ts` (the ten 2026 actions), `clds.ts` (causal loops), `archetypeExplorer.ts`, `phases.ts`, `kpis.ts` and `roadmapMath.ts`. The knowledge build reads these too.
 
+Validation survey results (August 2026, closed) are typed once, in `public/assets/bird-survey-results.js`. That element draws them on `survey-dashboard.html` and in Panel D of the MEL Dashboard. It makes no database call. If the report's survey figures change, change them there, and in the short fallback text on `survey-dashboard.html`.
+
 BARMM here means five provinces, the Special Geographic Area and Cotabato City. Sulu and Isabela City are not part of it.
 
 ## 7. The BIRD Assistant
@@ -248,7 +250,8 @@ element.innerHTML = ai.answerToHtml(reply.text);   // text is escaped first
 
 - Google Tag Manager loads near the top of `<head>` in `index.html` and the public pages. The platform uses container `GTM-PQK6K26M`; the survey uses `GTM-N4JV36H6`. Add new tags in Tag Manager, not in the pages.
 - Pages also load the GA4 tag `G-2CNG7D15Q7` directly. Do not add the same GA4 tag to the container, or visits count twice.
-- `public/cookie-policy.html` and `public/privacy-policy.html` describe both. Update them when tracking changes (Data Privacy Act of 2012).
+- Vercel Web Analytics: `src/App.tsx` for the platform, `public/assets/site-chrome.js` for the public pages. Both remove queries, hashes and share links from addresses first (`src/lib/analytics.ts`). It must also be switched on in the Vercel project.
+- `public/cookie-policy.html` and `public/privacy-policy.html` describe all three. Update them when tracking changes (Data Privacy Act of 2012).
 
 ## 10. Deployment
 
@@ -301,5 +304,6 @@ Do not run `scripts/site-chrome/apply.py` or `scripts/report/compile.py`. Both o
 | Assistant says it could not load the data | The `corpus` chunk did not download; check the network tab |
 | Survey assistant never answers unusual questions | `ANTHROPIC_API_KEY` is not set, or the site address is not allowed |
 | New sign-ups fail | A trigger function uses a table name without `public.` |
+| "cannot add `presence` callbacks … after `subscribe()`" | A component calls `useStrategicPlan()` again. Only `AppLayout` may call it; pass plans and actions down as props |
 | Plans do not reach the cloud | The user is signed out, or `strategic-planner-sync` is not deployed |
 | Function changes do not go live | The two GitHub secrets in section 10 are missing |

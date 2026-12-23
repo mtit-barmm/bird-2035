@@ -26,7 +26,7 @@
 
 ## Open issues
 - BLOCKER: public/assets/site-chrome.css, site-chrome.js, logos and report images are missing (list in MISSING_ASSETS.txt).
-- Security: survey-dashboard shows respondent names/emails; verify Row Level Security on survey_responses.
+- Fixed 2026-12-23: survey-dashboard no longer reads survey_responses, so it cannot show respondent names or emails.
 - Links to other projects (barmm-investment-roadmap, bird-validation-survey, strat-planner-pwa) left unchanged.
 - Some links point to report pages that do not exist (executive-summary.html and others).
 

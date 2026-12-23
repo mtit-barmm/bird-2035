@@ -414,16 +414,18 @@ def page_exhibits() -> list[dict]:
             continue
         soup = BeautifulSoup((ROOT / "public" / fname).read_text(encoding="utf-8"), "lxml")
         seen = set()
-        for el in soup.find_all(["table", "canvas", "bird-dashboard"]):
+        for el in soup.find_all(["table", "canvas", "bird-dashboard", "bird-survey-results"]):
             head = el.find_previous(["h2", "h3", "h4"]) or el.find_previous("h1")
             sec = el.find_parent(id=True)
-            title = "Executive, BEIE and Investment Economics dashboards" if el.name == "bird-dashboard" and not el.get("province") else clean(head.get_text(" ")) if head else doc
+            if el.find_parent("bird-survey-results"):
+                continue  # the fallback text of an exhibit already listed
+            title = "Validation survey results" if el.name == "bird-survey-results" else "Executive, BEIE and Investment Economics dashboards" if el.name == "bird-dashboard" and not el.get("province") else clean(head.get_text(" ")) if head else doc
             title = re.sub(r"^\W+|\s*Total Budget:.*", "", title) or doc
             if title in seen:
                 continue
             seen.add(title)
             anchor = (head.get("id") if head and el.name != "bird-dashboard" else None) or (sec.get("id") if sec else None)
-            kind = {"table": "table", "canvas": "chart", "bird-dashboard": "dashboard"}[el.name]
+            kind = {"table": "table", "canvas": "chart", "bird-dashboard": "dashboard", "bird-survey-results": "dashboard"}[el.name]
             cap = el.find("caption") if el.name == "table" else None
             x = {"kind": kind, "doc": doc, "title": title, "href": f"/{fname}" + (f"#{anchor}" if anchor else ""),
                  "kpis": sorted(set(KPI_ID.findall(str(el))))}

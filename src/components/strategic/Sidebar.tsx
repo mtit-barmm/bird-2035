@@ -54,7 +54,7 @@ const publicPageGroups = [
       { id: 'pub-actors', label: 'Actors-Value Network', href: '/actors-value-network.html', icon: Network, description: 'BEIE actor mapping' },
       { id: 'pub-report', label: 'Integrated Report', href: '/report/integrated-report.html', icon: FileText, description: 'Full BIRD report' },
       { id: 'pub-slides', label: 'Consultation Deck', href: '/slides.html', icon: Presentation, description: 'Public consultation slides' },
-      { id: 'pub-survey', label: 'Validation Results', href: '/survey-dashboard.html', icon: Star, description: 'Live survey dashboard' },
+      { id: 'pub-survey', label: 'Validation Results', href: '/survey-dashboard.html', icon: Star, description: 'What 76 respondents told us' },
     ],
   },
   {
