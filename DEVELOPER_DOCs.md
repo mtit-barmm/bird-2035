@@ -84,7 +84,7 @@ App routes are declared in `src/App.tsx`; `AppLayout.tsx` picks the module.
 | `/flight-simulator` | Management Flight Simulator |
 | `/export-plan` | Plan Generator |
 | `/settings` | Settings |
-| `/admin` | Admin Dashboard, for administrators only |
+| `/admin` | Admin Dashboard: sign-ups, visits and plan changes across the platform, for platform administrators only |
 | `/share/:shareId` | Shared plan, read only |
 | `/auth/callback`, `/reset-password`, `/oauth/consent` | Sign-in pages |
 
@@ -243,6 +243,8 @@ element.innerHTML = ai.answerToHtml(reply.text);   // text is escaped first
 - In a function, check a user with `getUser(token)`. `getSession()` is always empty there.
 - Database functions run with an empty `search_path`, so write `public.table_name` in full.
 - User tables have row level security. A person reads only their own plans and those shared with them.
+
+**Administrators.** A platform administrator is an email in the `admins` table, added in the Supabase dashboard (Table Editor → `admins`). It counts only after that person confirms the address. `bird_is_admin()` decides, for the app and the access rules alike. A team admin is different: that is `organization_members.role`, for one organization, and it does not open `/admin`.
 
 **Migrations.** Name each new file `YYYYMMDDHHMMSS_what_it_does.sql` in `supabase/migrations/`. Do not run `supabase db push`: the live history does not match the older files in that folder.
 

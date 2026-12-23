@@ -4,37 +4,54 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/hooks/useAuth';
 import { StratLogo } from '@/components/branding/Logo';
 import {
-  Users, Eye, Globe, Smartphone, AlertTriangle, TrendingUp, ArrowLeft,
-  CheckCircle2, XCircle, Loader2, Search, Filter, Download
+  Users, Eye, UserCheck, Smartphone, AlertTriangle, ArrowLeft, Loader2, Search, Download, Shield, type LucideIcon
 } from 'lucide-react';
+
+// Platform-wide view for BIRD administrators (public.admins). Team admins manage
+// their own members in Team Collaboration and do not see this page.
 
 interface Signup {
   id: string;
   email: string;
   full_name: string | null;
   organization: string | null;
+  job_title: string | null;
   created_at: string;
-  verification_status?: string;
-  user_type?: string;
-  plan?: string;
 }
 
 interface Visit {
   id: string;
-  email: string | null;
-  page: string;
-  device: string;
-  location: string;
-  visited_at: string;
-}
-
-interface ActivityIssue {
-  id: string;
   user_id: string | null;
-  action: string;
-  details: any;
+  page: string | null;
+  user_agent: string | null;
   created_at: string;
 }
+
+interface Activity {
+  id: string;
+  action_type: string;
+  entity_type: string | null;
+  details: unknown;
+  created_at: string;
+}
+
+const VISIT_LIMIT = 1000;
+
+const deviceOf = (userAgent: string | null): string => {
+  if (!userAgent) return 'Unknown';
+  if (/iPad|Tablet|Android(?!.*Mobile)/i.test(userAgent)) return 'Tablet';
+  if (/Mobi|iPhone|Android/i.test(userAgent)) return 'Mobile';
+  return 'Desktop';
+};
+
+const countBy = <T,>(rows: T[], key: (row: T) => string): [string, number][] => {
+  const counts = new Map<string, number>();
+  rows.forEach((row) => counts.set(key(row), (counts.get(key(row)) || 0) + 1));
+  return [...counts].sort((a, b) => b[1] - a[1]);
+};
+
+// A cell that starts with = + - or @ would run as a formula in Excel.
+const csvCell = (value: string) => `"${(/^[=+\-@\t\r]/.test(value) ? `'${value}` : value).replace(/"/g, '""')}"`;
 
 const AdminDashboard: React.FC = () => {
   const { user, isAuthenticated, isAdmin, isLoading } = useAuth();
@@ -42,48 +59,51 @@ const AdminDashboard: React.FC = () => {
 
   const [signups, setSignups] = useState<Signup[]>([]);
   const [visits, setVisits] = useState<Visit[]>([]);
-  const [activity, setActivity] = useState<ActivityIssue[]>([]);
+  const [totals, setTotals] = useState({ signups: 0, visits: 0 });
+  const [activity, setActivity] = useState<Activity[]>([]);
+  const [errors, setErrors] = useState<string[]>([]);
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [sortKey, setSortKey] = useState<keyof Signup>('created_at');
+  const [sortKey, setSortKey] = useState<'created_at' | 'email'>('created_at');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [loadingData, setLoadingData] = useState(true);
-
-  useEffect(() => {
-    if (!isLoading && (!isAuthenticated || !isAdmin)) {
-      // not admin -> redirect home
-      navigate('/platform');
-    }
-  }, [isAuthenticated, isAdmin, isLoading, navigate]);
 
   useEffect(() => {
     if (!isAdmin) return;
     (async () => {
       setLoadingData(true);
       try {
-        const [{ data: profilesData }, { data: visitsData }, { data: activityData }] = await Promise.all([
-          supabase.from('user_profiles').select('*').order('created_at', { ascending: false }).limit(500),
-          supabase.from('visit_logs').select('*').order('visited_at', { ascending: false }).limit(1000),
-          supabase.from('activity_log').select('*').order('created_at', { ascending: false }).limit(200),
+        const [profilesRes, visitsRes, activityRes] = await Promise.all([
+          supabase.from('user_profiles').select('id, email, full_name, organization, job_title, created_at', { count: 'exact' })
+            .order('created_at', { ascending: false }).limit(1000),
+          supabase.from('visit_logs').select('id, user_id, page, user_agent, created_at', { count: 'exact' })
+            .order('created_at', { ascending: false }).limit(VISIT_LIMIT),
+          supabase.from('activity_logs').select('id, action_type, entity_type, details, created_at')
+            .order('created_at', { ascending: false }).limit(200),
         ]);
-        setSignups((profilesData || []) as Signup[]);
-        setVisits((visitsData || []) as Visit[]);
-        setActivity((activityData || []) as ActivityIssue[]);
+        setSignups((profilesRes.data || []) as Signup[]);
+        setVisits((visitsRes.data || []) as Visit[]);
+        setActivity((activityRes.data || []) as Activity[]);
+        setTotals({ signups: profilesRes.count ?? 0, visits: visitsRes.count ?? 0 });
+        setErrors([
+          profilesRes.error && `Sign-ups: ${profilesRes.error.message}`,
+          visitsRes.error && `Visits: ${visitsRes.error.message}`,
+          activityRes.error && `Activity: ${activityRes.error.message}`,
+        ].filter((e): e is string => !!e));
       } finally { setLoadingData(false); }
     })();
   }, [isAdmin]);
 
-  // ─── Stats ────────────────────────────────────────
+  // ─── Stats (visit breakdowns cover the latest VISIT_LIMIT visits) ───
   const stats = useMemo(() => {
-    const totalSignups = signups.length;
-    const totalVisits = visits.length;
-    const uniqueLocations = new Set(visits.map(v => v.location).filter(Boolean)).size;
-    const devices = visits.reduce<Record<string, number>>((acc, v) => {
-      const d = v.device || 'Unknown'; acc[d] = (acc[d] || 0) + 1; return acc;
-    }, {});
-    const bounces = visits.filter(v => v.page === '/' || v.page === '/landing').length;
-    return { totalSignups, totalVisits, uniqueLocations, devices, bounces };
-  }, [signups, visits]);
+    const devices = countBy(visits, (v) => deviceOf(v.user_agent));
+    const mobile = devices.find(([d]) => d === 'Mobile')?.[1] ?? 0;
+    return {
+      devices,
+      pages: countBy(visits, (v) => v.page || 'Unknown').slice(0, 6),
+      mobileShare: visits.length ? `${Math.round((mobile / visits.length) * 100)}%` : '—',
+      signedInShare: visits.length ? `${Math.round((visits.filter((v) => v.user_id).length / visits.length) * 100)}%` : '—',
+    };
+  }, [visits]);
 
   // Signups over time (last 14 days)
   const signupsByDay = useMemo(() => {
@@ -100,16 +120,6 @@ const AdminDashboard: React.FC = () => {
     return days;
   }, [signups]);
 
-  // User-type / plan revenue split (mock if no plan field)
-  const planSplit = useMemo(() => {
-    const split: Record<string, number> = { Free: 0, Starter: 0, Pro: 0, Enterprise: 0 };
-    signups.forEach(s => {
-      const p = s.plan || (s.user_type === 'enterprise' ? 'Enterprise' : 'Free');
-      split[p] = (split[p] || 0) + 1;
-    });
-    return split;
-  }, [signups]);
-
   // Filter + sort
   const filteredSignups = useMemo(() => {
     let arr = [...signups];
@@ -120,37 +130,29 @@ const AdminDashboard: React.FC = () => {
         (s.full_name || '').toLowerCase().includes(q) ||
         (s.organization || '').toLowerCase().includes(q));
     }
-    if (statusFilter !== 'all') {
-      arr = arr.filter(s => (s.verification_status || 'pending') === statusFilter);
-    }
     arr.sort((a, b) => {
-      const va = (a[sortKey] || '') as any;
-      const vb = (b[sortKey] || '') as any;
+      const va = a[sortKey] || '';
+      const vb = b[sortKey] || '';
       if (va < vb) return sortDir === 'asc' ? -1 : 1;
       if (va > vb) return sortDir === 'asc' ? 1 : -1;
       return 0;
     });
     return arr;
-  }, [signups, search, statusFilter, sortKey, sortDir]);
-
-  const updateVerification = async (id: string, status: 'approved' | 'rejected') => {
-    setSignups(prev => prev.map(s => s.id === id ? { ...s, verification_status: status } : s));
-    await supabase.from('user_profiles').update({ verification_status: status }).eq('id', id);
-  };
+  }, [signups, search, sortKey, sortDir]);
 
   const exportCSV = () => {
     const rows = [
-      ['Email', 'Name', 'Organization', 'Plan', 'Status', 'Created'],
-      ...filteredSignups.map(s => [s.email, s.full_name || '', s.organization || '', s.plan || 'Free', s.verification_status || 'pending', s.created_at]),
+      ['Email', 'Name', 'Organization', 'Job title', 'Signed up'],
+      ...filteredSignups.map(s => [s.email, s.full_name || '', s.organization || '', s.job_title || '', s.created_at]),
     ];
-    const csv = rows.map(r => r.map(c => `"${(c || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = rows.map(r => r.map(csvCell).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = `signups_${Date.now()}.csv`;
     a.click(); URL.revokeObjectURL(url);
   };
 
-  if (isLoading || !isAdmin) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
         <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
@@ -158,8 +160,26 @@ const AdminDashboard: React.FC = () => {
     );
   }
 
+  if (!isAuthenticated || !isAdmin) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
+        <div className="max-w-md text-center">
+          <Shield className="w-10 h-10 text-amber-400 mx-auto mb-4" />
+          <h1 className="text-xl font-black text-white mb-2">Administrators only</h1>
+          <p className="text-sm text-slate-400 mb-6">
+            {isAuthenticated
+              ? `You are signed in as ${user?.email}, which is not a platform administrator.`
+              : 'Sign in with a platform administrator account to open this page.'}
+          </p>
+          <button onClick={() => navigate('/platform')} className="px-4 py-2 bg-cyan-600 text-white rounded-lg text-sm font-bold hover:bg-cyan-500">
+            Go to the platform
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const maxSignupCount = Math.max(...Object.values(signupsByDay), 1);
-  const maxPlan = Math.max(...Object.values(planSplit), 1);
 
   return (
     <div className="min-h-screen bg-slate-950 p-6">
@@ -180,60 +200,45 @@ const AdminDashboard: React.FC = () => {
           </button>
         </div>
 
+        {errors.length > 0 && (
+          <div role="alert" className="mb-6 flex gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-200">
+            <AlertTriangle className="w-5 h-5 flex-shrink-0" />
+            <div>
+              <p className="font-bold">Some figures could not be loaded, so they are missing below.</p>
+              {errors.map((e) => <p key={e}>{e}</p>)}
+            </div>
+          </div>
+        )}
+
         {/* Stat cards */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
-          <StatCard icon={Users} label="Signups" value={stats.totalSignups} color="cyan" />
-          <StatCard icon={Eye} label="Visits" value={stats.totalVisits} color="blue" />
-          <StatCard icon={Globe} label="Locations" value={stats.uniqueLocations} color="emerald" />
-          <StatCard icon={Smartphone} label="Mobile %" value={`${Math.round(((stats.devices.Mobile || 0) / Math.max(stats.totalVisits, 1)) * 100)}%`} color="amber" />
-          <StatCard icon={TrendingUp} label="Bounces" value={stats.bounces} color="rose" />
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <StatCard icon={Users} label="Sign-ups" value={totals.signups} tone="text-cyan-400" />
+          <StatCard icon={Eye} label="Visits" value={totals.visits} tone="text-blue-400" />
+          <StatCard icon={UserCheck} label="Signed-in visits" value={stats.signedInShare} tone="text-emerald-400" />
+          <StatCard icon={Smartphone} label="On mobile" value={stats.mobileShare} tone="text-amber-400" />
         </div>
+        {totals.visits > VISIT_LIMIT && (
+          <p className="-mt-3 mb-6 text-xs text-slate-500">Visit shares, pages and devices cover the latest {VISIT_LIMIT.toLocaleString()} visits.</p>
+        )}
 
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-            <h3 className="text-sm font-bold text-white mb-3">Signups Over Time (14 days)</h3>
+            <h3 className="text-sm font-bold text-white mb-3">Sign-ups over time (14 days)</h3>
             <div className="flex items-end gap-1 h-32">
               {Object.entries(signupsByDay).map(([day, count]) => (
                 <div key={day} className="flex-1 flex flex-col items-center gap-1" title={`${day}: ${count}`}>
                   <div className="text-[9px] text-slate-500">{count || ''}</div>
                   <div className="w-full bg-gradient-to-t from-cyan-600 to-cyan-400 rounded-sm"
-                    style={{ height: `${(count / maxSignupCount) * 100}%`, minHeight: '4px' }} />
+                    style={{ height: `${Math.max((count / maxSignupCount) * 90, 4)}px` }} />
                   <div className="text-[8px] text-[#ecfdf5]/70">{day.slice(8)}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-            <h3 className="text-sm font-bold text-white mb-3">Plan Revenue Split (Stacked)</h3>
-            <div className="space-y-2">
-              {Object.entries(planSplit).map(([plan, count]) => (
-                <div key={plan}>
-                  <div className="flex justify-between text-xs text-slate-400 mb-1">
-                    <span>{plan}</span><span>{count}</span>
-                  </div>
-                  <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div className={`h-full ${plan === 'Free' ? 'bg-slate-500' : plan === 'Starter' ? 'bg-cyan-500' : plan === 'Pro' ? 'bg-blue-500' : 'bg-purple-500'}`}
-                      style={{ width: `${(count / maxPlan) * 100}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
-            <h3 className="text-sm font-bold text-white mb-3">Devices Used</h3>
-            <div className="space-y-3">
-              {Object.entries(stats.devices).map(([d, count]) => (
-                <div key={d} className="flex items-center justify-between text-sm">
-                  <span className="text-slate-300">{d}</span>
-                  <span className="text-white font-bold">{count}</span>
-                </div>
-              ))}
-              {Object.keys(stats.devices).length === 0 && <p className="text-xs text-slate-500">No data yet</p>}
-            </div>
-          </div>
+          <CountList title="Most visited pages" rows={stats.pages} />
+          <CountList title="Devices used" rows={stats.devices} />
         </div>
 
         {/* Filters */}
@@ -243,16 +248,9 @@ const AdminDashboard: React.FC = () => {
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search email, name, organization..."
               className="flex-1 bg-transparent py-2 outline-none text-sm text-white placeholder:text-slate-500" />
           </div>
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-slate-800 px-3 rounded-lg text-sm text-white outline-none">
-            <option value="all">All statuses</option>
-            <option value="pending">Pending</option>
-            <option value="approved">Approved</option>
-            <option value="rejected">Rejected</option>
-          </select>
           <select value={`${sortKey}:${sortDir}`} onChange={(e) => {
             const [k, d] = e.target.value.split(':');
-            setSortKey(k as keyof Signup); setSortDir(d as 'asc' | 'desc');
+            setSortKey(k as 'created_at' | 'email'); setSortDir(d as 'asc' | 'desc');
           }} className="bg-slate-800 px-3 rounded-lg text-sm text-white outline-none">
             <option value="created_at:desc">Newest first</option>
             <option value="created_at:asc">Oldest first</option>
@@ -264,7 +262,7 @@ const AdminDashboard: React.FC = () => {
         {/* Signups Table */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden mb-6">
           <div className="px-5 py-3 border-b border-slate-800 flex items-center justify-between">
-            <h3 className="font-bold text-white">Signups ({filteredSignups.length})</h3>
+            <h3 className="font-bold text-white">Sign-ups ({filteredSignups.length})</h3>
             {loadingData && <Loader2 className="w-4 h-4 text-slate-500 animate-spin" />}
           </div>
           <div className="overflow-x-auto">
@@ -274,10 +272,8 @@ const AdminDashboard: React.FC = () => {
                   <th className="text-left px-4 py-3">Email</th>
                   <th className="text-left px-4 py-3">Name</th>
                   <th className="text-left px-4 py-3">Organization</th>
-                  <th className="text-left px-4 py-3">Plan</th>
-                  <th className="text-left px-4 py-3">Status</th>
-                  <th className="text-left px-4 py-3">Created</th>
-                  <th className="text-right px-4 py-3">Verification</th>
+                  <th className="text-left px-4 py-3">Job title</th>
+                  <th className="text-left px-4 py-3">Signed up</th>
                 </tr>
               </thead>
               <tbody>
@@ -286,42 +282,22 @@ const AdminDashboard: React.FC = () => {
                     <td className="px-4 py-3 text-white font-medium">{s.email}</td>
                     <td className="px-4 py-3 text-slate-300">{s.full_name || '—'}</td>
                     <td className="px-4 py-3 text-slate-300">{s.organization || '—'}</td>
-                    <td className="px-4 py-3 text-slate-300">{s.plan || 'Free'}</td>
-                    <td className="px-4 py-3">
-                      <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase ${
-                        s.verification_status === 'approved' ? 'bg-emerald-500/20 text-emerald-400' :
-                        s.verification_status === 'rejected' ? 'bg-rose-500/20 text-rose-400' :
-                        'bg-amber-500/20 text-amber-400'
-                      }`}>{s.verification_status || 'pending'}</span>
-                    </td>
+                    <td className="px-4 py-3 text-slate-300">{s.job_title || '—'}</td>
                     <td className="px-4 py-3 text-slate-400 text-xs">{new Date(s.created_at).toLocaleDateString()}</td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => updateVerification(s.id, 'approved')}
-                          className="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20" title="Approve">
-                          <CheckCircle2 className="w-4 h-4" />
-                        </button>
-                        <button onClick={() => updateVerification(s.id, 'rejected')}
-                          className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20" title="Reject">
-                          <XCircle className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </td>
                   </tr>
                 ))}
                 {filteredSignups.length === 0 && !loadingData && (
-                  <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500 text-sm">No signups match the filters</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-500 text-sm">No sign-ups match your search</td></tr>
                 )}
               </tbody>
             </table>
           </div>
         </div>
 
-        {/* Activity Log with Issues */}
+        {/* Activity */}
         <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
           <div className="px-5 py-3 border-b border-slate-800 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400" />
-            <h3 className="font-bold text-white">Activity Log & Issues</h3>
+            <h3 className="font-bold text-white">Latest changes to plans</h3>
           </div>
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-800">
             {activity.map(a => (
@@ -329,7 +305,7 @@ const AdminDashboard: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <div className="w-2 h-2 rounded-full bg-cyan-400 mt-2" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm text-white font-medium">{a.action}</p>
+                    <p className="text-sm text-white font-medium">{[a.action_type, a.entity_type].filter(Boolean).join(' · ').replace(/_/g, ' ')}</p>
                     <p className="text-xs text-slate-500 mt-0.5 truncate">{JSON.stringify(a.details)}</p>
                   </div>
                   <span className="text-[10px] text-[#ecfdf5]/70">{new Date(a.created_at).toLocaleString()}</span>
@@ -346,9 +322,24 @@ const AdminDashboard: React.FC = () => {
   );
 };
 
-const StatCard: React.FC<{ icon: any; label: string; value: any; color: string }> = ({ icon: Icon, label, value, color }) => (
+const CountList: React.FC<{ title: string; rows: [string, number][] }> = ({ title, rows }) => (
+  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+    <h3 className="text-sm font-bold text-white mb-3">{title}</h3>
+    <div className="space-y-3">
+      {rows.map(([name, count]) => (
+        <div key={name} className="flex items-center justify-between gap-3 text-sm">
+          <span className="text-slate-300 truncate">{name}</span>
+          <span className="text-white font-bold">{count}</span>
+        </div>
+      ))}
+      {rows.length === 0 && <p className="text-xs text-slate-500">No data yet</p>}
+    </div>
+  </div>
+);
+
+const StatCard: React.FC<{ icon: LucideIcon; label: string; value: string | number; tone: string }> = ({ icon: Icon, label, value, tone }) => (
   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-    <Icon className={`w-5 h-5 text-${color}-400 mb-2`} />
+    <Icon className={`w-5 h-5 ${tone} mb-2`} />
     <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">{label}</p>
     <p className="text-2xl font-black text-white mt-1">{value}</p>
   </div>
