@@ -11,7 +11,6 @@ const BIRD_BANNER_URL =
   'https://lydsisparsmvextskevw.supabase.co/storage/v1/object/public/bird-images/public/BIRD%20Banner.png';
 
 // ─── BIRD 2026-2035 Data ──────────────────────────────────────────────────────
-import { PARETO_KPIS }                                     from '@/data/bird/kpis';
 import { BSC_LEVERAGE_POINTS as BSC_POINTS }               from '@/data/bird/kpis';
 import { ALL_BSC_KPIS }                                    from '@/data/bird/kpis';
 import type { KPI, BSCPerspective }                        from '@/data/bird/kpis';
@@ -88,7 +87,7 @@ const DashboardHeroSection: React.FC<{ onNavigate?: (view: string) => void }> = 
     {
       icon: Target,
       title: 'Strategic MEL Dashboard',
-      desc: 'Monitor the 6 headline KPIs of Chapter 5, Table 5-6',
+      desc: 'Follow the eight key indicators and all 58 KPIs',
       color: '#C9A84C',
       view: 'dashboard',
     },
@@ -307,33 +306,6 @@ const Tooltip: React.FC<{ children: React.ReactNode; content: string }> = ({ chi
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
-  );
-};
-
-// ─── Circular KPI Progress Ring ───────────────────────────────────────────────
-const CircularProgress: React.FC<{ progress: number; color: string }> = ({ progress, color }) => {
-  const radius = 31;
-  const circ   = 2 * Math.PI * radius;
-  const offset = circ - (circ * Math.min(progress, 100)) / 100;
-  const stroke = color === 'gold' ? '#C9A84C' : color === 'teal' ? '#0d9488' : color === 'blue' ? '#3b82f6' : '#10b981';
-  return (
-    <div className="relative w-[76px] h-[76px] mx-auto mb-3" aria-hidden="true">
-      <svg className="transform -rotate-90" width="76" height="76" viewBox="0 0 76 76">
-        <circle cx="38" cy="38" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="5" />
-        <motion.circle
-          cx="38" cy="38" r={radius} fill="none" stroke={stroke} strokeWidth="5" strokeLinecap="round"
-          strokeDasharray={circ}
-          initial={{ strokeDashoffset: circ }}
-          whileInView={{ strokeDashoffset: offset }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.4, 0, 0.2, 1] }}
-        />
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-[#C9A84C] font-bold text-sm font-display">{progress}%</span>
-        <span className="text-[0.6rem] text-[rgba(167,243,208,0.6)]">of target</span>
-      </div>
     </div>
   );
 };
@@ -784,9 +756,8 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           Monitoring, Evaluation &amp; Learning
         </h1>
         <p className="text-[#ecfdf5]/60 max-w-2xl leading-relaxed text-sm md:text-base">
-          2026 Priority Actions &amp; 2035 Investment Targets.
-          A <strong className="text-[#C9A84C]">Pareto-style</strong> shortlist of six headline KPIs (Chapter 5, G.1): a compact
-          management view, not a claim that they account for 80% of impact, aligned with the BIRD 2026–2035 Roadmap.
+          2026 Priority Actions &amp; 2035 Investment Targets. The page opens with the eight key indicators of the
+          Executive Dashboard, then the strategy map, the action plan and the roadmap behind them.
         </p>
 
         <div className="flex flex-wrap items-center gap-4 mt-6">
@@ -798,7 +769,7 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           </div>
           <div className="text-xs bg-[rgba(201,168,76,0.08)] border border-[rgba(201,168,76,0.32)] rounded px-3 py-1.5 text-[#C9A84C] flex items-center gap-1.5">
             <Target className="w-3 h-3" aria-hidden="true" />
-            6 Headline KPIs · 10 Priority Actions · {TOTAL_BUDGET.label} Public Catalytic Envelope · Validated by {SURVEY_RESPONSES} stakeholders
+            8 Key Indicators · 10 Priority Actions · {TOTAL_BUDGET.label} Public Catalytic Envelope · Validated by {SURVEY_RESPONSES} stakeholders
           </div>
         </div>
       </header>
@@ -828,54 +799,15 @@ const MELDashboard: React.FC<MELDashboardProps> = ({ onNavigate }) => {
           </div>
         </motion.div>
 
-        {/* ── KPI DASHBOARDS: Master KPI Registry ─────────────────────────────── */}
-        <section aria-label="KPI dashboards">
+        {/* ── PANEL A: the eight key indicators and the KPI dashboards ─────────── */}
+        <section aria-labelledby="panel-a-title">
+          <span className="text-[0.68rem] font-bold tracking-widest uppercase text-[#C9A84C] block mb-1">Panel A · Key Indicators</span>
+          <h2 id="panel-a-title" className="text-xl md:text-2xl font-bold text-white font-display">
+            Eight Key Indicators and the KPI Dashboards
+          </h2>
+          <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2 mb-6" aria-hidden="true" />
           <SharedDashboard tag="bird-dashboard" script="bird-dashboards.js" />
         </section>
-
-        {/* ── PANEL A: Pareto Vital Few KPIs ─────────────────────────────────── */}
-        <motion.section
-          initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
-          className="bg-[rgba(6,78,59,0.15)] border border-[rgba(201,168,76,0.32)] rounded-2xl p-6 md:p-8 relative overflow-hidden"
-          aria-labelledby="panel-a-title"
-        >
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e]" aria-hidden="true" />
-          <div className="flex flex-wrap justify-between items-start gap-4 mb-6">
-            <div>
-              <span className="text-[0.68rem] font-bold tracking-widest uppercase text-[#C9A84C] block mb-1">Panel A · Pareto Vital Few</span>
-              <h2 id="panel-a-title" className="text-xl md:text-2xl font-bold text-white font-display">
-                Key Investment Targets — 2035 Vision
-              </h2>
-              <div className="w-10 h-1 bg-gradient-to-r from-[#7a5c1e] via-[#E8C560] to-[#7a5c1e] rounded-full mt-2" aria-hidden="true" />
-            </div>
-            <span className="text-xs text-[#a7f3d0]/70 bg-[rgba(6,78,59,0.4)] border border-[rgba(201,168,76,0.32)] rounded-full px-3 py-1">
-              6 headline KPIs · Phase 1 progress
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-            {PARETO_KPIS.map((kpi, i) => (
-              <motion.article
-                key={kpi.id}
-                initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-                className="bg-[rgba(2,44,34,0.6)] border border-[rgba(201,168,76,0.32)] rounded-xl p-5 text-center hover:-translate-y-1 hover:border-[rgba(201,168,76,0.55)] transition-all duration-300 relative overflow-hidden"
-                aria-label={`${kpi.label}: ${kpi.current}, target ${kpi.target}`}
-              >
-                <div className={`absolute top-0 left-0 right-0 h-0.5 ${kpi.status === 'on-track' ? 'bg-gradient-to-r from-[#10b981] to-[#6ee7b7]' : 'bg-gradient-to-r from-[#3b82f6] to-[#93c5fd]'}`} aria-hidden="true" />
-                <CircularProgress progress={kpi.progress} color={kpi.ringColor} />
-                <div className="text-xs font-bold text-white mb-1 leading-tight font-display">{kpi.label}</div>
-                <div className="text-xs text-[#6ee7b7] font-semibold mb-0.5">
-                  {kpi.current} <span className="text-[0.65rem] opacity-60">{kpi.currentSub}</span>
-                </div>
-                <div className="text-[0.68rem] text-[#ecfdf5]/40 leading-tight">Target: {kpi.target}</div>
-                <span className={`inline-flex items-center gap-1 text-[0.65rem] font-bold px-2 py-0.5 rounded-full mt-2 ${kpi.delta.includes('▲') ? 'bg-[rgba(16,185,129,0.15)] text-[#10b981]' : 'bg-[rgba(245,158,11,0.15)] text-[#f59e0b]'}`}>
-                  {kpi.delta}
-                </span>
-                <div className="text-[0.6rem] text-[#ecfdf5]/28 mt-2">{kpi.source}</div>
-              </motion.article>
-            ))}
-          </div>
-        </motion.section>
 
         {/* ── PANEL B: Strategy Map (Balanced Scorecard as roadmap) ───────────── */}
         <motion.section

@@ -407,6 +407,8 @@ def exhibits() -> list[dict]:
 
 def page_exhibits() -> list[dict]:
     """Tables, charts and KPI blocks on the public pages, by heading."""
+    reg = json.loads((ROOT / "public" / "data" / "bird-kpi-registry.json").read_text(encoding="utf-8"))
+    key_ids = [i["id"] for i in reg["keyIndicators"]["items"]]
     out = []
     names = dict(PAGES + FIGURE_PAGES) | {"kpi.html": "KPI page", "survey-dashboard.html": "Survey results page"}
     for fname, doc in names.items():
@@ -419,7 +421,7 @@ def page_exhibits() -> list[dict]:
             sec = el.find_parent(id=True)
             if el.find_parent("bird-survey-results"):
                 continue  # the fallback text of an exhibit already listed
-            title = "Validation survey results" if el.name == "bird-survey-results" else "Executive, BEIE and Investment Economics dashboards" if el.name == "bird-dashboard" and not el.get("province") else clean(head.get_text(" ")) if head else doc
+            title = "Validation survey results" if el.name == "bird-survey-results" else "Eight key indicators" if el.has_attr("brief") else "Executive, BEIE and Investment Economics dashboards" if el.name == "bird-dashboard" and not el.get("province") else clean(head.get_text(" ")) if head else doc
             title = re.sub(r"^\W+|\s*Total Budget:.*", "", title) or doc
             if title in seen:
                 continue
@@ -428,7 +430,7 @@ def page_exhibits() -> list[dict]:
             kind = {"table": "table", "canvas": "chart", "bird-dashboard": "dashboard", "bird-survey-results": "dashboard"}[el.name]
             cap = el.find("caption") if el.name == "table" else None
             x = {"kind": kind, "doc": doc, "title": title, "href": f"/{fname}" + (f"#{anchor}" if anchor else ""),
-                 "kpis": sorted(set(KPI_ID.findall(str(el))))}
+                 "kpis": key_ids if el.has_attr("brief") else sorted(set(KPI_ID.findall(str(el))))}
             if el.name == "table":
                 rows = [[clean(d.get_text(" ")) for d in tr.find_all(["th", "td"])] for tr in el.find_all("tr")]
                 rows = [r for r in rows if len(r) > 1]
@@ -627,6 +629,7 @@ def structured() -> dict:
     return {
         "kpis": kpis,
         "views": reg["views"],
+        "keyIndicators": reg["keyIndicators"],
         "scenarioIcor": reg["scenarioIcor"],
         "exhibits": exhibits() + page_exhibits(),
         "notes": slide_notes(),

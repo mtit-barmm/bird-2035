@@ -6,7 +6,6 @@ other way round: it reads the canonical tables and fails when the platform says
 something different, so a new drift is caught even if nobody has listed it yet.
 
   src/data/bird/kpis.ts  ALL_BSC_KPIS (by bscCode)  <->  Chapter 5, Tables 5-2 to 5-5
-  src/data/bird/kpis.ts  headline KPIs (by label)   <->  Chapter 4, Table 4-2
 
 For each baseline, 2030 and 2035 value, the platform's leading number must appear in
 the matching report cell. A baseline may be a later reading than the report's draft
@@ -21,17 +20,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 KPIS = ROOT / "src" / "data" / "bird" / "kpis.ts"
-
-# Platform label -> Table 4-2 row number. Explicit, so a renamed label fails loudly.
-HEADLINE = {
-    "Annual Investment Approvals": 1,
-    "BARMM GRDP": 2,
-    "Total Export Value": 3,
-    "Halal-Certified MSMEs": 4,
-    "Household Electrification (EC areas)": 5,
-    "Broadband Connectivity": 6,
-}
-
 
 class Tables(HTMLParser):
     """Collect every <table> as (caption, [[cell text, ...], ...])."""
@@ -111,7 +99,6 @@ def agrees(platform: str, report: str) -> bool:
 def main() -> int:
     problems: list[str] = []
     bsc = kpi_objects("ALL_BSC_KPIS")
-    pareto = kpi_objects("PARETO_KPIS")
 
     # 1. Scorecard objectives against Chapter 5 (columns: objective, measure, baseline, 2030, 2035, ...)
     ch5 = {}
@@ -129,25 +116,10 @@ def main() -> int:
             if not agrees(o.get(key, ""), cell):
                 problems.append(f"{code} {o['label']}: {key} = {o.get(key)!r}, Chapter 5 says {cell!r}")
 
-    # 2. Headline KPIs against Table 4-2 (columns: #, KPI, baseline, 2028, 2030, 2035, ...)
-    t42 = {int(r[0]): r for r in tables("Chapter4.html", ("Table 4-2",)) if r[0].isdigit()}
-    seen = set()
-    for o in bsc + pareto:
-        n = HEADLINE.get(o.get("label", ""))
-        if n is None:
-            continue
-        seen.add(o["label"])
-        row = t42[n]
-        for key, cell in (("current", row[2]), ("target2030", row[4]), ("target", row[5])):
-            if not agrees(o.get(key, ""), cell):
-                problems.append(f"Table 4-2 #{n} {o['label']}: {key} = {o.get(key)!r}, report says {cell!r}")
-    for label in HEADLINE.keys() - seen:
-        problems.append(f"headline KPI {label!r} is missing from kpis.ts")
-
     for p in problems:
         print(p)
-    checked = len(bsc) + len(seen)
-    print(f"{len(problems)} KPI mismatch(es)" if problems else f"KPIs consistent with Chapters 4 and 5 ({checked} checked)")
+    checked = len(bsc)
+    print(f"{len(problems)} KPI mismatch(es)" if problems else f"KPIs consistent with Chapter 5 ({checked} checked)")
     return 1 if problems else 0
 
 

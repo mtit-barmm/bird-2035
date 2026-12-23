@@ -11,6 +11,11 @@ KPI is a <tr data-kpi="BIRD-001"> and each card a <div class="kx-card"
 data-card="BIRD-001">. This script rewrites the first six cells of those rows and
 the whole card; the remaining cells (policy anchor, data source) are kept.
 KPIs the registry holds no figures for are left alone.
+
+The eight key indicators of the Executive Dashboard are whole blocks between
+<!-- key-indicators:cards --> (or :rows, inside a <tbody>) and <!-- /key-indicators -->.
+Their explanations and readings come from docs/data/bird-kpi-notes.json, through
+the registry file, so every page words them the same way.
 """
 from __future__ import annotations
 import json, re, sys
@@ -18,7 +23,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = [ROOT / "public/report" / f for f in ("executive-summary.html", "Chapter4.html", "Chapter5.html", "integrated-report.html")]
+PAGES = [ROOT / "public/report" / f for f in ("executive-summary.html", "Chapter4.html", "Chapter5.html", "integrated-report.html", "integrated.html")]
 DATA = json.loads((ROOT / "public/data/bird-kpi-registry.json").read_text(encoding="utf-8"))
 KPIS = {k["id"]: k for k in DATA["kpis"]}
 SITES = {s["id"]: s["name"] for s in DATA["sites"]}
@@ -194,7 +199,51 @@ def card(kid: str, note: str = "") -> str:
             f'<p><span data-note="">{note}</span></p></div>')
 
 
+def key_name(k: dict, item: dict) -> str:
+    return name(k, True) if k["years"] else british(item["name"])
+
+
+def key_reading(item: dict) -> tuple[str, str]:
+    if "reading" not in item:
+        return "Not yet measured", ""
+    return item["reading"].replace("Below ", "<"), british(". ".join(x for x in (item["when"], item.get("proxy")) if x))
+
+
+def key_cards() -> str:
+    out = []
+    for item in DATA["keyIndicators"]["items"]:
+        k = KPIS[item["id"]]
+        b, small = key_reading(item)
+        goal = target(k) if k["years"] else "to be established"
+        none = "" if "reading" in item else ' class="kx-none"'
+        out.append(f'<div class="kx-key"><h4>{label(k, key_name(k, item))}</h4><p>{escape(british(k["plain"]))}</p>'
+                   f'<div class="kx-now"><b{none}>{escape(b)}</b><small>{escape(small)}</small></div>'
+                   f'<div class="kx-goal">2035 target: <strong>{escape(goal)}</strong></div></div>')
+    return '<div class="kx-keys">' + "".join(out) + "</div>"
+
+
+def key_rows() -> str:
+    out = []
+    for item in DATA["keyIndicators"]["items"]:
+        k = KPIS[item["id"]]
+        b, small = key_reading(item)
+        if k["years"]:
+            goal = (f'<td class="kx-n">{escape(milestone(k, "2028"))}</td><td class="kx-n">{escape(milestone(k, "2030"))}</td>'
+                    f'<td class="kx-n kx-t">{escape(target(k))}</td>')
+        else:
+            goal = '<td class="kx-m" colspan="3">Baseline and target to be established</td>'
+        out.append(f'<tr data-key="{k["id"]}"><td>{label(k, key_name(k, item))}{code(k)}</td><td>{escape(british(k["plain"]))}</td>'
+                   f'<td class="kx-n">{escape(b)}<small>{escape(small)}</small></td>{goal}</tr>')
+    return "\n".join(out)
+
+
+KEY_BLOCKS = {"cards": key_cards, "rows": key_rows}
+
+
 def refresh(html: str) -> str:
+    html = re.sub(r"(<!-- key-indicators:(cards|rows) -->).*?(<!-- /key-indicators -->)",
+                  lambda m: m.group(1) + KEY_BLOCKS[m.group(2)]() + m.group(3), html, flags=re.S)
+
     def r(m):
         k = KPIS[m.group(1)]
         if not k["years"]:

@@ -612,13 +612,6 @@ img.mtit-seal.mtit-seal--sm{width:44px;height:44px}
 .chart text.gv{font-family:'Cinzel',serif;font-weight:700;fill:#E8C560;font-size:20px}
 .chart .grid line{stroke:rgba(201,168,76,.16);stroke-width:1}
 .chart .axis{stroke:rgba(201,168,76,.4);stroke-width:1}
-/* gauges */
-.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-@media (min-width:640px){.gauges{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1100px){.gauges{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.gauge{text-align:center}
-.gauge .g-label{color:#ecfdf5;font-size:.8rem;font-weight:600;line-height:1.3;margin-top:.15rem}
-.gauge .g-meta{color:rgba(209,250,229,.7);font-size:.7rem;line-height:1.35;margin-top:.2rem}
 .status{display:inline-block;margin-top:.4rem;padding:.12rem .55rem;border-radius:2rem;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid}
 .status.watch{color:#E8C560;border-color:rgba(232,197,96,.45);background:rgba(201,168,76,.1)}
 .status.ok{color:#6ee7b7;border-color:rgba(110,231,183,.45);background:rgba(16,185,129,.1)}
@@ -688,14 +681,8 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 </header>
 <main class="section-container" id="mainContent">
 <section>
-<div class="dash-panel" role="region" aria-label="Headline indicators dashboard">
+<div class="dash-panel" role="region" aria-label="Growth, investment and poverty dashboard">
 <div class="dash-grid">
-<figure class="chart-card span-3">
-<h3>Six Pareto Headline KPIs: Progress to 2035</h3>
-<p class="chart-sub">Share of each 2035 target reached at the latest reading. The vital few indicators of the Chapter 5 management layer.</p>
-<div class="chart gauges" data-chart="gauges"></div>
-<p class="chart-note">Sources: BOI / BEZA (approvals), PSA-RSSO BARMM (GRDP), PSA / Customs (exports), BHB registry, MENRE / DOE (NEA, electric-cooperative areas), DICT / MICT. Baselines marked "to be verified" in Chapter 5 are shown as estimates.</p>
-</figure>
 <figure class="chart-card span-2">
 <h3>GRDP Trajectory: Required Path vs Current Trend</h3>
 <p class="chart-sub">₱ billion, constant 2018 prices, five provinces. Reaching ₱550B+ by 2035 needs about 7.5% a year; the 2025 run rate of 5.0% lands near ₱434B.</p>
@@ -724,7 +711,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 </div>
 </div>
 <div class="image-caption">
-<strong>Headline indicators:</strong> the roadmap tracks BARMM's economic transformation from a ₱266.59B GRDP baseline (2025, five provinces) to ₱550B+ target by 2035, with integrated metrics across investment approvals, export growth, poverty reduction, and infrastructure development — aligned with the six Pareto headline KPIs and the Chapter 5 Balanced Scorecard causal architecture (Learning &amp; Growth 20% → Internal Process 25% → Stakeholder 25% → Financial 30%).
+<strong>From baseline to 2035:</strong> the roadmap tracks BARMM's economic transformation from a ₱266.59B GRDP baseline (2025, five provinces) to ₱550B+ target by 2035, with integrated metrics across investment approvals, export growth, poverty reduction, and infrastructure development — followed through the <a href="#bird-kpi-registry">eight key indicators</a> and the Chapter 5 Balanced Scorecard causal architecture (Learning &amp; Growth 20% → Internal Process 25% → Stakeholder 25% → Financial 30%).
 </div>
 </section>
 <section>
@@ -963,19 +950,14 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 </section>
 <section>
 <div class="section-header">
-<h2 class="section-title">Key Performance Indicators &amp; Metrics</h2>
-<p class="section-subtitle">Calibrated targets aligned with OIC/SMIIC standards, ESG frameworks, Philippine Development Plan 2023–2028, BDP 2023–2028, and the six Pareto-style headline KPIs of the Chapter 5 management layer</p>
+<h2 class="section-title">Supporting Targets for 2035</h2>
+<p class="section-subtitle">These targets support the <a href="#bird-kpi-registry">eight key indicators</a>. They are aligned with OIC/SMIIC standards, ESG frameworks, the Philippine Development Plan 2023–2028 and the BDP 2023–2028</p>
 </div>
 <div class="metrics-grid">
 <div class="metric-card">
 <div class="metric-value">₱15B+</div>
 <div class="metric-label">Annual Investment Approvals by 2035</div>
 <div class="metric-baseline">Baseline: ₱5.0B (2025) · ₱5.1B in Jan–Apr 2026</div>
-</div>
-<div class="metric-card">
-<div class="metric-value">₱40B+</div>
-<div class="metric-label">Annual Exports by 2035</div>
-<div class="metric-baseline">Baseline: &lt;₱10B (to be verified)</div>
 </div>
 <div class="metric-card">
 <div class="metric-value">5,000+</div>
@@ -996,16 +978,6 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 <div class="metric-value">85%</div>
 <div class="metric-label">Broadband Connectivity by 2035</div>
 <div class="metric-baseline">Baseline: &lt;30% rural/island areas; 58% by 2028, 70% by 2030</div>
-</div>
-<div class="metric-card">
-<div class="metric-value">&lt;8%</div>
-<div class="metric-label">Poverty Incidence by 2035</div>
-<div class="metric-baseline">Baseline: 12.8% of families (PSA 2025)</div>
-</div>
-<div class="metric-card">
-<div class="metric-value">₱550B+</div>
-<div class="metric-label">GRDP by 2035</div>
-<div class="metric-baseline">Baseline: ₱266.59B (2025, five provinces)</div>
 </div>
 <div class="metric-card">
 <div class="metric-value">75%+</div>
@@ -1133,19 +1105,7 @@ html.light .bird-reg .br-chip,html.light .bird-reg a,html.light .bird-reg summar
 </div>
 </section>
 <!-- BIRD-KPI-REGISTRY:START -->
-<section class="bird-reg" id="bird-kpi-registry" aria-labelledby="bird-kpi-registry-h"><h2 id="bird-kpi-registry-h">Headline BIRD KPIs: targets and indicative locations</h2><p class="br-sub">The 11 Executive Scorecard indicators from the integrated KPI registry, with the sites where each is indicatively observed or delivered. All 58 indicators are on <a href="kpi.html#bird-kpi-registry">KPIs and metrics</a>.</p><p class="br-note"><strong>Pre-launch draft.</strong> BIRD has not been launched and these figures are not final. Baselines and 2035 targets are proposed and await custodian verification and formal adoption; a newer official figure is an update to the record, not a claim that a target has been met. Mapped sites are <strong>planning candidates and representative monitoring points, not approved project sites</strong>: project boundaries, land tenure, feasibility and agency approval still need to be verified. Coverage is the five provinces (Basilan excluding Isabela City, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur, Tawi-Tawi) plus the Special Geographic Area and Cotabato City; Sulu is excluded.</p><details open><summary>Show the 11 indicators</summary><div class="br-wrap"><table><caption class="br-muted" style="caption-side:bottom;text-align:left;padding:.5rem">Baseline (year) · 2028 gate and 2030 checkpoint where set · proposed 2035 target · primary and other mapped sites</caption><thead><tr><th scope="col">KPI</th><th scope="col">Indicator</th><th scope="col">BEIE cluster · BSC · LP</th><th scope="col">Baseline</th><th scope="col">Milestones</th><th scope="col">2035 target</th><th scope="col">Primary mapped site</th><th scope="col">Other sites</th><th scope="col">Source</th></tr></thead><tbody>
-<tr><td class="br-id">BIRD-001</td><td><strong>GRDP, five provinces (₱B, 2018 prices)</strong><br><span class="br-muted">₱B constant 2018 · Lead: PSA-RSSO BARMM / BPDA</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic (F2) · LP2; LP1</span></td><td>₱266.59B (2025)</td><td>2028: ₱331B · 2030: ₱383B</td><td><strong>₱550B+</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">PSA 23 Apr 2026; BIRD Data Register</td></tr>
-<tr><td class="br-id">BIRD-002</td><td><strong>Investment approvals (₱B/yr)</strong><br><span class="br-muted">₱B per year · Lead: BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic (F1) · LP3; LP1</span></td><td>₱5.0B (2025); ₱5.1B Jan–Apr 2026</td><td>2028: ₱6.5B · 2030: ₱10B</td><td><strong>₱15B+ a year</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BBOI; BIRD Data Register</td></tr>
-<tr><td class="br-id">BIRD-003</td><td><strong>Total export value (₱B/yr)</strong><br><span class="br-muted">₱B per year · Lead: BOI-MTIT</span></td><td>Connectors<br><span class="br-muted">Financial &amp; Economic (F3) · LP1; LP2</span></td><td>&lt;10 (2024)</td><td>2028: ₱20B · 2030: ₱26B</td><td><strong>40</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Polloc Freeport and Port (Maguindanao del Norte)<br><span class="br-muted">7.3389°N, 124.2276°E · Candidate site / corridor</span></td><td><span class="br-chip">Port of Lamitan (Basilan)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD MEL dashboard</td></tr>
-<tr><td class="br-id">BIRD-006</td><td><strong>Poverty incidence among families (% ↓)</strong><br><span class="br-muted">% of families (lower is better) · Lead: BPDA</span></td><td>Operating systems<br><span class="br-muted">Stakeholder (S4) · LP4; LP3</span></td><td>12.8% (2025); 26.0% (2023)</td><td>2028: ≤11% · 2030: ≤10%</td><td><strong>Below 8%</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">Buluan (Maguindanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">PSA official poverty statistics (26 Aug 2026)</td></tr>
-<tr><td class="br-id">BIRD-007</td><td><strong>Jobs reported by investment-approved firms (no.)</strong><br><span class="br-muted">jobs (cumulative) · Lead: BOI-MTIT</span></td><td>Financiers<br><span class="br-muted">Stakeholder (S6) · LP3; LP1</span></td><td>2,029 (2025, projected)</td><td>2028: 6,810 · 2030: 10,000</td><td><strong>20,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BBOI 2025; BIRD Ch5 S6</td></tr>
-<tr><td class="br-id">BIRD-008</td><td><strong>Halal-certified MSMEs (no.)</strong><br><span class="br-muted">count · Lead: BHB</span></td><td>Transformers<br><span class="br-muted">Stakeholder (S3) · LP1</span></td><td>~500 (2024)</td><td>2028: 1,500 · 2030: 3,000</td><td><strong>5,000</strong><br><span class="br-muted">Proposed / not formally adopted</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD MEL dashboard</td></tr>
-<tr><td class="br-id">BIRD-045</td><td><strong>Realized private investment (₱B/yr)</strong><br><span class="br-muted">₱B/year · Lead: BOI-MTIT / BBOI</span></td><td>Financiers<br><span class="br-muted">Financial &amp; Economic (F1) · LP3; LP4</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
-<tr><td class="br-id">BIRD-046</td><td><strong>Investment realization rate (%)</strong><br><span class="br-muted">% · Lead: BOI-MTIT / BBOI</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic (F1) · LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
-<tr><td class="br-id">BIRD-050</td><td><strong>Manufacturing real GVA growth (%)</strong><br><span class="br-muted">% · Lead: PSA / BPDA</span></td><td>Transformers<br><span class="br-muted">Financial &amp; Economic (F2) · LP1; LP2</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Wow Matanog SEZ and Bangsamoro Halal Park (Maguindanao del Norte)<br><span class="br-muted">7.4805°N, 124.243°E · Candidate site / corridor</span></td><td><span class="br-chip">Polloc Freeport and Port (Maguindanao del Norte)</span> <span class="br-chip">City of Lamitan (Basilan)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
-<tr><td class="br-id">BIRD-052</td><td><strong>Actual verified jobs created by supported investments (no.)</strong><br><span class="br-muted">jobs · Lead: BOI-MTIT / MOLE</span></td><td>Operating systems<br><span class="br-muted">Financial &amp; Economic (F1) · LP3; LP1</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>To be set</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
-<tr><td class="br-id">BIRD-056</td><td><strong>Investor satisfaction score (/10)</strong><br><span class="br-muted">score /10 · Lead: BOI-MTIT</span></td><td>Operating systems<br><span class="br-muted">Stakeholder (S1) · LP3</span></td><td>To be established</td><td><span class="br-muted">—</span></td><td><strong>≥8.0</strong><br><span class="br-muted">Not established</span></td><td>Cotabato City (independent component city)<br><span class="br-muted">7.218°N, 124.21°E · Regional / multi-site</span></td><td><span class="br-chip">City of Marawi (Lanao del Sur)</span> <span class="br-chip">Bongao (Tawi-Tawi)</span></td><td class="br-muted">BIRD Chapters 4–5</td></tr>
-</tbody></table></div></details><p class="br-src">Sources: BIRD Master KPI Registry (integrated), Updated BIRD Targets and Updated BIRD Targets with Locations (BOI-MTIT / ASilva Innovations, December 2026); coordinates WGS84 from the BARMM map atlas and PSGC 2026 Q3 province boundaries. Registry update: 20 December 2026.</p></section>
+<section class="bird-reg" id="bird-kpi-registry" aria-labelledby="bird-kpi-registry-h"><h2 id="bird-kpi-registry-h">Eight key indicators: targets and indicative locations</h2><p class="br-sub">The eight indicators of the Executive Dashboard, with what each one tells and the sites where it is observed or delivered. All 58 indicators are on <a href="kpi.html#bird-kpi-registry">KPIs and metrics</a>.</p><p class="br-note"><strong>Pre-launch draft.</strong> BIRD has not been launched and these figures are not final. Baselines and 2035 targets are proposed and await custodian verification and formal adoption; a newer official figure is an update to the record, not a claim that a target has been met. Mapped sites are <strong>planning candidates and representative monitoring points, not approved project sites</strong>: project boundaries, land tenure, feasibility and agency approval still need to be verified. Coverage is the five provinces (Basilan excluding Isabela City, Lanao del Sur, Maguindanao del Norte, Maguindanao del Sur, Tawi-Tawi) plus the Special Geographic Area and Cotabato City; Sulu is excluded.</p><bird-dashboard brief></bird-dashboard><script src="assets/bird-dashboards.js" charset="utf-8" defer></script><p class="br-src">Sources: BIRD Master KPI Registry (integrated), Updated BIRD Targets and Updated BIRD Targets with Locations (BOI-MTIT / ASilva Innovations, December 2026); coordinates WGS84 from the BARMM map atlas and PSGC 2026 Q3 province boundaries. Registry update: 20 December 2026.</p></section>
 <!-- BIRD-KPI-REGISTRY:END -->
 <section class="cta-section">
 <h2 class="cta-title">Shape the Future of Bangsamoro</h2>
@@ -1217,21 +1177,13 @@ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
 <script id="bird-dash-js">
 /* BIRD 2026–2035 · Roadmap dashboard panels. Plain SVG, no library; all data inline.
-   Sources: src/data/bird/kpis.ts (PARETO_KPIS), src/data/bird/phases.ts (PHASES),
+   Sources: src/data/bird/phases.ts (PHASES),
    src/data/bird/roadmapMath.ts (REGISTER), MELDashboard.tsx survey constants
    (CLUSTER_SIGNALS, KPI_IMPORTANCE, STRATEGY_SIGNALS, PHASE_FUNDING_PREFERENCE). */
 (function () {
   'use strict';
   var C = { gold: '#C9A84C', goldL: '#E8C560', green: '#6ee7b7', emer: '#34d399', blue: '#60a5fa', teal: '#22d3ee', cream: '#ecfdf5', grey: 'rgba(209,250,229,.38)', track: 'rgba(6,78,59,.85)' };
   var D = {
-    pareto: [
-      { label: 'Investment approvals', v: 34, now: '₱5.1B, Jan–Apr 2026', target: '₱15B+ a year', status: 'Watch' },
-      { label: 'Regional GRDP', v: 48, now: '₱266.59B (2025)', target: '₱550B+', status: 'Watch' },
-      { label: 'Annual exports', v: 25, now: 'Under ₱10B', target: '₱40B+', status: 'Watch' },
-      { label: 'Halal-certified MSMEs', v: 10, now: 'About 500', target: '5,000+', status: 'Watch' },
-      { label: 'Household electrification', v: 44, now: '39.5% (2023, EC areas)', target: '90%', status: 'Watch' },
-      { label: 'Broadband connectivity', v: 35, now: 'Under 30%', target: '85%', status: 'Watch' }
-    ],
     grdp: { base: 266.59, baseYear: 2025, target: 550, targetYear: 2035, runRate: 0.05 },
     approvals: [
       { label: '2025', v: 5.0, actual: true },
@@ -1302,20 +1254,6 @@ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   function dot(x, y, color, title) { return '<circle class="fade" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="#022c22" stroke="' + color + '" stroke-width="2.5"><title>' + esc(title) + '</title></circle>'; }
 
   var R = {};
-
-  R.gauges = function (el) {
-    el.innerHTML = D.pareto.map(function (k) {
-      var r = 46, L = Math.PI * r, to = L * (1 - k.v / 100);
-      var arc = 'M14 62 A46 46 0 0 1 106 62';
-      var ok = k.status === 'On track';
-      return '<div class="gauge">' + svg(120, 72, k.label + ': ' + k.v + '% of the 2035 target. Now ' + k.now + '; target ' + k.target + '. Status: ' + k.status,
-        '<path d="' + arc + '" fill="none" stroke="' + C.track + '" stroke-width="10" stroke-linecap="round"/>' +
-        '<path class="draw" d="' + arc + '" fill="none" stroke="' + (ok ? C.green : C.gold) + '" stroke-width="10" stroke-linecap="round" style="--len:' + L.toFixed(1) + ';--to:' + to.toFixed(1) + '"/>' +
-        '<text x="60" y="58" class="gv" text-anchor="middle" data-count="' + k.v + '" data-suffix="%">' + k.v + '%</text>') +
-        '<div class="g-label">' + esc(k.label) + '</div><div class="g-meta">' + esc(k.now) + '<br>Target ' + esc(k.target) + '</div>' +
-        '<span class="status ' + (ok ? 'ok' : 'watch') + '">' + esc(k.status) + '</span></div>';
-    }).join('');
-  };
 
   R.grdp = function (el, W) {
     var H = 280, l = 46, r = 18, top = 22, bot = 30, g = D.grdp, n = g.targetYear - g.baseYear;

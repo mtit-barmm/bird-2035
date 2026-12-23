@@ -1,11 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // BIRD 2026–2035 · Balanced Scorecard KPIs & Leverage Points
-// Single source of truth for the scorecard catalogue, the six headline KPIs and
-// the Chapter 4 supporting indicators.
+// Single source of truth for the scorecard catalogue and the Chapter 4 supporting
+// indicators. The eight key indicators come from public/data/bird-kpi-registry.json.
 //
 // Codes and figures follow BIRD 2026–2035 Chapter 5 exactly: 27 objectives,
-// F1–F6 · S1–S7 · P1–P7 · L1–L7 (tables B.1–E.1), and the six headline KPIs of
-// Table 5-6. Indicators that Chapter 5 does not carry, but Chapter 4 does, live
+// F1–F6 · S1–S7 · P1–P7 · L1–L7 (tables B.1–E.1). Indicators that Chapter 5 does not carry, but Chapter 4 does, live
 // in SUPPORTING_INDICATORS below, not in the scorecard.
 //
 // Progress = latest reading as a share of the 2035 target. Where a baseline is
@@ -42,8 +41,6 @@ export interface KPI {
   perspective: BSCPerspective;
   bscCode: string; // e.g. F1, S2, IP3, LG4
   benchmark?: string; // OIC/ESG/PDP alignment
-  /** Chapter 5 objectives a headline KPI links to (Table 5-6 "BSC Link"). */
-  bscLinks?: string[];
 }
 
 export interface BSCLeveragePoint {
@@ -550,60 +547,6 @@ export const ALL_BSC_KPIS: KPI[] = [
   },
 ];
 
-const byCode = (code: string): KPI => {
-  const k = ALL_BSC_KPIS.find(x => x.bscCode === code);
-  if (!k) throw new Error(`kpis.ts: no objective ${code}`);
-  return k;
-};
-
-// ─── Panel A · Six headline KPIs (Chapter 5, Table 5-6) ───────────────────────
-// "Pareto-style" names a compact management shortlist only. Chapter 5 is explicit
-// that it is NOT a claim that these six account for 80% of impact.
-// Rows 1–4 are scorecard objectives; rows 5–6 are headline-only measures that
-// link to S7 and F2 (Table 5-6 "BSC Link") and so carry `bscLinks`.
-export const PARETO_KPIS: KPI[] = [
-  byCode('F1'),
-  byCode('F2'),
-  byCode('F3'),
-  byCode('S3'),
-  {
-    id: 101,
-    label: 'Household Electrification (EC areas)',
-    current: '~39–40%',
-    currentSub: '(NEA; one metric to be adopted, Table 7-6)',
-    target2030: '68.9% (draft planning value)',
-    target: '90% by 2035 (100% by 2040)',
-    progress: 44,
-    status: 'watch',
-    delta: '~ One agreed metric needed (Table 7-6)',
-    source: 'MENRE / DOE / NEA · ⭐ LP2',
-    ringColor: 'green',
-    leveragePoint: 'LP2',
-    perspective: 'Stakeholder',
-    bscCode: 'G1-5',
-    benchmark: 'BSEMP; SDG 7',
-    bscLinks: ['S7', 'F2'],
-  },
-  {
-    id: 102,
-    label: 'Broadband Connectivity',
-    current: '<30%',
-    currentSub: '(provisional)',
-    target2030: '70%',
-    target: '85% by 2035',
-    progress: 35,
-    status: 'watch',
-    delta: '~ 58% by 2028 · 70% by 2030; baseline to be verified',
-    source: 'MICT / DICT · ⭐ LP2',
-    ringColor: 'green',
-    leveragePoint: 'LP2',
-    perspective: 'Stakeholder',
-    bscCode: 'G1-6',
-    benchmark: 'BEGMP 2025–2030; SDG 9',
-    bscLinks: ['S7', 'F2'],
-  },
-];
-
 // ─── Chapter 4 supporting indicators (not Chapter 5 scorecard objectives) ─────
 // Placement by analysis of Chapter 4:
 //   • Gender-balanced employment — C.3 Inclusivity operating-system metric
@@ -824,7 +767,7 @@ export const BSC_LEVERAGE_POINTS: BSCLeveragePoint[] = [
     status: 'Watch',
     statusSub: 'ZBIP key milestone',
     color: 'green',
-    bscCode: 'G1-5', // headline KPI (Table 5-6), links S7 / F2
+    bscCode: 'G1-5', // links S7 / F2
     strategicInitiative: 'ZBIP construction; mini-grid solutions; solar energy programs',
   },
 

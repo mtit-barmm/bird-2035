@@ -43,7 +43,7 @@ RULES = [
     ("island provinces framed as having no voice (both validated at provincial workshops)",
      r"[Nn]o [Vv]oice|[Zz]ero (?:validation-survey )?respondents|ZERO\b[^\n]{0,20}respondents|returned none|island quotas|0 of 76|moved to 26 October|Validation respondents from Basilan",
      r"(?!)"),
-    ("80%-of-impact claim for the headline KPIs (Chapter 5 G.1 disclaims it)",
+    ("80%-of-impact claim for the KPIs",
      r"(?:drive|drives|driving|explain|explains|collectively explain)[^\n<]{0,40}80\s?% of (?:the )?(?:strategic |IEDS'?s? (?:expected )?)?impact",
      r"not a claim|does not establish|not establish|should not be interpreted"),
     ("retired ₱55B roadmap budget (use the ₱120–160B public envelope)", r"(?:₱|PHP\s?)55\s?B\b|₱55 billion", HISTORICAL + r"|single ₱55B|retired"),

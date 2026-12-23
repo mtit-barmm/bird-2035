@@ -205,7 +205,7 @@ const RESOURCES: ResourceItem[] = [
 
   // ── Strategic Framework ───────────────────────────────────────────────────
   { id: 30, title: 'BEIE Framework for Grade Six Pupils', url: 'https://bird2026-2035.mtit-barmm.com/student-guide', type: 'document', category: 'Strategic Framework', description: 'Age-appropriate introduction to the BEIE Framework — economic systems, investment concepts and sustainability for young learners.' },
-  { id: 31, title: 'Metrics Architecture for Benchmarking', url: 'https://bird2026-2035.mtit-barmm.com/kpi.html', type: 'document', category: 'Strategic Framework', description: 'KPI framework and performance indicators: Pareto KPIs, Balanced Scorecard indicators, and provincial economic metrics.' },
+  { id: 31, title: 'Metrics Architecture for Benchmarking', url: 'https://bird2026-2035.mtit-barmm.com/kpi.html', type: 'document', category: 'Strategic Framework', description: 'KPI framework and performance indicators: the eight key indicators, Balanced Scorecard indicators, and provincial economic metrics.' },
   { id: 32, title: 'Ecosystem Framework (IEB)', url: 'https://bird2026-2035.mtit-barmm.com/ieb', type: 'document', category: 'Strategic Framework', description: 'The Investment Ecosystem Blueprint underpinning the five BEIE clusters and the cross-cutting operating system.' },
 
   // ── Planning & Roadmap ────────────────────────────────────────────────────
@@ -252,15 +252,15 @@ const RESOURCES: ResourceItem[] = [
 // ─────────────────────────────────────────────────────────────────────────────
 
 const BIRD_CRITICAL_KPIS: KpiItem[] = [
-  // ── Pareto Vital Few (Panel A) ────────────────────────────────────────────
-  { id: 'f1', name: 'Annual Investment Approvals', target: 15, current: 5.1, unit: '₱B', status: 'at_risk', owner: 'A. Silva / BOI-MTIT', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6). Investment promotion roadshows, BIMP-EAGA missions, investor aftercare. ₱5.0B approved in 2025; ₱5.1B in January–April 2026.' },
-  { id: 'f2', name: 'BARMM GRDP', target: 550, current: 266.59, unit: '₱B', status: 'at_risk', owner: 'BPDA', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6). Regional output; ₱266.59B in 2025 on the PSA five-province series, growing 5.0%. Requires about 7.5% a year to reach target (Report Table 7-6).' },
+  // ── Outcome KPIs with a baseline and a 2035 target ────────────────────────
+  { id: 'f1', name: 'Annual Investment Approvals', target: 15, current: 5.1, unit: '₱B', status: 'at_risk', owner: 'A. Silva / BOI-MTIT', due_date: '2035-12-31', description: 'F1 · LP3+LP1. Investment promotion roadshows, BIMP-EAGA missions, investor aftercare. ₱5.0B approved in 2025; ₱5.1B in January–April 2026.' },
+  { id: 'f2', name: 'BARMM GRDP', target: 550, current: 266.59, unit: '₱B', status: 'at_risk', owner: 'BPDA', due_date: '2035-12-31', description: 'F2 · LP2+LP1. Regional output; ₱266.59B in 2025 on the PSA five-province series, growing 5.0%. Requires about 7.5% a year to reach target (Report Table 7-6).' },
   { id: 's6', name: 'Jobs Reported by Investment-Approved Firms', target: 20000, current: 2029, unit: 'jobs', status: 'off_track', owner: 'A. Silva / BOI-MTIT', due_date: '2035-12-31', description: 'Panel B · S6 · LP1+LP3. 2,029 in 2025; 10,000+ by 2030. Labour-intensive sector prioritisation, skills matching, TESDA alignment.' },
-  { id: 's3', name: 'MSMEs with Halal Certification', target: 5000, current: 500, unit: 'MSMEs', status: 'off_track', owner: 'BHB', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6). ~500 (provisional baseline); 3,000 by 2030. BHB MSME certification programme and BHIDP implementation.' },
+  { id: 's3', name: 'MSMEs with Halal Certification', target: 5000, current: 500, unit: 'MSMEs', status: 'off_track', owner: 'BHB', due_date: '2035-12-31', description: 'S3 · LP1. ~500 (provisional baseline); 3,000 by 2030. BHB MSME certification programme and BHIDP implementation.' },
   { id: 's4', name: 'Poverty Incidence (BARMM)', target: 8, current: 12.8, unit: '%', status: 'on_track', owner: 'PSA', due_date: '2035-12-31', description: 'Panel B · S4 · LP1+LP2. Families, full-year 2025 (PSA, five-province series; 26.0% in 2023). Target below 8% by 2035; 11% or below at the 2028 gate and 10% or below at the 2030 checkpoint. Jobs-focused facilitation, MSME development, inclusive value chains. Lower is better.' },
-  { id: 'f3', name: 'Annual Exports from BARMM', target: 40, current: 10, unit: '₱B', status: 'off_track', owner: 'MTIT', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6). <₱10B (provisional baseline); ₱26B by 2030. UAE halal corridor, BIMP-EAGA trade facilitation, export readiness.' },
-  { id: 'g1-5', name: 'Household Electrification (EC areas)', target: 90, current: 39.5, unit: '%', status: 'at_risk', owner: 'MENRE / DOE / NEA', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6), links S7 / F2. ~39–40% (NEA); 90% by 2035, 100% by 2040. One electrification metric to be adopted (Table 7-6).' },
-  { id: 'g1-6', name: 'Broadband Connectivity', target: 85, current: 30, unit: '%', status: 'at_risk', owner: 'MICT / DICT', due_date: '2035-12-31', description: 'Panel A · Headline KPI (Table 5-6), links S7 / F2. <30% (provisional baseline); 58% by 2028, 70% by 2030 (Table 4-2).' },
+  { id: 'f3', name: 'Annual Exports from BARMM', target: 40, current: 10, unit: '₱B', status: 'off_track', owner: 'MTIT', due_date: '2035-12-31', description: 'F3 · LP1+LP2. <₱10B (provisional baseline); ₱26B by 2030. UAE halal corridor, BIMP-EAGA trade facilitation, export readiness.' },
+  { id: 'g1-5', name: 'Household Electrification (EC areas)', target: 90, current: 39.5, unit: '%', status: 'at_risk', owner: 'MENRE / DOE / NEA', due_date: '2035-12-31', description: 'L4 · LP2. ~39–40% (NEA); 90% by 2035, 100% by 2040. One electrification metric to be adopted (Table 7-6).' },
+  { id: 'g1-6', name: 'Broadband Connectivity', target: 85, current: 30, unit: '%', status: 'at_risk', owner: 'MICT / DICT', due_date: '2035-12-31', description: 'L4 · LP2. <30% (provisional baseline); 58% by 2028, 70% by 2030 (Table 4-2).' },
 
   // ── Critical / urgent Balanced Scorecard indicators (Panel B) ─────────────
   { id: 'p3', name: 'BHB OIC/SMIIC Accreditation', target: 100, current: 0, unit: '%', status: 'critical', owner: 'BHB', due_date: '2028-12-31', description: 'Panel B · LP1. Unstarted. Blocks the entire halal export pathway — without mutual recognition, certification carries no international weight.' },
@@ -653,9 +653,9 @@ const TeamCollaboration: React.FC<TeamCollaborationProps> = ({
       setKpis(data || []);
     } catch (err: any) {
       console.warn('KPIs error:', err.message);
-      // MEL Dashboard fallback — the six Pareto "vital few" KPIs and the
+      // MEL Dashboard fallback — the outcome KPIs that have targets and the
       // urgent/critical Balanced Scorecard indicators carried by the BIRD MEL
-      // Dashboard (Panels A and B). Baselines are PSA / BOI-MTIT / MTIT /
+      // Dashboard. Baselines are PSA / BOI-MTIT / MTIT /
       // MENRE actuals; targets are BIRD 2026–2035. These are the SAME figures
       // the MEL Dashboard renders, so accountability stays consistent across
       // the two views rather than diverging into placeholder numbers.

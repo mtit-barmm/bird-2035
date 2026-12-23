@@ -78,7 +78,7 @@
     {
       "name": "KPI Dashboard",
       "short_name": "MEL",
-      "description": "MEL dashboard: headline KPIs, proposed 2035 targets and indicative locations (pre-launch draft)",
+      "description": "MEL dashboard: eight key indicators, proposed 2035 targets and indicative locations (pre-launch draft)",
       "url": "/dashboard.html",
       "icons": [
         {
